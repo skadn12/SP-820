@@ -1,0 +1,2107 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-103866-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-103866:P02:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-103866:P02:T003\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-103866:P04:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-103866:P01:T001 | Emily | I started using the new math method and it's really helping me to understand the concepts better.\ncc-train-episode-103866:P01:T002 | James | What's different about the new math method compared to the old one? \ncc-train-episode-103866:P01:T003 | Emily | Well, it's more visual and it breaks down the steps of solving a problem into smaller parts. It's easier for me to follow along and see how everything fits together.\ncc-train-episode-103866:P01:T004 | James | That sounds interesting. Maybe I should try it too.\ncc-train-episode-103866:P01:T005 | Emily | You should! It's definitely worth a try, especially if you're struggling with math.\ncc-train-episode-103866:P01:T006 | James | I've been struggling with algebra, so maybe it'll help me with that.\ncc-train-episode-103866:P01:T007 | Emily | Absolutely, the new math method is great for algebra. It's helped me to see patterns and relationships between numbers that I didn't see before.\ncc-train-episode-103866:P01:T008 | James | Thanks for the suggestion, I'll definitely check it out. \ncc-train-episode-103866:P01:T009 | Emily | Let me know how it goes! I'm curious to see if it helps you as much as it's helped me.\ncc-train-episode-103866:P01:T010 | James | I will. Oh, and congrats on your improved grades! \ncc-train-episode-103866:P01:T011 | Emily | Thanks! It's been a lot of hard work, but the new math method has definitely made a big difference.\ncc-train-episode-103866:P02:T001 | Emily | I had a blast playing with your kids today in the backyard! They are so much fun.\ncc-train-episode-103866:P02:T002 | James | I'm glad they enjoyed themselves. Seems like you had a great time too!\ncc-train-episode-103866:P02:T003 | Emily | Definitely! It was nice to take a break from studying and just have some good old-fashioned playtime.\ncc-train-episode-103866:P02:T004 | James | They've been asking when you can come over again. I think you've made quite an impression.\ncc-train-episode-103866:P02:T005 | Emily | Haha, that's so sweet. I'd love to come over and play with them again. Who knows, maybe we can build an even bigger fort!\ncc-train-episode-103866:P02:T006 | James | That would definitely be a hit with them. I'm just happy they have someone to play with besides me all the time.\ncc-train-episode-103866:P02:T007 | Emily | I'm happy to help out and give you a little break too. Plus, it's always nice to make new friends.\ncc-train-episode-103866:P02:T008 | James | Yes, and they already consider you their friend. I'm so grateful you're in their lives.\ncc-train-episode-103866:P02:T009 | Emily | It means a lot to me that I can make a positive impact. And who knows, maybe they'll be teaching me new things one day, just like you've been helping me with math!\ncc-train-episode-103866:P02:T010 | James | That's a possibility! But for right now, let's just focus on playing tag and building forts. Sounds like a plan, right?\ncc-train-episode-103866:P02:T011 | Emily | Sounds like the perfect plan to me!\ncc-train-episode-103866:P03:T001 | Emily | So, I decided to fake my own death. \ncc-train-episode-103866:P03:T002 | James | Wait, what?! Why would you do that? \ncc-train-episode-103866:P03:T003 | Emily | There were some people after me, and I didn't want to be discovered. \ncc-train-episode-103866:P03:T004 | James | But faking your death? That seems extreme. \ncc-train-episode-103866:P03:T005 | Emily | I had to do what was necessary to protect myself. \ncc-train-episode-103866:P03:T006 | James | I don't know if I agree with that. How did you even stage the scene? \ncc-train-episode-103866:P03:T007 | Emily | I made it look like I drowned in a nearby lake. I left some of my belongings near the shore and I even put a fake body in the water. \ncc-train-episode-103866:P03:T008 | James | That's crazy. Did anyone believe it? \ncc-train-episode-103866:P03:T009 | Emily | Yes, the plan worked. Someone found the body and called the police. I pretended to be shocked and upset when they found me. \ncc-train-episode-103866:P03:T010 | James | I don't know what to say. That's a pretty serious thing to do. \ncc-train-episode-103866:P03:T011 | Emily | I know, but it was the only way I could think of to protect myself. \ncc-train-episode-103866:P03:T012 | James | Well, I hope it all works out for you. Hey, do you remember when you used the new math and improved your grades? \ncc-train-episode-103866:P03:T013 | Emily | Yeah, that feels like a lifetime ago.\ncc-train-episode-103866:P04:T001 | Emily | I love to cook! It's so relaxing and fun to experiment with different recipes.\ncc-train-episode-103866:P04:T002 | James | That's awesome! What's your favorite thing to cook?\ncc-train-episode-103866:P04:T003 | Emily | Hmm, that's a tough one. I really enjoy making homemade pasta dishes and experimenting with different sauces.\ncc-train-episode-103866:P04:T004 | James | Oh, I love pasta! Have you tried making your own noodles from scratch?\ncc-train-episode-103866:P04:T005 | Emily | Yes, I have! It takes a bit of time, but it's so worth it. Plus, it's a great way to impress dinner guests.\ncc-train-episode-103866:P04:T006 | James | That's so cool. You'll have to show me how to do that sometime.\ncc-train-episode-103866:P04:T007 | Emily | Absolutely! Maybe we can plan a cooking night together and try out a new recipe.\ncc-train-episode-103866:P04:T008 | James | That sounds like a lot of fun. I'll have to bring over some of my favorite cookbooks and we can choose something to make together.\ncc-train-episode-103866:P04:T009 | Emily | That's a great idea. I'm always looking for new inspiration.\ncc-train-episode-103866:P04:T010 | James | Speaking of inspiration, do you remember that time you entertained my kids by playing tag with them in the backyard?\ncc-train-episode-103866:P04:T011 | Emily | Oh yeah, that was so much fun! Your kids are so sweet and energetic.\ncc-train-episode-103866:P04:T012 | James | They still talk about that day all the time. They loved playing with you and building a fort out of blankets.\ncc-train-episode-103866:P04:T013 | Emily | I'm glad they had a good time. Sometimes it's nice to take a break and just be silly with kids.\ncc-train-episode-103866:P04:T014 | James | And do you remember that time you fake-died to avoid being discovered? That was crazy.\ncc-train-episode-103866:P04:T015 | Emily | (laughing) Yeah, I remember that. Definitely not my proudest moment, but it was kind of fun to see people's reactions.\ncc-train-episode-103866:P04:T016 | James | Well, I'm just glad it was all fake. It would've been pretty devastating if it was real.\ncc-train-episode-103866:P04:T017 | Emily | Agreed. But let's focus on happier topics, like cooking and spending time with friends and family.\ncc-train-episode-103866:P05:T001 | Emily | Ugh, I'm still waiting for a text back from my friend. It's been hours.\ncc-train-episode-103866:P05:T002 | James | Maybe they're just busy?\ncc-train-episode-103866:P05:T003 | Emily | I know, but it's frustrating. I wish they would at least let me know they're busy.\ncc-train-episode-103866:P05:T004 | James | Have you tried calling them?\ncc-train-episode-103866:P05:T005 | Emily | No, I don't want to seem too pushy.\ncc-train-episode-103866:P05:T006 | James | Well, if it's important, it's worth a call. I'm sure they'll understand.\ncc-train-episode-103866:P05:T007 | Emily | You're right. I'll give them a call and see if everything is okay.\ncc-train-episode-103866:P05:T008 | James | Good idea. So, have you been cooking any new recipes lately?\ncc-train-episode-103866:P05:T009 | Emily | Yes, actually! I tried making a vegan lasagna and it turned out really delicious.\ncc-train-episode-103866:P05:T010 | James | That's great! I've been meaning to try some vegan dishes myself.\ncc-train-episode-103866:P05:T011 | Emily | Oh, you definitely should. It's not as hard as you might think.\ncc-train-episode-103866:P05:T012 | James | I'll keep that in mind. You know, speaking of trying something new, I've been wanting to take my kids camping for the first time. Do you have any tips?\ncc-train-episode-103866:P05:T013 | Emily | Oh, yes! I love camping. You just need to make sure you have all the right gear and be prepared for any weather changes. And don't forget the bug spray!\ncc-train-episode-103866:P05:T014 | James | Haha, thanks for the advice. Maybe you could come with us and be our camping guide.\ncc-train-episode-103866:P05:T015 | Emily | I would love that! It would be so much fun to go camping with you and the kids.\nR01:S01:T001 | Emily | I've been waiting for a text from my friend for hours, and I'm starting to get worried.\nR01:S01:T002 | James | Maybe they're just really busy with something. It happens more than you'd think.\nR01:S01:T003 | Emily | I know, but it's still frustrating. I wish they would at least let me know they're okay.\nR01:S01:T004 | James | If it's something important, it's totally fine to call them. You don't have to feel pushy about it.\nR01:S01:T005 | Emily | You're right. I should give them a call. I just don't want to seem like I'm overstepping.\nR01:S01:T006 | James | No, you're not. You're just looking out for them. That's what friends do.\nR01:S01:T007 | Emily | Okay, I'll do it. I just hope they're not mad I'm calling.\nR01:S01:T008 | James | They'll be glad you're checking in. Now, go ahead and call them.\nR01:S01:T009 | Emily | Alright, I'm going to dial now. Thanks for the support, James.\nR01:S01:T010 | James | Anytime. Just remember, sometimes people just forget to respond, not that they're ignoring you.\nR01:S01:T011 | Emily | I know. I'll try not to take it personally. I'll let you know how it goes.\nR01:S01:T012 | James | I'm sure it'll be fine. Just take a deep breath and call them.\nR01:S01:T013 | Emily | Okay, here goes nothing. I'm going to pick up the phone now.\nR01:S01:T014 | James | You've got this. I'm right here if you need anything.\nR01:S01:T015 | Emily | Hello? Hey, are you okay?\nR01:S01:T016 | Friend | Hey, Emily! I'm sorry, I completely forgot to text you back. I'm fine, just had a crazy day at work.\nR01:S01:T017 | Emily | Oh, that's okay. I just wanted to make sure you were alright. I'm glad you're fine!\nR01:S01:T018 | Friend | Thanks for checking in. I owe you one!\nR01:S01:T019 | Emily | No worries, I'm just happy to hear from you. Thanks for the call, James.\nR01:S01:T020 | James | Anytime. I'm glad it worked out.\nR01:S02:T001 | James | Hey, I was thinking—maybe we can go camping this weekend at the state park near town. It's a great spot for beginners.\nR01:S02:T002 | Emily | That sounds like a lot of fun! I'd be happy to help out with the kids.\nR01:S02:T003 | James | Perfect. I'll need your guidance. I've never done this before, and I want it to be a good experience for them.\nR01:S02:T004 | Emily | I'll bring my camping gear, just in case. I always pack extra stuff for emergencies.\nR01:S02:T005 | James | That's a good idea. I'll bring the tents and sleeping bags. Let's set a time for Saturday morning.\nR01:S02:T006 | Emily | Saturday morning sounds good. I can be there by 9 if that works for you.\nR01:S02:T007 | James | 9 a.m. it is. I'll make sure the kids are up and ready to go.\nR01:S02:T008 | Emily | I'm looking forward to it. It'll be nice to get out of the house and enjoy some fresh air.\nR01:S02:T009 | James | Me too. I think they'll have a blast with you. You're like a second mom to them already.\nR01:S02:T010 | Emily | That's so sweet of you to say. I really enjoy spending time with them, and I think they enjoy it too.\nR01:S02:T011 | James | I've noticed. They always ask about you and talk about the fort we built in the backyard.\nR01:S02:T012 | Emily | I remember that day. It was such a good time. I hope we can make more memories like that.\nR01:S02:T013 | James | We definitely will. Now, let's just make sure we have all the essentials packed before we go.\nR01:S02:T014 | Emily | Agreed. I'll start organizing my gear tonight. See you Saturday!\nR01:S03:T001 | Emily | Okay, I've picked out a recipe from your cookbooks. It's a Thai green curry. I think it'll be a fun challenge for us.\nR01:S03:T002 | James | Thai green curry? I've never made that before. I'm excited to try it with you.\nR01:S03:T003 | Emily | Me too. It's a bit complex, but I think we can handle it. Let's start by chopping the vegetables.\nR01:S03:T004 | James | Sure, I'll get the knife and start with the bell peppers and carrots.\nR01:S03:T005 | Emily | Great. I'll set up the stove and get the pan ready. We need to keep the timing tight.\nR01:S03:T006 | James | I'm on it. I've got a timer set for 10 minutes. Let's make sure we don't burn anything.\nR01:S03:T007 | Emily | Exactly. I'll start the rice while we're cooking the curry. That way, we can multitask.\nR01:S03:T008 | James | Smart move. I'll add the coconut milk next. It's going to smell amazing in here.\nR01:S03:T009 | Emily | I can already tell. This is going to be a great night. I love cooking with someone who's actually interested.\nR01:S03:T010 | James | Same here. I've been meaning to try something new for a while. This is perfect.\nR01:S03:T011 | Emily | I'm glad you're enjoying it. I think we're going to make a really tasty dish tonight.\nR01:S03:T012 | James | I'm sure we will. I can't wait to taste it. It's been a while since I've cooked something this elaborate.\nR01:S03:T013 | Emily | I think we're going to impress ourselves. Let's just keep the conversation light and fun while we work.\nR01:S03:T014 | James | Deal. Let's make this a night to remember.",
+      "prompt_sha256": "b8f6afef5082ece9a3924d682abed6fc8a36c515a01384de2bfcc4f8731ee29c",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily's grades improved?",
+          "options": {
+            "A": "She started using the new math method.",
+            "B": "She spent time playing with James's kids.",
+            "C": "She faked her own death.",
+            "D": "She tried making vegan lasagna."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T007",
+            "cc-train-episode-103866:P01:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P01:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P01:T007",
+              "cc-train-episode-103866:P01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a direct result of Emily using the new math method?",
+          "options": {
+            "A": "She was able to improve her grades.",
+            "B": "She started cooking vegan lasagna.",
+            "C": "She faked her own death.",
+            "D": "She spent time with James's kids."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T007",
+            "cc-train-episode-103866:P01:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P01:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P01:T007",
+              "cc-train-episode-103866:P01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily's workload sustainability improving?",
+          "options": {
+            "A": "She started using the new math method.",
+            "B": "She spent time playing with James's kids.",
+            "C": "She faked her own death.",
+            "D": "She improved her grades.",
+            "E": "She cooked vegan lasagna."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T007",
+            "cc-train-episode-103866:P01:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P01:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P01:T007",
+              "cc-train-episode-103866:P01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on the timeline of Emily's workload sustainability improvement.",
+          "options": {},
+          "items": {
+            "I1": "Emily started using the new math method.",
+            "I2": "Emily's grades improved.",
+            "I3": "Emily spent time playing with James's kids.",
+            "I4": "Emily faked her own death."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T007",
+            "cc-train-episode-103866:P02:T001",
+            "cc-train-episode-103866:P03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P01:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P01:T007",
+              "cc-train-episode-103866:P02:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-103866:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-103866-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-103866:P01:T001 | Emily | I started using the new math method and it's really helping me to understand the concepts better.\ncc-train-episode-103866:P01:T002 | James | What's different about the new math method compared to the old one? \ncc-train-episode-103866:P01:T003 | Emily | Well, it's more visual and it breaks down the steps of solving a problem into smaller parts. It's easier for me to follow along and see how everything fits together.\ncc-train-episode-103866:P01:T004 | James | That sounds interesting. Maybe I should try it too.\ncc-train-episode-103866:P01:T005 | Emily | You should! It's definitely worth a try, especially if you're struggling with math.\ncc-train-episode-103866:P01:T006 | James | I've been struggling with algebra, so maybe it'll help me with that.\ncc-train-episode-103866:P01:T007 | Emily | Absolutely, the new math method is great for algebra. It's helped me to see patterns and relationships between numbers that I didn't see before.\ncc-train-episode-103866:P01:T008 | James | Thanks for the suggestion, I'll definitely check it out. \ncc-train-episode-103866:P01:T009 | Emily | Let me know how it goes! I'm curious to see if it helps you as much as it's helped me.\ncc-train-episode-103866:P01:T010 | James | I will. Oh, and congrats on your improved grades! \ncc-train-episode-103866:P01:T011 | Emily | Thanks! It's been a lot of hard work, but the new math method has definitely made a big difference.\ncc-train-episode-103866:P02:T001 | Emily | I had a blast playing with your kids today in the backyard! They are so much fun.\ncc-train-episode-103866:P02:T002 | James | I'm glad they enjoyed themselves. Seems like you had a great time too!\ncc-train-episode-103866:P02:T003 | Emily | Definitely! It was nice to take a break from studying and just have some good old-fashioned playtime.\ncc-train-episode-103866:P02:T004 | James | They've been asking when you can come over again. I think you've made quite an impression.\ncc-train-episode-103866:P02:T005 | Emily | Haha, that's so sweet. I'd love to come over and play with them again. Who knows, maybe we can build an even bigger fort!\ncc-train-episode-103866:P02:T006 | James | That would definitely be a hit with them. I'm just happy they have someone to play with besides me all the time.\ncc-train-episode-103866:P02:T007 | Emily | I'm happy to help out and give you a little break too. Plus, it's always nice to make new friends.\ncc-train-episode-103866:P02:T008 | James | Yes, and they already consider you their friend. I'm so grateful you're in their lives.\ncc-train-episode-103866:P02:T009 | Emily | It means a lot to me that I can make a positive impact. And who knows, maybe they'll be teaching me new things one day, just like you've been helping me with math!\ncc-train-episode-103866:P02:T010 | James | That's a possibility! But for right now, let's just focus on playing tag and building forts. Sounds like a plan, right?\ncc-train-episode-103866:P02:T011 | Emily | Sounds like the perfect plan to me!\ncc-train-episode-103866:P03:T001 | Emily | So, I decided to fake my own death. \ncc-train-episode-103866:P03:T002 | James | Wait, what?! Why would you do that? \ncc-train-episode-103866:P03:T003 | Emily | There were some people after me, and I didn't want to be discovered. \ncc-train-episode-103866:P03:T004 | James | But faking your death? That seems extreme. \ncc-train-episode-103866:P03:T005 | Emily | I had to do what was necessary to protect myself. \ncc-train-episode-103866:P03:T006 | James | I don't know if I agree with that. How did you even stage the scene? \ncc-train-episode-103866:P03:T007 | Emily | I made it look like I drowned in a nearby lake. I left some of my belongings near the shore and I even put a fake body in the water. \ncc-train-episode-103866:P03:T008 | James | That's crazy. Did anyone believe it? \ncc-train-episode-103866:P03:T009 | Emily | Yes, the plan worked. Someone found the body and called the police. I pretended to be shocked and upset when they found me. \ncc-train-episode-103866:P03:T010 | James | I don't know what to say. That's a pretty serious thing to do. \ncc-train-episode-103866:P03:T011 | Emily | I know, but it was the only way I could think of to protect myself. \ncc-train-episode-103866:P03:T012 | James | Well, I hope it all works out for you. Hey, do you remember when you used the new math and improved your grades? \ncc-train-episode-103866:P03:T013 | Emily | Yeah, that feels like a lifetime ago.\ncc-train-episode-103866:P04:T001 | Emily | I love to cook! It's so relaxing and fun to experiment with different recipes.\ncc-train-episode-103866:P04:T002 | James | That's awesome! What's your favorite thing to cook?\ncc-train-episode-103866:P04:T003 | Emily | Hmm, that's a tough one. I really enjoy making homemade pasta dishes and experimenting with different sauces.\ncc-train-episode-103866:P04:T004 | James | Oh, I love pasta! Have you tried making your own noodles from scratch?\ncc-train-episode-103866:P04:T005 | Emily | Yes, I have! It takes a bit of time, but it's so worth it. Plus, it's a great way to impress dinner guests.\ncc-train-episode-103866:P04:T006 | James | That's so cool. You'll have to show me how to do that sometime.\ncc-train-episode-103866:P04:T007 | Emily | Absolutely! Maybe we can plan a cooking night together and try out a new recipe.\ncc-train-episode-103866:P04:T008 | James | That sounds like a lot of fun. I'll have to bring over some of my favorite cookbooks and we can choose something to make together.\ncc-train-episode-103866:P04:T009 | Emily | That's a great idea. I'm always looking for new inspiration.\ncc-train-episode-103866:P04:T010 | James | Speaking of inspiration, do you remember that time you entertained my kids by playing tag with them in the backyard?\ncc-train-episode-103866:P04:T011 | Emily | Oh yeah, that was so much fun! Your kids are so sweet and energetic.\ncc-train-episode-103866:P04:T012 | James | They still talk about that day all the time. They loved playing with you and building a fort out of blankets.\ncc-train-episode-103866:P04:T013 | Emily | I'm glad they had a good time. Sometimes it's nice to take a break and just be silly with kids.\ncc-train-episode-103866:P04:T014 | James | And do you remember that time you fake-died to avoid being discovered? That was crazy.\ncc-train-episode-103866:P04:T015 | Emily | (laughing) Yeah, I remember that. Definitely not my proudest moment, but it was kind of fun to see people's reactions.\ncc-train-episode-103866:P04:T016 | James | Well, I'm just glad it was all fake. It would've been pretty devastating if it was real.\ncc-train-episode-103866:P04:T017 | Emily | Agreed. But let's focus on happier topics, like cooking and spending time with friends and family.\ncc-train-episode-103866:P05:T001 | Emily | Ugh, I'm still waiting for a text back from my friend. It's been hours.\ncc-train-episode-103866:P05:T002 | James | Maybe they're just busy?\ncc-train-episode-103866:P05:T003 | Emily | I know, but it's frustrating. I wish they would at least let me know they're busy.\ncc-train-episode-103866:P05:T004 | James | Have you tried calling them?\ncc-train-episode-103866:P05:T005 | Emily | No, I don't want to seem too pushy.\ncc-train-episode-103866:P05:T006 | James | Well, if it's important, it's worth a call. I'm sure they'll understand.\ncc-train-episode-103866:P05:T007 | Emily | You're right. I'll give them a call and see if everything is okay.\ncc-train-episode-103866:P05:T008 | James | Good idea. So, have you been cooking any new recipes lately?\ncc-train-episode-103866:P05:T009 | Emily | Yes, actually! I tried making a vegan lasagna and it turned out really delicious.\ncc-train-episode-103866:P05:T010 | James | That's great! I've been meaning to try some vegan dishes myself.\ncc-train-episode-103866:P05:T011 | Emily | Oh, you definitely should. It's not as hard as you might think.\ncc-train-episode-103866:P05:T012 | James | I'll keep that in mind. You know, speaking of trying something new, I've been wanting to take my kids camping for the first time. Do you have any tips?\ncc-train-episode-103866:P05:T013 | Emily | Oh, yes! I love camping. You just need to make sure you have all the right gear and be prepared for any weather changes. And don't forget the bug spray!\ncc-train-episode-103866:P05:T014 | James | Haha, thanks for the advice. Maybe you could come with us and be our camping guide.\ncc-train-episode-103866:P05:T015 | Emily | I would love that! It would be so much fun to go camping with you and the kids.\nR01:S01:T001 | Emily | I've been waiting for a text from my friend for hours, and I'm starting to get worried.\nR01:S01:T002 | James | Maybe they're just really busy with something. It happens more than you'd think.\nR01:S01:T003 | Emily | I know, but it's still frustrating. I wish they would at least let me know they're okay.\nR01:S01:T004 | James | If it's something important, it's totally fine to call them. You don't have to feel pushy about it.\nR01:S01:T005 | Emily | You're right. I should give them a call. I just don't want to seem like I'm overstepping.\nR01:S01:T006 | James | No, you're not. You're just looking out for them. That's what friends do.\nR01:S01:T007 | Emily | Okay, I'll do it. I just hope they're not mad I'm calling.\nR01:S01:T008 | James | They'll be glad you're checking in. Now, go ahead and call them.\nR01:S01:T009 | Emily | Alright, I'm going to dial now. Thanks for the support, James.\nR01:S01:T010 | James | Anytime. Just remember, sometimes people just forget to respond, not that they're ignoring you.\nR01:S01:T011 | Emily | I know. I'll try not to take it personally. I'll let you know how it goes.\nR01:S01:T012 | James | I'm sure it'll be fine. Just take a deep breath and call them.\nR01:S01:T013 | Emily | Okay, here goes nothing. I'm going to pick up the phone now.\nR01:S01:T014 | James | You've got this. I'm right here if you need anything.\nR01:S01:T015 | Emily | Hello? Hey, are you okay?\nR01:S01:T016 | Friend | Hey, Emily! I'm sorry, I completely forgot to text you back. I'm fine, just had a crazy day at work.\nR01:S01:T017 | Emily | Oh, that's okay. I just wanted to make sure you were alright. I'm glad you're fine!\nR01:S01:T018 | Friend | Thanks for checking in. I owe you one!\nR01:S01:T019 | Emily | No worries, I'm just happy to hear from you. Thanks for the call, James.\nR01:S01:T020 | James | Anytime. I'm glad it worked out.\nR01:S02:T001 | James | Hey, I was thinking—maybe we can go camping this weekend at the state park near town. It's a great spot for beginners.\nR01:S02:T002 | Emily | That sounds like a lot of fun! I'd be happy to help out with the kids.\nR01:S02:T003 | James | Perfect. I'll need your guidance. I've never done this before, and I want it to be a good experience for them.\nR01:S02:T004 | Emily | I'll bring my camping gear, just in case. I always pack extra stuff for emergencies.\nR01:S02:T005 | James | That's a good idea. I'll bring the tents and sleeping bags. Let's set a time for Saturday morning.\nR01:S02:T006 | Emily | Saturday morning sounds good. I can be there by 9 if that works for you.\nR01:S02:T007 | James | 9 a.m. it is. I'll make sure the kids are up and ready to go.\nR01:S02:T008 | Emily | I'm looking forward to it. It'll be nice to get out of the house and enjoy some fresh air.\nR01:S02:T009 | James | Me too. I think they'll have a blast with you. You're like a second mom to them already.\nR01:S02:T010 | Emily | That's so sweet of you to say. I really enjoy spending time with them, and I think they enjoy it too.\nR01:S02:T011 | James | I've noticed. They always ask about you and talk about the fort we built in the backyard.\nR01:S02:T012 | Emily | I remember that day. It was such a good time. I hope we can make more memories like that.\nR01:S02:T013 | James | We definitely will. Now, let's just make sure we have all the essentials packed before we go.\nR01:S02:T014 | Emily | Agreed. I'll start organizing my gear tonight. See you Saturday!\nR01:S03:T001 | Emily | Okay, I've picked out a recipe from your cookbooks. It's a Thai green curry. I think it'll be a fun challenge for us.\nR01:S03:T002 | James | Thai green curry? I've never made that before. I'm excited to try it with you.\nR01:S03:T003 | Emily | Me too. It's a bit complex, but I think we can handle it. Let's start by chopping the vegetables.\nR01:S03:T004 | James | Sure, I'll get the knife and start with the bell peppers and carrots.\nR01:S03:T005 | Emily | Great. I'll set up the stove and get the pan ready. We need to keep the timing tight.\nR01:S03:T006 | James | I'm on it. I've got a timer set for 10 minutes. Let's make sure we don't burn anything.\nR01:S03:T007 | Emily | Exactly. I'll start the rice while we're cooking the curry. That way, we can multitask.\nR01:S03:T008 | James | Smart move. I'll add the coconut milk next. It's going to smell amazing in here.\nR01:S03:T009 | Emily | I can already tell. This is going to be a great night. I love cooking with someone who's actually interested.\nR01:S03:T010 | James | Same here. I've been meaning to try something new for a while. This is perfect.\nR01:S03:T011 | Emily | I'm glad you're enjoying it. I think we're going to make a really tasty dish tonight.\nR01:S03:T012 | James | I'm sure we will. I can't wait to taste it. It's been a while since I've cooked something this elaborate.\nR01:S03:T013 | Emily | I think we're going to impress ourselves. Let's just keep the conversation light and fun while we work.\nR01:S03:T014 | James | Deal. Let's make this a night to remember.",
+      "prompt_sha256": "8af9aade2654db61f2cabcfac2ce4cea41369282c5346bfec0df6e4fb95ceae8",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily decided to fake her own death?",
+          "options": {
+            "A": "To protect herself from people who were after her",
+            "B": "To test James's reaction to extreme situations",
+            "C": "To get a break from studying math",
+            "D": "To entertain the kids with a dramatic story"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T003",
+            "cc-train-episode-103866:P03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P03:T003",
+              "cc-train-episode-103866:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason_for_action",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say was the benefit of the new math method?",
+          "options": {
+            "A": "It helped her improve her grades and understand concepts better",
+            "B": "It made her more confident in social situations",
+            "C": "It allowed her to fake her own death more convincingly",
+            "D": "It improved her cooking skills"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P01:T001",
+              "cc-train-episode-103866:P01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "benefit_of_method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say was the main reason she wanted to go camping with James and his kids?",
+          "options": {
+            "A": "To help James with his cooking skills",
+            "B": "To get out of the house and enjoy fresh air",
+            "C": "To stage a fake death scene in the wilderness",
+            "D": "To improve her grades through outdoor learning"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T008",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T008",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "motivation_for_camping",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say was the main reason she wanted to try making vegan lasagna?",
+          "options": {
+            "A": "To help James with his cooking skills",
+            "B": "To experiment with new recipes and have fun",
+            "C": "To stage a fake death scene in the kitchen",
+            "D": "To improve her grades through cooking"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T009",
+            "R01:S01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T009",
+              "R01:S01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason_for_cooking",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily say were benefits of the new math method?",
+          "options": {
+            "A": "It helped her understand concepts better",
+            "B": "It made her more confident in social situations",
+            "C": "It helped her see patterns and relationships between numbers",
+            "D": "It improved her cooking skills",
+            "E": "It made it easier for her to follow along with problem-solving steps"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T003",
+            "cc-train-episode-103866:P01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P01:T001",
+              "cc-train-episode-103866:P01:T003",
+              "cc-train-episode-103866:P01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "benefits_of_math_method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily say were reasons she enjoyed spending time with James's kids?",
+          "options": {
+            "A": "They are fun to play with",
+            "B": "They are very busy with schoolwork",
+            "C": "They are energetic and engaging",
+            "D": "They are very serious and mature",
+            "E": "They are always asking about her and talking about the fort they built"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P02:T001",
+            "cc-train-episode-103866:P02:T006",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P02:T001",
+              "cc-train-episode-103866:P02:T006",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reasons_for_enjoying_kids",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she's been waiting for a text from her friend for hours.",
+            "I2": "James suggests they go camping this weekend.",
+            "I3": "Emily says she's going to call her friend.",
+            "I4": "James encourages Emily to call her friend."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T007",
+            "R01:S01:T008",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T007",
+              "R01:S01:T008",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event_sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she tried making vegan lasagna and it turned out delicious.",
+            "I2": "James asks if she's been cooking any new recipes lately.",
+            "I3": "Emily says she'll bring her camping gear.",
+            "I4": "James suggests they go camping this weekend."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T010",
+            "R01:S01:T011",
+            "R01:S02:T004",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T010",
+              "R01:S01:T011",
+              "R01:S02:T004",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event_sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-103866-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"risk mitigation effectiveness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-103866:P03:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-103866:P03:T007\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-103866:P03:T012\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"risk mitigation effectiveness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-103866:P01:T001 | Emily | I started using the new math method and it's really helping me to understand the concepts better.\ncc-train-episode-103866:P01:T002 | James | What's different about the new math method compared to the old one? \ncc-train-episode-103866:P01:T003 | Emily | Well, it's more visual and it breaks down the steps of solving a problem into smaller parts. It's easier for me to follow along and see how everything fits together.\ncc-train-episode-103866:P01:T004 | James | That sounds interesting. Maybe I should try it too.\ncc-train-episode-103866:P01:T005 | Emily | You should! It's definitely worth a try, especially if you're struggling with math.\ncc-train-episode-103866:P01:T006 | James | I've been struggling with algebra, so maybe it'll help me with that.\ncc-train-episode-103866:P01:T007 | Emily | Absolutely, the new math method is great for algebra. It's helped me to see patterns and relationships between numbers that I didn't see before.\ncc-train-episode-103866:P01:T008 | James | Thanks for the suggestion, I'll definitely check it out. \ncc-train-episode-103866:P01:T009 | Emily | Let me know how it goes! I'm curious to see if it helps you as much as it's helped me.\ncc-train-episode-103866:P01:T010 | James | I will. Oh, and congrats on your improved grades! \ncc-train-episode-103866:P01:T011 | Emily | Thanks! It's been a lot of hard work, but the new math method has definitely made a big difference.\ncc-train-episode-103866:P02:T001 | Emily | I had a blast playing with your kids today in the backyard! They are so much fun.\ncc-train-episode-103866:P02:T002 | James | I'm glad they enjoyed themselves. Seems like you had a great time too!\ncc-train-episode-103866:P02:T003 | Emily | Definitely! It was nice to take a break from studying and just have some good old-fashioned playtime.\ncc-train-episode-103866:P02:T004 | James | They've been asking when you can come over again. I think you've made quite an impression.\ncc-train-episode-103866:P02:T005 | Emily | Haha, that's so sweet. I'd love to come over and play with them again. Who knows, maybe we can build an even bigger fort!\ncc-train-episode-103866:P02:T006 | James | That would definitely be a hit with them. I'm just happy they have someone to play with besides me all the time.\ncc-train-episode-103866:P02:T007 | Emily | I'm happy to help out and give you a little break too. Plus, it's always nice to make new friends.\ncc-train-episode-103866:P02:T008 | James | Yes, and they already consider you their friend. I'm so grateful you're in their lives.\ncc-train-episode-103866:P02:T009 | Emily | It means a lot to me that I can make a positive impact. And who knows, maybe they'll be teaching me new things one day, just like you've been helping me with math!\ncc-train-episode-103866:P02:T010 | James | That's a possibility! But for right now, let's just focus on playing tag and building forts. Sounds like a plan, right?\ncc-train-episode-103866:P02:T011 | Emily | Sounds like the perfect plan to me!\ncc-train-episode-103866:P03:T001 | Emily | So, I decided to fake my own death. \ncc-train-episode-103866:P03:T002 | James | Wait, what?! Why would you do that? \ncc-train-episode-103866:P03:T003 | Emily | There were some people after me, and I didn't want to be discovered. \ncc-train-episode-103866:P03:T004 | James | But faking your death? That seems extreme. \ncc-train-episode-103866:P03:T005 | Emily | I had to do what was necessary to protect myself. \ncc-train-episode-103866:P03:T006 | James | I don't know if I agree with that. How did you even stage the scene? \ncc-train-episode-103866:P03:T007 | Emily | I made it look like I drowned in a nearby lake. I left some of my belongings near the shore and I even put a fake body in the water. \ncc-train-episode-103866:P03:T008 | James | That's crazy. Did anyone believe it? \ncc-train-episode-103866:P03:T009 | Emily | Yes, the plan worked. Someone found the body and called the police. I pretended to be shocked and upset when they found me. \ncc-train-episode-103866:P03:T010 | James | I don't know what to say. That's a pretty serious thing to do. \ncc-train-episode-103866:P03:T011 | Emily | I know, but it was the only way I could think of to protect myself. \ncc-train-episode-103866:P03:T012 | James | Well, I hope it all works out for you. Hey, do you remember when you used the new math and improved your grades? \ncc-train-episode-103866:P03:T013 | Emily | Yeah, that feels like a lifetime ago.\ncc-train-episode-103866:P04:T001 | Emily | I love to cook! It's so relaxing and fun to experiment with different recipes.\ncc-train-episode-103866:P04:T002 | James | That's awesome! What's your favorite thing to cook?\ncc-train-episode-103866:P04:T003 | Emily | Hmm, that's a tough one. I really enjoy making homemade pasta dishes and experimenting with different sauces.\ncc-train-episode-103866:P04:T004 | James | Oh, I love pasta! Have you tried making your own noodles from scratch?\ncc-train-episode-103866:P04:T005 | Emily | Yes, I have! It takes a bit of time, but it's so worth it. Plus, it's a great way to impress dinner guests.\ncc-train-episode-103866:P04:T006 | James | That's so cool. You'll have to show me how to do that sometime.\ncc-train-episode-103866:P04:T007 | Emily | Absolutely! Maybe we can plan a cooking night together and try out a new recipe.\ncc-train-episode-103866:P04:T008 | James | That sounds like a lot of fun. I'll have to bring over some of my favorite cookbooks and we can choose something to make together.\ncc-train-episode-103866:P04:T009 | Emily | That's a great idea. I'm always looking for new inspiration.\ncc-train-episode-103866:P04:T010 | James | Speaking of inspiration, do you remember that time you entertained my kids by playing tag with them in the backyard?\ncc-train-episode-103866:P04:T011 | Emily | Oh yeah, that was so much fun! Your kids are so sweet and energetic.\ncc-train-episode-103866:P04:T012 | James | They still talk about that day all the time. They loved playing with you and building a fort out of blankets.\ncc-train-episode-103866:P04:T013 | Emily | I'm glad they had a good time. Sometimes it's nice to take a break and just be silly with kids.\ncc-train-episode-103866:P04:T014 | James | And do you remember that time you fake-died to avoid being discovered? That was crazy.\ncc-train-episode-103866:P04:T015 | Emily | (laughing) Yeah, I remember that. Definitely not my proudest moment, but it was kind of fun to see people's reactions.\ncc-train-episode-103866:P04:T016 | James | Well, I'm just glad it was all fake. It would've been pretty devastating if it was real.\ncc-train-episode-103866:P04:T017 | Emily | Agreed. But let's focus on happier topics, like cooking and spending time with friends and family.\ncc-train-episode-103866:P05:T001 | Emily | Ugh, I'm still waiting for a text back from my friend. It's been hours.\ncc-train-episode-103866:P05:T002 | James | Maybe they're just busy?\ncc-train-episode-103866:P05:T003 | Emily | I know, but it's frustrating. I wish they would at least let me know they're busy.\ncc-train-episode-103866:P05:T004 | James | Have you tried calling them?\ncc-train-episode-103866:P05:T005 | Emily | No, I don't want to seem too pushy.\ncc-train-episode-103866:P05:T006 | James | Well, if it's important, it's worth a call. I'm sure they'll understand.\ncc-train-episode-103866:P05:T007 | Emily | You're right. I'll give them a call and see if everything is okay.\ncc-train-episode-103866:P05:T008 | James | Good idea. So, have you been cooking any new recipes lately?\ncc-train-episode-103866:P05:T009 | Emily | Yes, actually! I tried making a vegan lasagna and it turned out really delicious.\ncc-train-episode-103866:P05:T010 | James | That's great! I've been meaning to try some vegan dishes myself.\ncc-train-episode-103866:P05:T011 | Emily | Oh, you definitely should. It's not as hard as you might think.\ncc-train-episode-103866:P05:T012 | James | I'll keep that in mind. You know, speaking of trying something new, I've been wanting to take my kids camping for the first time. Do you have any tips?\ncc-train-episode-103866:P05:T013 | Emily | Oh, yes! I love camping. You just need to make sure you have all the right gear and be prepared for any weather changes. And don't forget the bug spray!\ncc-train-episode-103866:P05:T014 | James | Haha, thanks for the advice. Maybe you could come with us and be our camping guide.\ncc-train-episode-103866:P05:T015 | Emily | I would love that! It would be so much fun to go camping with you and the kids.\nR01:S01:T001 | Emily | I've been waiting for a text from my friend for hours, and I'm starting to get worried.\nR01:S01:T002 | James | Maybe they're just really busy with something. It happens more than you'd think.\nR01:S01:T003 | Emily | I know, but it's still frustrating. I wish they would at least let me know they're okay.\nR01:S01:T004 | James | If it's something important, it's totally fine to call them. You don't have to feel pushy about it.\nR01:S01:T005 | Emily | You're right. I should give them a call. I just don't want to seem like I'm overstepping.\nR01:S01:T006 | James | No, you're not. You're just looking out for them. That's what friends do.\nR01:S01:T007 | Emily | Okay, I'll do it. I just hope they're not mad I'm calling.\nR01:S01:T008 | James | They'll be glad you're checking in. Now, go ahead and call them.\nR01:S01:T009 | Emily | Alright, I'm going to dial now. Thanks for the support, James.\nR01:S01:T010 | James | Anytime. Just remember, sometimes people just forget to respond, not that they're ignoring you.\nR01:S01:T011 | Emily | I know. I'll try not to take it personally. I'll let you know how it goes.\nR01:S01:T012 | James | I'm sure it'll be fine. Just take a deep breath and call them.\nR01:S01:T013 | Emily | Okay, here goes nothing. I'm going to pick up the phone now.\nR01:S01:T014 | James | You've got this. I'm right here if you need anything.\nR01:S01:T015 | Emily | Hello? Hey, are you okay?\nR01:S01:T016 | Friend | Hey, Emily! I'm sorry, I completely forgot to text you back. I'm fine, just had a crazy day at work.\nR01:S01:T017 | Emily | Oh, that's okay. I just wanted to make sure you were alright. I'm glad you're fine!\nR01:S01:T018 | Friend | Thanks for checking in. I owe you one!\nR01:S01:T019 | Emily | No worries, I'm just happy to hear from you. Thanks for the call, James.\nR01:S01:T020 | James | Anytime. I'm glad it worked out.\nR01:S02:T001 | James | Hey, I was thinking—maybe we can go camping this weekend at the state park near town. It's a great spot for beginners.\nR01:S02:T002 | Emily | That sounds like a lot of fun! I'd be happy to help out with the kids.\nR01:S02:T003 | James | Perfect. I'll need your guidance. I've never done this before, and I want it to be a good experience for them.\nR01:S02:T004 | Emily | I'll bring my camping gear, just in case. I always pack extra stuff for emergencies.\nR01:S02:T005 | James | That's a good idea. I'll bring the tents and sleeping bags. Let's set a time for Saturday morning.\nR01:S02:T006 | Emily | Saturday morning sounds good. I can be there by 9 if that works for you.\nR01:S02:T007 | James | 9 a.m. it is. I'll make sure the kids are up and ready to go.\nR01:S02:T008 | Emily | I'm looking forward to it. It'll be nice to get out of the house and enjoy some fresh air.\nR01:S02:T009 | James | Me too. I think they'll have a blast with you. You're like a second mom to them already.\nR01:S02:T010 | Emily | That's so sweet of you to say. I really enjoy spending time with them, and I think they enjoy it too.\nR01:S02:T011 | James | I've noticed. They always ask about you and talk about the fort we built in the backyard.\nR01:S02:T012 | Emily | I remember that day. It was such a good time. I hope we can make more memories like that.\nR01:S02:T013 | James | We definitely will. Now, let's just make sure we have all the essentials packed before we go.\nR01:S02:T014 | Emily | Agreed. I'll start organizing my gear tonight. See you Saturday!\nR01:S03:T001 | Emily | Okay, I've picked out a recipe from your cookbooks. It's a Thai green curry. I think it'll be a fun challenge for us.\nR01:S03:T002 | James | Thai green curry? I've never made that before. I'm excited to try it with you.\nR01:S03:T003 | Emily | Me too. It's a bit complex, but I think we can handle it. Let's start by chopping the vegetables.\nR01:S03:T004 | James | Sure, I'll get the knife and start with the bell peppers and carrots.\nR01:S03:T005 | Emily | Great. I'll set up the stove and get the pan ready. We need to keep the timing tight.\nR01:S03:T006 | James | I'm on it. I've got a timer set for 10 minutes. Let's make sure we don't burn anything.\nR01:S03:T007 | Emily | Exactly. I'll start the rice while we're cooking the curry. That way, we can multitask.\nR01:S03:T008 | James | Smart move. I'll add the coconut milk next. It's going to smell amazing in here.\nR01:S03:T009 | Emily | I can already tell. This is going to be a great night. I love cooking with someone who's actually interested.\nR01:S03:T010 | James | Same here. I've been meaning to try something new for a while. This is perfect.\nR01:S03:T011 | Emily | I'm glad you're enjoying it. I think we're going to make a really tasty dish tonight.\nR01:S03:T012 | James | I'm sure we will. I can't wait to taste it. It's been a while since I've cooked something this elaborate.\nR01:S03:T013 | Emily | I think we're going to impress ourselves. Let's just keep the conversation light and fun while we work.\nR01:S03:T014 | James | Deal. Let's make this a night to remember.",
+      "prompt_sha256": "7bedff9d7121bd57625ca217b20f56e5edaf4516dd9592df32769b76b2cee9bb",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the result of Emily's risk mitigation strategy in the conversation?",
+          "options": {
+            "A": "She successfully avoided being discovered and protected herself.",
+            "B": "She was caught and had to face the consequences.",
+            "C": "She decided to abandon the strategy and seek help instead.",
+            "D": "She used the strategy to improve her grades in math."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T007",
+            "cc-train-episode-103866:P03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-103866:P03:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "risk mitigation effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the effectiveness of the risk mitigation method Emily used?",
+          "options": {
+            "A": "It was highly effective and prevented her from being discovered.",
+            "B": "It was ineffective and led to her being found immediately.",
+            "C": "It was only partially effective and required further action.",
+            "D": "It was unnecessary and caused more problems than it solved."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T007",
+            "cc-train-episode-103866:P03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-103866:P03:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "risk mitigation effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of risk mitigation strategies mentioned in the dialogue?",
+          "options": {
+            "A": "Faking one's own death to avoid being discovered.",
+            "B": "Using a new math method to improve understanding and grades.",
+            "C": "Calling a friend to check in after not receiving a text.",
+            "D": "Packing extra camping gear for emergencies.",
+            "E": "Building a fort in the backyard with children."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T001",
+            "cc-train-episode-103866:P03:T007",
+            "cc-train-episode-103866:P03:T009",
+            "cc-train-episode-103866:P04:T013",
+            "cc-train-episode-103866:P05:T004",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-103866:P03:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "risk mitigation effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the context of Emily's risk mitigation strategy.",
+          "options": {},
+          "items": {
+            "I1": "Emily decided to fake her own death.",
+            "I2": "Emily staged the scene by leaving belongings and placing a fake body in the lake.",
+            "I3": "Someone found the fake body and called the police.",
+            "I4": "James expressed concern about the seriousness of the situation."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T001",
+            "cc-train-episode-103866:P03:T007",
+            "cc-train-episode-103866:P03:T009",
+            "cc-train-episode-103866:P03:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-103866:P03:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-103866:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "risk mitigation effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-103866-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-103866:P01:T001 | Emily | I started using the new math method and it's really helping me to understand the concepts better.\ncc-train-episode-103866:P01:T002 | James | What's different about the new math method compared to the old one? \ncc-train-episode-103866:P01:T003 | Emily | Well, it's more visual and it breaks down the steps of solving a problem into smaller parts. It's easier for me to follow along and see how everything fits together.\ncc-train-episode-103866:P01:T004 | James | That sounds interesting. Maybe I should try it too.\ncc-train-episode-103866:P01:T005 | Emily | You should! It's definitely worth a try, especially if you're struggling with math.\ncc-train-episode-103866:P01:T006 | James | I've been struggling with algebra, so maybe it'll help me with that.\ncc-train-episode-103866:P01:T007 | Emily | Absolutely, the new math method is great for algebra. It's helped me to see patterns and relationships between numbers that I didn't see before.\ncc-train-episode-103866:P01:T008 | James | Thanks for the suggestion, I'll definitely check it out. \ncc-train-episode-103866:P01:T009 | Emily | Let me know how it goes! I'm curious to see if it helps you as much as it's helped me.\ncc-train-episode-103866:P01:T010 | James | I will. Oh, and congrats on your improved grades! \ncc-train-episode-103866:P01:T011 | Emily | Thanks! It's been a lot of hard work, but the new math method has definitely made a big difference.\ncc-train-episode-103866:P02:T001 | Emily | I had a blast playing with your kids today in the backyard! They are so much fun.\ncc-train-episode-103866:P02:T002 | James | I'm glad they enjoyed themselves. Seems like you had a great time too!\ncc-train-episode-103866:P02:T003 | Emily | Definitely! It was nice to take a break from studying and just have some good old-fashioned playtime.\ncc-train-episode-103866:P02:T004 | James | They've been asking when you can come over again. I think you've made quite an impression.\ncc-train-episode-103866:P02:T005 | Emily | Haha, that's so sweet. I'd love to come over and play with them again. Who knows, maybe we can build an even bigger fort!\ncc-train-episode-103866:P02:T006 | James | That would definitely be a hit with them. I'm just happy they have someone to play with besides me all the time.\ncc-train-episode-103866:P02:T007 | Emily | I'm happy to help out and give you a little break too. Plus, it's always nice to make new friends.\ncc-train-episode-103866:P02:T008 | James | Yes, and they already consider you their friend. I'm so grateful you're in their lives.\ncc-train-episode-103866:P02:T009 | Emily | It means a lot to me that I can make a positive impact. And who knows, maybe they'll be teaching me new things one day, just like you've been helping me with math!\ncc-train-episode-103866:P02:T010 | James | That's a possibility! But for right now, let's just focus on playing tag and building forts. Sounds like a plan, right?\ncc-train-episode-103866:P02:T011 | Emily | Sounds like the perfect plan to me!\ncc-train-episode-103866:P03:T001 | Emily | So, I decided to fake my own death. \ncc-train-episode-103866:P03:T002 | James | Wait, what?! Why would you do that? \ncc-train-episode-103866:P03:T003 | Emily | There were some people after me, and I didn't want to be discovered. \ncc-train-episode-103866:P03:T004 | James | But faking your death? That seems extreme. \ncc-train-episode-103866:P03:T005 | Emily | I had to do what was necessary to protect myself. \ncc-train-episode-103866:P03:T006 | James | I don't know if I agree with that. How did you even stage the scene? \ncc-train-episode-103866:P03:T007 | Emily | I made it look like I drowned in a nearby lake. I left some of my belongings near the shore and I even put a fake body in the water. \ncc-train-episode-103866:P03:T008 | James | That's crazy. Did anyone believe it? \ncc-train-episode-103866:P03:T009 | Emily | Yes, the plan worked. Someone found the body and called the police. I pretended to be shocked and upset when they found me. \ncc-train-episode-103866:P03:T010 | James | I don't know what to say. That's a pretty serious thing to do. \ncc-train-episode-103866:P03:T011 | Emily | I know, but it was the only way I could think of to protect myself. \ncc-train-episode-103866:P03:T012 | James | Well, I hope it all works out for you. Hey, do you remember when you used the new math and improved your grades? \ncc-train-episode-103866:P03:T013 | Emily | Yeah, that feels like a lifetime ago.\ncc-train-episode-103866:P04:T001 | Emily | I love to cook! It's so relaxing and fun to experiment with different recipes.\ncc-train-episode-103866:P04:T002 | James | That's awesome! What's your favorite thing to cook?\ncc-train-episode-103866:P04:T003 | Emily | Hmm, that's a tough one. I really enjoy making homemade pasta dishes and experimenting with different sauces.\ncc-train-episode-103866:P04:T004 | James | Oh, I love pasta! Have you tried making your own noodles from scratch?\ncc-train-episode-103866:P04:T005 | Emily | Yes, I have! It takes a bit of time, but it's so worth it. Plus, it's a great way to impress dinner guests.\ncc-train-episode-103866:P04:T006 | James | That's so cool. You'll have to show me how to do that sometime.\ncc-train-episode-103866:P04:T007 | Emily | Absolutely! Maybe we can plan a cooking night together and try out a new recipe.\ncc-train-episode-103866:P04:T008 | James | That sounds like a lot of fun. I'll have to bring over some of my favorite cookbooks and we can choose something to make together.\ncc-train-episode-103866:P04:T009 | Emily | That's a great idea. I'm always looking for new inspiration.\ncc-train-episode-103866:P04:T010 | James | Speaking of inspiration, do you remember that time you entertained my kids by playing tag with them in the backyard?\ncc-train-episode-103866:P04:T011 | Emily | Oh yeah, that was so much fun! Your kids are so sweet and energetic.\ncc-train-episode-103866:P04:T012 | James | They still talk about that day all the time. They loved playing with you and building a fort out of blankets.\ncc-train-episode-103866:P04:T013 | Emily | I'm glad they had a good time. Sometimes it's nice to take a break and just be silly with kids.\ncc-train-episode-103866:P04:T014 | James | And do you remember that time you fake-died to avoid being discovered? That was crazy.\ncc-train-episode-103866:P04:T015 | Emily | (laughing) Yeah, I remember that. Definitely not my proudest moment, but it was kind of fun to see people's reactions.\ncc-train-episode-103866:P04:T016 | James | Well, I'm just glad it was all fake. It would've been pretty devastating if it was real.\ncc-train-episode-103866:P04:T017 | Emily | Agreed. But let's focus on happier topics, like cooking and spending time with friends and family.\ncc-train-episode-103866:P05:T001 | Emily | Ugh, I'm still waiting for a text back from my friend. It's been hours.\ncc-train-episode-103866:P05:T002 | James | Maybe they're just busy?\ncc-train-episode-103866:P05:T003 | Emily | I know, but it's frustrating. I wish they would at least let me know they're busy.\ncc-train-episode-103866:P05:T004 | James | Have you tried calling them?\ncc-train-episode-103866:P05:T005 | Emily | No, I don't want to seem too pushy.\ncc-train-episode-103866:P05:T006 | James | Well, if it's important, it's worth a call. I'm sure they'll understand.\ncc-train-episode-103866:P05:T007 | Emily | You're right. I'll give them a call and see if everything is okay.\ncc-train-episode-103866:P05:T008 | James | Good idea. So, have you been cooking any new recipes lately?\ncc-train-episode-103866:P05:T009 | Emily | Yes, actually! I tried making a vegan lasagna and it turned out really delicious.\ncc-train-episode-103866:P05:T010 | James | That's great! I've been meaning to try some vegan dishes myself.\ncc-train-episode-103866:P05:T011 | Emily | Oh, you definitely should. It's not as hard as you might think.\ncc-train-episode-103866:P05:T012 | James | I'll keep that in mind. You know, speaking of trying something new, I've been wanting to take my kids camping for the first time. Do you have any tips?\ncc-train-episode-103866:P05:T013 | Emily | Oh, yes! I love camping. You just need to make sure you have all the right gear and be prepared for any weather changes. And don't forget the bug spray!\ncc-train-episode-103866:P05:T014 | James | Haha, thanks for the advice. Maybe you could come with us and be our camping guide.\ncc-train-episode-103866:P05:T015 | Emily | I would love that! It would be so much fun to go camping with you and the kids.\nR01:S01:T001 | Emily | I've been waiting for a text from my friend for hours, and I'm starting to get worried.\nR01:S01:T002 | James | Maybe they're just really busy with something. It happens more than you'd think.\nR01:S01:T003 | Emily | I know, but it's still frustrating. I wish they would at least let me know they're okay.\nR01:S01:T004 | James | If it's something important, it's totally fine to call them. You don't have to feel pushy about it.\nR01:S01:T005 | Emily | You're right. I should give them a call. I just don't want to seem like I'm overstepping.\nR01:S01:T006 | James | No, you're not. You're just looking out for them. That's what friends do.\nR01:S01:T007 | Emily | Okay, I'll do it. I just hope they're not mad I'm calling.\nR01:S01:T008 | James | They'll be glad you're checking in. Now, go ahead and call them.\nR01:S01:T009 | Emily | Alright, I'm going to dial now. Thanks for the support, James.\nR01:S01:T010 | James | Anytime. Just remember, sometimes people just forget to respond, not that they're ignoring you.\nR01:S01:T011 | Emily | I know. I'll try not to take it personally. I'll let you know how it goes.\nR01:S01:T012 | James | I'm sure it'll be fine. Just take a deep breath and call them.\nR01:S01:T013 | Emily | Okay, here goes nothing. I'm going to pick up the phone now.\nR01:S01:T014 | James | You've got this. I'm right here if you need anything.\nR01:S01:T015 | Emily | Hello? Hey, are you okay?\nR01:S01:T016 | Friend | Hey, Emily! I'm sorry, I completely forgot to text you back. I'm fine, just had a crazy day at work.\nR01:S01:T017 | Emily | Oh, that's okay. I just wanted to make sure you were alright. I'm glad you're fine!\nR01:S01:T018 | Friend | Thanks for checking in. I owe you one!\nR01:S01:T019 | Emily | No worries, I'm just happy to hear from you. Thanks for the call, James.\nR01:S01:T020 | James | Anytime. I'm glad it worked out.\nR01:S02:T001 | James | Hey, I was thinking—maybe we can go camping this weekend at the state park near town. It's a great spot for beginners.\nR01:S02:T002 | Emily | That sounds like a lot of fun! I'd be happy to help out with the kids.\nR01:S02:T003 | James | Perfect. I'll need your guidance. I've never done this before, and I want it to be a good experience for them.\nR01:S02:T004 | Emily | I'll bring my camping gear, just in case. I always pack extra stuff for emergencies.\nR01:S02:T005 | James | That's a good idea. I'll bring the tents and sleeping bags. Let's set a time for Saturday morning.\nR01:S02:T006 | Emily | Saturday morning sounds good. I can be there by 9 if that works for you.\nR01:S02:T007 | James | 9 a.m. it is. I'll make sure the kids are up and ready to go.\nR01:S02:T008 | Emily | I'm looking forward to it. It'll be nice to get out of the house and enjoy some fresh air.\nR01:S02:T009 | James | Me too. I think they'll have a blast with you. You're like a second mom to them already.\nR01:S02:T010 | Emily | That's so sweet of you to say. I really enjoy spending time with them, and I think they enjoy it too.\nR01:S02:T011 | James | I've noticed. They always ask about you and talk about the fort we built in the backyard.\nR01:S02:T012 | Emily | I remember that day. It was such a good time. I hope we can make more memories like that.\nR01:S02:T013 | James | We definitely will. Now, let's just make sure we have all the essentials packed before we go.\nR01:S02:T014 | Emily | Agreed. I'll start organizing my gear tonight. See you Saturday!\nR01:S03:T001 | Emily | Okay, I've picked out a recipe from your cookbooks. It's a Thai green curry. I think it'll be a fun challenge for us.\nR01:S03:T002 | James | Thai green curry? I've never made that before. I'm excited to try it with you.\nR01:S03:T003 | Emily | Me too. It's a bit complex, but I think we can handle it. Let's start by chopping the vegetables.\nR01:S03:T004 | James | Sure, I'll get the knife and start with the bell peppers and carrots.\nR01:S03:T005 | Emily | Great. I'll set up the stove and get the pan ready. We need to keep the timing tight.\nR01:S03:T006 | James | I'm on it. I've got a timer set for 10 minutes. Let's make sure we don't burn anything.\nR01:S03:T007 | Emily | Exactly. I'll start the rice while we're cooking the curry. That way, we can multitask.\nR01:S03:T008 | James | Smart move. I'll add the coconut milk next. It's going to smell amazing in here.\nR01:S03:T009 | Emily | I can already tell. This is going to be a great night. I love cooking with someone who's actually interested.\nR01:S03:T010 | James | Same here. I've been meaning to try something new for a while. This is perfect.\nR01:S03:T011 | Emily | I'm glad you're enjoying it. I think we're going to make a really tasty dish tonight.\nR01:S03:T012 | James | I'm sure we will. I can't wait to taste it. It's been a while since I've cooked something this elaborate.\nR01:S03:T013 | Emily | I think we're going to impress ourselves. Let's just keep the conversation light and fun while we work.\nR01:S03:T014 | James | Deal. Let's make this a night to remember.",
+      "prompt_sha256": "fa64b6ce999ca275ff24b3992b7a258be649ee902ede53af4a1e17e9ea396283",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily mentions that the new math method helped her?",
+          "options": {
+            "A": "It made math more visual and easier to follow.",
+            "B": "It allowed her to cook better meals.",
+            "C": "It helped her fake her own death.",
+            "D": "It improved her ability to play tag with James's kids."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "math method effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily gave for enjoying cooking?",
+          "options": {
+            "A": "It's relaxing.",
+            "B": "It's a way to impress dinner guests.",
+            "C": "It helps her avoid being discovered by people.",
+            "D": "It allows her to experiment with new recipes."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P04:T001",
+            "cc-train-episode-103866:P04:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P04:T001",
+              "cc-train-episode-103866:P04:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reasons for enjoying cooking",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of Emily's statement about faking her own death?",
+          "options": {
+            "A": "To entertain James's kids.",
+            "B": "To avoid being discovered by people after her.",
+            "C": "To improve her grades in math.",
+            "D": "To practice new recipes with James."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "purpose of faking death",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason James suggests Emily try the new math method?",
+          "options": {
+            "A": "Because he is struggling with algebra.",
+            "B": "Because he wants to build a bigger fort.",
+            "C": "Because he is interested in cooking.",
+            "D": "Because he is waiting for a text from her friend."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T004",
+            "cc-train-episode-103866:P01:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P01:T004",
+              "cc-train-episode-103866:P01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reason for suggesting math method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for enjoying time with James's kids?",
+          "options": {
+            "A": "It's relaxing.",
+            "B": "It's fun to play and build forts.",
+            "C": "It helps her avoid being discovered.",
+            "D": "It gives her a break from studying.",
+            "E": "It allows her to experiment with new recipes."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P02:T003",
+            "cc-train-episode-103866:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P02:T003",
+              "cc-train-episode-103866:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reasons for enjoying time with kids",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily mentions doing to stage her fake death?",
+          "options": {
+            "A": "Left some of her belongings near the shore.",
+            "B": "Built a fort with James's kids.",
+            "C": "Put a fake body in the water.",
+            "D": "Tried making a vegan lasagna.",
+            "E": "Pretended to be shocked and upset when found."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T007",
+            "cc-train-episode-103866:P03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P03:T007",
+              "cc-train-episode-103866:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "methods used to stage fake death",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events that happened in the dialogue related to Emily's cooking and cooking night with James.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she loves to cook and enjoys experimenting with recipes.",
+            "I2": "James asks if she's been cooking any new recipes lately.",
+            "I3": "Emily suggests trying a Thai green curry and starts preparing the ingredients.",
+            "I4": "James agrees to try the recipe and mentions he's excited to cook something elaborate."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P04:T001",
+            "cc-train-episode-103866:P05:T008",
+            "R01:S03:T001",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P04:T001",
+              "cc-train-episode-103866:P05:T008",
+              "R01:S03:T001",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of cooking-related events",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events that happened in the dialogue related to Emily's fake death and the subsequent conversation.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she started using the new math method and it helped her grades.",
+            "I2": "Emily mentions she faked her own death to avoid being discovered.",
+            "I3": "James asks how she staged the scene.",
+            "I4": "Emily explains she made it look like she drowned in a lake."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I4",
+            "I1"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T001",
+            "cc-train-episode-103866:P03:T006",
+            "cc-train-episode-103866:P03:T007",
+            "cc-train-episode-103866:P01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P03:T001",
+              "cc-train-episode-103866:P03:T006",
+              "cc-train-episode-103866:P03:T007",
+              "cc-train-episode-103866:P01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of fake death and math method events",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-103866-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"friendship maintenance\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-103866:P05:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T016\"\n    ],\n    \"after_state\": [\n      \"R01:S02:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship maintenance\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-103866:P01:T001 | Emily | I started using the new math method and it's really helping me to understand the concepts better.\ncc-train-episode-103866:P01:T002 | James | What's different about the new math method compared to the old one? \ncc-train-episode-103866:P01:T003 | Emily | Well, it's more visual and it breaks down the steps of solving a problem into smaller parts. It's easier for me to follow along and see how everything fits together.\ncc-train-episode-103866:P01:T004 | James | That sounds interesting. Maybe I should try it too.\ncc-train-episode-103866:P01:T005 | Emily | You should! It's definitely worth a try, especially if you're struggling with math.\ncc-train-episode-103866:P01:T006 | James | I've been struggling with algebra, so maybe it'll help me with that.\ncc-train-episode-103866:P01:T007 | Emily | Absolutely, the new math method is great for algebra. It's helped me to see patterns and relationships between numbers that I didn't see before.\ncc-train-episode-103866:P01:T008 | James | Thanks for the suggestion, I'll definitely check it out. \ncc-train-episode-103866:P01:T009 | Emily | Let me know how it goes! I'm curious to see if it helps you as much as it's helped me.\ncc-train-episode-103866:P01:T010 | James | I will. Oh, and congrats on your improved grades! \ncc-train-episode-103866:P01:T011 | Emily | Thanks! It's been a lot of hard work, but the new math method has definitely made a big difference.\ncc-train-episode-103866:P02:T001 | Emily | I had a blast playing with your kids today in the backyard! They are so much fun.\ncc-train-episode-103866:P02:T002 | James | I'm glad they enjoyed themselves. Seems like you had a great time too!\ncc-train-episode-103866:P02:T003 | Emily | Definitely! It was nice to take a break from studying and just have some good old-fashioned playtime.\ncc-train-episode-103866:P02:T004 | James | They've been asking when you can come over again. I think you've made quite an impression.\ncc-train-episode-103866:P02:T005 | Emily | Haha, that's so sweet. I'd love to come over and play with them again. Who knows, maybe we can build an even bigger fort!\ncc-train-episode-103866:P02:T006 | James | That would definitely be a hit with them. I'm just happy they have someone to play with besides me all the time.\ncc-train-episode-103866:P02:T007 | Emily | I'm happy to help out and give you a little break too. Plus, it's always nice to make new friends.\ncc-train-episode-103866:P02:T008 | James | Yes, and they already consider you their friend. I'm so grateful you're in their lives.\ncc-train-episode-103866:P02:T009 | Emily | It means a lot to me that I can make a positive impact. And who knows, maybe they'll be teaching me new things one day, just like you've been helping me with math!\ncc-train-episode-103866:P02:T010 | James | That's a possibility! But for right now, let's just focus on playing tag and building forts. Sounds like a plan, right?\ncc-train-episode-103866:P02:T011 | Emily | Sounds like the perfect plan to me!\ncc-train-episode-103866:P03:T001 | Emily | So, I decided to fake my own death. \ncc-train-episode-103866:P03:T002 | James | Wait, what?! Why would you do that? \ncc-train-episode-103866:P03:T003 | Emily | There were some people after me, and I didn't want to be discovered. \ncc-train-episode-103866:P03:T004 | James | But faking your death? That seems extreme. \ncc-train-episode-103866:P03:T005 | Emily | I had to do what was necessary to protect myself. \ncc-train-episode-103866:P03:T006 | James | I don't know if I agree with that. How did you even stage the scene? \ncc-train-episode-103866:P03:T007 | Emily | I made it look like I drowned in a nearby lake. I left some of my belongings near the shore and I even put a fake body in the water. \ncc-train-episode-103866:P03:T008 | James | That's crazy. Did anyone believe it? \ncc-train-episode-103866:P03:T009 | Emily | Yes, the plan worked. Someone found the body and called the police. I pretended to be shocked and upset when they found me. \ncc-train-episode-103866:P03:T010 | James | I don't know what to say. That's a pretty serious thing to do. \ncc-train-episode-103866:P03:T011 | Emily | I know, but it was the only way I could think of to protect myself. \ncc-train-episode-103866:P03:T012 | James | Well, I hope it all works out for you. Hey, do you remember when you used the new math and improved your grades? \ncc-train-episode-103866:P03:T013 | Emily | Yeah, that feels like a lifetime ago.\ncc-train-episode-103866:P04:T001 | Emily | I love to cook! It's so relaxing and fun to experiment with different recipes.\ncc-train-episode-103866:P04:T002 | James | That's awesome! What's your favorite thing to cook?\ncc-train-episode-103866:P04:T003 | Emily | Hmm, that's a tough one. I really enjoy making homemade pasta dishes and experimenting with different sauces.\ncc-train-episode-103866:P04:T004 | James | Oh, I love pasta! Have you tried making your own noodles from scratch?\ncc-train-episode-103866:P04:T005 | Emily | Yes, I have! It takes a bit of time, but it's so worth it. Plus, it's a great way to impress dinner guests.\ncc-train-episode-103866:P04:T006 | James | That's so cool. You'll have to show me how to do that sometime.\ncc-train-episode-103866:P04:T007 | Emily | Absolutely! Maybe we can plan a cooking night together and try out a new recipe.\ncc-train-episode-103866:P04:T008 | James | That sounds like a lot of fun. I'll have to bring over some of my favorite cookbooks and we can choose something to make together.\ncc-train-episode-103866:P04:T009 | Emily | That's a great idea. I'm always looking for new inspiration.\ncc-train-episode-103866:P04:T010 | James | Speaking of inspiration, do you remember that time you entertained my kids by playing tag with them in the backyard?\ncc-train-episode-103866:P04:T011 | Emily | Oh yeah, that was so much fun! Your kids are so sweet and energetic.\ncc-train-episode-103866:P04:T012 | James | They still talk about that day all the time. They loved playing with you and building a fort out of blankets.\ncc-train-episode-103866:P04:T013 | Emily | I'm glad they had a good time. Sometimes it's nice to take a break and just be silly with kids.\ncc-train-episode-103866:P04:T014 | James | And do you remember that time you fake-died to avoid being discovered? That was crazy.\ncc-train-episode-103866:P04:T015 | Emily | (laughing) Yeah, I remember that. Definitely not my proudest moment, but it was kind of fun to see people's reactions.\ncc-train-episode-103866:P04:T016 | James | Well, I'm just glad it was all fake. It would've been pretty devastating if it was real.\ncc-train-episode-103866:P04:T017 | Emily | Agreed. But let's focus on happier topics, like cooking and spending time with friends and family.\ncc-train-episode-103866:P05:T001 | Emily | Ugh, I'm still waiting for a text back from my friend. It's been hours.\ncc-train-episode-103866:P05:T002 | James | Maybe they're just busy?\ncc-train-episode-103866:P05:T003 | Emily | I know, but it's frustrating. I wish they would at least let me know they're busy.\ncc-train-episode-103866:P05:T004 | James | Have you tried calling them?\ncc-train-episode-103866:P05:T005 | Emily | No, I don't want to seem too pushy.\ncc-train-episode-103866:P05:T006 | James | Well, if it's important, it's worth a call. I'm sure they'll understand.\ncc-train-episode-103866:P05:T007 | Emily | You're right. I'll give them a call and see if everything is okay.\ncc-train-episode-103866:P05:T008 | James | Good idea. So, have you been cooking any new recipes lately?\ncc-train-episode-103866:P05:T009 | Emily | Yes, actually! I tried making a vegan lasagna and it turned out really delicious.\ncc-train-episode-103866:P05:T010 | James | That's great! I've been meaning to try some vegan dishes myself.\ncc-train-episode-103866:P05:T011 | Emily | Oh, you definitely should. It's not as hard as you might think.\ncc-train-episode-103866:P05:T012 | James | I'll keep that in mind. You know, speaking of trying something new, I've been wanting to take my kids camping for the first time. Do you have any tips?\ncc-train-episode-103866:P05:T013 | Emily | Oh, yes! I love camping. You just need to make sure you have all the right gear and be prepared for any weather changes. And don't forget the bug spray!\ncc-train-episode-103866:P05:T014 | James | Haha, thanks for the advice. Maybe you could come with us and be our camping guide.\ncc-train-episode-103866:P05:T015 | Emily | I would love that! It would be so much fun to go camping with you and the kids.\nR01:S01:T001 | Emily | I've been waiting for a text from my friend for hours, and I'm starting to get worried.\nR01:S01:T002 | James | Maybe they're just really busy with something. It happens more than you'd think.\nR01:S01:T003 | Emily | I know, but it's still frustrating. I wish they would at least let me know they're okay.\nR01:S01:T004 | James | If it's something important, it's totally fine to call them. You don't have to feel pushy about it.\nR01:S01:T005 | Emily | You're right. I should give them a call. I just don't want to seem like I'm overstepping.\nR01:S01:T006 | James | No, you're not. You're just looking out for them. That's what friends do.\nR01:S01:T007 | Emily | Okay, I'll do it. I just hope they're not mad I'm calling.\nR01:S01:T008 | James | They'll be glad you're checking in. Now, go ahead and call them.\nR01:S01:T009 | Emily | Alright, I'm going to dial now. Thanks for the support, James.\nR01:S01:T010 | James | Anytime. Just remember, sometimes people just forget to respond, not that they're ignoring you.\nR01:S01:T011 | Emily | I know. I'll try not to take it personally. I'll let you know how it goes.\nR01:S01:T012 | James | I'm sure it'll be fine. Just take a deep breath and call them.\nR01:S01:T013 | Emily | Okay, here goes nothing. I'm going to pick up the phone now.\nR01:S01:T014 | James | You've got this. I'm right here if you need anything.\nR01:S01:T015 | Emily | Hello? Hey, are you okay?\nR01:S01:T016 | Friend | Hey, Emily! I'm sorry, I completely forgot to text you back. I'm fine, just had a crazy day at work.\nR01:S01:T017 | Emily | Oh, that's okay. I just wanted to make sure you were alright. I'm glad you're fine!\nR01:S01:T018 | Friend | Thanks for checking in. I owe you one!\nR01:S01:T019 | Emily | No worries, I'm just happy to hear from you. Thanks for the call, James.\nR01:S01:T020 | James | Anytime. I'm glad it worked out.\nR01:S02:T001 | James | Hey, I was thinking—maybe we can go camping this weekend at the state park near town. It's a great spot for beginners.\nR01:S02:T002 | Emily | That sounds like a lot of fun! I'd be happy to help out with the kids.\nR01:S02:T003 | James | Perfect. I'll need your guidance. I've never done this before, and I want it to be a good experience for them.\nR01:S02:T004 | Emily | I'll bring my camping gear, just in case. I always pack extra stuff for emergencies.\nR01:S02:T005 | James | That's a good idea. I'll bring the tents and sleeping bags. Let's set a time for Saturday morning.\nR01:S02:T006 | Emily | Saturday morning sounds good. I can be there by 9 if that works for you.\nR01:S02:T007 | James | 9 a.m. it is. I'll make sure the kids are up and ready to go.\nR01:S02:T008 | Emily | I'm looking forward to it. It'll be nice to get out of the house and enjoy some fresh air.\nR01:S02:T009 | James | Me too. I think they'll have a blast with you. You're like a second mom to them already.\nR01:S02:T010 | Emily | That's so sweet of you to say. I really enjoy spending time with them, and I think they enjoy it too.\nR01:S02:T011 | James | I've noticed. They always ask about you and talk about the fort we built in the backyard.\nR01:S02:T012 | Emily | I remember that day. It was such a good time. I hope we can make more memories like that.\nR01:S02:T013 | James | We definitely will. Now, let's just make sure we have all the essentials packed before we go.\nR01:S02:T014 | Emily | Agreed. I'll start organizing my gear tonight. See you Saturday!\nR01:S03:T001 | Emily | Okay, I've picked out a recipe from your cookbooks. It's a Thai green curry. I think it'll be a fun challenge for us.\nR01:S03:T002 | James | Thai green curry? I've never made that before. I'm excited to try it with you.\nR01:S03:T003 | Emily | Me too. It's a bit complex, but I think we can handle it. Let's start by chopping the vegetables.\nR01:S03:T004 | James | Sure, I'll get the knife and start with the bell peppers and carrots.\nR01:S03:T005 | Emily | Great. I'll set up the stove and get the pan ready. We need to keep the timing tight.\nR01:S03:T006 | James | I'm on it. I've got a timer set for 10 minutes. Let's make sure we don't burn anything.\nR01:S03:T007 | Emily | Exactly. I'll start the rice while we're cooking the curry. That way, we can multitask.\nR01:S03:T008 | James | Smart move. I'll add the coconut milk next. It's going to smell amazing in here.\nR01:S03:T009 | Emily | I can already tell. This is going to be a great night. I love cooking with someone who's actually interested.\nR01:S03:T010 | James | Same here. I've been meaning to try something new for a while. This is perfect.\nR01:S03:T011 | Emily | I'm glad you're enjoying it. I think we're going to make a really tasty dish tonight.\nR01:S03:T012 | James | I'm sure we will. I can't wait to taste it. It's been a while since I've cooked something this elaborate.\nR01:S03:T013 | Emily | I think we're going to impress ourselves. Let's just keep the conversation light and fun while we work.\nR01:S03:T014 | James | Deal. Let's make this a night to remember.",
+      "prompt_sha256": "d9a1261d9ca7dddfd405f20a006821b98bdfff6858863b7c1f7dc58e254d5a05",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What event led to Emily and James planning a camping trip?",
+          "options": {
+            "A": "Emily mentioned her friend forgot to text her back.",
+            "B": "Emily talked about her experience with the new math method.",
+            "C": "Emily shared her love for cooking and suggested trying new recipes.",
+            "D": "Emily recalled playing with James's kids in the backyard."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S02:T011",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily decided to fake her own death?",
+          "options": {
+            "A": "To avoid being discovered by people who were after her.",
+            "B": "To improve her grades in math.",
+            "C": "To impress James with a new recipe.",
+            "D": "To take a break from studying and play with James's kids."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T003",
+            "cc-train-episode-103866:P03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-103866:P03:T003",
+              "cc-train-episode-103866:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of friendship maintenance in the dialogue?",
+          "options": {
+            "A": "Emily and James discussed cooking a new recipe together.",
+            "B": "Emily faked her own death to avoid being discovered.",
+            "C": "Emily checked in on her friend after not receiving a text.",
+            "D": "Emily and James planned a camping trip with James's kids.",
+            "E": "Emily and James talked about the new math method and its benefits."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P04:T007",
+            "cc-train-episode-103866:P04:T017",
+            "R01:S01:T015",
+            "R01:S01:T017",
+            "R01:S02:T001",
+            "R01:S02:T002",
+            "R01:S03:T001",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T015",
+              "R01:S01:T017"
+            ],
+            "trigger": [
+              "R01:S01:T016"
+            ],
+            "after_state": [
+              "R01:S02:T001",
+              "R01:S02:T002",
+              "R01:S03:T001",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue related to friendship maintenance.",
+          "options": {},
+          "items": {
+            "I1": "Emily checked in on her friend after not receiving a text.",
+            "I2": "Emily and James planned a cooking night together.",
+            "I3": "Emily and James discussed going camping with James's kids.",
+            "I4": "Emily and James reminisced about playing with James's kids in the backyard."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T015",
+            "R01:S01:T017",
+            "R01:S03:T001",
+            "R01:S03:T009",
+            "R01:S02:T011",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T015",
+              "R01:S01:T017"
+            ],
+            "trigger": [
+              "R01:S01:T016"
+            ],
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S02:T012",
+              "R01:S03:T001",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-103866-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"temporal_evolution\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-103866:P01:T001 | Emily | I started using the new math method and it's really helping me to understand the concepts better.\ncc-train-episode-103866:P01:T002 | James | What's different about the new math method compared to the old one? \ncc-train-episode-103866:P01:T003 | Emily | Well, it's more visual and it breaks down the steps of solving a problem into smaller parts. It's easier for me to follow along and see how everything fits together.\ncc-train-episode-103866:P01:T004 | James | That sounds interesting. Maybe I should try it too.\ncc-train-episode-103866:P01:T005 | Emily | You should! It's definitely worth a try, especially if you're struggling with math.\ncc-train-episode-103866:P01:T006 | James | I've been struggling with algebra, so maybe it'll help me with that.\ncc-train-episode-103866:P01:T007 | Emily | Absolutely, the new math method is great for algebra. It's helped me to see patterns and relationships between numbers that I didn't see before.\ncc-train-episode-103866:P01:T008 | James | Thanks for the suggestion, I'll definitely check it out. \ncc-train-episode-103866:P01:T009 | Emily | Let me know how it goes! I'm curious to see if it helps you as much as it's helped me.\ncc-train-episode-103866:P01:T010 | James | I will. Oh, and congrats on your improved grades! \ncc-train-episode-103866:P01:T011 | Emily | Thanks! It's been a lot of hard work, but the new math method has definitely made a big difference.\ncc-train-episode-103866:P02:T001 | Emily | I had a blast playing with your kids today in the backyard! They are so much fun.\ncc-train-episode-103866:P02:T002 | James | I'm glad they enjoyed themselves. Seems like you had a great time too!\ncc-train-episode-103866:P02:T003 | Emily | Definitely! It was nice to take a break from studying and just have some good old-fashioned playtime.\ncc-train-episode-103866:P02:T004 | James | They've been asking when you can come over again. I think you've made quite an impression.\ncc-train-episode-103866:P02:T005 | Emily | Haha, that's so sweet. I'd love to come over and play with them again. Who knows, maybe we can build an even bigger fort!\ncc-train-episode-103866:P02:T006 | James | That would definitely be a hit with them. I'm just happy they have someone to play with besides me all the time.\ncc-train-episode-103866:P02:T007 | Emily | I'm happy to help out and give you a little break too. Plus, it's always nice to make new friends.\ncc-train-episode-103866:P02:T008 | James | Yes, and they already consider you their friend. I'm so grateful you're in their lives.\ncc-train-episode-103866:P02:T009 | Emily | It means a lot to me that I can make a positive impact. And who knows, maybe they'll be teaching me new things one day, just like you've been helping me with math!\ncc-train-episode-103866:P02:T010 | James | That's a possibility! But for right now, let's just focus on playing tag and building forts. Sounds like a plan, right?\ncc-train-episode-103866:P02:T011 | Emily | Sounds like the perfect plan to me!\ncc-train-episode-103866:P03:T001 | Emily | So, I decided to fake my own death. \ncc-train-episode-103866:P03:T002 | James | Wait, what?! Why would you do that? \ncc-train-episode-103866:P03:T003 | Emily | There were some people after me, and I didn't want to be discovered. \ncc-train-episode-103866:P03:T004 | James | But faking your death? That seems extreme. \ncc-train-episode-103866:P03:T005 | Emily | I had to do what was necessary to protect myself. \ncc-train-episode-103866:P03:T006 | James | I don't know if I agree with that. How did you even stage the scene? \ncc-train-episode-103866:P03:T007 | Emily | I made it look like I drowned in a nearby lake. I left some of my belongings near the shore and I even put a fake body in the water. \ncc-train-episode-103866:P03:T008 | James | That's crazy. Did anyone believe it? \ncc-train-episode-103866:P03:T009 | Emily | Yes, the plan worked. Someone found the body and called the police. I pretended to be shocked and upset when they found me. \ncc-train-episode-103866:P03:T010 | James | I don't know what to say. That's a pretty serious thing to do. \ncc-train-episode-103866:P03:T011 | Emily | I know, but it was the only way I could think of to protect myself. \ncc-train-episode-103866:P03:T012 | James | Well, I hope it all works out for you. Hey, do you remember when you used the new math and improved your grades? \ncc-train-episode-103866:P03:T013 | Emily | Yeah, that feels like a lifetime ago.\ncc-train-episode-103866:P04:T001 | Emily | I love to cook! It's so relaxing and fun to experiment with different recipes.\ncc-train-episode-103866:P04:T002 | James | That's awesome! What's your favorite thing to cook?\ncc-train-episode-103866:P04:T003 | Emily | Hmm, that's a tough one. I really enjoy making homemade pasta dishes and experimenting with different sauces.\ncc-train-episode-103866:P04:T004 | James | Oh, I love pasta! Have you tried making your own noodles from scratch?\ncc-train-episode-103866:P04:T005 | Emily | Yes, I have! It takes a bit of time, but it's so worth it. Plus, it's a great way to impress dinner guests.\ncc-train-episode-103866:P04:T006 | James | That's so cool. You'll have to show me how to do that sometime.\ncc-train-episode-103866:P04:T007 | Emily | Absolutely! Maybe we can plan a cooking night together and try out a new recipe.\ncc-train-episode-103866:P04:T008 | James | That sounds like a lot of fun. I'll have to bring over some of my favorite cookbooks and we can choose something to make together.\ncc-train-episode-103866:P04:T009 | Emily | That's a great idea. I'm always looking for new inspiration.\ncc-train-episode-103866:P04:T010 | James | Speaking of inspiration, do you remember that time you entertained my kids by playing tag with them in the backyard?\ncc-train-episode-103866:P04:T011 | Emily | Oh yeah, that was so much fun! Your kids are so sweet and energetic.\ncc-train-episode-103866:P04:T012 | James | They still talk about that day all the time. They loved playing with you and building a fort out of blankets.\ncc-train-episode-103866:P04:T013 | Emily | I'm glad they had a good time. Sometimes it's nice to take a break and just be silly with kids.\ncc-train-episode-103866:P04:T014 | James | And do you remember that time you fake-died to avoid being discovered? That was crazy.\ncc-train-episode-103866:P04:T015 | Emily | (laughing) Yeah, I remember that. Definitely not my proudest moment, but it was kind of fun to see people's reactions.\ncc-train-episode-103866:P04:T016 | James | Well, I'm just glad it was all fake. It would've been pretty devastating if it was real.\ncc-train-episode-103866:P04:T017 | Emily | Agreed. But let's focus on happier topics, like cooking and spending time with friends and family.\ncc-train-episode-103866:P05:T001 | Emily | Ugh, I'm still waiting for a text back from my friend. It's been hours.\ncc-train-episode-103866:P05:T002 | James | Maybe they're just busy?\ncc-train-episode-103866:P05:T003 | Emily | I know, but it's frustrating. I wish they would at least let me know they're busy.\ncc-train-episode-103866:P05:T004 | James | Have you tried calling them?\ncc-train-episode-103866:P05:T005 | Emily | No, I don't want to seem too pushy.\ncc-train-episode-103866:P05:T006 | James | Well, if it's important, it's worth a call. I'm sure they'll understand.\ncc-train-episode-103866:P05:T007 | Emily | You're right. I'll give them a call and see if everything is okay.\ncc-train-episode-103866:P05:T008 | James | Good idea. So, have you been cooking any new recipes lately?\ncc-train-episode-103866:P05:T009 | Emily | Yes, actually! I tried making a vegan lasagna and it turned out really delicious.\ncc-train-episode-103866:P05:T010 | James | That's great! I've been meaning to try some vegan dishes myself.\ncc-train-episode-103866:P05:T011 | Emily | Oh, you definitely should. It's not as hard as you might think.\ncc-train-episode-103866:P05:T012 | James | I'll keep that in mind. You know, speaking of trying something new, I've been wanting to take my kids camping for the first time. Do you have any tips?\ncc-train-episode-103866:P05:T013 | Emily | Oh, yes! I love camping. You just need to make sure you have all the right gear and be prepared for any weather changes. And don't forget the bug spray!\ncc-train-episode-103866:P05:T014 | James | Haha, thanks for the advice. Maybe you could come with us and be our camping guide.\ncc-train-episode-103866:P05:T015 | Emily | I would love that! It would be so much fun to go camping with you and the kids.\nR01:S01:T001 | Emily | I've been waiting for a text from my friend for hours, and I'm starting to get worried.\nR01:S01:T002 | James | Maybe they're just really busy with something. It happens more than you'd think.\nR01:S01:T003 | Emily | I know, but it's still frustrating. I wish they would at least let me know they're okay.\nR01:S01:T004 | James | If it's something important, it's totally fine to call them. You don't have to feel pushy about it.\nR01:S01:T005 | Emily | You're right. I should give them a call. I just don't want to seem like I'm overstepping.\nR01:S01:T006 | James | No, you're not. You're just looking out for them. That's what friends do.\nR01:S01:T007 | Emily | Okay, I'll do it. I just hope they're not mad I'm calling.\nR01:S01:T008 | James | They'll be glad you're checking in. Now, go ahead and call them.\nR01:S01:T009 | Emily | Alright, I'm going to dial now. Thanks for the support, James.\nR01:S01:T010 | James | Anytime. Just remember, sometimes people just forget to respond, not that they're ignoring you.\nR01:S01:T011 | Emily | I know. I'll try not to take it personally. I'll let you know how it goes.\nR01:S01:T012 | James | I'm sure it'll be fine. Just take a deep breath and call them.\nR01:S01:T013 | Emily | Okay, here goes nothing. I'm going to pick up the phone now.\nR01:S01:T014 | James | You've got this. I'm right here if you need anything.\nR01:S01:T015 | Emily | Hello? Hey, are you okay?\nR01:S01:T016 | Friend | Hey, Emily! I'm sorry, I completely forgot to text you back. I'm fine, just had a crazy day at work.\nR01:S01:T017 | Emily | Oh, that's okay. I just wanted to make sure you were alright. I'm glad you're fine!\nR01:S01:T018 | Friend | Thanks for checking in. I owe you one!\nR01:S01:T019 | Emily | No worries, I'm just happy to hear from you. Thanks for the call, James.\nR01:S01:T020 | James | Anytime. I'm glad it worked out.\nR01:S02:T001 | James | Hey, I was thinking—maybe we can go camping this weekend at the state park near town. It's a great spot for beginners.\nR01:S02:T002 | Emily | That sounds like a lot of fun! I'd be happy to help out with the kids.\nR01:S02:T003 | James | Perfect. I'll need your guidance. I've never done this before, and I want it to be a good experience for them.\nR01:S02:T004 | Emily | I'll bring my camping gear, just in case. I always pack extra stuff for emergencies.\nR01:S02:T005 | James | That's a good idea. I'll bring the tents and sleeping bags. Let's set a time for Saturday morning.\nR01:S02:T006 | Emily | Saturday morning sounds good. I can be there by 9 if that works for you.\nR01:S02:T007 | James | 9 a.m. it is. I'll make sure the kids are up and ready to go.\nR01:S02:T008 | Emily | I'm looking forward to it. It'll be nice to get out of the house and enjoy some fresh air.\nR01:S02:T009 | James | Me too. I think they'll have a blast with you. You're like a second mom to them already.\nR01:S02:T010 | Emily | That's so sweet of you to say. I really enjoy spending time with them, and I think they enjoy it too.\nR01:S02:T011 | James | I've noticed. They always ask about you and talk about the fort we built in the backyard.\nR01:S02:T012 | Emily | I remember that day. It was such a good time. I hope we can make more memories like that.\nR01:S02:T013 | James | We definitely will. Now, let's just make sure we have all the essentials packed before we go.\nR01:S02:T014 | Emily | Agreed. I'll start organizing my gear tonight. See you Saturday!\nR01:S03:T001 | Emily | Okay, I've picked out a recipe from your cookbooks. It's a Thai green curry. I think it'll be a fun challenge for us.\nR01:S03:T002 | James | Thai green curry? I've never made that before. I'm excited to try it with you.\nR01:S03:T003 | Emily | Me too. It's a bit complex, but I think we can handle it. Let's start by chopping the vegetables.\nR01:S03:T004 | James | Sure, I'll get the knife and start with the bell peppers and carrots.\nR01:S03:T005 | Emily | Great. I'll set up the stove and get the pan ready. We need to keep the timing tight.\nR01:S03:T006 | James | I'm on it. I've got a timer set for 10 minutes. Let's make sure we don't burn anything.\nR01:S03:T007 | Emily | Exactly. I'll start the rice while we're cooking the curry. That way, we can multitask.\nR01:S03:T008 | James | Smart move. I'll add the coconut milk next. It's going to smell amazing in here.\nR01:S03:T009 | Emily | I can already tell. This is going to be a great night. I love cooking with someone who's actually interested.\nR01:S03:T010 | James | Same here. I've been meaning to try something new for a while. This is perfect.\nR01:S03:T011 | Emily | I'm glad you're enjoying it. I think we're going to make a really tasty dish tonight.\nR01:S03:T012 | James | I'm sure we will. I can't wait to taste it. It's been a while since I've cooked something this elaborate.\nR01:S03:T013 | Emily | I think we're going to impress ourselves. Let's just keep the conversation light and fun while we work.\nR01:S03:T014 | James | Deal. Let's make this a night to remember.",
+      "prompt_sha256": "f2ab4ffd8dd9f9cc1f0d385ddaacf399dbe5b3a1db3fc05258b972de90c95c03",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily decided to fake her own death?",
+          "options": {
+            "A": "To protect herself from people who were after her",
+            "B": "To test James's reaction to extreme situations",
+            "C": "To get a break from studying math",
+            "D": "To entertain her friends with a dramatic story"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T003",
+            "cc-train-episode-103866:P03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P03:T003",
+              "cc-train-episode-103866:P03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for faking death",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily gave for enjoying cooking?",
+          "options": {
+            "A": "It's relaxing",
+            "B": "It's a great way to impress dinner guests",
+            "C": "It helps her focus on happier topics",
+            "D": "It allows her to experiment with different recipes"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P04:T001",
+            "cc-train-episode-103866:P04:T005",
+            "cc-train-episode-103866:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P04:T001",
+              "cc-train-episode-103866:P04:T005",
+              "cc-train-episode-103866:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for enjoying cooking",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily mentioned about the new math method?",
+          "options": {
+            "A": "It's more visual",
+            "B": "It helps with algebra",
+            "C": "It's easier to follow",
+            "D": "It improves grades",
+            "E": "It's used for cooking"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T003",
+            "cc-train-episode-103866:P01:T007",
+            "cc-train-episode-103866:P01:T011",
+            "cc-train-episode-103866:P04:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P01:T003",
+              "cc-train-episode-103866:P01:T007",
+              "cc-train-episode-103866:P01:T011",
+              "cc-train-episode-103866:P04:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal|temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "features of the new math method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily and James discussed in the dialogue?",
+          "options": {
+            "A": "Cooking recipes",
+            "B": "Camping plans",
+            "C": "Faking death",
+            "D": "Improving grades",
+            "E": "Playing with James's kids"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P04:T001",
+            "cc-train-episode-103866:P05:T012",
+            "cc-train-episode-103866:P03:T001",
+            "cc-train-episode-103866:P01:T011",
+            "cc-train-episode-103866:P02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P04:T001",
+              "cc-train-episode-103866:P05:T012",
+              "cc-train-episode-103866:P03:T001",
+              "cc-train-episode-103866:P01:T011",
+              "cc-train-episode-103866:P02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I003",
+          "discriminative_variable": "topics discussed",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she started using a new math method.",
+            "I2": "James asks Emily about the new math method.",
+            "I3": "Emily talks about faking her own death.",
+            "I4": "James suggests going camping with Emily and the kids."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T002",
+            "cc-train-episode-103866:P03:T001",
+            "cc-train-episode-103866:P05:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P01:T001",
+              "cc-train-episode-103866:P01:T002",
+              "cc-train-episode-103866:P03:T001",
+              "cc-train-episode-103866:P05:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily talks about making a vegan lasagna.",
+            "I2": "James suggests trying a new recipe.",
+            "I3": "Emily agrees to help James with camping.",
+            "I4": "James mentions that Emily is like a second mom to his kids."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P05:T010",
+            "cc-train-episode-103866:P05:T009",
+            "cc-train-episode-103866:P05:T012",
+            "cc-train-episode-103866:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P05:T010",
+              "cc-train-episode-103866:P05:T009",
+              "cc-train-episode-103866:P05:T012",
+              "cc-train-episode-103866:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about the new math method helping her with?",
+          "options": {
+            "A": "Understanding concepts better",
+            "B": "Learning to cook",
+            "C": "Building forts with James's kids",
+            "D": "Improving her grades"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P01:T001",
+            "cc-train-episode-103866:P01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P01:T001",
+              "cc-train-episode-103866:P01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "benefits of the new math method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say was the reason she decided to fake her death?",
+          "options": {
+            "A": "To avoid being discovered by people who were after her",
+            "B": "To test James's reaction to extreme situations",
+            "C": "To get a break from studying math",
+            "D": "To entertain her friends with a dramatic story"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-103866:P03:T003",
+            "cc-train-episode-103866:P03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-103866:P03:T003",
+              "cc-train-episode-103866:P03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for faking death",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

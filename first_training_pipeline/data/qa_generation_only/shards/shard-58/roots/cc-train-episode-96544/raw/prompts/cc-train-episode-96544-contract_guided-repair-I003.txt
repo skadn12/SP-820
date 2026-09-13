@@ -1,0 +1,126 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "initiative planning and collaboration",
+  "required_evidence_groups": {
+    "before_state": [
+      "R01:S01:T001"
+    ],
+    "trigger": [
+      "R01:S01:T002"
+    ],
+    "after_state": [
+      "R01:S01:T008"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "initiative planning and collaboration", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-96544:P01:T001 | Emily | I'm really grateful for this opportunity to prove myself again. I know I made mistakes in the past, but I am really determined to do better this time.
+cc-train-episode-96544:P01:T002 | James | I'm happy to see that you are willing to work hard and take direction. That's really important in showing that you are serious about improving.
+cc-train-episode-96544:P01:T003 | Emily | Yes, I've realized that I need to be more focused and proactive if I want to succeed. I'm willing to put in the effort to make things right.
+cc-train-episode-96544:P01:T004 | James | I believe in giving people second chances, especially when they show a genuine desire to do better. Have you thought about what steps you will take to ensure you don't make the same mistakes again?
+cc-train-episode-96544:P01:T005 | Emily | Yes, I have. I've talked to my mentors and peers, and I'm also taking a course on time management. I want to be more organized and prioritize my tasks more effectively.
+cc-train-episode-96544:P01:T006 | James | That sounds like a great plan. It's good to see that you are not only willing to work hard but also willing to seek help and guidance.
+cc-train-episode-96544:P01:T007 | Emily | Absolutely. I've learned that I cannot do everything on my own. I need the support and guidance of others, especially as I try to improve.
+cc-train-episode-96544:P01:T008 | James | I really admire your attitude. I believe that this time around, you will do great.
+cc-train-episode-96544:P02:T001 | Emily | I'm sorry for what I did. I don't know what came over me.
+cc-train-episode-96544:P02:T002 | James | That was really mean. I didn't do anything to deserve that.
+cc-train-episode-96544:P02:T003 | Emily | I know, and I regret it. I've been trying so hard to improve myself, but I messed up again.
+cc-train-episode-96544:P02:T004 | James | It's not just about improving yourself academically. You also need to work on your behavior.
+cc-train-episode-96544:P02:T005 | Emily | I understand. I need to make things right with you. Can I make it up to you somehow?
+cc-train-episode-96544:P02:T006 | James | Well, you can start by apologizing to me in front of the class and promising to never do something like that again.
+cc-train-episode-96544:P02:T007 | Emily | I'll do that. And I'll also make sure to think before I act from now on.
+cc-train-episode-96544:P02:T008 | James | I believe in giving people second chances, but you really need to show that you're serious about changing.
+cc-train-episode-96544:P02:T009 | Emily | I am serious. I don't want to be known as the person who causes trouble and hurts others.
+cc-train-episode-96544:P02:T010 | James | Good to hear. I hope you stick to your word. We all make mistakes, but it's important to learn from them.
+cc-train-episode-96544:P02:T011 | Emily | Definitely. I'm sorry again for what I did earlier. Can we start fresh?
+cc-train-episode-96544:P02:T012 | James | Sure. Let's just focus on the present and moving forward.
+cc-train-episode-96544:P03:T001 | Emily | , can I talk to you about something important?
+cc-train-episode-96544:P03:T002 | James | Of course, what's up?
+cc-train-episode-96544:P03:T003 | Emily | Well, I've been feeling really nervous about this, but I just wanted to tell you that I have feelings for you. I've been thinking about it a lot lately, and I think I want to be more than just friends.
+cc-train-episode-96544:P03:T004 | James | Oh wow, I had no idea you felt that way. I really value our friendship, but I just don't see you that way.
+cc-train-episode-96544:P03:T005 | Emily | Oh, okay. I understand, I just wanted to be honest with you.
+cc-train-episode-96544:P03:T006 | James | I appreciate that, and I want to be honest with you too. I know we've had some rough patches in the past, but I think our friendship has gotten a lot stronger because of it.
+cc-train-episode-96544:P03:T007 | Emily | Yeah, I totally agree. I'm really grateful for our friendship and I don't want to do anything to jeopardize it.
+cc-train-episode-96544:P03:T008 | James | That's a relief to hear. I was worried that things might get awkward between us, but I'm glad we can talk about things like this and still be friends.
+cc-train-episode-96544:P03:T009 | Emily | Me too. And speaking of previous conversations, I just wanted to apologize again for throwing that piece of paper at you. It was totally out of line and I shouldn't have done it.
+cc-train-episode-96544:P03:T010 | James | It's okay, I forgive you. I know you're trying to improve and I appreciate that. Let's just focus on moving forward and continuing to be good friends.
+cc-train-episode-96544:P03:T011 | Emily | Absolutely. I promise to keep working on myself and being a supportive friend to you.
+cc-train-episode-96544:P03:T012 | James | And I promise to always be there for you, no matter what.
+cc-train-episode-96544:P04:T001 | Emily | Hey, have you ever tried those new fancy apple varieties they have at the grocery store? I picked some up today and they're delicious!
+cc-train-episode-96544:P04:T002 | James | No, I haven't. I tend to stick to the regular old Granny Smith apples.
+cc-train-episode-96544:P04:T003 | Emily | Oh, you should try them sometime. They add such a nice touch to my morning oatmeal.
+cc-train-episode-96544:P04:T004 | James | Maybe I will! Did you get anything else at the store?
+cc-train-episode-96544:P04:T005 | Emily | Yeah, I also picked up some bananas and oranges. It was such a relaxing shopping trip today. How about you, have you been to the grocery store recently?
+cc-train-episode-96544:P04:T006 | James | Yeah, I went last weekend. I needed to restock my pantry.
+cc-train-episode-96544:P04:T007 | Emily | That's always a good feeling, having a fully stocked pantry.
+cc-train-episode-96544:P04:T008 | James | Definitely. Hey, speaking of feeling good, how have you been since the whole paper throwing incident? I know we haven't talked about it.
+cc-train-episode-96544:P04:T009 | Emily | I've been good, thanks for asking. I just wanted to say sorry again for what happened. It wasn't cool of me at all.
+cc-train-episode-96544:P04:T010 | James | It's okay. I know we all have our moments. But maybe we should work on controlling our emotions a bit better in the future.
+cc-train-episode-96544:P04:T011 | Emily | Agreed. And speaking of working on things, have you thought about what I said the other day?
+cc-train-episode-96544:P04:T012 | James | About wanting to be more than friends? Honestly, I was a bit taken aback. I don't really think of you in that way.
+cc-train-episode-96544:P04:T013 | Emily | That's okay, I just wanted to be honest with you. I value our friendship a lot and wouldn't want to jeopardize that.
+cc-train-episode-96544:P04:T014 | James | I appreciate that. And I value our friendship too.
+cc-train-episode-96544:P05:T001 | Emily | Today, I tried to give a book away and this girl named Sarah came up to me and thanked me for it.
+cc-train-episode-96544:P05:T002 | James | That's really nice of you to give away books. What book was it?
+cc-train-episode-96544:P05:T003 | Emily | It was a mystery novel that I had already read. I thought someone else might enjoy it.
+cc-train-episode-96544:P05:T004 | James | That's a great idea. Have you ever donated books to a library or charity?
+cc-train-episode-96544:P05:T005 | Emily | No, but I've been thinking about it. I have a lot of books that I've already read and I don't want to clutter up my place with them.
+cc-train-episode-96544:P05:T006 | James | Yeah, I know what you mean. I've been trying to declutter my space too. Maybe we can start a book donation drive at school.
+cc-train-episode-96544:P05:T007 | Emily | That's a good idea. We can collect books that people don't want anymore and donate them to charity or underprivileged schools.
+cc-train-episode-96544:P05:T008 | James | Exactly! We can spread the joy of reading to those who might not have access to many books. I'm in, let's start planning.
+cc-train-episode-96544:P05:T009 | Emily | Sounds good to me. It feels good to give back and help others.
+R01:S01:T001 | Emily | Hey James, I was thinking about what we talked about earlier. I think we should start the book donation drive right away.
+R01:S01:T002 | James | That’s a good idea. I’ve already opened a shared Google Doc and invited you to collaborate on the plan.
+R01:S01:T003 | Emily | Oh, that’s perfect! I’ll start adding some ideas for how we can promote it around school.
+R01:S01:T004 | James | I added a section for volunteer sign-ups. Maybe we can also reach out to the school librarian for help organizing it.
+R01:S01:T005 | Emily | Yes, I agree. I’ll send her a message and see if she’s on board with us.
+R01:S01:T006 | James | Great. I think we should also set up a drop-off point in the school library for people to donate their books.
+R01:S01:T007 | Emily | That’s a solid plan. I’ll let the class know we’re starting this initiative and ask them to bring books they no longer need.
+R01:S01:T008 | James | I’ll help draft a message for the school announcements. Let’s make sure we get the word out to as many students as possible.
+R01:S01:T009 | Emily | Thanks, James. I’m really excited about this. It feels like we’re doing something meaningful.
+R01:S01:T010 | James | Me too. I think this could be a great way to help others and keep our school community connected.
+R01:S01:T011 | Emily | I’ve already started listing some of my books that I’ve read and could be donated. I’ll keep adding more as I think of them.
+R01:S01:T012 | James | I’ll start compiling mine as well. Maybe we can set a goal of collecting 100 books in the first month.
+R01:S01:T013 | Emily | That’s a great target. I’ll make sure to mention that in the message to the class.
+R01:S01:T014 | James | Perfect. I think we’re off to a great start. Let’s keep this going and make it a success.
+R01:S02:T001 | Emily | Hey Sarah, I was wondering if you’d be interested in something I’ve been thinking about.
+R01:S02:T002 | Sarah | Sure, what’s on your mind?
+R01:S02:T003 | Emily | I’ve been giving away books I’ve already read, and I thought maybe we could start a monthly exchange of books we’ve read.
+R01:S02:T004 | Sarah | That sounds like a really cool idea. I’ve got a bunch of books I’ve finished and would love to read new ones.
+R01:S02:T005 | Emily | Exactly! I was hoping you’d be on board. We could swap out a few books each month and keep it fun.
+R01:S02:T006 | Sarah | I’d be happy to do that. I’ll keep track of the ones I’ve read and bring them over next time.
+R01:S02:T007 | Emily | That’s amazing. I’ll bring some of mine over too. Let’s make it a regular thing.
+R01:S02:T008 | Sarah | I think that would be great. It’s always nice to find new books to read and share with others.
+R01:S02:T009 | Emily | I’m glad you feel that way. I’ve been trying to be more organized and give back, so this fits perfectly with that goal.
+R01:S02:T010 | Sarah | I admire that. It’s not easy to let go of books, but I think it’s a really positive thing to do.
+R01:S02:T011 | Emily | Thanks, Sarah. I think this exchange will help us both stay on top of our reading lists and keep the books circulating.
+R01:S02:T012 | Sarah | I’m in. Let’s set a date for the first swap next week.
+R01:S02:T013 | Emily | How about Thursday after school? I can bring a few books over and we can start swapping then.
+R01:S02:T014 | Sarah | That works for me. I’ll make sure to have a few ready to go.
+R01:S03:T001 | Emily | James, I just got some new apple varieties at the store. They’re really good for oatmeal.
+R01:S03:T002 | James | Oh, I’ve been sticking to Granny Smiths. I’d love to try something new, though.
+R01:S03:T003 | Emily | You should! I picked up some bananas and oranges too. It was a really relaxing trip.
+R01:S03:T004 | James | That’s nice to hear. I’ve been trying to declutter my pantry, so I’ve been shopping more lately too.
+R01:S03:T005 | Emily | I know what you mean. It’s amazing how much better you feel when your space is organized.
+R01:S03:T006 | James | Definitely. I think I’ll stop by your place sometime this week and try those apples.
+R01:S03:T007 | Emily | That would be great! I can make some oatmeal with them and we can have a little snack together.
+R01:S03:T008 | James | I’d like that. It’s been a while since we just hung out and talked about random stuff.
+R01:S03:T009 | Emily | I know. It’s been a lot with the donation drive and everything, but I think it’s good to take a break and just enjoy the little things.
+R01:S03:T010 | James | Agreed. I’ve been meaning to thank you for being so proactive with the drive. It’s a great idea.
+R01:S03:T011 | Emily | Thanks, James. I’m just glad we’re both on the same page and working toward something positive.
+R01:S03:T012 | James | You’re doing a great job, Emily. I think this will really make a difference in our school.
+R01:S03:T013 | Emily | I hope so. I’ve been trying to be more thoughtful and less impulsive, and this feels like a step in the right direction.
+R01:S03:T014 | James | I can see that. I’m looking forward to trying those apples and catching up with you.
+REPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.
+{"candidates": [{"question_type": "single_choice", "question": "What is the most likely reason James is supportive of Emily's initiative to start a book donation drive?", "options": {"A": "Because he values Emily's effort to improve and be more organized.", "B": "Because he wants to try new apple varieties with her.", "C": "Because he is interested in starting a romantic relationship with her.", "D": "Because he is trying to declutter his pantry."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["R01:S01:T002", "R01:S01:T008", "R01:S03:T010"], "evidence_groups": {"before_state": ["R01:S01:T001"], "trigger": ["R01:S01:T002"], "after_state": ["R01:S01:T008"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I003", "discriminative_variable": "initiative planning and collaboration", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "multi_select", "question": "Which of the following show Emily's initiative planning and collaboration efforts?", "options": {"A": "She apologized multiple times for her past behavior.", "B": "She talked to mentors and peers about improving her time management.", "C": "She suggested a book donation drive and invited James to collaborate.", "D": "She mentioned her feelings for James and asked to be more than friends.", "E": "She tried to give away books and started a monthly book exchange with Sarah."}, "correct_option": "C", "gold": ["B", "C", "E"], "evidence_refs": ["R01:S01:T001", "R01:S01:T005", "R01:S02:T003", "R01:S02:T011", "R01:S03:T013"], "evidence_groups": {"before_state": ["R01:S01:T001"], "trigger": ["R01:S01:T002"], "after_state": ["R01:S01:T008", "R01:S02:T011", "R01:S03:T013"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I003", "discriminative_variable": "initiative planning and collaboration", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "ordering", "question": "Order the following statements in the sequence they occurred in the conversation related to the book donation drive.", "options": {"I1": "Emily suggests starting a book donation drive.", "I2": "James invites Emily to collaborate on the plan using a shared Google Doc.", "I3": "Emily agrees and starts listing books she can donate.", "I4": "James drafts a message for school announcements to promote the drive."}, "correct_option": "I1-I2-I3-I4", "gold": ["I1", "I2", "I3", "I4"], "evidence_refs": ["R01:S01:T001", "R01:S01:T002", "R01:S01:T005", "R01:S01:T008"], "evidence_groups": {"before_state": ["R01:S01:T001"], "trigger": ["R01:S01:T002"], "after_state": ["R01:S01:T005", "R01:S01:T008"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I003", "discriminative_variable": "initiative planning and collaboration", "hypothesized_reasoning_type": "causal"}, {"question_type": "single_choice", "question": "Which of the following best represents Emily's proactive approach to improving herself?", "options": {"A": "She apologized for her past behavior and asked to start fresh.", "B": "She talked to her mentors and peers and took a time management course.", "C": "She gave away a book she had already read.", "D": "She mentioned her feelings for James and asked to be more than friends."}, "correct_option": "B", "gold": ["B"], "evidence_refs": ["R01:S01:T001", "R01:S01:T002", "R01:S01:T008", "P01:T005", "P01:T007"], "evidence_groups": {"before_state": ["R01:S01:T001"], "trigger": ["R01:S01:T002"], "after_state": ["R01:S01:T008"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I003", "discriminative_variable": "initiative planning and collaboration", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}

@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-45849:P01:T001 | Emily | You know, honesty is really important to me. I always try to be truthful and speak my mind.\n2 | cc-train-episode-45849:P01:T002 | Liam | Yeah, sometimes it's hard to hear the truth though.\n3 | cc-train-episode-45849:P01:T003 | Emily | I understand that, but I think it's better to know the truth than to be living a lie.\n4 | cc-train-episode-45849:P01:T004 | Liam | I guess that makes sense. But sometimes the truth hurts.\n5 | cc-train-episode-45849:P01:T005 | Emily | Yes, it can be painful, but it's better to face the truth head-on rather than avoid it.\n6 | cc-train-episode-45849:P01:T006 | Liam | I agree. Remember when you told me I needed to work harder in school? At first, I didn't want to hear it, but I'm glad you told me.\n7 | cc-train-episode-45849:P01:T007 | Emily | I'm glad you see it that way. It's important to be honest with ourselves and with each other in order to grow and improve.\n8 | cc-train-episode-45849:P01:T008 | Liam | Yeah, I think you're right. And I appreciate that you're always honest with me.\n9 | cc-train-episode-45849:P01:T009 | Emily | Of course, sweetie. I love you and want to see you succeed in life. And being honest with each other is a big part of that.\n10 | cc-train-episode-45849:P02:T001 | Emily | Child, I have been telling you to clean up your toys for over an hour. You keep ignoring me and playing. I am very frustrated right now.\n11 | cc-train-episode-45849:P02:T002 | Liam | I'm sorry, Mom. I was just having fun.\n12 | cc-train-episode-45849:P02:T003 | Emily | I understand that you were having fun, but it's important that you also listen to me. When I ask you to do something, you need to do it.\n13 | cc-train-episode-45849:P02:T004 | Liam | Okay, I will clean up my toys now.\n14 | cc-train-episode-45849:P02:T005 | Emily | Thank you for listening to me, but please understand that your actions have consequences. When you don't listen to me, it makes me feel frustrated and upset.\n15 | cc-train-episode-45849:P02:T006 | Liam | I understand, Mom. I will try my best to listen to you more often.\n16 | cc-train-episode-45849:P02:T007 | Emily | That's all I can ask for. Remember, communication is key in any relationship, and I want us to have a healthy one.\n17 | cc-train-episode-45849:P02:T008 | Liam | Okay, I will remember that. \n18 | cc-train-episode-45849:P02:T009 | Emily | Good. And while we're on the topic of communication, let's also talk about how we can work together to prevent this situation from happening again in the future. What do you think we can do?\n19 | cc-train-episode-45849:P02:T010 | Liam | Maybe we can set a timer for when I need to start cleaning up my toys.\n20 | cc-train-episode-45849:P02:T011 | Emily | That's a great idea! It will help you stay focused on the task and get things done in a timely manner. Let's try that next time.\n21 | cc-train-episode-45849:P02:T012 | Liam | Okay, sounds good to me!\n22 | cc-train-episode-45849:P03:T001 | Emily | , I had to charge my batteries yesterday because I need my tools to work properly.\n23 | cc-train-episode-45849:P03:T002 | Liam | Can I watch you fix something with your tools, Dad?\n24 | cc-train-episode-45849:P03:T003 | Emily | Sure, but first you need to clean up your toys.\n25 | cc-train-episode-45849:P03:T004 | Liam | But I'm in the middle of playing!\n26 | cc-train-episode-45849:P03:T005 | Emily | That's fine, but you need to clean up your toys afterwards so that the room is safe and tidy.\n27 | cc-train-episode-45849:P03:T006 | Liam | I don't want to clean up right now.\n28 | cc-train-episode-45849:P03:T007 | Emily | , I feel frustrated when you don't listen to me. I've been trying to get you to clean up for over an hour now and you keep ignoring me. It's important that you learn to clean up after yourself and be responsible.\n29 | cc-train-episode-45849:P03:T008 | Liam | I'll clean up after I finish playing, okay?\n30 | cc-train-episode-45849:P03:T009 | Emily | Okay, but I expect you to follow through and clean up your mess. Just like I need my tools to be charged to do my job, you need to clean up your toys to keep the house organized.\n31 | cc-train-episode-45849:P03:T010 | Liam | I understand, Dad. I'll clean up right after I finish playing.\n32 | cc-train-episode-45849:P03:T011 | Emily | Good, I appreciate it. And remember, it's important to listen to adults and be responsible for your own actions.\n33 | cc-train-episode-45849:P04:T001 | Emily |  I'm so sick of people. I just want to be left alone in the woods.\n34 | cc-train-episode-45849:P04:T002 | Liam |  But why? Don't you get lonely out there all by yourself?\n35 | cc-train-episode-45849:P04:T003 | Emily |  Sometimes, but I can't stand the drama and negativity that comes with interacting with people. It's just not worth it.\n36 | cc-train-episode-45849:P04:T004 | Liam |  But what about me? I'm a person too. Do you not want to interact with me?\n37 | cc-train-episode-45849:P04:T005 | Emily |  Of course I want to interact with you, you're my child. But I need my space too. It's not the same as interacting with strangers or acquaintances.\n38 | cc-train-episode-45849:P04:T006 | Liam |  I understand. But sometimes I just want to spend time with you and talk.\n39 | cc-train-episode-45849:P04:T007 | Emily |  I know, and I appreciate that. We can still spend time together, but just know that sometimes I need to recharge my batteries by being alone in the woods.\n40 | cc-train-episode-45849:P04:T008 | Liam |  Oh, like how you sometimes charge your tool batteries to keep your tools working properly?\n41 | cc-train-episode-45849:P04:T009 | Emily |  Yes, exactly. I need to recharge my own batteries so I can be the best parent I can be for you.\n42 | cc-train-episode-45849:P05:T001 | Emily | Did you hear about the murder that happened in our neighborhood?\n43 | cc-train-episode-45849:P05:T002 | Liam | No, I haven't. What happened?\n44 | cc-train-episode-45849:P05:T003 | Emily | Someone was killed, and I am so scared that the killer might come after me.\n45 | cc-train-episode-45849:P05:T004 | Liam | That's understandable, but the police will catch the killer soon. You have nothing to worry about.\n46 | cc-train-episode-45849:P05:T005 | Emily | I know, but it still makes me nervous. I've been thinking of installing a security system in our house.\n47 | cc-train-episode-45849:P05:T006 | Liam | That's a good idea. Just like how you charge your batteries to keep your tools working, we need to take the necessary precautions to keep ourselves safe.\n48 | cc-train-episode-45849:P05:T007 | Emily | That's right. We always need to be prepared for the unexpected. Speaking of tools, have you cleaned up your toys like I asked you to do earlier?\n49 | cc-train-episode-45849:P05:T008 | Liam | I'm sorry, I forgot. I'll clean them up right now.\n50 | cc-train-episode-45849:P05:T009 | Emily | Thank you. It's important to be responsible and do what we're told, just like how I need to be responsible and maintain my tools. By the way, speaking of responsibility, remember how I told you about the hermit who lives in the woods and doesn't want anything to do with people?\n51 | cc-train-episode-45849:P05:T010 | Liam | Yes, I remember. What does that have to do with anything?\n52 | cc-train-episode-45849:P05:T011 | Emily | Even though I feel frustrated with you when I ask you to do something and you don't listen, I know that I still love you and want to be around you. It's important to be responsible and listen to each other, even if someone is feeling frustrated.\n53 | R01:S01:T001 | Emily | Liam, remember when we talked about honesty and responsibility? I think it's time we put that into action.\n54 | R01:S01:T002 | Liam | Yeah, I remember. I promised to clean up my toys and use a timer to help me stay on track.\n55 | R01:S01:T003 | Emily | Exactly. I've set the timer for 15 minutes, and once it goes off, you'll start cleaning up. Let's see how that works for you.\n56 | R01:S01:T004 | Liam | Okay, I'll try that. I'll start the timer now and get to work right after it rings.\n57 | R01:S01:T005 | Emily | Good. I'm proud of you for taking this seriously. It shows you're learning to listen and act on what's important.\n58 | R01:S01:T006 | Liam | I want to do better, Mom. I know it's not just about the toys—it's about being responsible in general.\n59 | R01:S01:T007 | Emily | That's right. Responsibility is a big part of growing up. And I know you're capable of it.\n60 | R01:S01:T008 | Liam | I'll make sure to clean up every time I play. I don't want to make you feel frustrated again.\n61 | R01:S01:T009 | Emily | I appreciate that. It's not about frustration—it's about us working together to make things better.\n62 | R01:S01:T010 | Liam | I get that now. I'll use the timer and do my part. I promise.\n63 | R01:S01:T011 | Emily | I believe you. And if you ever need help or feel overwhelmed, just let me know. We can figure it out together.\n64 | R01:S01:T012 | Liam | Thanks, Mom. I'll start the timer now and get to work. I'll even time myself to see how fast I can clean up.\n65 | R01:S01:T013 | Emily | That's a great idea. I'll be here to check in when the timer goes off. Let's make this work.\n66 | R01:S01:T014 | Liam | Alright, I'm ready. Let's do this.\n67 | R01:S02:T001 | Emily | Liam, I just grabbed a piece of paper and a pen. Let's start making a list of what we each need to do around the house.\n68 | R01:S02:T002 | Liam | Okay, sounds good. What should we include?\n69 | R01:S02:T003 | Emily | Well, I think you should take responsibility for cleaning your toys every week and keeping your room tidy. What do you think about that?\n70 | R01:S02:T004 | Liam | I can do that. I'll make sure to clean up every time I play. It's part of my promise.\n71 | R01:S02:T005 | Emily | Good. And I'll be responsible for reminding you and making sure we stick to the plan. How does that sound?\n72 | R01:S02:T006 | Liam | That sounds fair. I like having a plan so I know what's expected of me.\n73 | R01:S02:T007 | Emily | I'm glad. Let's write it down. I'll start with your responsibilities, and then we can add mine.\n74 | R01:S02:T008 | Liam | Okay, I'll help you write it. I want to be part of this, not just have it done to me.\n75 | R01:S02:T009 | Emily | That's exactly what I want. We're a team, and this list will help us stay on the same page.\n76 | R01:S02:T010 | Liam | I think I can also help with the dishes on weekends. I want to be more helpful around the house.\n77 | R01:S02:T011 | Emily | That's a wonderful idea. You're taking initiative, and that's what I love to see.\n78 | R01:S02:T012 | Liam | I just want to make you happy and show I can be responsible. I don't want to keep disappointing you.\n79 | R01:S02:T013 | Emily | You're not disappointing me, Liam. You're learning and growing, and that's what matters most.\n80 | R01:S02:T014 | Liam | Okay, let's finish the list and sign it. I'll make sure to follow through on everything we write down.\n81 | R01:S02:T015 | Emily | Great, let's start with that. I'll write down 'Liam: Clean toys and tidy room weekly' and then we can add the dishes on weekends.\n82 | R01:S02:T016 | Liam | Okay, and I'll write my part. What about your responsibilities?\n83 | R01:S02:T017 | Emily | I'll take care of the laundry, vacuuming, and grocery shopping. I'll also remind you about your tasks and check in on our progress.\n84 | R01:S02:T018 | Liam | That makes sense. I'll make sure to do my part so we can both stick to the plan.\n85 | R01:S02:T019 | Emily | Perfect. Now let's sign it at the bottom to make it official. This will help us stay accountable.\n86 | R01:S02:T020 | Liam | I'm ready. Let's do it.\n87 | R01:S02:T021 | Emily | Alright, we've finished the list and signed it. This is our agreement, and I'm proud of us for working together on it.\n88 | R01:S03:T001 | Emily | Liam, I was thinking—maybe this weekend we can do something special to talk more about honesty and how it helps us grow.\n89 | R01:S03:T002 | Liam | Like what? A game or something?\n90 | R01:S03:T003 | Emily | Yes, something like that. We could play a truth or dare game and then have a conversation about what it means to be honest with each other.\n91 | R01:S03:T004 | Liam | That sounds fun. I like the idea of learning through games.\n92 | R01:S03:T005 | Emily | I'm glad you like it. I'll even bring some of my tools to show you how I use them to stay focused and organized.\n93 | R01:S03:T006 | Liam | Can I help you set up the tools? I want to be involved in everything we do.\n94 | R01:S03:T007 | Emily | Of course. It's important that we both take part in the activities we plan. That way, we're both learning and growing.\n95 | R01:S03:T008 | Liam | I think I can even make a list of questions to ask you about honesty. That might help me understand it better.\n96 | R01:S03:T009 | Emily | That's a great idea. I'll help you come up with some questions. It's important to keep the conversation open and honest.\n97 | R01:S03:T010 | Liam | Okay, I'll start thinking about them tonight. I want to be ready for our weekend activity.\n98 | R01:S03:T011 | Emily | I'm excited to see what you come up with. It shows you're taking this seriously and thinking about how to improve.\n99 | R01:S03:T012 | Liam | I'm excited too. I want to learn more about honesty and how it helps us be better people.\n100 | R01:S03:T013 | Emily | That's exactly what I want for you. I believe in you, and I know this weekend will be a great step forward.\n101 | R01:S03:T014 | Liam | I believe in me too. I'm ready to grow and be honest with you, Mom.\nReturn JSON only.",
+    "prompt_sha256": "50ad18db12c6df3cce44ca5dbdc120ec0cbaaabf8ab346cfa46b591377519c62",
+    "dialogue_turn_count": 101,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-45849:P02:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-45849:P03:T010"
+          ],
+          "after_state": [
+            "cc-train-episode-45849:P05:T001"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-45849:P02:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-45849:P02:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-45849:P02:T009"
+          ]
+        },
+        "discriminative_variable": "response to frustration",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          10,
+          13,
+          18
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S02:T003"
+          ],
+          "trigger": [
+            "R01:S02:T004"
+          ],
+          "after_state": [
+            "R01:S02:T009"
+          ]
+        },
+        "discriminative_variable": "shared responsibility",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          69,
+          70,
+          75
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

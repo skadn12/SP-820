@@ -1,0 +1,108 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "decision_boundary"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.
+cc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.
+cc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.
+cc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?
+cc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.
+cc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.
+cc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.
+cc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.
+cc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.
+cc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.
+cc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?
+cc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?
+cc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.
+cc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?
+cc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.
+cc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?
+cc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.
+cc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?
+cc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.
+cc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.
+cc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.
+cc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.
+cc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?
+cc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.
+cc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?
+cc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.
+cc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?
+cc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.
+cc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.
+cc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.
+cc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.
+cc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.
+cc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?
+cc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.
+cc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?
+cc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.
+cc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?
+cc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.
+cc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.
+cc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.
+cc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?
+cc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.
+cc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.
+cc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.
+cc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?
+cc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?
+cc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.
+cc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?
+cc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.
+cc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.
+cc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.
+cc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.
+cc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. 
+cc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.
+R01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。
+R01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。
+R01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。
+R01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。
+R01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。
+R01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。
+R01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。
+R01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？
+R01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。
+R01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。
+R01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。
+R01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。
+R01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。
+R01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。
+R01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。
+R01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？
+R01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。
+R01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？
+R01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？
+R01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。
+R01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。
+R01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。
+R01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。
+R01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。
+R01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。
+R01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。
+R01:S02:T013 | Taylor | 是的，我真的很期待那一天。
+R01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。
+R01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？
+R01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。
+R01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。
+R01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。
+R01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。
+R01:S03:T006 | Casey | 你真快，那我们什么时候去？
+R01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。
+R01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。
+R01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。
+R01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。
+R01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。
+R01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。
+R01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。
+R01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。

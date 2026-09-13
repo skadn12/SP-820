@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-75241:P01:T001 | Emily | So, about that drink, what would you like?\n2 | cc-train-episode-75241:P01:T002 | James | Just a water for now, thanks.\n3 | cc-train-episode-75241:P01:T003 | Emily | Sure thing. *pouring water* So, it was great seeing you earlier. I was hoping we could do it again sometime.\n4 | cc-train-episode-75241:P01:T004 | James | Yeah, me too. I always enjoy catching up with you.\n5 | cc-train-episode-75241:P01:T005 | Emily | Actually, what I meant was... would you like to go out on a date sometime?\n6 | cc-train-episode-75241:P01:T006 | James | Oh, um... sure. I'd be open to that.\n7 | cc-train-episode-75241:P01:T007 | Emily | Great! I think it could be really fun. How about we try that new sushi place downtown next week?\n8 | cc-train-episode-75241:P01:T008 | James | Sounds good to me. I've heard great things about it.\n9 | cc-train-episode-75241:P01:T009 | Emily | Awesome. Looking forward to it. *smiles*\n10 | cc-train-episode-75241:P01:T010 | James | *returns smile* Me too. You know, I was thinking about that time we all went camping last summer...\n11 | cc-train-episode-75241:P02:T001 | Emily |  Hey, James! Long time no see. Want to grab a drink?\n12 | cc-train-episode-75241:P02:T002 | James |  Sure, I could use a break. How's life been treating you?\n13 | cc-train-episode-75241:P02:T003 | Emily |  It's been good, but I was hoping to talk to you about something. I know we've been friends for a while, but lately, I've been feeling like there could be something more between us.\n14 | cc-train-episode-75241:P02:T004 | James |  Really? I've actually been thinking the same thing lately. I'd love to go out with you sometime.\n15 | cc-train-episode-75241:P02:T005 | Emily |  So, have you been to that store I was telling you about?\n16 | cc-train-episode-75241:P02:T006 | James | Yeah, I checked it out the other day. It was okay, but not as big as you made it sound.\n17 | cc-train-episode-75241:P02:T007 | Emily |  That's what I thought too. I guess I built it up in my head too much.\n18 | cc-train-episode-75241:P02:T008 | James |  It's like how we were both interested in each other, but we didn't know until we took a chance and went out together. Sometimes things are better than you expect, and sometimes they're not, but you'll never know unless you try.\n19 | cc-train-episode-75241:P02:T009 | Emily |  You're right, James. I'm glad we took that chance. And who knows, maybe we'll find a better store to shop at too.\n20 | cc-train-episode-75241:P03:T001 | Emily | Wow, this Ferris wheel is huge!\n21 | cc-train-episode-75241:P03:T002 | James | It's one of the biggest I've seen. Have you been on it before?\n22 | cc-train-episode-75241:P03:T003 | Emily | No, I haven't. I'm a bit nervous, to be honest.\n23 | cc-train-episode-75241:P03:T004 | James | Don't worry, it's not as scary as it looks. Plus, the view from the top is amazing.\n24 | cc-train-episode-75241:P03:T005 | Emily | Okay, you've convinced me. Let's go for a ride.\n25 | cc-train-episode-75241:P03:T006 | James | Great! Is there anything else you want to check out while we're here?\n26 | cc-train-episode-75241:P03:T007 | Emily | Well, I heard the roller coaster is pretty intense. Have you been on that one?\n27 | cc-train-episode-75241:P03:T008 | James | Oh yeah, it's definitely a wild ride. We can give it a try if you're up for it.\n28 | cc-train-episode-75241:P03:T009 | Emily | Sure, why not? This whole park is a lot bigger than I thought it would be.\n29 | cc-train-episode-75241:P03:T010 | James | Yeah, there are a lot of different sections and attractions. Have you been to any other amusement parks before?\n30 | cc-train-episode-75241:P03:T011 | Emily | Not really, just a small one in my hometown. This is all pretty new to me.\n31 | cc-train-episode-75241:P03:T012 | James | Well, you're in for a treat then. There's so much to see and do here. Let's go have some fun!\n32 | cc-train-episode-75241:P04:T001 | Emily |  I had the worst commute home today. I was stuck in traffic for an hour.\n33 | cc-train-episode-75241:P04:T002 | James | That sounds frustrating. What happened?\n34 | cc-train-episode-75241:P04:T003 | Emily | There was a huge accident on the freeway, and it was a total standstill. I didn't think I would ever make it home.\n35 | cc-train-episode-75241:P04:T004 | James | I've been there before, and it's definitely not fun. Did you have anything planned for when you got home?\n36 | cc-train-episode-75241:P04:T005 | Emily | Not really. I was just hoping to relax and maybe spend some time with my husband. But when I got home, he was already asleep.\n37 | cc-train-episode-75241:P04:T006 | James | I'm sorry to hear that. Did you have to take care of your children by yourself?\n38 | cc-train-episode-75241:P04:T007 | Emily | Yeah, I did. It was overwhelming. I had to cook dinner, help with homework, and put them to bed, all on my own.\n39 | cc-train-episode-75241:P04:T008 | James | That's tough. Maybe you can do something special for yourself tomorrow to make up for it.\n40 | cc-train-episode-75241:P04:T009 | Emily | That's a good idea. Maybe I'll visit that store I was telling you about a couple of years ago.\n41 | cc-train-episode-75241:P04:T010 | James | That sounds like a plan. Or we could go to the amusement park again and ride the Ferris wheel. \n42 | cc-train-episode-75241:P04:T011 | Emily |  I don't know if I'm ready for that, but it would definitely take my mind off things. Thanks, I appreciate it.\n43 | cc-train-episode-75241:P05:T001 | Emily | , are you excited for the school dance tonight?\n44 | cc-train-episode-75241:P05:T002 | James | Yeah, I'm looking forward to it. It's been a while since I've been to a school dance.\n45 | cc-train-episode-75241:P05:T003 | Emily | Trust me, it's going to be a blast. I've already got my dancing shoes on. \n46 | cc-train-episode-75241:P05:T004 | James | Haha, I should probably bring a spare pair then.\n47 | cc-train-episode-75241:P05:T005 | Emily | So, have you been up to anything interesting recently?\n48 | cc-train-episode-75241:P05:T006 | James | Not really, just been busy with school and work. How about you?\n49 | cc-train-episode-75241:P05:T007 | Emily | Actually, I went to an amusement park a few weeks back. I rode this huge Ferris wheel, it was terrifying but exciting.\n50 | cc-train-episode-75241:P05:T008 | James | That sounds like fun. I haven't been to an amusement park in ages.\n51 | cc-train-episode-75241:P05:T009 | Emily | You should definitely go soon, it's a great way to let loose and have some fun.\n52 | cc-train-episode-75241:P05:T010 | James | I'll keep that in mind. Speaking of fun, have you had any wild nights out recently?\n53 | cc-train-episode-75241:P05:T011 | Emily | Well, I went to this amazing party last weekend. The music was incredible and I danced all night.\n54 | cc-train-episode-75241:P05:T012 | James | Sounds like my kind of party. I could use a night out like that.\n55 | cc-train-episode-75241:P05:T013 | Emily | We should plan something together sometime. Maybe hit up some of the clubs in the city.\n56 | cc-train-episode-75241:P05:T014 | James | That sounds like a great idea. Let's definitely make plans for that soon. But for now, let's focus on tonight's dance and having a good time together. \n57 | cc-train-episode-75241:P05:T015 | Emily | Absolutely, let's make it a night to remember!\n58 | R01:S01:T001 | Emily | Hey James, just wanted to confirm the details for our sushi date next week.\n59 | R01:S01:T002 | James | Hey, that sounds great! What day and time were you thinking?\n60 | R01:S01:T003 | Emily | I was thinking maybe Thursday at 7? I saw the place is pretty popular, so I wanted to get a table early.\n61 | R01:S01:T004 | James | Thursday at 7 works for me. I'll make sure to be there on time.\n62 | R01:S01:T005 | Emily | Perfect. I'm really looking forward to it. I've heard the rolls there are amazing.\n63 | R01:S01:T006 | James | I've heard the same thing. I can't wait to try it out with you.\n64 | R01:S01:T007 | Emily | I hope it's as good as everyone says. I'll bring my appetite and maybe a bottle of wine to share.\n65 | R01:S01:T008 | James | Wine sounds like a nice touch. I'll bring a dessert recommendation from a friend who went there.\n66 | R01:S01:T009 | Emily | That's thoughtful of you. I feel like this is a great first step toward something more between us.\n67 | R01:S01:T010 | James | I agree. It's been a while since I've had a real date, and I'm excited to see where this goes.\n68 | R01:S01:T011 | Emily | I think you're going to enjoy it. I'll text you the address and maybe a few more details before the week starts.\n69 | R01:S01:T012 | James | Sounds good. I'll be ready. Maybe we can even talk about the camping trip we had last summer while we're there.\n70 | R01:S01:T013 | Emily | That would be nice. It's funny how things come full circle, isn't it?\n71 | R01:S01:T014 | James | Definitely. I'm glad we took that chance. See you next week, Emily.\n72 | R01:S03:T001 | Emily | James, I was thinking—would you like to go to the school dance with me tonight?\n73 | R01:S03:T002 | James | You're asking me to the dance? I'd be honored, Emily. I've been looking forward to it all week.\n74 | R01:S03:T003 | Emily | Great! I was hoping you'd say yes. I think it would be fun to go together.\n75 | R01:S03:T004 | James | I think it would be. I might need to bring a spare pair of dancing shoes, just in case.\n76 | R01:S03:T005 | Emily | Haha, that's a good idea. I've already got my shoes on, so I'm ready to go.\n77 | R01:S03:T006 | James | I'll be there in time for the first dance. I promise.\n78 | R01:S03:T007 | Emily | I can't wait. I've been excited all day. It's been a while since I had a real dance night.\n79 | R01:S03:T008 | James | I know what you mean. I'm going to make sure this is a night to remember.\n80 | R01:S03:T009 | Emily | I hope so. I've been thinking about that party I told you about last weekend, and I wish you could have been there.\n81 | R01:S03:T010 | James | I would have loved that. Maybe we can plan something similar soon, just the two of us.\n82 | R01:S03:T011 | Emily | That sounds like a great idea. I'd love to go out with you again, maybe to a club or something.\n83 | R01:S03:T012 | James | I'd be up for that. Let's make it happen soon.\n84 | R01:S03:T013 | Emily | Tonight's dance is a start, right? Let's make it a good one.\n85 | R01:S03:T014 | James | Absolutely. I'm looking forward to it, Emily.\nReturn JSON only.",
+    "prompt_sha256": "655331762165b8aeb330142203531bf83d8751db22e807ce8c1102b8411f80ab",
+    "dialogue_turn_count": 85,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-75241:P02:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-75241:P02:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-75241:P02:T005"
+          ]
+        },
+        "discriminative_variable": "romantic interest progression",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          14,
+          15
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-75241:P04:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-75241:P04:T003"
+          ],
+          "after_state": [
+            "cc-train-episode-75241:P04:T006"
+          ]
+        },
+        "discriminative_variable": "impact of external events on personal plans",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          32,
+          34,
+          37
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-75241:P05:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-75241:P05:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-75241:P05:T009"
+          ]
+        },
+        "discriminative_variable": "shared experiences over time",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          43,
+          47,
+          51
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

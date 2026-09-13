@@ -1,0 +1,121 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-171871:P02:T004"
+    ],
+    "trigger": [
+      "cc-train-episode-171871:P04:T003"
+    ],
+    "after_state": [
+      "cc-train-episode-171871:P05:T002"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-171871:P01:T001 | Emily | Hey, did you know that mosquitoes are attracted to dark colors?
+cc-train-episode-171871:P01:T002 | David | Really? I had no idea.
+cc-train-episode-171871:P01:T003 | Emily | Yeah, I started wearing lighter clothing and using mosquito repellent and it's been working great. I hardly ever get bitten anymore.
+cc-train-episode-171871:P01:T004 | David | That's good to know. I'll have to try that too.
+cc-train-episode-171871:P01:T005 | Emily | Yeah, it's definitely helped me enjoy being outside more without worrying about getting eaten alive by mosquitoes.
+cc-train-episode-171871:P01:T006 | David | Speaking of enjoying the outdoors, remember when we went camping last year?
+cc-train-episode-171871:P01:T007 | Emily | Of course, that was so much fun. But we definitely had to deal with a lot of mosquitoes back then.
+cc-train-episode-171871:P01:T008 | David | Maybe if we had known about wearing lighter clothing and using repellent, our camping experience would have been even better.
+cc-train-episode-171871:P02:T001 | Emily | I got a call from the boss today, asking me to come in for a meeting.
+cc-train-episode-171871:P02:T002 | David | Oh, that's exciting! What do you think it's about?
+cc-train-episode-171871:P02:T003 | Emily | I have no idea. I'm feeling both nervous and excited at the same time.
+cc-train-episode-171871:P02:T004 | David | Maybe it's about a promotion or a new project they want you to lead.
+cc-train-episode-171871:P02:T005 | Emily | I sure hope so. I've been working hard this past year, and it would be great to see some recognition for my efforts.
+cc-train-episode-171871:P02:T006 | David | Absolutely. You deserve it. Just make sure you go in there confident and ready to show them what you've got.
+cc-train-episode-171871:P02:T007 | Emily | I will. And you know what, this kind of feels like when I learned that mosquitoes are attracted to dark colors, but by wearing lighter clothing and staying indoors during peak mosquito hours, I am able to avoid getting bitten. It's all about being prepared and taking action.
+cc-train-episode-171871:P02:T008 | David | That's a great analogy! It's important to be proactive and take steps to avoid negative outcomes. I hope your meeting goes well and you come out on top.
+cc-train-episode-171871:P03:T001 | Emily | I started doing yoga in my room, and it's made such a difference.
+cc-train-episode-171871:P03:T002 | David | Oh really? I've been wanting to try yoga for a while now.
+cc-train-episode-171871:P03:T003 | Emily | Yeah, it's been great for me. It's a nice way to unwind and clear my mind.
+cc-train-episode-171871:P03:T004 | David | Do you follow a specific routine or just do what feels good?
+cc-train-episode-171871:P03:T005 | Emily | I've been following a few YouTube videos, but I also like to just listen to my body and do what it needs.
+cc-train-episode-171871:P03:T006 | David | That sounds nice. Maybe I'll try it out this weekend.
+cc-train-episode-171871:P03:T007 | Emily | You should! Especially with everything going on, it's important to find ways to take care of ourselves.
+cc-train-episode-171871:P03:T008 | David | Speaking of taking care of ourselves, have you been able to keep up with your mosquito prevention techniques?
+cc-train-episode-171871:P03:T009 | Emily | Yes, I have! I haven't been bitten in weeks. It's amazing what a difference it makes to just wear light clothing and use repellent.
+cc-train-episode-171871:P03:T010 | David | That's great to hear. And have you heard back from your boss about the meeting?
+cc-train-episode-171871:P03:T011 | Emily | Yes, I did. It turns out it was just a routine check-in. But it was still nice to have a reason to dress up and go into the office for a change.
+cc-train-episode-171871:P03:T012 | David | I can imagine. It's nice to have a change of scenery once in a while.
+cc-train-episode-171871:P04:T001 | Emily | Ugh, I can't seem to focus on this math problem for my homework. 
+cc-train-episode-171871:P04:T002 | David | Maybe you need a break? Have you been working on it for a while?
+cc-train-episode-171871:P04:T003 | Emily | Yeah, I've been trying to solve it for an hour now.
+cc-train-episode-171871:P04:T004 | David | That's a long time to focus on one thing. Maybe take a break and come back to it later with fresh eyes?
+cc-train-episode-171871:P04:T005 | Emily | That's a good idea. I'll go make some tea and come back to it in a bit. 
+cc-train-episode-171871:P04:T006 | David | I find that taking breaks during studying actually helps me retain information better. 
+cc-train-episode-171871:P04:T007 | Emily | That's interesting. Speaking of breaks, have you ever tried yoga?
+cc-train-episode-171871:P04:T008 | David | Yes, I've done it a few times. It's really relaxing and helps clear my mind.
+cc-train-episode-171871:P04:T009 | Emily | I've been doing it in my room lately and it's been a game changer for my stress levels.
+cc-train-episode-171871:P04:T010 | David | That's great to hear. I might have to start doing it again myself.
+cc-train-episode-171871:P04:T011 | Emily | Definitely give it a try! Oh man, I'm still struggling with this math problem.
+cc-train-episode-171871:P04:T012 | David | Don't worry, it happens. Just take a break and come back to it later. You got this!
+cc-train-episode-171871:P05:T001 | Emily | I'm really glad we decided to become friends. It's nice having someone to talk to at work.
+cc-train-episode-171871:P05:T002 | David | Me too! I feel like we have a lot in common.
+cc-train-episode-171871:P05:T003 | Emily | Yeah, like our love for yoga. How's your yoga practice been going?
+cc-train-episode-171871:P05:T004 | David | It's been great! I've been doing it every morning before work and it really helps me start my day on the right foot. How about you?
+cc-train-episode-171871:P05:T005 | Emily | Same here. I've been doing it in my room and it's so peaceful. I always feel so relaxed and refreshed afterwards.
+cc-train-episode-171871:P05:T006 | David | That's amazing. I remember you telling me how frustrated you were with your homework the other day. Did you end up finishing it?
+cc-train-episode-171871:P05:T007 | Emily | Oh yeah, I just needed to take a break. Sometimes I get so focused on one thing that I can't seem to think straight. But after I took a break and came back to it, I was able to finish it no problem.
+cc-train-episode-171871:P05:T008 | David | That's a good strategy. I sometimes have trouble focusing too, especially when I'm stressed or feeling overwhelmed.
+cc-train-episode-171871:P05:T009 | Emily | I think it's important to listen to your body and give yourself a break when you need it. Speaking of breaks, have you heard of any interesting places to travel to lately?
+cc-train-episode-171871:P05:T010 | David | Oh yeah, I actually just read an article about this beautiful beach in Mexico. It's supposed to be amazing. Have you ever been there?
+cc-train-episode-171871:P05:T011 | Emily | No, I haven't. But I've always wanted to visit Mexico. Maybe we could plan a trip there together sometime.
+cc-train-episode-171871:P05:T012 | David | That sounds like a great idea. Let's start planning!
+R01:S01:T001 | David | Hey, I was thinking—what's your favorite brand of mosquito repellent? I want to try something that actually works.
+R01:S01:T002 | Emily | Oh, I've been using this one called EcoGuard. It's natural and doesn't have that harsh chemical smell, but it's super effective.
+R01:S01:T003 | David | I'll check that out. I've been wearing dark clothes a lot lately, so maybe that's why I've been getting bitten more often.
+R01:S01:T004 | Emily | Exactly! I used to be the same. Once I switched to light colors and used repellent, it was like night and day.
+R01:S01:T005 | David | I'll start wearing lighter clothes this weekend. Thanks for the advice, Emily.
+R01:S01:T006 | Emily | No problem! I'm glad you're taking it seriously. It's such a small change but makes a huge difference.
+R01:S01:T007 | David | I'm going to buy a bottle of EcoGuard and see how it goes. I'll let you know if it helps.
+R01:S01:T008 | Emily | I'd love to hear how it works for you. Maybe we can even go for a walk in the park together and see who stays bite-free.
+R01:S01:T009 | David | That sounds like a good plan. I'll bring the repellent and wear something light. You can bring your tea, and we can do it like your homework break.
+R01:S01:T010 | Emily | Deal! I'll make sure to bring my favorite herbal blend. It's calming and helps me refocus after a break.
+R01:S01:T011 | David | I'm excited to try this. I've been meaning to get more active and take better care of myself.
+R01:S01:T012 | Emily | You're going to love it. I feel so much more centered now. Let's see how you do with the repellent and light clothes.
+R01:S01:T013 | David | I'll definitely keep you posted. If I don't get bitten, I'll owe you a cup of tea.
+R01:S01:T014 | Emily | You'll owe me more than that if you stay mosquito-free. I'll be watching you!
+R01:S02:T001 | Emily | So, I was thinking about that beach in Mexico you mentioned. I should start looking up some travel deals for the next few months.
+R01:S02:T002 | David | Yeah, I've already bookmarked a few sites. Let me know when you're ready, and I can help you find a place to stay.
+R01:S02:T003 | Emily | I'll do that. I want to make sure the dates work for both of us. Maybe we can go the weekend after next?
+R01:S02:T004 | David | That sounds perfect. I'll check the availability for that time frame and see what options we have.
+R01:S02:T005 | Emily | I'm really looking forward to it. I've always wanted to see that beach, and it's nice to have a friend to plan it with.
+R01:S02:T006 | David | Same here. I'll start looking for flights and accommodations. I'll let you know if I find anything good.
+R01:S02:T007 | Emily | Great! I can look into weather forecasts for that area too. I don't want to be stuck in a storm while we're there.
+R01:S02:T008 | David | That's a smart move. I'll also check if there are any travel packages that include both flights and hotels.
+R01:S02:T009 | Emily | I'd appreciate that. I'm not sure how much time I have to plan, but I'm definitely up for it.
+R01:S02:T010 | David | I'll keep you posted. I think we can get a good deal if we book early. Let's meet again next week to finalize the plans.
+R01:S02:T011 | Emily | Sounds like a plan. I'll bring my notes on the weather and any deals I find. Let's make this happen.
+R01:S02:T012 | David | I'm already excited. I'll make sure to have everything ready by then. See you next week, Emily.
+R01:S02:T013 | Emily | See you then. I can't wait to start planning our trip together!
+R01:S02:T014 | David | Me neither. This is going to be a great adventure. Let's make it a memorable one!
+R01:S03:T001 | Emily | Hey, have you set a time for your yoga this weekend? I was wondering if you've decided on a schedule yet.
+R01:S03:T002 | David | I actually have. I'm going to start on Saturday morning at 7:30. It's early, but I think it'll help me get my day off to a good start.
+R01:S03:T003 | Emily | That's a solid time. I usually do mine at 6:00, but I'm sure 7:30 will work for you.
+R01:S03:T004 | David | I'm going to try that. I've been meaning to get back into it, and this feels like the right time.
+R01:S03:T005 | Emily | I'm glad you're taking it seriously. It's amazing how much it helps with stress and focus.
+R01:S03:T006 | David | I remember how you talked about it helping with your homework. I think I'll need that kind of clarity, especially with work lately.
+R01:S03:T007 | Emily | You definitely will. I can even join you if you want. It might be fun to do it together sometime.
+R01:S03:T008 | David | That would be great. Maybe next weekend if we both have time? I'd like to see how it goes with a buddy.
+R01:S03:T009 | Emily | I'd love that. It's always better with a friend. I'll bring my mat and maybe some music to make it more relaxing.
+R01:S03:T010 | David | I'll bring my own mat and a water bottle. I think it's going to be a good way to start the day refreshed.
+R01:S03:T011 | Emily | You're going to be so glad you did. I feel like I can handle anything after a yoga session.
+R01:S03:T012 | David | I'm ready to give it another shot. I'll let you know if I need help finding a good video to follow.
+R01:S03:T013 | Emily | I can recommend a few. I've found some really great ones that are beginner-friendly and not too intense.
+R01:S03:T014 | David | Thanks, Emily. I'll take your advice. See you Saturday!

@@ -1,0 +1,2197 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-197635-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"exploration of new interests\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-197635:P02:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-197635:P02:T001\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-197635:P02:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"exploration of new interests\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.\ncc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.\ncc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.\ncc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?\ncc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.\ncc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.\ncc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.\ncc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.\ncc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.\ncc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.\ncc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?\ncc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?\ncc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.\ncc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?\ncc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.\ncc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?\ncc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.\ncc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?\ncc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.\ncc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.\ncc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.\ncc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.\ncc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?\ncc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.\ncc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?\ncc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.\ncc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?\ncc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.\ncc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.\ncc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.\ncc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.\ncc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.\ncc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?\ncc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.\ncc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?\ncc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.\ncc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?\ncc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.\ncc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.\ncc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.\ncc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?\ncc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.\ncc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.\ncc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.\ncc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?\ncc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?\ncc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.\ncc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?\ncc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.\ncc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.\ncc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.\ncc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.\ncc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. \ncc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.\nR01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。\nR01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。\nR01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。\nR01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。\nR01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。\nR01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。\nR01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。\nR01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？\nR01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。\nR01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。\nR01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。\nR01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。\nR01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。\nR01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。\nR01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。\nR01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？\nR01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。\nR01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？\nR01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？\nR01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。\nR01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。\nR01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。\nR01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。\nR01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。\nR01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。\nR01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。\nR01:S02:T013 | Taylor | 是的，我真的很期待那一天。\nR01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。\nR01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？\nR01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。\nR01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。\nR01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。\nR01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。\nR01:S03:T006 | Casey | 你真快，那我们什么时候去？\nR01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。\nR01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。\nR01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。\nR01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。\nR01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。\nR01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。\nR01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。\nR01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。",
+      "prompt_sha256": "76b9ac9c3a19c449e3f3ad85048a7824b7f232d71b53dd84910f6f98cfd784ec",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What triggered Taylor's exploration of new interests?",
+          "options": {
+            "A": "Reading the fine print for a new project",
+            "B": "Talking about high school memories with Casey",
+            "C": "Learning about a new disease spreading across the country",
+            "D": "Discussing a disagreement with their partner"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T001",
+            "cc-train-episode-197635:P02:T002",
+            "cc-train-episode-197635:P02:T009"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "cc-train-episode-197635:P02:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "exploration of new interests",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Taylor's exploration of new interests?",
+          "options": {
+            "A": "Volunteering for various causes",
+            "B": "Reading the fine print for a new project",
+            "C": "Attending a new church and studying different religions",
+            "D": "Planning a high school reunion",
+            "E": "Learning about a new disease"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T009",
+            "cc-train-episode-197635:P02:T001",
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P02:T007",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P02:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P02:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "exploration of new interests",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Taylor's exploration of new interests.",
+          "options": {},
+          "items": {
+            "I1": "Taylor starts attending a new church and studying different religions.",
+            "I2": "Taylor discusses the importance of communication with Casey.",
+            "I3": "Taylor volunteers for various causes and travels to new countries.",
+            "I4": "Taylor shares their interest in exploring new religions with Casey."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T001",
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P02:T007",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "cc-train-episode-197635:P02:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P02:T009",
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "exploration of new interests",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a result of Taylor's exploration of new interests?",
+          "options": {
+            "A": "They became more detail-oriented in their work.",
+            "B": "They started planning a high school reunion.",
+            "C": "They felt nostalgic about their teenage years.",
+            "D": "They gained a deeper understanding of the world."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T009",
+            "cc-train-episode-197635:P02:T005",
+            "cc-train-episode-197635:P03:T007",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "cc-train-episode-197635:P02:T009",
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "exploration of new interests",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-197635-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.\ncc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.\ncc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.\ncc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?\ncc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.\ncc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.\ncc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.\ncc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.\ncc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.\ncc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.\ncc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?\ncc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?\ncc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.\ncc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?\ncc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.\ncc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?\ncc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.\ncc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?\ncc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.\ncc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.\ncc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.\ncc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.\ncc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?\ncc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.\ncc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?\ncc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.\ncc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?\ncc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.\ncc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.\ncc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.\ncc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.\ncc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.\ncc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?\ncc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.\ncc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?\ncc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.\ncc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?\ncc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.\ncc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.\ncc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.\ncc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?\ncc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.\ncc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.\ncc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.\ncc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?\ncc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?\ncc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.\ncc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?\ncc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.\ncc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.\ncc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.\ncc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.\ncc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. \ncc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.\nR01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。\nR01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。\nR01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。\nR01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。\nR01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。\nR01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。\nR01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。\nR01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？\nR01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。\nR01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。\nR01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。\nR01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。\nR01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。\nR01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。\nR01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。\nR01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？\nR01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。\nR01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？\nR01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？\nR01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。\nR01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。\nR01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。\nR01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。\nR01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。\nR01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。\nR01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。\nR01:S02:T013 | Taylor | 是的，我真的很期待那一天。\nR01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。\nR01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？\nR01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。\nR01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。\nR01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。\nR01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。\nR01:S03:T006 | Casey | 你真快，那我们什么时候去？\nR01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。\nR01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。\nR01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。\nR01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。\nR01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。\nR01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。\nR01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。\nR01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。",
+      "prompt_sha256": "1294a14a59b6924b37e25c88e7ec452b420701e806877bceb040c35ddbe7395d",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "TimeoutError:The read operation timed out",
+        "candidate_top_level_schema"
+      ],
+      "candidates": [],
+      "type_counts": {},
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {},
+        "valid_candidate_count": 0,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-197635-free_exploration-repair-I001",
+    "repair_of": "cc-train-episode-197635-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.\ncc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.\ncc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.\ncc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?\ncc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.\ncc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.\ncc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.\ncc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.\ncc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.\ncc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.\ncc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?\ncc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?\ncc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.\ncc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?\ncc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.\ncc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?\ncc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.\ncc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?\ncc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.\ncc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.\ncc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.\ncc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.\ncc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?\ncc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.\ncc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?\ncc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.\ncc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?\ncc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.\ncc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.\ncc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.\ncc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.\ncc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.\ncc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?\ncc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.\ncc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?\ncc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.\ncc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?\ncc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.\ncc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.\ncc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.\ncc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?\ncc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.\ncc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.\ncc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.\ncc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?\ncc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?\ncc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.\ncc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?\ncc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.\ncc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.\ncc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.\ncc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.\ncc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. \ncc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.\nR01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。\nR01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。\nR01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。\nR01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。\nR01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。\nR01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。\nR01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。\nR01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？\nR01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。\nR01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。\nR01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。\nR01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。\nR01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。\nR01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。\nR01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。\nR01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？\nR01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。\nR01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？\nR01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？\nR01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。\nR01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。\nR01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。\nR01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。\nR01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。\nR01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。\nR01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。\nR01:S02:T013 | Taylor | 是的，我真的很期待那一天。\nR01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。\nR01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？\nR01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。\nR01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。\nR01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。\nR01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。\nR01:S03:T006 | Casey | 你真快，那我们什么时候去？\nR01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。\nR01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。\nR01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。\nR01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。\nR01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。\nR01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。\nR01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。\nR01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。\nREPAIR THIS FREE-EXPLORATION BATCH TO EXACT COUNTS AND STRUCTURAL SCHEMA. Do not add semantic contract requirements.\n{}",
+      "prompt_sha256": "c7f706b61ffab2beb11ee0ff8e8e76a5a114b7b23221312b815823754e18f055",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Taylor do to feel more prepared for the new project?",
+          "options": {
+            "A": "Read the fine print of the project details",
+            "B": "Talk to their partner about the disagreement",
+            "C": "Attend a new church and study different religions",
+            "D": "Organize a high school reunion"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P04:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "preparation method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Taylor felt nostalgic during the conversation?",
+          "options": {
+            "A": "Talking to Casey about their high school memories",
+            "B": "Reading the fine print of a new project",
+            "C": "Learning about a new disease",
+            "D": "Volunteering for different causes"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T001",
+            "cc-train-episode-197635:P01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T001",
+              "cc-train-episode-197635:P01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "trigger for nostalgia",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Taylor say was important to avoid letting issues fester in their relationship?",
+          "options": {
+            "A": "Traveling to new countries",
+            "B": "Addressing disagreements as soon as possible",
+            "C": "Reading the fine print of a project",
+            "D": "Studying different religions"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P04:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P04:T004",
+              "cc-train-episode-197635:P04:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "conflict resolution method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Taylor say was a key part of their spiritual journey?",
+          "options": {
+            "A": "Learning about different religions and cultures",
+            "B": "Organizing a high school reunion",
+            "C": "Reading the fine print of a new project",
+            "D": "Volunteering for the homeless"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P02:T003",
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "spiritual exploration components",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as ways Taylor has been learning and growing recently?",
+          "options": {
+            "A": "Reading the fine print of a new project",
+            "B": "Volunteering for various causes",
+            "C": "Organizing a high school reunion",
+            "D": "Studying different religions",
+            "E": "Learning about a new disease"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P02:T009",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P02:T009",
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "growth activities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as things Taylor and Casey used to do in high school?",
+          "options": {
+            "A": "Stay up all night watching movies and eating junk food",
+            "B": "Attend a new church and study different religions",
+            "C": "Cram for tests",
+            "D": "Build a fort out of pillows and blankets",
+            "E": "Follow health guidelines for a new disease"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T005",
+            "cc-train-episode-197635:P03:T004",
+            "cc-train-episode-197635:P01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T005",
+              "cc-train-episode-197635:P03:T004",
+              "cc-train-episode-197635:P01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "past activities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Taylor and Casey discussed their high school memories.",
+            "I2": "Taylor mentioned attending a new church and studying different religions.",
+            "I3": "Casey suggested organizing a high school reunion.",
+            "I4": "Taylor talked about reading the fine print of a new project."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T001",
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P02:T009",
+            "cc-train-episode-197635:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T001",
+              "cc-train-episode-197635:P02:T003",
+              "cc-train-episode-197635:P02:T009",
+              "cc-train-episode-197635:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Taylor mentioned their new project and reading the fine print.",
+            "I2": "Casey suggested addressing disagreements immediately.",
+            "I3": "Taylor talked about their spiritual journey and volunteering.",
+            "I4": "Casey expressed concern about the new disease."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P04:T007",
+            "cc-train-episode-197635:P05:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P04:T004",
+              "cc-train-episode-197635:P04:T007",
+              "cc-train-episode-197635:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "63bbd9d0c5036cf3c8566d24151c3bde6c4c82df1fd4ca2eea9e1847331565a6"
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-197635-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"preparation for new tasks\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-197635:P03:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-197635:P03:T002\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-197635:P03:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"preparation for new tasks\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.\ncc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.\ncc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.\ncc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?\ncc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.\ncc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.\ncc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.\ncc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.\ncc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.\ncc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.\ncc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?\ncc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?\ncc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.\ncc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?\ncc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.\ncc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?\ncc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.\ncc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?\ncc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.\ncc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.\ncc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.\ncc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.\ncc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?\ncc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.\ncc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?\ncc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.\ncc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?\ncc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.\ncc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.\ncc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.\ncc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.\ncc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.\ncc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?\ncc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.\ncc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?\ncc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.\ncc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?\ncc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.\ncc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.\ncc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.\ncc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?\ncc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.\ncc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.\ncc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.\ncc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?\ncc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?\ncc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.\ncc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?\ncc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.\ncc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.\ncc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.\ncc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.\ncc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. \ncc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.\nR01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。\nR01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。\nR01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。\nR01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。\nR01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。\nR01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。\nR01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。\nR01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？\nR01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。\nR01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。\nR01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。\nR01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。\nR01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。\nR01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。\nR01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。\nR01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？\nR01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。\nR01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？\nR01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？\nR01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。\nR01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。\nR01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。\nR01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。\nR01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。\nR01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。\nR01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。\nR01:S02:T013 | Taylor | 是的，我真的很期待那一天。\nR01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。\nR01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？\nR01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。\nR01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。\nR01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。\nR01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。\nR01:S03:T006 | Casey | 你真快，那我们什么时候去？\nR01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。\nR01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。\nR01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。\nR01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。\nR01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。\nR01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。\nR01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。\nR01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。",
+      "prompt_sha256": "29aa6515cc326f5faa5e95d6c69abd4b615a7404f605ba1532abd262828d8986",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most direct cause of Taylor feeling more prepared for new tasks?",
+          "options": {
+            "A": "Reading the fine print before starting a new project",
+            "B": "Volunteering for various causes",
+            "C": "Studying different religions and spiritual practices",
+            "D": "Revisiting old high school memories"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P03:T002"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "preparation for new tasks",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Taylor has prepared for new experiences?",
+          "options": {
+            "A": "Reading the fine print of a new project",
+            "B": "Studying different religions",
+            "C": "Cramming for tests in high school",
+            "D": "Volunteering for various causes"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P02:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "preparation for new tasks",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Taylor preparing for new experiences?",
+          "options": {
+            "A": "Reading the fine print of a new project",
+            "B": "Cramming for tests in high school",
+            "C": "Studying different religions and spiritual practices",
+            "D": "Volunteering for various causes",
+            "E": "Organizing a high school reunion"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P02:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "preparation for new tasks",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Taylor's life, based on the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Taylor started volunteering for various causes",
+            "I2": "Taylor read the fine print before starting a new project",
+            "I3": "Taylor and Casey discussed organizing a high school reunion",
+            "I4": "Taylor and Casey had a disagreement about a minor issue"
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T001",
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P01:T009",
+            "cc-train-episode-197635:P03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P04:T001",
+              "cc-train-episode-197635:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P01:T009"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "preparation for new tasks",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-197635-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.\ncc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.\ncc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.\ncc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?\ncc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.\ncc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.\ncc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.\ncc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.\ncc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.\ncc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.\ncc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?\ncc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?\ncc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.\ncc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?\ncc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.\ncc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?\ncc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.\ncc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?\ncc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.\ncc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.\ncc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.\ncc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.\ncc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?\ncc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.\ncc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?\ncc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.\ncc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?\ncc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.\ncc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.\ncc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.\ncc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.\ncc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.\ncc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?\ncc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.\ncc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?\ncc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.\ncc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?\ncc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.\ncc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.\ncc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.\ncc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?\ncc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.\ncc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.\ncc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.\ncc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?\ncc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?\ncc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.\ncc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?\ncc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.\ncc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.\ncc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.\ncc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.\ncc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. \ncc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.\nR01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。\nR01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。\nR01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。\nR01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。\nR01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。\nR01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。\nR01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。\nR01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？\nR01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。\nR01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。\nR01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。\nR01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。\nR01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。\nR01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。\nR01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。\nR01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？\nR01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。\nR01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？\nR01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？\nR01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。\nR01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。\nR01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。\nR01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。\nR01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。\nR01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。\nR01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。\nR01:S02:T013 | Taylor | 是的，我真的很期待那一天。\nR01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。\nR01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？\nR01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。\nR01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。\nR01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。\nR01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。\nR01:S03:T006 | Casey | 你真快，那我们什么时候去？\nR01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。\nR01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。\nR01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。\nR01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。\nR01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。\nR01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。\nR01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。\nR01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。",
+      "prompt_sha256": "854a480cf8a2fd471d27466cc2bd921e7e3e12afefee5563ef728c64815b6b10",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Taylor feels nostalgic about their high school days?",
+          "options": {
+            "A": "Because they had no responsibilities and could focus on fun.",
+            "B": "Because they are preparing for a new project and reflecting on past experiences.",
+            "C": "Because they are exploring new religions and want to compare past and present beliefs.",
+            "D": "Because they are worried about a new disease and want to find comfort in the past."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T001",
+            "cc-train-episode-197635:P01:T002",
+            "cc-train-episode-197635:P01:T003",
+            "cc-train-episode-197635:P01:T004",
+            "cc-train-episode-197635:P01:T005",
+            "cc-train-episode-197635:P01:T006",
+            "cc-train-episode-197635:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T001",
+              "cc-train-episode-197635:P01:T002",
+              "cc-train-episode-197635:P01:T003",
+              "cc-train-episode-197635:P01:T004",
+              "cc-train-episode-197635:P01:T005",
+              "cc-train-episode-197635:P01:T006",
+              "cc-train-episode-197635:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "nostalgia trigger",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most direct consequence of Taylor reading the fine print for the new project?",
+          "options": {
+            "A": "They felt more prepared and confident in starting the project.",
+            "B": "They decided to travel to new countries to learn more.",
+            "C": "They became more interested in exploring different religions.",
+            "D": "They wanted to organize a high school reunion."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P03:T010",
+            "cc-train-episode-197635:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P03:T010",
+              "cc-train-episode-197635:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "project preparation outcome",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Taylor is interested in organizing a high school reunion?",
+          "options": {
+            "A": "To reconnect with old friends and create new memories.",
+            "B": "To discuss the new disease and how it affects their life.",
+            "C": "To find time to explore new religions and spiritual practices.",
+            "D": "To prepare for a new marketing campaign at work."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T009",
+            "cc-train-episode-197635:P01:T010",
+            "R01:S02:T001",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T009",
+              "cc-train-episode-197635:P01:T010",
+              "R01:S02:T001",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reunion motivation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Taylor is considering exploring different religions?",
+          "options": {
+            "A": "To find a new way to connect with others and expand their worldview.",
+            "B": "Because they are preparing for a new project and want to be more organized.",
+            "C": "To resolve a disagreement with their partner.",
+            "D": "To avoid the spread of a new disease."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T001",
+            "cc-train-episode-197635:P02:T007",
+            "R01:S03:T001",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P02:T001",
+              "cc-train-episode-197635:P02:T007",
+              "R01:S03:T001",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "spiritual exploration motivation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Taylor feels they are growing and learning in their life?",
+          "options": {
+            "A": "Reading the fine print for new projects.",
+            "B": "Organizing a high school reunion.",
+            "C": "Exploring different religions and spiritual practices.",
+            "D": "Volunteering for various causes.",
+            "E": "Studying about the new disease and its impact."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P03:T010",
+            "cc-train-episode-197635:P02:T007",
+            "cc-train-episode-197635:P02:T009",
+            "R01:S03:T001",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P03:T010",
+              "cc-train-episode-197635:P02:T007",
+              "cc-train-episode-197635:P02:T009",
+              "R01:S03:T001",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "multi_hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I002",
+          "discriminative_variable": "life growth factors",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "multi_hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as ways Taylor has been expanding their horizons?",
+          "options": {
+            "A": "Reading the fine print for new projects.",
+            "B": "Volunteering for different causes.",
+            "C": "Traveling to new countries.",
+            "D": "Organizing a high school reunion.",
+            "E": "Studying different religions and spiritual practices."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T007",
+            "cc-train-episode-197635:P02:T009",
+            "cc-train-episode-197635:P02:T005",
+            "cc-train-episode-197635:P04:T007",
+            "R01:S03:T001",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P02:T007",
+              "cc-train-episode-197635:P02:T009",
+              "cc-train-episode-197635:P02:T005",
+              "cc-train-episode-197635:P04:T007",
+              "R01:S03:T001",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "multi_hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I002",
+          "discriminative_variable": "horizon expansion methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "multi_hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Taylor's life based on the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Taylor started exploring different religions and spiritual practices.",
+            "I2": "Taylor read the fine print for a new project.",
+            "I3": "Taylor had a disagreement with their partner.",
+            "I4": "Taylor and Casey discussed organizing a high school reunion."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T001",
+            "cc-train-episode-197635:P04:T007",
+            "cc-train-episode-197635:P03:T001",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P04:T001",
+              "cc-train-episode-197635:P04:T007",
+              "cc-train-episode-197635:P03:T001",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were mentioned in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Taylor mentioned traveling to new countries as part of their spiritual journey.",
+            "I2": "Casey encouraged Taylor to address the disagreement with their partner.",
+            "I3": "Taylor expressed concern about a new disease spreading across the country.",
+            "I4": "Casey and Taylor discussed the importance of communication in relationships."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I3",
+            "I2",
+            "I1"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P05:T001",
+            "cc-train-episode-197635:P04:T012",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P04:T004",
+              "cc-train-episode-197635:P05:T001",
+              "cc-train-episode-197635:P04:T012",
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "statement sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-197635-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"resolution of interpersonal conflict\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-197635:P04:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-197635:P04:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-197635:P04:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"resolution of interpersonal conflict\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.\ncc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.\ncc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.\ncc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?\ncc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.\ncc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.\ncc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.\ncc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.\ncc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.\ncc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.\ncc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?\ncc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?\ncc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.\ncc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?\ncc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.\ncc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?\ncc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.\ncc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?\ncc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.\ncc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.\ncc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.\ncc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.\ncc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?\ncc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.\ncc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?\ncc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.\ncc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?\ncc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.\ncc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.\ncc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.\ncc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.\ncc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.\ncc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?\ncc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.\ncc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?\ncc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.\ncc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?\ncc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.\ncc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.\ncc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.\ncc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?\ncc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.\ncc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.\ncc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.\ncc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?\ncc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?\ncc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.\ncc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?\ncc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.\ncc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.\ncc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.\ncc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.\ncc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. \ncc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.\nR01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。\nR01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。\nR01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。\nR01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。\nR01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。\nR01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。\nR01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。\nR01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？\nR01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。\nR01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。\nR01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。\nR01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。\nR01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。\nR01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。\nR01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。\nR01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？\nR01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。\nR01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？\nR01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？\nR01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。\nR01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。\nR01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。\nR01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。\nR01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。\nR01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。\nR01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。\nR01:S02:T013 | Taylor | 是的，我真的很期待那一天。\nR01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。\nR01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？\nR01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。\nR01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。\nR01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。\nR01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。\nR01:S03:T006 | Casey | 你真快，那我们什么时候去？\nR01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。\nR01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。\nR01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。\nR01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。\nR01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。\nR01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。\nR01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。\nR01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。",
+      "prompt_sha256": "7c1747476ac3eb96d4b6b2f03bc780473ce22e59a8ae36063202d007322a776e",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely outcome of Taylor and Casey addressing their disagreement when Casey gets home?",
+          "options": {
+            "A": "They will resolve the conflict and feel closer.",
+            "B": "They will avoid the conversation and let it fester.",
+            "C": "They will argue more and create more tension.",
+            "D": "They will forget about the disagreement entirely."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T001",
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resolution of interpersonal conflict",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Taylor and Casey have resolved or addressed interpersonal conflicts in the dialogue?",
+          "options": {
+            "A": "They had a detailed discussion about the disagreement.",
+            "B": "They avoided the conflict and let it go.",
+            "C": "They planned a future meeting to talk about the issue.",
+            "D": "They used spiritual exploration as a way to connect and resolve tension.",
+            "E": "They focused on creating new memories to move past the conflict."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T001",
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P04:T011",
+            "cc-train-episode-197635:P01:T001",
+            "cc-train-episode-197635:P01:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resolution of interpersonal conflict",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue related to resolving interpersonal conflict.",
+          "options": {},
+          "items": {
+            "I1": "Taylor and Casey plan to talk about the disagreement later.",
+            "I2": "Taylor feels bad about not resolving the disagreement immediately.",
+            "I3": "Casey acknowledges the importance of addressing issues promptly.",
+            "I4": "They express gratitude for resolving the issue and reaffirm their trust."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T001",
+            "cc-train-episode-197635:P04:T005",
+            "cc-train-episode-197635:P04:T012",
+            "cc-train-episode-197635:P04:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P04:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P04:T012",
+              "cc-train-episode-197635:P04:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resolution of interpersonal conflict",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents the resolution of interpersonal conflict in this dialogue?",
+          "options": {
+            "A": "Taylor and Casey ignored the disagreement and moved on.",
+            "B": "Taylor and Casey resolved the disagreement through a planned future conversation.",
+            "C": "Taylor and Casey resolved the disagreement by focusing on their spiritual journey.",
+            "D": "Taylor and Casey resolved the disagreement by traveling to new countries."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T001",
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-197635:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-197635:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-197635:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resolution of interpersonal conflict",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-197635-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-197635:P01:T001 | Taylor | Hey, I just got off the phone with my old high school friend. We talked about our teenage years and now I'm feeling nostalgic.\ncc-train-episode-197635:P01:T002 | Casey | I know what you mean. Sometimes I think about those carefree days and wish I could go back.\ncc-train-episode-197635:P01:T003 | Taylor | Yeah, me too. We had so much fun back then without a care in the world.\ncc-train-episode-197635:P01:T004 | Casey | Remember all the silly things we used to do? Like that time we built a fort out of pillows and blankets in your basement?\ncc-train-episode-197635:P01:T005 | Taylor | Oh my gosh, yes! And we used to stay up all night watching movies and eating junk food.\ncc-train-episode-197635:P01:T006 | Casey | And our biggest problems were just school assignments or what to wear to the prom.\ncc-train-episode-197635:P01:T007 | Taylor | It seems so simple now, doesn't it? I miss those days sometimes.\ncc-train-episode-197635:P01:T008 | Casey | Me too. But we can't stay stuck in the past forever. We have to create new memories and enjoy the present.\ncc-train-episode-197635:P01:T009 | Taylor | You're right. Maybe we can plan a get-together with our old high school friends and reminisce about the good old days while also creating new memories.\ncc-train-episode-197635:P01:T010 | Casey | That's a great idea! Let's make it happen.\ncc-train-episode-197635:P02:T001 | Taylor | Hey, have you ever considered exploring different religions and spiritual practices?\ncc-train-episode-197635:P02:T002 | Casey | Not really, why do you ask?\ncc-train-episode-197635:P02:T003 | Taylor | I've recently started attending a new church and studying different religions. It's been really eye-opening and has expanded my spiritual horizons.\ncc-train-episode-197635:P02:T004 | Casey | That's interesting. What kind of things have you learned?\ncc-train-episode-197635:P02:T005 | Taylor | Well, I've learned about different cultural practices and beliefs that I never knew about before. It's also made me more aware of the similarities and differences between different religions.\ncc-train-episode-197635:P02:T006 | Casey | Have you been to any other countries as part of your exploration?\ncc-train-episode-197635:P02:T007 | Taylor | Yes, actually. I've traveled to a few different countries to learn about their cultures and spiritual practices. It's been a great learning experience.\ncc-train-episode-197635:P02:T008 | Casey | That's amazing! What kind of volunteering have you been doing?\ncc-train-episode-197635:P02:T009 | Taylor | I've been volunteering for various causes, such as helping the homeless, assisting in animal shelters, and working with children in need. It's really fulfilling to give back and make a difference in the world.\ncc-train-episode-197635:P02:T010 | Casey | That sounds like such a meaningful experience. I'm inspired to explore different religions and start volunteering too.\ncc-train-episode-197635:P02:T011 | Taylor | It's definitely changed my perspective on life and what's truly important. I'm glad I started this journey of exploration.\ncc-train-episode-197635:P03:T001 | Taylor | I spent all last night reading the fine print for this new project I'm working on. I want to make sure I have all the details before I start.\ncc-train-episode-197635:P03:T002 | Casey | That's a good approach, being prepared is always key. What kind of project is it?\ncc-train-episode-197635:P03:T003 | Taylor | It's a new marketing campaign for the company I work for. There are a lot of different components and I don't want to miss anything important.\ncc-train-episode-197635:P03:T004 | Casey | That makes sense. Speaking of being prepared, do you remember how we used to cram for tests in high school?\ncc-train-episode-197635:P03:T005 | Taylor | Oh man, those were the days. We were so carefree back then.\ncc-train-episode-197635:P03:T006 | Casey | Yeah, it's crazy to think about how much we've both grown and changed since then. Like, remember when you started exploring different religions and volunteering for different causes?\ncc-train-episode-197635:P03:T007 | Taylor | Yeah, that was a really important time for me. It helped me to expand my horizons and gain a deeper understanding of the world around me. I even got to travel to some amazing places through volunteering.\ncc-train-episode-197635:P03:T008 | Casey | That's so cool. I feel like we all go through different phases in life where we learn and grow in different ways.\ncc-train-episode-197635:P03:T009 | Taylor | Definitely. And now, as I start this new project, I feel like I'm learning and growing in a new way. I'm really excited to see where it takes me.\ncc-train-episode-197635:P03:T010 | Casey | I'm sure you'll do great! You've always been so detail-oriented and prepared.\ncc-train-episode-197635:P04:T001 | Taylor | I wanted to talk to my partner about our disagreement this morning, but they had already left for work.\ncc-train-episode-197635:P04:T002 | Casey | Oh no, that's too bad. What was the disagreement about?\ncc-train-episode-197635:P04:T003 | Taylor | It was about something silly, really. But I feel bad that we didn't get a chance to talk it out before they left.\ncc-train-episode-197635:P04:T004 | Casey | I understand, communication is so important in relationships. Maybe you can try to discuss it when they get home from work?\ncc-train-episode-197635:P04:T005 | Taylor | Yes, that's what I plan on doing. I just hate the idea of letting it fester all day.\ncc-train-episode-197635:P04:T006 | Casey | I agree, it's better to address issues as soon as possible. Speaking of addressing things, how is your spiritual journey going?\ncc-train-episode-197635:P04:T007 | Taylor | It's been really eye-opening! I've been attending a new church and studying different religions. I've also been volunteering for different causes and traveling to new countries.\ncc-train-episode-197635:P04:T008 | Casey | That's amazing! I'm glad you're finding fulfillment in exploring your spirituality and giving back to the community.\ncc-train-episode-197635:P04:T009 | Taylor | Yes, it's been a great way to broaden my horizons and connect with new people. Speaking of being thorough, I recently read all of the fine print before starting a new task.\ncc-train-episode-197635:P04:T010 | Casey | Oh wow, you really are detail-oriented! Did it help you feel more prepared?\ncc-train-episode-197635:P04:T011 | Taylor | Definitely. I like to make sure that I understand everything before diving in, especially when it comes to something important. It's just my way of being thorough.\ncc-train-episode-197635:P04:T012 | Casey | That's a smart approach. It's always better to be prepared than to be caught off guard. But let's circle back to your partner. I hope you're able to resolve the issue when they get home.\ncc-train-episode-197635:P04:T013 | Taylor | Thank you, me too. I don't like conflict and I just want everything to be okay between us.\ncc-train-episode-197635:P05:T001 | Taylor |  Did you hear the news about the new disease spreading across the country?\ncc-train-episode-197635:P05:T002 | Casey |  No, I haven't heard about it yet. What is it about?\ncc-train-episode-197635:P05:T003 | Taylor |  It's a new disease that's spreading rapidly and it seems to be highly contagious. I'm worried about it.\ncc-train-episode-197635:P05:T004 | Casey |  That sounds serious. Have you looked into it more?\ncc-train-episode-197635:P05:T005 | Taylor |  Yes, I've been reading up on it and trying to learn as much as I can. It's important to be informed and prepared.\ncc-train-episode-197635:P05:T006 | Casey |  I agree. We should all take precautions and follow the guidelines to stay safe.\ncc-train-episode-197635:P05:T007 | Taylor |  Definitely. It reminds me of the time when we were studying different religions and how important it is to be educated about different things.\ncc-train-episode-197635:P05:T008 | Casey |  Yes, staying informed and educated about different things is important. It also reminds me of how you always read the fine print before starting a new task.\ncc-train-episode-197635:P05:T009 | Taylor |  You're right. Paying attention to details can be crucial in situations like these. I just hope we can all stay safe and healthy. \ncc-train-episode-197635:P05:T010 | Casey |  Absolutely. Let's make sure we're following the guidelines and recommendations to minimize any risks.\nR01:S01:T001 | Taylor | 我一直在等你回来，真的希望我们能好好谈谈早上那件事。\nR01:S01:T002 | Casey | 抱歉，我早上出门太匆忙了，没来得及和你好好沟通。\nR01:S01:T003 | Taylor | 我知道你工作忙，但我还是有点难过，因为那件事让我觉得我们之间有些隔阂。\nR01:S01:T004 | Casey | 我理解你的感受，其实我也觉得早上没解释清楚有点遗憾。\nR01:S01:T005 | Taylor | 那件事其实挺小的，只是我太在意了，怕它影响我们之间的关系。\nR01:S01:T006 | Casey | 你总是这么认真，连小事都放在心上。不过，我确实应该更耐心一点。\nR01:S01:T007 | Taylor | 是啊，我也不该这么敏感。但我觉得，如果我们能及时沟通，很多问题都能解决。\nR01:S01:T008 | Casey | 你说得对，我以后会注意的。我们是不是可以约定，以后遇到分歧就立刻谈？\nR01:S01:T009 | Taylor | 听起来不错，我觉得这样我们就能避免很多误会了。\nR01:S01:T010 | Casey | 我同意，而且我也希望我们能一直这样坦诚地交流。\nR01:S01:T011 | Taylor | 谢谢你愿意听我说这些，我感觉轻松多了。\nR01:S01:T012 | Casey | 我也很高兴我们能解决这个问题，这让我觉得我们之间的信任还在。\nR01:S01:T013 | Taylor | 是的，信任是最重要的。我真的很感激你愿意坐下来和我谈。\nR01:S01:T014 | Casey | 我也一样，Taylor。我们以后会更好。\nR01:S02:T001 | Taylor | 我昨晚一直在想，我们真的应该组织一次高中同学聚会了。\nR01:S02:T002 | Casey | 是啊，那会儿的回忆太珍贵了。你有具体的时间想法吗？\nR01:S02:T003 | Taylor | 我觉得下个月的周末不错，那时候我们都比较空闲。\nR01:S02:T004 | Casey | 那我们可以在老地方——也就是我们常去的那家咖啡馆办吧？\nR01:S02:T005 | Taylor | 好主意，那家咖啡馆有我们很多回忆。你愿意帮忙联系其他人吗？\nR01:S02:T006 | Casey | 当然可以，我认识的几个老同学应该还愿意来。\nR01:S02:T007 | Taylor | 太好了，那我开始在社交媒体上发消息邀请大家。\nR01:S02:T008 | Casey | 你记得要提醒大家带上旧照片或者有趣的故事，这样聚会更有意思。\nR01:S02:T009 | Taylor | 我会的，而且我想我们也可以准备一些小游戏，重现当年的欢乐。\nR01:S02:T010 | Casey | 听起来很棒，我来负责联系场地和安排时间。\nR01:S02:T011 | Taylor | 谢谢你，Casey。我觉得这次聚会不仅能让我们重温过去，还能创造新的回忆。\nR01:S02:T012 | Casey | 没错，就像我们刚才说的，过去和现在都应该被珍惜。\nR01:S02:T013 | Taylor | 是的，我真的很期待那一天。\nR01:S02:T014 | Casey | 我也是，Taylor。这会是我们一段美好的时光。\nR01:S03:T001 | Taylor | Casey，我最近对宗教和文化实践很感兴趣，你有没有想过一起参加个相关的活动？\nR01:S03:T002 | Casey | 说实话，我还没怎么接触过这些，不过听起来挺有意思的。\nR01:S03:T003 | Taylor | 我找到了一个本地的宗教与文化工作坊，讲的是不同信仰的起源和实践方式。\nR01:S03:T004 | Casey | 那我们一起去吧，我也想多了解一些不同的文化。\nR01:S03:T005 | Taylor | 太好了，我刚刚在网站上注册了，我们名字都填上了。\nR01:S03:T006 | Casey | 你真快，那我们什么时候去？\nR01:S03:T007 | Taylor | 下周六下午两点，工作坊的网站上说会有讲座和互动环节。\nR01:S03:T008 | Casey | 那我们周六见，之后可以一起讨论你学到的东西。\nR01:S03:T009 | Taylor | 好，我也会和你分享我的感受，说不定我们还能一起尝试一些新的实践。\nR01:S03:T010 | Casey | 听起来很有趣，我期待那天和你一起探索这些新东西。\nR01:S03:T011 | Taylor | 我也是，这会是一个很好的机会，让我们一起学习和成长。\nR01:S03:T012 | Casey | 是的，我觉得这会是我们创造新回忆的一种方式。\nR01:S03:T013 | Taylor | 没错，而且我相信这会让我们更理解彼此的视角。\nR01:S03:T014 | Casey | 我完全同意，Taylor。这会是一次很棒的经历。",
+      "prompt_sha256": "b2c094d7d2b989e573b293c69939be691376dd81728fa5a6a656d688c602898d",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Taylor felt nostalgic during the conversation with Casey?",
+          "options": {
+            "A": "They talked about their teenage years and carefree days.",
+            "B": "They discussed the new marketing project Taylor is working on.",
+            "C": "They mentioned the recent news about a new disease.",
+            "D": "They were planning a high school reunion."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T001",
+            "cc-train-episode-197635:P01:T002",
+            "cc-train-episode-197635:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T001",
+              "cc-train-episode-197635:P01:T002",
+              "cc-train-episode-197635:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "nostalgia trigger",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the decision Taylor made in the context of the new project?",
+          "options": {
+            "A": "Taylor decided to read the fine print before starting the project.",
+            "B": "Taylor decided to ignore the details and start the project immediately.",
+            "C": "Taylor decided to take a vacation to clear their mind.",
+            "D": "Taylor decided to focus only on the marketing strategy."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P03:T002",
+            "cc-train-episode-197635:P03:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P03:T002",
+              "cc-train-episode-197635:P03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "preparation for new task",
+          "distractor_strategy": "same_topic_wrong_action",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary motivation behind Taylor's recent spiritual exploration?",
+          "options": {
+            "A": "To find a new religion to follow.",
+            "B": "To expand their spiritual horizons and understand different beliefs.",
+            "C": "To travel to new countries for leisure.",
+            "D": "To impress Casey with new experiences."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T003",
+            "cc-train-episode-197635:P02:T005",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P02:T003",
+              "cc-train-episode-197635:P02:T005",
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "spiritual exploration motivation",
+          "distractor_strategy": "same_topic_wrong_cause",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Taylor believe was the best way to handle the disagreement with their partner?",
+          "options": {
+            "A": "Let it go and not talk about it.",
+            "B": "Wait until the partner comes home from work to discuss it.",
+            "C": "Ignore the issue and focus on other matters.",
+            "D": "Talk about it immediately, even if it's inconvenient."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P04:T001",
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P04:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P04:T001",
+              "cc-train-episode-197635:P04:T004",
+              "cc-train-episode-197635:P04:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "conflict resolution strategy",
+          "distractor_strategy": "same_topic_wrong_action",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as ways Taylor has been learning and growing recently?",
+          "options": {
+            "A": "Reading the fine print before starting new tasks.",
+            "B": "Volunteering for various causes.",
+            "C": "Organizing a high school reunion.",
+            "D": "Exploring different religions and spiritual practices.",
+            "E": "Studying the origins of diseases."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P02:T007",
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P04:T007",
+            "cc-train-episode-197635:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P02:T007",
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P04:T007",
+              "cc-train-episode-197635:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I003",
+          "discriminative_variable": "growth factors",
+          "distractor_strategy": "same_topic_irrelevant_factors",
+          "required_reasoning": [
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as things Taylor and Casey did during their high school years?",
+          "options": {
+            "A": "Stayed up all night watching movies.",
+            "B": "Built a fort out of pillows and blankets.",
+            "C": "Volunteered for community causes.",
+            "D": "Crammed for tests.",
+            "E": "Explored different religions."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T005",
+            "cc-train-episode-197635:P01:T004",
+            "cc-train-episode-197635:P03:T005",
+            "cc-train-episode-197635:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T005",
+              "cc-train-episode-197635:P01:T004",
+              "cc-train-episode-197635:P03:T005",
+              "cc-train-episode-197635:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "past activities",
+          "distractor_strategy": "same_topic_future_activities",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Taylor and Casey discussed their high school memories.",
+            "I2": "Taylor mentioned exploring different religions and volunteering.",
+            "I3": "Casey encouraged Taylor to address the disagreement with their partner.",
+            "I4": "They talked about the new disease spreading across the country."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P01:T001",
+            "cc-train-episode-197635:P04:T007",
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P05:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P01:T001",
+              "cc-train-episode-197635:P04:T007",
+              "cc-train-episode-197635:P04:T004",
+              "cc-train-episode-197635:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_misordered",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Taylor mentioned reading the fine print for a new project.",
+            "I2": "Casey suggested discussing the disagreement when the partner gets home.",
+            "I3": "Taylor talked about their spiritual journey and volunteering.",
+            "I4": "Casey encouraged Taylor to address the disagreement."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-197635:P03:T001",
+            "cc-train-episode-197635:P04:T004",
+            "cc-train-episode-197635:P04:T012",
+            "cc-train-episode-197635:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-197635:P03:T001",
+              "cc-train-episode-197635:P04:T004",
+              "cc-train-episode-197635:P04:T012",
+              "cc-train-episode-197635:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "statement sequence",
+          "distractor_strategy": "same_topic_misordered",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

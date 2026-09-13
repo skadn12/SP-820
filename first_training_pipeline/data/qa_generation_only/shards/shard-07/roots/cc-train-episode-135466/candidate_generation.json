@@ -1,0 +1,2270 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-135466-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-135466:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-135466:P02:T014\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-135466:P03:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.",
+      "prompt_sha256": "f6a377f087e9ff5e8c5295ece42756e10031999ebe0e24c6144de3de808c9502",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What does Morgan realize about independence in the conversation?",
+          "options": {
+            "A": "Independence means not needing friends at all.",
+            "B": "Independence means being able to support others even while being self-reliant.",
+            "C": "Independence is a burden to others.",
+            "D": "Independence is only for personal goals."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P02:T014",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P02:T012"
+            ],
+            "after_state": [
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following show Morgan's support for Quinn?",
+          "options": {
+            "A": "Morgan sings a song to Quinn after her breakup.",
+            "B": "Morgan helps Quinn with her internship interview.",
+            "C": "Morgan encourages Quinn to focus on her own goals.",
+            "D": "Morgan offers to walk her home after she scrapes her knee.",
+            "E": "Morgan tells Quinn she will always be there for her."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P02:T001",
+            "cc-train-episode-135466:P03:T007",
+            "cc-train-episode-135466:P05:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P02:T014"
+            ],
+            "after_state": [
+              "cc-train-episode-135466:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Morgan sings a song to Quinn.",
+            "I2": "Quinn gets an interview for a marketing internship.",
+            "I3": "Morgan realizes she can support Quinn while being independent.",
+            "I4": "Quinn breaks up with her boyfriend."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P02:T001",
+            "cc-train-episode-135466:P01:T010",
+            "cc-train-episode-135466:P02:T014",
+            "cc-train-episode-135466:P03:T002"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P02:T014"
+            ],
+            "after_state": [
+              "cc-train-episode-135466:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Morgan feels guilty in the conversation?",
+          "options": {
+            "A": "She didn't get into the internship.",
+            "B": "She lied to help a friend.",
+            "C": "She didn't go to the football game.",
+            "D": "She didn't support Quinn enough."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P04:T003",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P02:T014"
+            ],
+            "after_state": [
+              "cc-train-episode-135466:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-135466-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.",
+      "prompt_sha256": "7cb50d2b404d9970fd516b6acf6947eb0a373c030343831756d8237f4f4fca04",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "TimeoutError:The read operation timed out",
+        "candidate_top_level_schema"
+      ],
+      "candidates": [],
+      "type_counts": {},
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {},
+        "valid_candidate_count": 0,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-135466-free_exploration-repair-I001",
+    "repair_of": "cc-train-episode-135466-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.\nREPAIR THIS FREE-EXPLORATION BATCH TO EXACT COUNTS AND STRUCTURAL SCHEMA. Do not add semantic contract requirements.\n{}",
+      "prompt_sha256": "efa42d044c3ed71170c275d6a6022ddfea1dac94303f0cac15a3fa6ae2f4cb6a",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Morgan felt guilty in the conversation?",
+          "options": {
+            "A": "He lied to help a friend avoid trouble",
+            "B": "He didn't go to the football game with Quinn",
+            "C": "He broke up with his girlfriend",
+            "D": "He didn't sing a song for Quinn"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S02"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Morgan's guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S02"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes Quinn's response to Morgan's guilt?",
+          "options": {
+            "A": "She encouraged him to take responsibility and fix the situation",
+            "B": "She told him to forget about it and move on",
+            "C": "She was angry with him for lying",
+            "D": "She suggested he stop being friends with the person he lied for"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T008",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T008",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S02"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Quinn's response to guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S02"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Quinn say about the marketing internship in the conversation?",
+          "options": {
+            "A": "She was excited about the interview and thanked Morgan for his support",
+            "B": "She was unsure if she wanted to take the internship",
+            "C": "She had already accepted the internship offer",
+            "D": "She was applying for multiple internships at once"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T002",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T002",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S03"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Quinn's internship news",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S03"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Morgan say about his knee injury?",
+          "options": {
+            "A": "He scraped it badly while riding his bike and had a bandage in his bag",
+            "B": "He broke it and needed a cast",
+            "C": "He twisted it during the football game",
+            "D": "He was born with a weak knee"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "P05:T003",
+            "P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P05:T003",
+              "P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P05"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Morgan's knee injury",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P05"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were reasons Morgan gave for wanting to be independent?",
+          "options": {
+            "A": "He didn't want to be a burden to others",
+            "B": "He wanted to avoid getting into trouble",
+            "C": "He wanted to prove to himself that he could do things on his own",
+            "D": "He wanted to focus on his own goals",
+            "E": "He wanted to help Quinn with her internship"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "P01:T005",
+            "P02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P01:T005",
+              "P02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P01",
+            "P02"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Morgan's motivation for independence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P01",
+            "P02"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Quinn say or do to show she appreciated Morgan's support?",
+          "options": {
+            "A": "She thanked him for being there for her during her breakup",
+            "B": "She said she would always be there for him",
+            "C": "She mentioned that he always knows how to make her feel better",
+            "D": "She said she was applying for multiple internships",
+            "E": "She said she was excited about the marketing internship"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "B"
+          ],
+          "evidence_refs": [
+            "P03:T010",
+            "P05:T014",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P03:T010",
+              "P05:T014",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P03",
+            "P05",
+            "R01:S03"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Quinn's appreciation for Morgan",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P03",
+            "P05",
+            "R01:S03"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Morgan mentions lying for a friend",
+            "I2": "Quinn gets an email about an internship interview",
+            "I3": "Morgan sings a song to Quinn after her breakup",
+            "I4": "Quinn breaks up with her boyfriend"
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I3",
+            "I1",
+            "I2"
+          ],
+          "evidence_refs": [
+            "P03:T002",
+            "P02:T001",
+            "R01:S02:T005",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P03:T002",
+              "P02:T001",
+              "R01:S02:T005",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P03",
+            "P02",
+            "R01:S02",
+            "R01:S03"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P03",
+            "P02",
+            "R01:S02",
+            "R01:S03"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Morgan says he will always be there for Quinn",
+            "I2": "Quinn says she is excited about the marketing internship",
+            "I3": "Quinn says she would be lost without Morgan",
+            "I4": "Morgan says he was asked to lie for a friend"
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S03:T012",
+            "R01:S03:T007",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S03:T012",
+              "R01:S03:T007",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S02",
+            "R01:S03"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Statement sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S02",
+            "R01:S03"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "ordering": 1,
+          "single_choice": 3
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 4,
+        "missing_minimums": {
+          "multi_select": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "88d7dea4283057a26ca438b720af3666d0ba110fe8d3d93b9ce37756459c0be1"
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-135466-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"emotional support effectiveness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-135466:P03:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-135466:P03:T005\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-135466:P03:T013\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional support effectiveness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.",
+      "prompt_sha256": "2e27287b0ce1a12b3ec84c0e4227e94ebeced0a33c0ad827af5941ec9af44a33",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Morgan offered emotional support to Quinn in the dialogue?",
+          "options": {
+            "A": "Because Quinn was going through a breakup and needed reassurance.",
+            "B": "Because Quinn was injured and needed physical help.",
+            "C": "Because Quinn was being dishonest and needed moral guidance.",
+            "D": "Because Quinn was excited about an internship and wanted to celebrate."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P03:T002",
+            "cc-train-episode-135466:P03:T005",
+            "cc-train-episode-135466:P03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P03:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P03:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-135466:P03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of emotional support provided by Morgan to Quinn?",
+          "options": {
+            "A": "Singing a song to Quinn after her breakup.",
+            "B": "Offering to help Quinn with her internship interview.",
+            "C": "Encouraging Quinn to be honest about a mistake she made.",
+            "D": "Admitting to lying for a friend and seeking advice.",
+            "E": "Reminding Quinn that she is an amazing person."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P02:T001",
+            "cc-train-episode-135466:P02:T011",
+            "cc-train-episode-135466:P03:T005",
+            "cc-train-episode-135466:P03:T011",
+            "cc-train-episode-135466:P05:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P02:T001",
+              "cc-train-episode-135466:P03:T005",
+              "cc-train-episode-135466:P05:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P03:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-135466:P02:T011",
+              "cc-train-episode-135466:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue, based on the causal chain of emotional support effectiveness.",
+          "options": {},
+          "items": {
+            "I1": "Quinn's boyfriend broke up with her.",
+            "I2": "Morgan offered emotional support and reminded Quinn of their friendship.",
+            "I3": "Quinn expressed gratitude for Morgan's support.",
+            "I4": "Morgan reflected on how emotional support can be effective in difficult times."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P03:T002",
+            "cc-train-episode-135466:P03:T005",
+            "cc-train-episode-135466:P03:T014",
+            "cc-train-episode-135466:P05:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P03:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P03:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-135466:P03:T014",
+              "cc-train-episode-135466:P05:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents the emotional support effectiveness in the dialogue?",
+          "options": {
+            "A": "Morgan's support helped Quinn feel less alone after a breakup.",
+            "B": "Morgan's support helped Quinn avoid a serious injury.",
+            "C": "Morgan's support helped Quinn avoid being caught in a lie.",
+            "D": "Morgan's support helped Quinn get a job at a start-up."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P02:T001",
+            "cc-train-episode-135466:P02:T011",
+            "cc-train-episode-135466:P03:T010",
+            "cc-train-episode-135466:P03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P02:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P03:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-135466:P03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-135466-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.",
+      "prompt_sha256": "dda991efdb67fd6f31f7b7006200a1cfd2d0a6b77e8d23adb09e9d5064d61319",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Morgan felt terrible in the dialogue?",
+          "options": {
+            "A": "He scraped his knee while riding his bike.",
+            "B": "He lied to help a friend avoid trouble.",
+            "C": "He was upset about Quinn's breakup.",
+            "D": "He was worried about Quinn's internship interview."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P04:T003",
+            "cc-train-episode-135466:P05:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-135466:P04:T003",
+              "cc-train-episode-135466:P05:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Morgan's feelings of guilt and regret",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a reason Quinn gave for why Morgan should not feel guilty about lying for his friend?",
+          "options": {
+            "A": "Because Quinn had lied for Morgan before.",
+            "B": "Because Morgan was trying to protect someone.",
+            "C": "Because Quinn was going through a breakup.",
+            "D": "Because Quinn was excited about her internship."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P05:T017",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-135466:P05:T017",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Quinn's perspective on Morgan's actions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Quinn say about Morgan's actions when he lied for his friend?",
+          "options": {
+            "A": "He was being selfish.",
+            "B": "He was being a burden.",
+            "C": "He was trying to protect someone.",
+            "D": "He was being independent."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P05:T017",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-135466:P05:T017",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Quinn's evaluation of Morgan's decision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Quinn say about Morgan's support during her breakup?",
+          "options": {
+            "A": "He was being independent.",
+            "B": "He was being a burden.",
+            "C": "He was being there for her.",
+            "D": "He was being selfish."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P03:T012",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-135466:P03:T012",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Quinn's acknowledgment of Morgan's support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Morgan gave for why he felt guilty about lying for his friend?",
+          "options": {
+            "A": "He let his friend down.",
+            "B": "He let himself down.",
+            "C": "He was being independent.",
+            "D": "He was being a burden.",
+            "E": "He didn't have the courage to do the right thing."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Morgan's internal conflict and regret",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Morgan supporting Quinn in the dialogue?",
+          "options": {
+            "A": "He sang a song to her after her breakup.",
+            "B": "He offered to walk her home after she scraped her knee.",
+            "C": "He reminded her of her own strengths.",
+            "D": "He encouraged her to be honest about her feelings.",
+            "E": "He offered to help her with her internship interview."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P02:T001",
+            "R01:S01:T011",
+            "R01:S03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-135466:P02:T001",
+              "R01:S01:T011",
+              "R01:S03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Morgan's actions that demonstrate support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Morgan lied for his friend.",
+            "I2": "Quinn encouraged Morgan to be honest.",
+            "I3": "Morgan felt terrible about the lie.",
+            "I4": "Quinn reminded Morgan of his support during her breakup."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P04:T003",
+            "cc-train-episode-135466:P04:T010",
+            "R01:S02:T008",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-135466:P04:T003",
+              "cc-train-episode-135466:P04:T010",
+              "R01:S02:T008",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events involving guilt and support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Quinn said, 'You're not a burden. We're friends, and friends help each other out.'",
+            "I2": "Morgan said, 'I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends.'",
+            "I3": "Quinn said, 'You're doing the right thing by trying to fix it. That's more important than anything else.'",
+            "I4": "Morgan said, 'I'm going to call them tonight and tell them what I did. I hope they understand.'"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P01:T006",
+            "cc-train-episode-135466:P02:T014",
+            "R01:S02:T009",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-135466:P01:T006",
+              "cc-train-episode-135466:P02:T014",
+              "R01:S02:T009",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of dialogue exchanges",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-135466-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"moral choice resolution\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-135466:P04:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-135466:P04:T010\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-135466:P05:T012\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"moral choice resolution\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.",
+      "prompt_sha256": "23e4222bb529c9901164c0c24c8dd16d5db78a6cdab1541ad12b1a9589da096d",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was Morgan's main reason for lying to help their friend?",
+          "options": {
+            "A": "They wanted to prove their independence.",
+            "B": "They wanted to avoid getting into trouble themselves.",
+            "C": "They didn't want to be a burden to their friend.",
+            "D": "They felt it was the right thing to do at the time."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P04:T003",
+            "cc-train-episode-135466:P04:T007",
+            "R01:S01:T005",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-135466:P04:T007",
+              "R01:S01:T005",
+              "R01:S02:T003"
+            ],
+            "after_state": [
+              "R01:S02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "moral choice resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes how Quinn responded to Morgan's moral dilemma?",
+          "options": {
+            "A": "Quinn encouraged Morgan to take responsibility and fix the situation.",
+            "B": "Quinn suggested Morgan should have been more independent.",
+            "C": "Quinn told Morgan they were being selfish.",
+            "D": "Quinn said lying was the best choice in that situation."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P04:T010",
+            "R01:S01:T008",
+            "R01:S02:T004",
+            "R01:S02:T006",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [],
+            "trigger": [
+              "cc-train-episode-135466:P04:T010",
+              "R01:S01:T008",
+              "R01:S02:T004",
+              "R01:S02:T006",
+              "R01:S02:T012"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "moral choice resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Morgan supporting Quinn in the dialogue?",
+          "options": {
+            "A": "Morgan sang a song to Quinn after their breakup.",
+            "B": "Morgan offered to help Quinn with the marketing internship interview.",
+            "C": "Morgan told Quinn they were an amazing person.",
+            "D": "Morgan encouraged Quinn to be more independent.",
+            "E": "Morgan reminded Quinn that they were there for them during tough times."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P02:T001",
+            "cc-train-episode-135466:P02:T012",
+            "cc-train-episode-135466:P03:T010",
+            "cc-train-episode-135466:P05:T012",
+            "R01:S03:T006",
+            "R01:S03:T011",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [],
+            "trigger": [],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "moral choice resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, from earliest to latest.",
+          "options": {},
+          "items": {
+            "I1": "Morgan was asked to lie to help a friend avoid trouble.",
+            "I2": "Quinn encouraged Morgan to come clean and tell the truth.",
+            "I3": "Morgan realized that being independent doesn't mean they can't support Quinn.",
+            "I4": "Quinn mentioned receiving an interview invitation from the marketing internship."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-135466:P04:T003",
+            "R01:S01:T003",
+            "R01:S02:T004",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-135466:P04:T003"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S02:T004",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "moral choice resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-135466-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.",
+      "prompt_sha256": "26e03030f75b0e8c51c750ae96edebd58f856693167874c8e456cc9590f0bbab",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "TimeoutError:The read operation timed out",
+        "candidate_top_level_schema"
+      ],
+      "candidates": [],
+      "type_counts": {},
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {},
+        "valid_candidate_count": 0,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-135466-free_exploration-repair-I003",
+    "repair_of": "cc-train-episode-135466-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?\ncc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?\ncc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.\ncc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.\ncc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.\ncc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.\ncc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.\ncc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.\ncc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?\ncc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.\ncc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?\ncc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.\ncc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!\ncc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?\ncc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?\ncc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?\ncc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.\ncc-train-episode-135466:P02:T001 | Morgan |  \"You are my sunshine, my only sunshine...\ncc-train-episode-135466:P02:T002 | Quinn |  \"That's a really sweet song, thanks for singing it for me.\ncc-train-episode-135466:P02:T003 | Morgan |  \"I just want you to know that I care for you, and I'm here for you.\ncc-train-episode-135466:P02:T004 | Quinn |  \"I really appreciate it, Morgan. It means a lot to me.\ncc-train-episode-135466:P02:T005 | Morgan |  \"I know things are tough right now, but I'm here to help you through it.\ncc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.\ncc-train-episode-135466:P02:T007 | Morgan |  \"You'd be totally lost without me, of course.\ncc-train-episode-135466:P02:T008 | Quinn |  \"True. You always know how to make me laugh too.\ncc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.\ncc-train-episode-135466:P02:T010 | Quinn |  \"Thank you, Morgan. I mean it. You're a true friend.\ncc-train-episode-135466:P02:T011 | Morgan |  \"And you're an amazing person. Don't ever forget that.\ncc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?\ncc-train-episode-135466:P02:T013 | Quinn |  \"Yeah, I do. Why do you bring that up now?\ncc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?\ncc-train-episode-135466:P02:T015 | Quinn |  \"I know. And I'm glad you're here for me right now. It means a lot.\ncc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.\ncc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.\ncc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.\ncc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?\ncc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.\ncc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.\ncc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.\ncc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.\ncc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.\ncc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.\ncc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.\ncc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.\ncc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.\ncc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.\ncc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.\ncc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.\ncc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.\ncc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? \ncc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. \ncc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? \ncc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.\ncc-train-episode-135466:P04:T006 | Quinn | But you still did it?\ncc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.\ncc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.\ncc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.\ncc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.\ncc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.\ncc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.\ncc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.\ncc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?\ncc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.\ncc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.\ncc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.\ncc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?\ncc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.\ncc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?\ncc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.\ncc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?\ncc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.\ncc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.\ncc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.\ncc-train-episode-135466:P05:T014 | Quinn | What situation?\ncc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.\ncc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.\ncc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.\ncc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.\ncc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.\nR01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.\nR01:S01:T002 | Quinn | What's on your mind, Morgan?\nR01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.\nR01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.\nR01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.\nR01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.\nR01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.\nR01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.\nR01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.\nR01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.\nR01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.\nR01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.\nR01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.\nR01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.\nR01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.\nR01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.\nR01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.\nR01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.\nR01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.\nR01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.\nR01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.\nR01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.\nR01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.\nR01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.\nR01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.\nR01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.\nR01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.\nR01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.\nR01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.\nR01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.\nR01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.\nR01:S03:T004 | Morgan | I remember. You were really passionate about that one.\nR01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.\nR01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.\nR01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.\nR01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.\nR01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.\nR01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.\nR01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.\nR01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.\nR01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.\nR01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.\nREPAIR THIS FREE-EXPLORATION BATCH TO EXACT COUNTS AND STRUCTURAL SCHEMA. Do not add semantic contract requirements.\n{}",
+      "prompt_sha256": "6fdee72f62db86db3283530bedd340e115e360eba8e357f02f490837c1e6cec4",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Morgan felt guilty in the conversation?",
+          "options": {
+            "A": "He lied to help a friend avoid trouble",
+            "B": "He didn't go to the football game with Quinn",
+            "C": "He broke up with his own boyfriend",
+            "D": "He didn't offer Quinn a bandage when she needed it"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S02:T001",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S02:T001",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Morgan's guilt over lying",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes Quinn's response to Morgan's guilt?",
+          "options": {
+            "A": "She encouraged him to take responsibility and fix what he could",
+            "B": "She told him to forget about it and move on",
+            "C": "She said he was being selfish for not being independent",
+            "D": "She suggested he should have lied more often"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004",
+            "R01:S02:T008",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004",
+              "R01:S02:T008",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Quinn's supportive response to Morgan's guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Quinn say about Morgan's decision to lie for his friend?",
+          "options": {
+            "A": "She said it was the right thing to do",
+            "B": "She said it was a tough spot but he was trying to protect someone",
+            "C": "She said he should have been more independent",
+            "D": "She said he should have asked for help"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T006",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Quinn's perspective on Morgan's decision to lie",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Morgan say about his desire for independence?",
+          "options": {
+            "A": "He said it meant he could never ask for help",
+            "B": "He said it meant he could still support Quinn when she needed it",
+            "C": "He said it meant he was selfish and didn't care about others",
+            "D": "He said it meant he was no longer friends with Quinn"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T007",
+            "R01:S03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T007",
+              "R01:S03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Morgan's realization about independence and support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were reasons Morgan gave for feeling guilty?",
+          "options": {
+            "A": "He lied to help a friend avoid trouble",
+            "B": "He didn't go to the football game with Quinn",
+            "C": "He didn't stand up for what's right",
+            "D": "He felt like he was being a burden",
+            "E": "He didn't support Quinn when she needed it"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S01:T009",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S01:T009",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Morgan's reasons for guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were ways Quinn supported Morgan?",
+          "options": {
+            "A": "She reminded him that he was not a burden",
+            "B": "She told him to forget about his friend",
+            "C": "She encouraged him to take responsibility for his actions",
+            "D": "She said he should have been more independent",
+            "E": "She reminded him that he was a great friend"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S02:T008",
+            "R01:S02:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S02:T008",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Quinn's support for Morgan",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Morgan says he was asked to lie to help his friend avoid getting into trouble.",
+            "I2": "Quinn says that lying was not the right thing to do.",
+            "I3": "Morgan says he feels terrible about it.",
+            "I4": "Quinn says it's not too late to make things right."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S01:T008",
+            "R01:S02:T001",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S01:T008",
+              "R01:S02:T001",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Order of statements in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Quinn says she's excited about the marketing internship.",
+            "I2": "Morgan says he's here for Quinn no matter what.",
+            "I3": "Quinn says she's grateful for Morgan's support.",
+            "I4": "Morgan says he's going to talk to his friend and set things straight."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S03:T006",
+            "R01:S03:T003",
+            "R01:S03:T007",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T006",
+              "R01:S03:T003",
+              "R01:S03:T007",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Order of statements in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "d3996478da0f3a8c1bf9d8660401585efd62df6d74254d6001fbdf1b612fc3da"
+  }
+]

@@ -1,0 +1,159 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-135466:P01:T001 | Morgan | Hey, have you noticed that I've been doing everything on my own lately?
+2 | cc-train-episode-135466:P01:T002 | Quinn | Yeah, I have. Is everything okay?
+3 | cc-train-episode-135466:P01:T003 | Morgan | Yeah, everything is fine. I just feel like I need to be independent and not rely on anyone else.
+4 | cc-train-episode-135466:P01:T004 | Quinn | I understand that, but sometimes it's okay to ask for help.
+5 | cc-train-episode-135466:P01:T005 | Morgan | I know, but I don't want to be a burden to anyone else.
+6 | cc-train-episode-135466:P01:T006 | Quinn | You're not a burden. We're friends, and friends help each other out.
+7 | cc-train-episode-135466:P01:T007 | Morgan | I appreciate that, but I just want to prove to myself that I can do things on my own.
+8 | cc-train-episode-135466:P01:T008 | Quinn | That makes sense. Just know that if you ever need help, I'm here for you.
+9 | cc-train-episode-135466:P01:T009 | Morgan | Thank you, I appreciate that. So, have you heard back from any of the internships you applied for?
+10 | cc-train-episode-135466:P01:T010 | Quinn | Actually, I just got an email from one of them yesterday. They want to schedule an interview with me next week.
+11 | cc-train-episode-135466:P01:T011 | Morgan | Congratulations! Which one is it?
+12 | cc-train-episode-135466:P01:T012 | Quinn | It's the marketing internship at the start-up company I told you about. I'm really excited about it.
+13 | cc-train-episode-135466:P01:T013 | Morgan | That sounds awesome. Good luck with the interview!
+14 | cc-train-episode-135466:P01:T014 | Quinn | Thanks, I'll let you know how it goes. So, are you planning on going to the football game this weekend?
+15 | cc-train-episode-135466:P01:T015 | Morgan | Yeah, I was thinking about it. Do you want to go together?
+16 | cc-train-episode-135466:P01:T016 | Quinn | Sure, that sounds like fun! Who are we playing against?
+17 | cc-train-episode-135466:P01:T017 | Morgan | I think it's the State University team. It should be a good game.
+18 | cc-train-episode-135466:P02:T001 | Morgan |  "You are my sunshine, my only sunshine...
+19 | cc-train-episode-135466:P02:T002 | Quinn |  "That's a really sweet song, thanks for singing it for me.
+20 | cc-train-episode-135466:P02:T003 | Morgan |  "I just want you to know that I care for you, and I'm here for you.
+21 | cc-train-episode-135466:P02:T004 | Quinn |  "I really appreciate it, Morgan. It means a lot to me.
+22 | cc-train-episode-135466:P02:T005 | Morgan |  "I know things are tough right now, but I'm here to help you through it.
+23 | cc-train-episode-135466:P02:T006 | Quinn | You always know how to make me feel better. I don't know where I'd be without you.
+24 | cc-train-episode-135466:P02:T007 | Morgan |  "You'd be totally lost without me, of course.
+25 | cc-train-episode-135466:P02:T008 | Quinn |  "True. You always know how to make me laugh too.
+26 | cc-train-episode-135466:P02:T009 | Morgan | That's because I love you and I want to see you happy. I'll always be here for you, no matter what.
+27 | cc-train-episode-135466:P02:T010 | Quinn |  "Thank you, Morgan. I mean it. You're a true friend.
+28 | cc-train-episode-135466:P02:T011 | Morgan |  "And you're an amazing person. Don't ever forget that.
+29 | cc-train-episode-135466:P02:T012 | Morgan | Hey, do you remember when we talked about me wanting to be independent?
+30 | cc-train-episode-135466:P02:T013 | Quinn |  "Yeah, I do. Why do you bring that up now?
+31 | cc-train-episode-135466:P02:T014 | Morgan | I just realized that even though I want to be independent, it doesn't mean I can't be there for my friends. I don't have to do everything all by myself, you know?
+32 | cc-train-episode-135466:P02:T015 | Quinn |  "I know. And I'm glad you're here for me right now. It means a lot.
+33 | cc-train-episode-135466:P02:T016 | Morgan | I'm glad too. Because no matter what, we're in this together.
+34 | cc-train-episode-135466:P03:T001 | Morgan | Hey, what's going on? You seem upset.
+35 | cc-train-episode-135466:P03:T002 | Quinn | (sighs) My boyfriend broke up with me.
+36 | cc-train-episode-135466:P03:T003 | Morgan | Oh no, I'm so sorry. Do you want to talk about it?
+37 | cc-train-episode-135466:P03:T004 | Quinn | I don't even know what to say... I thought things were going well between us.
+38 | cc-train-episode-135466:P03:T005 | Morgan | It's okay, sometimes these things just happen. But I'm here for you, and we can get through this together.
+39 | cc-train-episode-135466:P03:T006 | Quinn | Thank you, I appreciate it.
+40 | cc-train-episode-135466:P03:T007 | Morgan | Remember when we talked about being independent? This could be a good opportunity for you to focus on yourself and your own goals.
+41 | cc-train-episode-135466:P03:T008 | Quinn | Yeah, I suppose you're right. It's just hard right now.
+42 | cc-train-episode-135466:P03:T009 | Morgan | Of course it's hard, but things will get better. And in the meantime, I'm here to support you.
+43 | cc-train-episode-135466:P03:T010 | Quinn | You know, I remember when you sang to me that one time. That really meant a lot to me.
+44 | cc-train-episode-135466:P03:T011 | Morgan | Aww, I'm glad it did. I just wanted to show you how much I cared.
+45 | cc-train-episode-135466:P03:T012 | Quinn | (smiling) I know, and it meant the world to me. I don't know where I'd be without you.
+46 | cc-train-episode-135466:P03:T013 | Morgan | Same here. We've been through a lot together, and we'll get through this too.
+47 | cc-train-episode-135466:P03:T014 | Quinn | Thank you, seriously. It means so much to me that you're here for me.
+48 | cc-train-episode-135466:P03:T015 | Morgan | Always. That's what friends are for.
+49 | cc-train-episode-135466:P04:T001 | Morgan | I feel terrible, Quinn.
+50 | cc-train-episode-135466:P04:T002 | Quinn | What happened, Morgan? 
+51 | cc-train-episode-135466:P04:T003 | Morgan | I was asked to lie to help my friend avoid getting into trouble. 
+52 | cc-train-episode-135466:P04:T004 | Quinn | What kind of trouble? 
+53 | cc-train-episode-135466:P04:T005 | Morgan | I can't really say, it's complicated. But I didn't want to lie, I knew it was wrong.
+54 | cc-train-episode-135466:P04:T006 | Quinn | But you still did it?
+55 | cc-train-episode-135466:P04:T007 | Morgan | Yes, I felt like I didn't have a choice. I hope my friend doesn't get caught.
+56 | cc-train-episode-135466:P04:T008 | Quinn | I understand how you feel, but lying was not the right thing to do. You should have been honest and told the truth.
+57 | cc-train-episode-135466:P04:T009 | Morgan | You're right, I know that now. I just hope my friend doesn't get in too much trouble.
+58 | cc-train-episode-135466:P04:T010 | Quinn | It's not too late to make things right, Morgan. You can still come clean and tell the truth.
+59 | cc-train-episode-135466:P04:T011 | Morgan | You're right, I'll talk to my friend and figure out the best approach. Thank you for your advice, Quinn.
+60 | cc-train-episode-135466:P04:T012 | Quinn | Anytime, Morgan. That's what friends are for.
+61 | cc-train-episode-135466:P05:T001 | Morgan | Ow, my knee hurts so much.
+62 | cc-train-episode-135466:P05:T002 | Quinn | Oh no! Are you okay?
+63 | cc-train-episode-135466:P05:T003 | Morgan | Yeah, I just scraped it pretty badly. I wasn't paying attention and hit a rock while riding my bike.
+64 | cc-train-episode-135466:P05:T004 | Quinn | You should be more careful next time.
+65 | cc-train-episode-135466:P05:T005 | Morgan | I know, I feel so dumb. I should have been watching where I was going.
+66 | cc-train-episode-135466:P05:T006 | Quinn | It's okay, accidents happen. Do you need a bandage or something?
+67 | cc-train-episode-135466:P05:T007 | Morgan | No, I have one in my bag. Thanks for offering though.
+68 | cc-train-episode-135466:P05:T008 | Quinn | Of course. Do you want me to walk with you the rest of the way home?
+69 | cc-train-episode-135466:P05:T009 | Morgan | No, I'm good. But thank you for being so sweet.
+70 | cc-train-episode-135466:P05:T010 | Quinn | Anytime. Remember when I was going through a rough time and you were there for me?
+71 | cc-train-episode-135466:P05:T011 | Morgan | Yeah, I do. I just want you to know that I will always be here for you too.
+72 | cc-train-episode-135466:P05:T012 | Quinn | Thank you, that means a lot. And don't forget, things will get better, just like you told me when I was upset about my ex.
+73 | cc-train-episode-135466:P05:T013 | Morgan | You're right. And speaking of things getting better, I hope my friend's situation gets better too.
+74 | cc-train-episode-135466:P05:T014 | Quinn | What situation?
+75 | cc-train-episode-135466:P05:T015 | Morgan | You know, when he asked me to lie for him. I feel terrible about it.
+76 | cc-train-episode-135466:P05:T016 | Quinn | Oh yeah, I remember. That must have been a tough spot to be in.
+77 | cc-train-episode-135466:P05:T017 | Morgan | It was, but I still wish I had stood up for what's right.
+78 | cc-train-episode-135466:P05:T018 | Quinn | Well, you can't change the past. The important thing is that you learned from it and will make better choices in the future.
+79 | cc-train-episode-135466:P05:T019 | Morgan | Thanks, you always know the right thing to say.
+80 | R01:S01:T001 | Morgan | Hey Quinn, I've been thinking a lot about what we talked about earlier.
+81 | R01:S01:T002 | Quinn | What's on your mind, Morgan?
+82 | R01:S01:T003 | Morgan | I've been trying to be independent, but I realized that doesn't mean I can't support you when you need it.
+83 | R01:S01:T004 | Quinn | That's really thoughtful of you. I'm glad you're seeing it that way.
+84 | R01:S01:T005 | Morgan | I remember when I had to lie for a friend to help them out. It was the wrong thing to do, and I feel awful about it.
+85 | R01:S01:T006 | Quinn | I understand. It's hard to stand up for what's right when you're in a tough spot.
+86 | R01:S01:T007 | Morgan | I didn't want to be a burden, but I guess I was being selfish in a way.
+87 | R01:S01:T008 | Quinn | You're not selfish, Morgan. You were trying to protect someone, even if it wasn't the best choice.
+88 | R01:S01:T009 | Morgan | I know, but I wish I had been stronger and told the truth instead.
+89 | R01:S01:T010 | Quinn | You're learning from it, and that's what matters. You're growing as a person.
+90 | R01:S01:T011 | Morgan | I'm going to talk to my friend and set things straight. I owe it to them and to myself.
+91 | R01:S01:T012 | Quinn | That's the right thing to do. I believe in you, Morgan.
+92 | R01:S01:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without you. You've always been there for me.
+93 | R01:S01:T014 | Quinn | And I'll always be here for you too. That's what friends are for.
+94 | R01:S02:T001 | Morgan | I've been feeling really guilty about the lie I told for my friend. It's eating at me.
+95 | R01:S02:T002 | Quinn | I can see that. It's not easy to live with that kind of regret.
+96 | R01:S02:T003 | Morgan | I just wish I had the courage to say no and do the right thing.
+97 | R01:S02:T004 | Quinn | You did the right thing by coming to me and talking about it. That's a start.
+98 | R01:S02:T005 | Morgan | I know, but I still feel like I let them down. I let myself down.
+99 | R01:S02:T006 | Quinn | You're not letting anyone down, Morgan. You're being honest now, and that's what counts.
+100 | R01:S02:T007 | Morgan | I guess I just need to take responsibility and fix what I can.
+101 | R01:S02:T008 | Quinn | Exactly. You can't change the past, but you can make amends in the present.
+102 | R01:S02:T009 | Morgan | I'm going to call them tonight and tell them what I did. I hope they understand.
+103 | R01:S02:T010 | Quinn | I think they will. You're not the kind of person who would do something like that without reason.
+104 | R01:S02:T011 | Morgan | I just hope they don't get in too much trouble because of me.
+105 | R01:S02:T012 | Quinn | You're doing the right thing by trying to fix it. That's more important than anything else.
+106 | R01:S02:T013 | Morgan | Thanks, Quinn. I don't know what I'd do without your support. You're a great friend.
+107 | R01:S02:T014 | Quinn | You're a great friend too, Morgan. I'm proud of you for being honest about this.
+108 | R01:S03:T001 | Quinn | Hey Morgan, I just got an email from the marketing internship I applied for. They want to schedule an interview next week.
+109 | R01:S03:T002 | Morgan | That's amazing, Quinn! I'm so happy for you.
+110 | R01:S03:T003 | Quinn | Thanks, I'm really excited about it. It's the start-up I told you about.
+111 | R01:S03:T004 | Morgan | I remember. You were really passionate about that one.
+112 | R01:S03:T005 | Quinn | You always know how to make me feel better, even when I'm nervous about things.
+113 | R01:S03:T006 | Morgan | I just want you to know that I'm here for you, no matter what happens with the interview.
+114 | R01:S03:T007 | Quinn | That means a lot to me, Morgan. I don't know where I'd be without you.
+115 | R01:S03:T008 | Morgan | You'd be totally lost, of course. But I'm here to help you through it.
+116 | R01:S03:T009 | Quinn | I remember when you sang that song to me after my breakup. It really helped me feel less alone.
+117 | R01:S03:T010 | Morgan | I'm glad it did. I just wanted to show you how much I care about you.
+118 | R01:S03:T011 | Quinn | You always know how to make me laugh, even when I'm feeling down.
+119 | R01:S03:T012 | Morgan | That's because I love you and want to see you happy. I'll always be here for you, no matter what.
+120 | R01:S03:T013 | Quinn | Thank you, Morgan. I mean it. You're a true friend, and I'm grateful for you.
+121 | R01:S03:T014 | Morgan | And you're an amazing person, Quinn. Don't ever forget that.
+Return JSON only.

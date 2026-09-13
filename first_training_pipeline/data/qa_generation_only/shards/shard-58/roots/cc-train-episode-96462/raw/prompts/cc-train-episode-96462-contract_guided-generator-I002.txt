@@ -1,0 +1,123 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I002",
+  "intent_type": "causal_chain",
+  "discriminative_variable": "response to perceived threat",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-96462:P03:T003"
+    ],
+    "trigger": [
+      "cc-train-episode-96462:P03:T007"
+    ],
+    "after_state": [
+      "R01:S01:T005"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I002", "discriminative_variable": "response to perceived threat", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-96462:P01:T001 | Emily | I'm feeling really overwhelmed lately. My parents are getting divorced, my dad is moving out, and on top of it all, I'm failing math.
+cc-train-episode-96462:P01:T002 | James | That sounds really tough. I'm sorry to hear that.
+cc-train-episode-96462:P01:T003 | Emily | Yeah, I just don't know what to do. I feel like everything is falling apart.
+cc-train-episode-96462:P01:T004 | James | Have you thought about talking to a counselor at school? They might be able to help you sort through your feelings and come up with a plan to improve your grades.
+cc-train-episode-96462:P01:T005 | Emily | Actually, I already made an appointment to see the counselor next week. I'm hoping they can help me figure out how to cope with all of this.
+cc-train-episode-96462:P01:T006 | James | That's a good idea. And remember, it's okay to ask for help when you're struggling.
+cc-train-episode-96462:P01:T007 | Emily | Thanks, I appreciate that. It's been hard to open up to people about what's going on with my family.
+cc-train-episode-96462:P01:T008 | James | I understand, but it's important to have a support system during difficult times. And if you ever need anything, I'm here for you.
+cc-train-episode-96462:P01:T009 | Emily | Thanks, that means a lot. It's nice to know I have friends who care.
+cc-train-episode-96462:P02:T001 | Emily | I decided to pay it forward today and bought coffee for the person behind me in line. It felt good to do something nice for someone else.
+cc-train-episode-96462:P02:T002 | James | That's really kind of you. It's always nice to spread positivity and kindness whenever we can.
+cc-train-episode-96462:P02:T003 | Emily | Yeah, I wanted to do something good after feeling down for so long. Remember when I told you about my parents getting divorced and failing math?
+cc-train-episode-96462:P02:T004 | James | I remember. I'm sorry you had to go through all of that.
+cc-train-episode-96462:P02:T005 | Emily | It's been tough, but seeing how much a small act of kindness can make someone's day a little better really means a lot to me. It's like a reminder that there's still good in the world.
+cc-train-episode-96462:P02:T006 | James | Definitely. Kindness is contagious and can really turn someone's day around. I'm glad you were able to experience that today.
+cc-train-episode-96462:P02:T007 | Emily | Me too. Maybe this will inspire me to do more acts of kindness and spread positivity to others who are going through difficult times like I was.
+cc-train-episode-96462:P02:T008 | James | That's a great attitude to have. Sometimes all it takes is a small gesture to make a big impact in someone's life. Keep spreading kindness, it goes a long way.
+cc-train-episode-96462:P03:T001 | Emily | , thank you for coming to the park with me today.
+cc-train-episode-96462:P03:T002 | James | Of course, what's up? Why were you so scared earlier?
+cc-train-episode-96462:P03:T003 | Emily | There was a group of men walking towards us and it made me really nervous.
+cc-train-episode-96462:P03:T004 | James | Oh wow, I'm sorry. Did they say or do anything to make you feel uncomfortable?
+cc-train-episode-96462:P03:T005 | Emily | No, they were just walking towards us and I didn't recognize them so I got scared.
+cc-train-episode-96462:P03:T006 | James | I understand, that can be really intimidating. I'm glad we ran and got away safely.
+cc-train-episode-96462:P03:T007 | Emily | Yeah, me too. It reminded me of that time we talked about paying it forward, you know, doing something good for someone else without expecting anything in return.
+cc-train-episode-96462:P03:T008 | James | Oh yeah, I remember. Did you want to do something kind for someone after that experience?
+cc-train-episode-96462:P03:T009 | Emily | Yeah, actually, I was thinking of buying coffee for the person behind me in line tomorrow morning.
+cc-train-episode-96462:P03:T010 | James | That's a really thoughtful idea. It's amazing how small acts of kindness can go a long way in making someone's day better.
+cc-train-episode-96462:P03:T011 | Emily | Definitely, and even though it might not fix all my problems, it feels good to do something nice for someone else.
+cc-train-episode-96462:P04:T001 | Emily | , I went to a protest march yesterday.
+cc-train-episode-96462:P04:T002 | James | Oh wow, which protest was it?
+cc-train-episode-96462:P04:T003 | Emily | It was against the new healthcare bill. I was one of the first to arrive and helped set up the megaphone and sound system.
+cc-train-episode-96462:P04:T004 | James | That's really cool. What did you do during the speeches?
+cc-train-episode-96462:P04:T005 | Emily | I marched with the protestors to the front of the line, where we were met with police officers in riot gear.
+cc-train-episode-96462:P04:T006 | James | That sounds intense. Did anything happen?
+cc-train-episode-96462:P04:T007 | Emily | Some people were arrested, but I managed to stay safe. It was a really powerful experience.
+cc-train-episode-96462:P04:T008 | James | It's great that you're standing up for what you believe in. Remember when we talked about paying it forward and buying coffee for the person behind us in line? Little actions like that can lead to bigger ones, like joining a protest march.
+cc-train-episode-96462:P04:T009 | Emily | Yeah, I remember that conversation. It feels good to do something positive for others.
+cc-train-episode-96462:P04:T010 | James | And remember when we were in the park and saw those men walking towards us? It's important to stand up for ourselves and sometimes that means running away to safety.
+cc-train-episode-96462:P04:T011 | Emily | Definitely. It's important to know when to fight and when to run, but also to never give up on what you believe in.
+cc-train-episode-96462:P04:T012 | James | That's right. And while we're on the topic of never giving up, how's your math grade now? Are you still seeing the school counselor?
+cc-train-episode-96462:P04:T013 | Emily | My math grade is improving, thanks for asking. And yes, I still see the counselor regularly. It's been really helpful.
+cc-train-episode-96462:P05:T001 | Emily | I really appreciate your kind words, James.
+cc-train-episode-96462:P05:T002 | James | It's true, you really are an amazing person.
+cc-train-episode-96462:P05:T003 | Emily | Thank you. I just think that it's important to spread positivity and kindness in the world, especially during tough times.
+cc-train-episode-96462:P05:T004 | James | Speaking of tough times, do you remember when you told me about your mom getting divorced and your dad moving out?
+cc-train-episode-96462:P05:T005 | Emily | Yeah, that was a really tough time for me.
+cc-train-episode-96462:P05:T006 | James | I'm glad you were able to see a counselor at school. It's important to take care of your mental health, especially during difficult times.
+cc-train-episode-96462:P05:T007 | Emily | Definitely. And remember when I decided to pay it forward and buy coffee for the person behind me in line?
+cc-train-episode-96462:P05:T008 | James | Yes, I thought that was such a thoughtful gesture.
+cc-train-episode-96462:P05:T009 | Emily | It's just a small thing, but it can make a big difference in someone's day. And do you remember when we were walking in the park and those men made me feel scared?
+cc-train-episode-96462:P05:T010 | James | I remember. I'm glad we were able to get to a safe place.
+cc-train-episode-96462:P05:T011 | Emily | And then there was that time I joined a protest march against the new healthcare bill.
+cc-train-episode-96462:P05:T012 | James | You're so brave, Emily. It takes a lot of courage to stand up for what you believe in.
+cc-train-episode-96462:P05:T013 | Emily | Thanks, James. I just think it's important to stand up for what's right and try to make a positive change in the world.
+R01:S01:T001 | Emily | I still think about that day in the park when those men came walking toward us. It made me feel really unsafe, like I couldn't control the situation.
+R01:S01:T002 | James | I remember. It's understandable. You were already dealing with a lot, and that moment just added to the stress.
+R01:S01:T003 | Emily | Yeah, I was so nervous. I didn't even know if they were going to say something or just walk by. It was scary.
+R01:S01:T004 | James | I'm glad we got out of there quickly. But I think it's time we take this seriously. Maybe we should take a self-defense class together.
+R01:S01:T005 | Emily | A self-defense class? That sounds like a good idea. I've been thinking about how to feel more in control of my own safety.
+R01:S01:T006 | James | Exactly. It's not about being aggressive, but about knowing how to protect yourself if needed. You deserve that.
+R01:S01:T007 | Emily | I agree. I want to feel more confident in situations like that. I don't want to be caught off guard again.
+R01:S01:T008 | James | Then let's set a date. I'll check online for classes and let you know when we can go.
+R01:S01:T009 | Emily | Okay, that would be great. I'm ready to take that step. I just hope it helps me feel more secure.
+R01:S01:T010 | James | It will. And if you ever feel unsafe again, don't hesitate to run or ask for help. Your safety is the priority.
+R01:S01:T011 | Emily | Thanks, James. I know I can count on you. I feel better already just talking about it.
+R01:S01:T012 | James | You're not alone in this, Emily. We'll get through it together, and this class will be the first step.
+R01:S01:T013 | Emily | I'm in. Let's do it next week. I'll make sure to block out the time.
+R01:S01:T014 | James | Perfect. I'll send you a message with the details. You're going to be amazing in that class.
+R01:S02:T001 | Emily | I saw the counselor today, and I wanted to update you on how things are going. My math grade has improved a bit, and I feel more in control of my schedule now.
+R01:S02:T002 | Counselor | That's fantastic, Emily. I'm proud of you for taking the initiative to seek help and for being consistent with your sessions.
+R01:S02:T003 | Emily | Thanks, I really appreciate that. It's been hard to focus on school with everything going on at home, but I'm trying my best.
+R01:S02:T004 | Counselor | You're doing the right thing by not letting one thing define your whole life. Keep that momentum going.
+R01:S02:T005 | Emily | I will. I've been working on a new study plan, breaking down my math homework into smaller chunks and setting specific goals for each day.
+R01:S02:T006 | Counselor | That's a solid strategy. Small, consistent steps can lead to big changes over time. How do you feel about that plan?
+R01:S02:T007 | Emily | I feel more confident about it now. It's helping me stay on track and not get overwhelmed again.
+R01:S02:T008 | Counselor | That's exactly what I wanted to hear. If you ever need more support or adjustments to your plan, don't hesitate to reach out.
+R01:S02:T009 | Emily | I know I can always talk to you. I'm also trying to focus more on my mental health, which is making a difference in how I handle stress.
+R01:S02:T010 | Counselor | That's a great realization. Taking care of yourself is the first step to taking care of everything else.
+R01:S02:T011 | Emily | I'm going to schedule a follow-up meeting next week to check in on my progress and see if I need any more help.
+R01:S02:T012 | Counselor | I'd be happy to meet with you again. Keep up the good work, Emily. You're making real strides.
+R01:S02:T013 | Emily | Thank you. I'm going to stick with this plan and keep pushing forward.
+R01:S02:T014 | Counselor | I believe in you. You're stronger than you think, and I'm here to support you every step of the way.
+R01:S03:T001 | Emily | I decided to do it again today. I bought coffee for the person behind me in line at the café. It felt good, like I was doing something positive for someone else.
+R01:S03:T002 | Barista | That's a nice gesture. The person behind you just smiled and said thanks. They really appreciated it.
+R01:S03:T003 | Emily | Oh, that's great to hear. I just wanted to do something small to remind myself that there's still good in the world.
+R01:S03:T004 | Barista | It's amazing how one act of kindness can brighten someone's day. You're doing something really special here.
+R01:S03:T005 | Emily | I know. It helps me feel less stuck in my own problems. I think I'm going to make this a regular thing now.
+R01:S03:T006 | Barista | That's wonderful. You're spreading positivity, and it's definitely making a difference for others.
+R01:S03:T007 | Emily | I hope so. I remember when I first did it, after everything with my parents and math. It was a small way to feel better about myself.
+R01:S03:T008 | Barista | You're not the first person to do that, but it's always meaningful when someone chooses to be kind like that.
+R01:S03:T009 | Emily | I think I'm going to do it again tomorrow. Maybe even bring a smile or a small gift along with the coffee.
+R01:S03:T010 | Barista | That sounds like a great idea. You're really making an impact, even if it's just one person at a time.
+R01:S03:T011 | Emily | I just want to feel like I'm contributing something, even if it's small. It helps me feel more connected to others.
+R01:S03:T012 | Barista | That's a beautiful way to look at it. You're giving others a chance to feel seen and appreciated, just like you've been feeling lately.
+R01:S03:T013 | Emily | I think I'm going to keep doing this. It's a way to remind myself that I can still make a difference, even when things are hard.
+R01:S03:T014 | Barista | You're doing something really important, Emily. Keep it up, and don't forget to take care of yourself too.

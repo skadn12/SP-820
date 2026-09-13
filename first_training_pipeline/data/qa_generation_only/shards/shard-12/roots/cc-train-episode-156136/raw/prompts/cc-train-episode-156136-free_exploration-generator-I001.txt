@@ -1,0 +1,115 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I001", "intent_type": "state_transition"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I001", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-156136:P01:T001 | Emily | Hey, have you ever thought about going vegan? 
+cc-train-episode-156136:P01:T002 | James | Not really, I enjoy eating meat too much. But why do you ask? 
+cc-train-episode-156136:P01:T003 | Emily | Well, I've been a vegetarian for two years now, and I recently decided to become vegan. 
+cc-train-episode-156136:P01:T004 | James | That's interesting. What caused you to make the switch? 
+cc-train-episode-156136:P01:T005 | Emily | I just started to feel like being a vegetarian wasn't enough. I wanted to take my commitment to animal rights to the next level. 
+cc-train-episode-156136:P01:T006 | James | I see. That's really admirable. Are you finding it difficult to make the transition? 
+cc-train-episode-156136:P01:T007 | Emily | It's definitely a bit of a learning curve, but I've been doing a lot of research and learning about new recipes and vegan-friendly products. 
+cc-train-episode-156136:P01:T008 | James | That's great. Do you have any tips for someone who might be considering going vegan? 
+cc-train-episode-156136:P01:T009 | Emily | Definitely. Take it one step at a time and don't be too hard on yourself if you slip up. And make sure to get enough protein and nutrients in your diet. 
+cc-train-episode-156136:P01:T010 | James | Thanks for the advice. I'm not sure if I'll ever make the switch myself, but I definitely admire your commitment and dedication to animal rights. 
+cc-train-episode-156136:P01:T011 | Emily | Thanks, I appreciate it. And who knows, maybe one day you'll decide to give it a try. 
+cc-train-episode-156136:P01:T012 | James | Maybe. Speaking of animal rights, did you hear about that local animal shelter that's having a fundraiser next week? 
+cc-train-episode-156136:P01:T013 | Emily | No, I didn't. What's it for? 
+cc-train-episode-156136:P01:T014 | James | They're trying to raise funds to increase their spay and neuter program. It's a really important cause. 
+cc-train-episode-156136:P01:T015 | Emily | Absolutely. I'll definitely look into it. Thanks for letting me know.
+cc-train-episode-156136:P02:T001 | Emily | I had the craziest dream last night. I dreamt that I was falling off a cliff.
+cc-train-episode-156136:P02:T002 | James | Oh no! That sounds really scary. What happened in the dream?
+cc-train-episode-156136:P02:T003 | Emily | I was screaming and flailing my arms, but no one was there to catch me. I woke up feeling like I was going to die.
+cc-train-episode-156136:P02:T004 | James | Wow, that sounds really intense. Do you think the dream means something?
+cc-train-episode-156136:P02:T005 | Emily | I looked it up online, and apparently falling dreams are common when you're feeling a lack of control in your life. Maybe it has to do with my recent decision to become a vegan.
+cc-train-episode-156136:P02:T006 | James | Oh, interesting. How do those two things relate?
+cc-train-episode-156136:P02:T007 | Emily | Well, becoming a vegan is a big change for me. It's me taking control of my beliefs and my impact on the world. Maybe my dream was a manifestation of my subconscious fears about making such a big change.
+cc-train-episode-156136:P02:T008 | James | That makes sense. It's natural to feel scared about big changes. But I'm sure you'll do great as a vegan. You've already made a commitment to animal rights, and I know you're passionate about it.
+cc-train-episode-156136:P02:T009 | Emily | Thanks for the support. I'm excited and nervous about this new chapter, but I know it's the right thing to do for me and for the animals.
+cc-train-episode-156136:P03:T001 | Emily |  I can't wait to go to the soccer game this weekend! I'm really excited to see my team play.
+cc-train-episode-156136:P03:T002 | James |  That sounds like a lot of fun! Have you ever been to one of their games before?
+cc-train-episode-156136:P03:T003 | Emily |  No, this will be my first time seeing them in person. I've been following their progress online and watching clips of their games.
+cc-train-episode-156136:P03:T004 | James |  That's cool. Who are they playing against?
+cc-train-episode-156136:P03:T005 | Emily |  They're playing against a team from a neighboring town. I'm hoping it'll be a good match.
+cc-train-episode-156136:P03:T006 | James |  Do you have any predictions for the outcome of the game?
+cc-train-episode-156136:P03:T007 | Emily |  Well, I'm hoping my team will win, but I think it'll be a close game. Both teams are pretty evenly matched.
+cc-train-episode-156136:P03:T008 | James |  It's always exciting to see a close game. Speaking of excitement, do you remember that dream you had a couple of years ago where you were falling off a cliff? That was intense.
+cc-train-episode-156136:P03:T009 | Emily |  Oh yeah, I remember that. It was one of the scariest dreams I've ever had. But let's focus on the present, I'm just really excited about this soccer game.
+cc-train-episode-156136:P03:T010 | James |  Sure thing, let's talk about the game. Do you have any favorite players on your team?
+cc-train-episode-156136:P03:T011 | Emily |  Yeah, there's this one player who's really skilled at dribbling and making quick passes. I'm excited to see him play.
+cc-train-episode-156136:P04:T001 | Emily | Hey, have you ever met someone from online in person?
+cc-train-episode-156136:P04:T002 | James | Yeah, a few times. It can be pretty nerve-wracking, but it's usually a good experience.
+cc-train-episode-156136:P04:T003 | Emily | That's good to hear. I'm thinking of meeting someone from a vegan forum I'm a part of.
+cc-train-episode-156136:P04:T004 | James | Oh, that's cool. Are they local?
+cc-train-episode-156136:P04:T005 | Emily | Yeah, they live in the same city as me. I just want to get to know the person behind the online profile, you know?
+cc-train-episode-156136:P04:T006 | James | Definitely. It's always nice to make new friends, especially ones that share your interests.
+cc-train-episode-156136:P04:T007 | Emily | Exactly. I've been trying to transition to a vegan lifestyle, and they've been really helpful with their advice and recipes.
+cc-train-episode-156136:P04:T008 | James | That's great! I think it's awesome that you're taking steps towards being more environmentally conscious.
+cc-train-episode-156136:P04:T009 | Emily | Thanks, I've been trying to do my part. Speaking of making new friends, do you want to grab lunch later this week?
+cc-train-episode-156136:P04:T010 | James | Sure, that sounds fun. We could try that new vegan place that just opened up.
+cc-train-episode-156136:P04:T011 | Emily | Yes, I've been wanting to try that place! It's great to have friends who are willing to try new things with you.
+cc-train-episode-156136:P04:T012 | James | Agreed. Remember when we went to that soccer game together? That was a blast.
+cc-train-episode-156136:P04:T013 | Emily | Oh yeah, I remember that! It was so exciting to watch my team play live.
+cc-train-episode-156136:P04:T014 | James | I know, right? It's always a different experience seeing them play in person instead of just on TV.
+cc-train-episode-156136:P04:T015 | Emily | Definitely. I'm looking forward to meeting up with you and trying that new restaurant. It's always great catching up with you.
+cc-train-episode-156136:P04:T016 | James | Same here. See you later this week!
+cc-train-episode-156136:P05:T001 | Emily | Ahh, that felt good. Sometimes you just need to indulge a little bit, you know?
+cc-train-episode-156136:P05:T002 | James | I don't know, man. Smoking, drinking, and eating meat goes against everything I believe in, especially as a vegan.
+cc-train-episode-156136:P05:T003 | Emily | Yeah, I know you're all about that lifestyle. But sometimes I just need to unwind and enjoy the moment.
+cc-train-episode-156136:P05:T004 | James | I get that, but do you think it's worth it? You're sacrificing your health and the lives of animals just for a few fleeting moments of pleasure.
+cc-train-episode-156136:P05:T005 | Emily | I don't see it that way. I believe it's all about balance. I can still be a vegetarian and enjoy a glass of whiskey or nibble on some ham every once in a while.
+cc-train-episode-156136:P05:T006 | James | I guess everyone has their own perspective. But for me, animal rights and personal health are non-negotiable values.
+cc-train-episode-156136:P05:T007 | Emily | Hey, I get it. But we can still be friends despite our differences, right?
+cc-train-episode-156136:P05:T008 | James | Of course, we can. As long as we respect each other's choices and beliefs.
+cc-train-episode-156136:P05:T009 | Emily | Agreed. So, about that vegan restaurant you were recommending earlier, can you tell me more about it? I'm really looking to expand my vegan recipe collection.
+cc-train-episode-156136:P05:T010 | James | Absolutely! Let me tell you about this amazing dish I had there…
+R01:S01:T001 | Emily | Okay, I'm here at the soccer field with my friend Sarah. We got here early to grab some snacks before the game starts.
+R01:S01:T002 | Sarah | This is so cool! I've never been to a live game before. I hope your team is as good as they look in the videos.
+R01:S01:T003 | Emily | I know, right? It's a whole different vibe. I can't wait to see the players up close.
+R01:S01:T004 | Sarah | You mentioned this player who's really good at quick passes. I wonder if he'll be on the field today.
+R01:S01:T005 | Emily | Yeah, I think he's starting. He's the one they call 'The Flash' because he's so fast on the ball.
+R01:S01:T006 | Sarah | That sounds amazing. I'll be cheering for him too!
+R01:S01:T007 | Emily | Thanks! I'm just glad I'm here to see it all unfold. The game's going to be a real test for them.
+R01:S01:T008 | Sarah | I heard the other team is pretty strong. This could be a tough match.
+R01:S01:T009 | Emily | Exactly. But I'm confident they'll pull through. Let's find a spot near the sideline.
+R01:S01:T010 | Sarah | Sure, I'll follow you. I'm just excited to be here and support your team.
+R01:S01:T011 | Emily | The Flash just made a breakaway! He's weaving through their defense like it's nothing!
+R01:S01:T012 | Sarah | Whoa, that was incredible! I can see why you're so excited about this player.
+R01:S01:T013 | Emily | I know, right? It's like watching a dance move with the ball. He's so smooth and fast.
+R01:S01:T014 | Sarah | I'm really impressed. I think I'm going to start following the team more closely now too.
+R01:S02:T001 | James | Hey, I've been thinking about that vegan restaurant I mentioned. It's called 'Green Haven' and it's on Maple Street.
+R01:S02:T002 | Emily | Maple Street? I've passed that area before. What's the vibe like there?
+R01:S02:T003 | James | It's cozy and really welcoming. The owner is a former chef who transitioned to veganism a few years back.
+R01:S02:T004 | Emily | That sounds great. I'd love to check it out. When are we going?
+R01:S02:T005 | James | How about Thursday at 12:30 PM? I can meet you there and we can grab a bite.
+R01:S02:T006 | Emily | Thursday at 12:30? That works for me. I'll make sure to clear my schedule then.
+R01:S02:T007 | James | Perfect. The restaurant has a signature dish called 'The Green Flame'—it's a vegan lasagna with a spicy tomato sauce.
+R01:S02:T008 | Emily | Vegan lasagna? I'm definitely going to need to try that. I've been looking for new recipes to add to my collection.
+R01:S02:T009 | James | You'll love it. I've had it a few times, and it's one of the best I've ever tasted.
+R01:S02:T010 | Emily | I'm glad to hear that. I'm always up for trying something new, especially if it's good for the planet.
+R01:S02:T011 | James | Exactly. I think it's a great way to support ethical eating and meet up with friends.
+R01:S02:T012 | Emily | I agree. I'm looking forward to it. Thanks for the recommendation, James.
+R01:S02:T013 | James | No problem. I'll see you there. Maybe we can even talk about the soccer game while we eat.
+R01:S02:T014 | Emily | That would be awesome. I'll bring my notes on the team's strategy just in case.
+R01:S03:T001 | Emily | Hey James, I just checked the animal shelter's website. The fundraiser is on Saturday at 3 PM.
+R01:S03:T002 | James | Great! I'm glad you're going to be there. It's going to be a really important event for them.
+R01:S03:T003 | Emily | I'm excited. I want to make sure I can help out as much as I can.
+R01:S03:T004 | James | They're looking for volunteers to help with the event setup and maybe even some light crowd management.
+R01:S03:T005 | Emily | That sounds doable. I can definitely help with that. Do I need to sign up in advance?
+R01:S03:T006 | James | Yes, they have a registration form online. I can send you the link if you want.
+R01:S03:T007 | Emily | That would be really helpful. I'll sign up right away. I want to be part of the action.
+R01:S03:T008 | James | Awesome. I'm sure they'll appreciate your help. It's a great cause, and I know you're passionate about it.
+R01:S03:T009 | Emily | Thanks for the support. I'm really glad we talked about it. It makes me feel more committed.
+R01:S03:T010 | James | That's what friends are for. I'm proud of you for taking this step, even if it's not the same path as mine.
+R01:S03:T011 | Emily | I appreciate that. It's not about right or wrong, just about what works for each of us.
+R01:S03:T012 | James | Exactly. And I'm happy to help you out with the restaurant recommendation and the fundraiser too.
+R01:S03:T013 | Emily | You're the best, James. I'll see you at the restaurant on Thursday and at the fundraiser on Saturday.
+R01:S03:T014 | James | Looking forward to both. Let's make it a good day for you and for the animals.

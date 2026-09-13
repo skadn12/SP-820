@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-87273:P01:T001 | Emily | Hey, James! I just joined the Democratic party!\n2 | cc-train-episode-87273:P01:T002 | James | That's great news, Emily! What made you decide to join them?\n3 | cc-train-episode-87273:P01:T003 | Emily | Well, I've been following their platform for a while now and I really resonate with their values. I want to be a part of a group that's actively working towards making a positive change in the world.\n4 | cc-train-episode-87273:P01:T004 | James | I can understand that. It's important to align ourselves with people who share our beliefs and goals. What do you plan on doing now that you're a member?\n5 | cc-train-episode-87273:P01:T005 | Emily | I'm planning on attending meetings and events to get more involved and learn about ways I can contribute to the party. I also want to help promote their platform and encourage others to get involved too.\n6 | cc-train-episode-87273:P01:T006 | James | That's a great idea. It's really important to raise awareness about important causes. Do you think your involvement will make a big difference?\n7 | cc-train-episode-87273:P01:T007 | Emily | I'm hoping that it does. I know that one person can't change the world, but by working with others who share similar goals, we can definitely make an impact.\n8 | cc-train-episode-87273:P01:T008 | James | Absolutely! I'm excited to see what you'll achieve with the party. Speaking of making a change, do you remember when we organized that beach clean-up last year?\n9 | cc-train-episode-87273:P01:T009 | Emily | Yes, that was such a rewarding experience. It's amazing what people can achieve when they work together towards a common goal.\n10 | cc-train-episode-87273:P02:T001 | Emily | I've been considering moving to Spain lately.\n11 | cc-train-episode-87273:P02:T002 | James | Really? What's prompting that?\n12 | cc-train-episode-87273:P02:T003 | Emily | Well, I want to be able to support myself financially and have a good quality of life. The cost of living is lower in Spain and I've heard there are some good job opportunities there.\n13 | cc-train-episode-87273:P02:T004 | James | That's true, but do you think you'll miss being a part of the Democratic party and working to promote its platform?\n14 | cc-train-episode-87273:P02:T005 | Emily | Of course I will, but I still plan to stay connected to the party even if I'm living in a different country. Plus, promoting the party's platform isn't the only way I can make a difference in the world.\n15 | cc-train-episode-87273:P02:T006 | James | That's a good point. And I think it's great that you're focusing on your financial stability and well-being.\n16 | cc-train-episode-87273:P02:T007 | Emily | Thanks, I think it's important to take care of myself first so that I can better contribute to the causes I care about. Do you have any advice for someone moving to a new country?\n17 | cc-train-episode-87273:P02:T008 | James | Just be sure to research the culture and customs beforehand so that you can be respectful and adapt easily. And don't be afraid to put yourself out there and make new connections. You never know who you'll meet or what opportunities may come your way.\n18 | cc-train-episode-87273:P02:T009 | Emily | That's great advice, thank you!\n19 | cc-train-episode-87273:P03:T001 | Emily | Ah, it's so nice outside today.\n20 | cc-train-episode-87273:P03:T002 | James | Yeah, it looks like it's going to be a beautiful day.\n21 | cc-train-episode-87273:P03:T003 | Emily | I love being able to enjoy the outdoors. It's one of the things I'll miss if I do end up moving to Spain.\n22 | cc-train-episode-87273:P03:T004 | James | Still thinking about that, huh?\n23 | cc-train-episode-87273:P03:T005 | Emily | Yeah, I am. It's just hard to find a good paying job with benefits here, you know? And I really want to be able to support myself.\n24 | cc-train-episode-87273:P03:T006 | James | Have you considered looking into jobs with the Democratic party? You're so passionate about their platform, and it could be a good way to use your skills and make a difference.\n25 | cc-train-episode-87273:P03:T007 | Emily | That's a good idea. I'll definitely look into that. And who knows, maybe I can make enough money here after all.\n26 | cc-train-episode-87273:P03:T008 | James | Yeah, don't give up on your dreams just yet. Keep exploring your options. And in the meantime, let's enjoy this beautiful day outside.\n27 | cc-train-episode-87273:P04:T001 | Emily | It's crazy to think that we both grew up in the same small town.\n28 | cc-train-episode-87273:P04:T002 | James | Yeah, and now we're both here at this university.\n29 | cc-train-episode-87273:P04:T003 | Emily | It's amazing how life can change so much, isn't it?\n30 | cc-train-episode-87273:P04:T004 | James | Definitely, who would have thought we'd both end up here?\n31 | cc-train-episode-87273:P04:T005 | Emily | I know, and I never thought I'd join a political party either.\n32 | cc-train-episode-87273:P04:T006 | James | Oh yeah, how's that going for you?\n33 | cc-train-episode-87273:P04:T007 | Emily | It's good, I feel like I can make a difference by being a part of something bigger.\n34 | cc-train-episode-87273:P04:T008 | James | That's great to hear. What about your plans to move to Spain?\n35 | cc-train-episode-87273:P04:T009 | Emily | I'm still thinking about it, but I'm not sure if it's the right move for me right now.\n36 | cc-train-episode-87273:P04:T010 | James | Yeah, it's a big decision to make. What about your job search in the meantime?\n37 | cc-train-episode-87273:P04:T011 | Emily | I've been applying to some places, but it's been tough with the current job market.\n38 | cc-train-episode-87273:P04:T012 | James | I hear you, it's been a struggle for a lot of people. But I'm sure you'll find something soon.\n39 | cc-train-episode-87273:P04:T013 | Emily | Thanks for the encouragement, it means a lot. Anyway, it's nice reminiscing about our hometown.\n40 | cc-train-episode-87273:P04:T014 | James | Yeah, those were some good times. But we have a lot of new memories to make here too.\n41 | cc-train-episode-87273:P05:T001 | Emily |  Hey, have you ever heard of the word \"eudaimonia\"?\n42 | cc-train-episode-87273:P05:T002 | James |  No, I haven't. What does it mean?\n43 | cc-train-episode-87273:P05:T003 | Emily |  It's a Greek word that means human flourishing or happiness in a deeper sense. I just stumbled upon it in the dictionary and thought it was fascinating.\n44 | cc-train-episode-87273:P05:T004 | James |  That does sound interesting. I think happiness is something everyone aspires to, but it's a complex idea. What made you curious about eudaimonia?\n45 | cc-train-episode-87273:P05:T005 | Emily |  I guess it's because I'm always looking for ways to improve my life and find more meaning. It seems like eudaimonia is a holistic approach to happiness that goes beyond just feeling good for the moment.\n46 | cc-train-episode-87273:P05:T006 | James |  I can see why that would appeal to you. It reminds me of when you were talking about moving to Spain and wanting to have a good quality of life. Do you think eudaimonia is something you could achieve there?\n47 | cc-train-episode-87273:P05:T007 | Emily |  Definitely. Spain has a great work-life balance and a strong sense of community. Plus, the Mediterranean diet and lifestyle are supposed to be very healthy, which can contribute to overall well-being.\n48 | cc-train-episode-87273:P05:T008 | James |  That's true. I think it's important to find a place where you can thrive personally and professionally. Maybe eudaimonia is a good guiding principle for that.\n49 | cc-train-episode-87273:P05:T009 | Emily |  I agree. It will be interesting to keep learning more about it and how to apply it to my life.\n50 | R01:S01:T001 | Emily | Hey James, I just wanted to tell you more about my experience with the Democratic Party since I joined last week.\n51 | R01:S01:T002 | James | That sounds exciting. What have you been up to with them so far?\n52 | R01:S01:T003 | Emily | I attended my first meeting last night, and it was really inspiring to see how passionate everyone was about making a difference.\n53 | R01:S01:T004 | James | I'm glad to hear that. I've been meaning to get more involved in local politics myself.\n54 | R01:S01:T005 | Emily | You should come with me to the next one. It would be great to have your perspective there.\n55 | R01:S01:T006 | James | You're inviting me to a meeting? I'd be happy to, but I need to check my schedule first.\n56 | R01:S01:T007 | Emily | Of course, no pressure. I just thought it would be a good way for us to work together on something meaningful.\n57 | R01:S01:T008 | James | I appreciate the offer, Emily. I've been curious about their initiatives, especially the voter registration drives.\n58 | R01:S01:T009 | Emily | That's one of their main focuses. I think we could make a real impact if we team up on that.\n59 | R01:S01:T010 | James | I'm in. I've been following local politics closely, and I believe voter engagement is crucial for real change.\n60 | R01:S01:T011 | Emily | Awesome! I'll let you know the details as soon as I get them. It's going to be a great opportunity to meet more people who care about the same issues.\n61 | R01:S01:T012 | James | I can't wait. It's always good to connect with others who are passionate about making a difference.\n62 | R01:S01:T013 | Emily | Exactly. I think the more people we bring on board, the more we can amplify the party's message and help others feel empowered to vote.\n63 | R01:S01:T014 | James | I agree. Let's make sure we're both there and ready to help out.\n64 | R01:S02:T001 | James | Hey, Emily, I've been thinking about what you said about voter registration. I actually have some contacts in the local government who might be interested in helping out.\n65 | R01:S02:T002 | Emily | That's amazing, James! Do you think we could reach out to them and set up a collaboration?\n66 | R01:S02:T003 | James | Absolutely. I can set up a meeting with them this week. I think we can create a campaign that targets students and young professionals in our area.\n67 | R01:S02:T004 | Emily | That sounds like a solid plan. I can help design some flyers and social media posts to spread the word.\n68 | R01:S02:T005 | James | I can handle the logistics and outreach. Let's make this a real initiative that gets people excited about voting.\n69 | R01:S02:T006 | Emily | I'm on board. I've been looking for a way to use my skills in a practical way, and this feels like the perfect fit.\n70 | R01:S02:T007 | James | I'm glad you're excited. I think we can make this a success if we work together. What about setting up a timeline for the campaign?\n71 | R01:S02:T008 | Emily | Sure, I can draft a timeline this weekend and send it to you. We can start with a small event and build from there.\n72 | R01:S02:T009 | James | That's a smart approach. Let's aim for a launch in two weeks. I'll get the ball rolling with the contacts I have.\n73 | R01:S02:T010 | Emily | Great, I'll make sure the materials are ready by then. I'm really looking forward to this, James.\n74 | R01:S02:T011 | James | Me too. It's going to be a lot of work, but I believe it's worth it. We're doing something that matters.\n75 | R01:S02:T012 | Emily | I couldn't agree more. I think this campaign could help a lot of people feel more connected to the political process.\n76 | R01:S02:T013 | James | Exactly. And if we're lucky, it might even inspire others to get involved in the party like you did.\n77 | R01:S02:T014 | Emily | That would be incredible. Let's make it happen.\n78 | R01:S03:T001 | Emily | Hey, Elena, I noticed you at the community garden event last week. I'm Emily, and I just joined the Democratic Party.\n79 | R01:S03:T002 | Elena | Oh, nice to meet you, Emily. I've heard a lot about the party lately, but I haven't had the chance to get involved yet.\n80 | R01:S03:T003 | Emily | Well, you're in the right place. We're planning a voter registration drive in the next few weeks, and I'd love to have you on board.\n81 | R01:S03:T004 | Elena | That sounds interesting. I'm not sure I know much about their platform, though.\n82 | R01:S03:T005 | Emily | No worries, I can walk you through it. Their main goals are about healthcare, education, and climate action—things that really matter to people in our community.\n83 | R01:S03:T006 | Elena | I see. I've been thinking about getting more involved in local issues, but I didn't know where to start.\n84 | R01:S03:T007 | Emily | That's why I'm excited to meet you. We're hosting a small event at the library next Saturday, and I'd love for you to come and learn more.\n85 | R01:S03:T008 | Elena | I'd like that. I've been curious about how I can contribute to something bigger than myself.\n86 | R01:S03:T009 | Emily | That's exactly what the party is about. It's all about working together to create positive change. I think you'd really enjoy it.\n87 | R01:S03:T010 | Elena | I'm definitely interested. What kind of activities do they usually do at these events?\n88 | R01:S03:T011 | Emily | They do a lot of outreach, like setting up booths at places like the library, coffee shops, and even local festivals. We also have workshops and discussions on current issues.\n89 | R01:S03:T012 | Elena | That sounds like a great way to meet people and get informed. I'll be there next Saturday.\n90 | R01:S03:T013 | Emily | Perfect! I'll send you the details and maybe even bring some materials to help you get started.\n91 | R01:S03:T014 | Elena | Thanks, Emily. I'm looking forward to it.\nReturn JSON only.",
+    "prompt_sha256": "0f6958184356a3de17f8317a9a12a4bad0ae737334c3293f73d5c6ab9a12a156",
+    "dialogue_turn_count": 91,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-87273:P02:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-87273:P04:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-87273:P05:T002"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-87273:P03:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-87273:P03:T006"
+          ],
+          "after_state": [
+            "cc-train-episode-87273:P04:T001"
+          ]
+        },
+        "discriminative_variable": "geographic relocation impact",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          21,
+          24,
+          27
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S01:T001"
+          ],
+          "trigger": [
+            "R01:S01:T009"
+          ],
+          "after_state": [
+            "R01:S01:T011"
+          ]
+        },
+        "discriminative_variable": "political engagement motivation",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          50,
+          58,
+          60
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

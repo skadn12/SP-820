@@ -1,0 +1,126 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-20432:P02:T003"
+    ],
+    "trigger": [
+      "cc-train-episode-20432:P04:T004"
+    ],
+    "after_state": [
+      "cc-train-episode-20432:P05:T002"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-20432:P01:T001 | Emily | I feel guilty about my late hours. I feel like I'm not doing enough, and that's why I'm working so late.
+cc-train-episode-20432:P01:T002 | Liam | Why do you feel like you're not doing enough?
+cc-train-episode-20432:P01:T003 | Emily | Well, I always feel like there's more I could be doing for our family. And when I'm working late, I know I'm not spending time with you and your siblings.
+cc-train-episode-20432:P01:T004 | Liam | I understand why you feel that way, but you do a lot for us already. You work hard to provide for our family, and we appreciate it.
+cc-train-episode-20432:P01:T005 | Emily | Thank you, that means a lot to me. But I still can't help feeling guilty sometimes.
+cc-train-episode-20432:P01:T006 | Liam | Maybe you could try setting some boundaries for work hours? That way, you could have more time to spend with us.
+cc-train-episode-20432:P01:T007 | Emily | That's a good idea. I'll definitely try to set some limits for myself.
+cc-train-episode-20432:P01:T008 | Liam | And don't forget, spending time with us doesn't always mean having to do something big or extravagant. Even just watching a movie or playing a board game together can be special.
+cc-train-episode-20432:P01:T009 | Emily | You're right. I need to remember that. Thanks for your understanding and advice.
+cc-train-episode-20432:P02:T001 | Emily | I can't believe I finally have my own sailboat. It's beautiful!
+cc-train-episode-20432:P02:T002 | Liam | I'm so happy for you, Mom/Dad! You've been wanting one for a while.
+cc-train-episode-20432:P02:T003 | Emily | Yes, and I feel a little guilty for asking for such an expensive gift.
+cc-train-episode-20432:P02:T004 | Liam | Don't feel guilty. You work hard and deserve to treat yourself once in a while.
+cc-train-episode-20432:P02:T005 | Emily | I know, but sometimes I wonder if I'm doing enough. I work such long hours and it makes me feel like I'm not there for you enough.
+cc-train-episode-20432:P02:T006 | Liam | You do so much for me, Mom/Dad. You work hard to provide for our family and I appreciate everything you do.
+cc-train-episode-20432:P02:T007 | Emily | Thank you for saying that. It means a lot to me. I just want to make sure I'm always here for you.
+cc-train-episode-20432:P02:T008 | Liam | I understand, but sometimes you need to take care of yourself too. And if that means taking some time off for sailing, then I support you.
+cc-train-episode-20432:P02:T009 | Emily | You're right. It's important to take care of ourselves too. Thank you for reminding me of that.
+cc-train-episode-20432:P03:T001 | Emily | It's okay, sweetie. You don't need to feel guilty about eating the last cookie. I shouldn't have kept them out if I didn't want anyone to eat them.
+cc-train-episode-20432:P03:T002 | Liam | But I know you were looking forward to having it after dinner. I feel like I ruined it for you.
+cc-train-episode-20432:P03:T003 | Emily | No, you didn't ruin anything. I can always get another cookie. And besides, I'm just happy that you told me the truth. Honesty is important to me.
+cc-train-episode-20432:P03:T004 | Liam | That's good to hear, Mom. I was a little scared to tell you.
+cc-train-episode-20432:P03:T005 | Emily | You don't have to be scared to tell me anything, honey. We can always talk about anything that's on your mind.
+cc-train-episode-20432:P03:T006 | Liam | Remember when you asked for that sailboat a few months ago? I was scared to tell you that I accidentally broke the mast while I was playing with it.
+cc-train-episode-20432:P03:T007 | Emily | Oh yes, I remember. But you told me the truth, and I was able to fix it. That's what's most important.
+cc-train-episode-20432:P03:T008 | Liam | I guess you're right. I just need to remember that honesty is always the best policy.
+cc-train-episode-20432:P03:T009 | Emily | Exactly. And I'm proud of you for telling me the truth about the cookie. That shows a lot of maturity and responsibility.
+cc-train-episode-20432:P04:T001 | Emily | It was so peaceful sitting by the river today. I really needed that break.
+cc-train-episode-20432:P04:T002 | Liam | That sounds nice, Mom. Did you see any fish?
+cc-train-episode-20432:P04:T003 | Emily | No, I didn't see any. But I did see a beautiful sailboat go by.
+cc-train-episode-20432:P04:T004 | Liam | You really love sailboats, don't you?
+cc-train-episode-20432:P04:T005 | Emily | I do. And you know, it's funny. A few months ago, I asked for a specific sailboat and I actually got it.
+cc-train-episode-20432:P04:T006 | Liam | Really?! That's so cool!
+cc-train-episode-20432:P04:T007 | Emily | Yes, it was a wonderful surprise. You know, sometimes I feel guilty for keeping such late hours and not spending enough time with you. But then I realize that I am doing my best and that having passions and interests is important too.
+cc-train-episode-20432:P04:T008 | Liam | I understand, Mom. And I'm glad you have those things that make you happy. 
+cc-train-episode-20432:P04:T009 | Emily | And on another note, do you remember when you confessed to eating the last cookie a few months ago? I was really proud of you for telling the truth.
+cc-train-episode-20432:P04:T010 | Liam | Yeah, I remember. I was so scared you'd be mad at me, but you weren't.
+cc-train-episode-20432:P04:T011 | Emily | It's important to tell the truth, even when it's hard. It builds trust and helps us learn from our mistakes.
+cc-train-episode-20432:P04:T012 | Liam | I get it, Mom. And you always make me feel better no matter what.
+cc-train-episode-20432:P04:T013 | Emily | That's because I love you, kiddo. And I always will.
+cc-train-episode-20432:P05:T001 | Emily | Today was such a good day! I was an extra special helper and helped you cook dinner and vacuum the living room.
+cc-train-episode-20432:P05:T002 | Liam | Yeah! You did a really great job helping out today, Mom.
+cc-train-episode-20432:P05:T003 | Emily | Thank you, sweetie. It makes me happy to be able to help out around the house and spend time with you.
+cc-train-episode-20432:P05:T004 | Liam | I love spending time with you too, Mom. You always make everything fun.
+cc-train-episode-20432:P05:T005 | Emily | I try my best! But sometimes, I feel guilty that I'm not doing enough.
+cc-train-episode-20432:P05:T006 | Liam | Why would you say that, Mom?
+cc-train-episode-20432:P05:T007 | Emily | Well, sometimes I have to work late hours and I worry that it's not enough for our family.
+cc-train-episode-20432:P05:T008 | Liam | But you always do everything you can for us, Mom. And you're always there when we need you.
+cc-train-episode-20432:P05:T009 | Emily | That's true. Thank you for reminding me of that, sweetie.
+cc-train-episode-20432:P05:T010 | Liam | Of course, Mom. And remember when you asked for that sailboat and we got it for you?
+cc-train-episode-20432:P05:T011 | Emily | Oh yes, that was such a happy memory. I was so grateful you all got it for me.
+cc-train-episode-20432:P05:T012 | Liam | And when I ate the last cookie and expected to get in trouble, but you hugged me instead?
+cc-train-episode-20432:P05:T013 | Emily | I remember that too. It's important to be honest with each other, even if we make mistakes.
+cc-train-episode-20432:P05:T014 | Liam | And even when you take a break on the bridge, you still take time to appreciate the beauty of the river.
+cc-train-episode-20432:P05:T015 | Emily | Yes, it's a reminder to slow down and appreciate the little things in life.
+cc-train-episode-20432:P05:T016 | Liam | Exactly! And today, your hard work paid off and you got lots of hugs and kisses from me!
+cc-train-episode-20432:P05:T017 | Emily | That's true! And it makes me feel grateful for our family and how we support each other.
+R01:S01:T001 | Liam | I was really nervous when I told you about the cookie, Emily.
+R01:S01:T002 | Emily | I know, sweetie. But you did the right thing by being honest.
+R01:S01:T003 | Liam | I just didn’t want to disappoint you or make you upset.
+R01:S01:T004 | Emily | You never could have disappointed me by being honest. That’s what matters most.
+R01:S01:T005 | Liam | I guess I was just scared of the consequences.
+R01:S01:T006 | Emily | Consequences are part of life, but they’re only meaningful if we learn from them.
+R01:S01:T007 | Liam | You’re right. I feel better now that we talked about it.
+R01:S01:T008 | Emily | That’s what I wanted. I want us to always feel safe talking about anything.
+R01:S01:T009 | Liam | I promise I’ll always tell you the truth, even when it’s hard.
+R01:S01:T010 | Emily | And I promise I’ll always listen, no matter what.
+R01:S01:T011 | Liam | Remember when you told me about the sailboat? I was scared you’d be mad when I broke it.
+R01:S01:T012 | Emily | I remember. But I was proud of you for telling me the truth, even when you were afraid.
+R01:S01:T013 | Liam | I didn’t know how to handle it at first, but you made it okay.
+R01:S01:T014 | Emily | That’s because I believe in open communication. It’s the foundation of trust.
+R01:S02:T001 | Emily | I’m really glad I could help today, Liam. It felt good to be with you.
+R01:S02:T002 | Liam | You did a great job, Emily. I can’t thank you enough.
+R01:S02:T003 | Emily | You’re too kind. I just wanted to make sure I was being helpful.
+R01:S02:T004 | Liam | You were. I think we should do this more often.
+R01:S02:T005 | Emily | I’d love that. It’s nice to spend time together and do something meaningful.
+R01:S02:T006 | Liam | We can take turns helping each other with chores. That way, we both get to contribute.
+R01:S02:T007 | Emily | That’s a great idea. It’ll make things more balanced and fun.
+R01:S02:T008 | Liam | I’ll make sure to do my share next time. Maybe I can cook something for you.
+R01:S02:T009 | Emily | That would be amazing. I’d love to see you in the kitchen.
+R01:S02:T010 | Liam | I’ll try my best. I want to make you proud.
+R01:S02:T011 | Emily | You already make me proud by being honest and kind.
+R01:S02:T012 | Liam | And you make me proud by being there for me and helping out.
+R01:S02:T013 | Emily | We’re a team, Liam. That’s what makes everything better.
+R01:S02:T014 | Liam | Yeah, we’re a team. Let’s keep helping each other like this.
+R01:S03:T001 | Liam | You should take a break this weekend, Emily. Let’s go sailing together.
+R01:S03:T002 | Emily | That sounds perfect. I’ve been meaning to take some time off for myself.
+R01:S03:T003 | Liam | You’ve worked so hard, and it’s time you enjoyed the things you love.
+R01:S03:T004 | Emily | I do love the sailboat. It’s more than just a toy—it’s a reminder of what matters.
+R01:S03:T005 | Liam | I know. And it’s also a chance for us to be together without distractions.
+R01:S03:T006 | Emily | I appreciate that, Liam. It’s important to have time like this.
+R01:S03:T007 | Liam | I’m glad you’re finally taking time for yourself. You’ve been so busy lately.
+R01:S03:T008 | Emily | I know. But I’ve been learning that I need to balance work with life.
+R01:S03:T009 | Liam | You’re doing great, Emily. I think this weekend will be a good start.
+R01:S03:T010 | Emily | I hope so. I’m looking forward to it already.
+R01:S03:T011 | Liam | Me too. We can even talk about how we can keep improving our communication.
+R01:S03:T012 | Emily | That’s a good idea. I think we’ve already made some progress.
+R01:S03:T013 | Liam | Yeah, and I’m proud of us for that. Let’s keep it going.
+R01:S03:T014 | Emily | Absolutely. This weekend will be a chance to reconnect and enjoy each other’s company.

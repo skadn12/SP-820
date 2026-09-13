@@ -1,0 +1,125 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "career change readiness",
+  "required_evidence_groups": {
+    "before_state": [
+      "R01:S03:T001"
+    ],
+    "trigger": [
+      "R01:S03:T006"
+    ],
+    "after_state": [
+      "R01:S03:T013"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "career change readiness", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-158965:P01:T001 | Peyton | Hey, I need to tell you something. I was really angry when you cut in front of me in line the other day.
+cc-train-episode-158965:P01:T002 | Alex | Oh, I'm sorry about that. I didn't realize I cut in front of you.
+cc-train-episode-158965:P01:T003 | Peyton | It's alright. I wanted to punch you, but I didn't.
+cc-train-episode-158965:P01:T004 | Alex | I appreciate you controlling your anger. Violence isn't the answer.
+cc-train-episode-158965:P01:T005 | Peyton | Yeah, you're right. It's just frustrating when people cut in line like that.
+cc-train-episode-158965:P01:T006 | Alex | I can understand that. It's important to be patient and wait your turn.
+cc-train-episode-158965:P01:T007 | Peyton | That's true. It reminds me of when we were kids and we used to line up for the swings. Remember how we used to take turns?
+cc-train-episode-158965:P01:T008 | Alex | Yeah, those were the good old days. We were so patient back then.
+cc-train-episode-158965:P01:T009 | Peyton | I think we can all learn a lesson from that. We should treat others the way we want to be treated, and have patience in situations like waiting in line.
+cc-train-episode-158965:P01:T010 | Alex | Absolutely. It's always important to show kindness and respect to others, even in small situations like waiting in line.
+cc-train-episode-158965:P02:T001 | Peyton | Hey, I just wanted to let you know that I called the store and ordered the part we needed.
+cc-train-episode-158965:P02:T002 | Alex | That's great, did you have any problems with ordering it?
+cc-train-episode-158965:P02:T003 | Peyton | Not really, the person on the phone was really helpful and they had the part in stock. I just went and picked it up today.
+cc-train-episode-158965:P02:T004 | Alex | Sounds like everything went smoothly. Did you have to wait in line again?
+cc-train-episode-158965:P02:T005 | Peyton | No, luckily there wasn't a long line this time. Speaking of lines, I still can't believe you cut in front of me the other day.
+cc-train-episode-158965:P02:T006 | Alex | Look, I already apologized for that. I was in a rush and didn't mean to offend you.
+cc-train-episode-158965:P02:T007 | Peyton | It's all good, just try not to do it again. I almost lost my cool and wanted to punch you.
+cc-train-episode-158965:P02:T008 | Alex | Woah, let's not get violent here. We're classmates and we should be able to resolve our issues without resorting to physical harm.
+cc-train-episode-158965:P02:T009 | Peyton | You're right, I'm sorry. I was just really frustrated that day. Thanks for understanding and not making a big deal out of it.
+cc-train-episode-158965:P02:T010 | Alex | Of course, we're all human and we make mistakes. Let's just move on and focus on our project.
+cc-train-episode-158965:P03:T001 | Peyton | Hey, have you ever gone on a hike before?
+cc-train-episode-158965:P03:T002 | Alex | Yeah, a few times. Why do you ask?
+cc-train-episode-158965:P03:T003 | Peyton | I went on one yesterday up in the hills. I needed to get away from work for a bit.
+cc-train-episode-158965:P03:T004 | Alex | I feel you. Work can be really stressful.
+cc-train-episode-158965:P03:T005 | Peyton | Yeah, especially in my line of work. Being a journalist can be overwhelming at times.
+cc-train-episode-158965:P03:T006 | Alex | How long have you been working at the news station?
+cc-train-episode-158965:P03:T007 | Peyton | About a year now. But I feel like I'm starting to burn out. That's why I went on the hike.
+cc-train-episode-158965:P03:T008 | Alex | That was a good idea. Sometimes you just need to clear your head.
+cc-train-episode-158965:P03:T009 | Peyton | Exactly. I feel a lot better now. But I know I can't run away from my problems forever.
+cc-train-episode-158965:P03:T010 | Alex | That's true. At some point, you'll have to address the issues at work.
+cc-train-episode-158965:P03:T011 | Peyton | Yeah, I know. But for now, I'll just enjoy the peace and quiet of nature.
+cc-train-episode-158965:P04:T001 | Peyton |  Isn't this garden just stunning? The colors are so vibrant and the greens are so lush.
+cc-train-episode-158965:P04:T002 | Alex |  Yes, it's so beautiful. I love coming here to relax and take in the scenery.
+cc-train-episode-158965:P04:T003 | Peyton |  Same here. Actually, looking at these roses has given me an idea. I really want to create something beautiful now.
+cc-train-episode-158965:P04:T004 | Alex |  That sounds like a great idea. What were you thinking of creating?
+cc-train-episode-158965:P04:T005 | Peyton |  I'm not entirely sure yet, but I was thinking of maybe painting or drawing something inspired by the flowers.
+cc-train-episode-158965:P04:T006 | Alex |  That's a great idea! You have such a talent for art. I'm sure it'll turn out amazing.
+cc-train-episode-158965:P04:T007 | Peyton |  Thank you! I actually haven't had much time to focus on my art lately with my job and everything.
+cc-train-episode-158965:P04:T008 | Alex |  Speaking of your job, how's everything going with that? Did you get a chance to go on that hike you were planning?
+cc-train-episode-158965:P04:T009 | Peyton |  Yes, I did. It was exactly what I needed to clear my head. But work has still been pretty hectic. I'm actually thinking of looking for a new role soon. How about you? How's work been for you?
+cc-train-episode-158965:P04:T010 | Alex |  It's been good, but I'm feeling a bit restless lately. I think it's time for a change too. Maybe we can both find something new and exciting.
+cc-train-episode-158965:P04:T011 | Peyton |  That sounds like a plan! Let's start looking for new opportunities. In the meantime, let's appreciate the beauty around us and create something beautiful together.
+cc-train-episode-158965:P05:T001 | Peyton | I climbed the tallest tree in the park yesterday, it was so thrilling!
+cc-train-episode-158965:P05:T002 | Alex | That sounds dangerous, didn't you get scared?
+cc-train-episode-158965:P05:T003 | Peyton | Not really, I love taking risks and trying new things. It's how I discover my limits and grow.
+cc-train-episode-158965:P05:T004 | Alex | I guess that's one way to look at it. But please be careful, we don't want you getting hurt.
+cc-train-episode-158965:P05:T005 | Peyton | Don't worry, I always make sure to wear the proper gear and be cautious. Speaking of gear, do you remember when I ordered that part from the store a few weeks ago?
+cc-train-episode-158965:P05:T006 | Alex | Yes, did you end up picking it up?
+cc-train-episode-158965:P05:T007 | Peyton | Yes, I did! It was exactly what I needed, and it worked perfectly. I'm so glad I called and ordered it.
+cc-train-episode-158965:P05:T008 | Alex | Great to hear! And how about your hike to the hills to clear your head from work stress?
+cc-train-episode-158965:P05:T009 | Peyton | It was exactly what I needed. The fresh air and nature helped me relax and refocus. In fact, it inspired me to start working on a creative project.
+cc-train-episode-158965:P05:T010 | Alex | That's wonderful! What kind of project?
+cc-train-episode-158965:P05:T011 | Peyton | Well, I was gazing at some roses and felt compelled to create something beautiful. So, I'm currently working on a painting of them.
+cc-train-episode-158965:P05:T012 | Alex | That sounds amazing! I can't wait to see it. And speaking of creating something, have you ever thought of writing about your adventures?
+cc-train-episode-158965:P05:T013 | Peyton | Actually, I have. I think it would be fun to document my explorations and share them with others. Maybe I can even become a journalist like you!
+cc-train-episode-158965:P05:T014 | Alex | That would be awesome! I think you have the passion and bravery to do it. Just make sure to take some caution and always prioritize your safety.
+R01:S01:T001 | Peyton | Hey, I've been working on some sketches of the roses from the garden. I wanted to show you what I've got so far.
+R01:S01:T002 | Alex | Oh, that's amazing! I can see the colors really popping in those lines. You've got a real eye for detail.
+R01:S01:T003 | Peyton | Thanks, I've been trying to capture the way the light hits the petals. It's been a while since I've had time to focus on art like this.
+R01:S01:T004 | Alex | You should definitely take more time for it. Your work is incredible, and I think it would look great at the news station.
+R01:S01:T005 | Peyton | That's a cool idea. Maybe I can set up a little display there. I'm still figuring out what direction I want to take with this project.
+R01:S01:T006 | Alex | You're already off to a great start. I'd love to see more of your work. It's a nice way to take your mind off things.
+R01:S01:T007 | Peyton | Yeah, I needed that. The hike and the garden visit really helped me reset. I'm not sure where this will go, but I'm excited to try.
+R01:S01:T008 | Alex | I'm glad you're finding peace in your creativity. It's a good balance for someone in your line of work.
+R01:S01:T009 | Peyton | I think I'm going to work on a few more pieces this week. I want to see if I can get a consistent style going.
+R01:S01:T010 | Alex | That sounds like a solid plan. If you ever need feedback or help with ideas, I'm here for you.
+R01:S01:T011 | Peyton | Appreciate that. I might even start a small series based on the hike and the garden. It's been a real inspiration.
+R01:S01:T012 | Alex | I'd love to see that series. It could be a nice way to blend your journalism and your art.
+R01:S01:T013 | Peyton | Maybe. I'm just going to start sketching and see where it takes me. I'll keep you posted.
+R01:S01:T014 | Alex | Looking forward to it. Just don't forget to take breaks and stay safe, especially with all your adventures.
+R01:S02:T001 | Peyton | Hey, Alex, I met someone new today. She's my neighbor, Elena. She asked if I'd take her on a hike sometime.
+R01:S02:T002 | Alex | Oh, really? That's cool. I didn't know you had a new neighbor.
+R01:S02:T003 | Peyton | Yeah, she just moved in. She seems really curious about the outdoors and stuff. I told her about the tree-climbing incident.
+R01:S02:T004 | Alex | Wait, you told her about that? You know I was worried about your safety when you mentioned it before.
+R01:S02:T005 | Peyton | I did, and she was actually really impressed. She said she's always wanted to try something like that but never had the guts.
+R01:S02:T006 | Alex | Well, if she's up for it, maybe you can take her somewhere less risky first. Like the trail near the lake.
+R01:S02:T007 | Peyton | That's a good idea. I can show her the basics and keep it fun. I think she's up for it.
+R01:S02:T008 | Alex | I'm glad you're being responsible. It's great that you're sharing your passion with others.
+R01:S02:T009 | Elena | Hey, Peyton! I heard you're going on a hike with me next weekend. I'm really excited about it.
+R01:S02:T010 | Peyton | Yeah, I told you about it. I'm going to take you to the lake trail. It's not too intense, but it's a good start.
+R01:S02:T011 | Elena | I've been looking for a way to get out of the house and do something different. This sounds perfect.
+R01:S02:T012 | Alex | You're going to have a great time. Just make sure to take it slow and enjoy the scenery.
+R01:S02:T013 | Peyton | I will. I'm going to bring a sketchbook too, just in case I get inspired along the way.
+R01:S02:T014 | Elena | That's a great idea. Maybe I can learn to sketch too. I've always wanted to try it.
+R01:S03:T001 | Peyton | Alex, I've been thinking a lot about my job lately. I'm not sure if I want to stay at the news station forever.
+R01:S03:T002 | Alex | I figured as much. You've been talking about burnout and needing a change. What's on your mind?
+R01:S03:T003 | Peyton | I've been considering something more creative, maybe a freelance gig or even a role that blends my journalism with my art.
+R01:S03:T004 | Alex | That sounds like a solid direction. You've got a unique skill set that could open up a lot of doors.
+R01:S03:T005 | Peyton | I know, but it's a bit scary to take that step. I don't want to lose the stability I have now.
+R01:S03:T006 | Alex | I get it. But if you're feeling stuck, it might be time to explore something new. I can help you look into opportunities.
+R01:S03:T007 | Peyton | That would be great. I've been feeling like I need to find a better balance between work and personal life.
+R01:S03:T008 | Alex | I think that's a common struggle. But you're not alone in this. I've been feeling restless too, honestly.
+R01:S03:T009 | Peyton | You have? I didn't know. What's been going on with you?
+R01:S03:T010 | Alex | I've been thinking about moving into something more hands-on. Maybe graphic design or content creation. It's a bit of a leap, but I'm ready.
+R01:S03:T011 | Peyton | That's awesome. Maybe we can both take this step together. I'd love to hear your thoughts on what I should do next.
+R01:S03:T012 | Alex | Absolutely. Let's meet again in a week and go over some options. I'll bring some resources I've been looking at.
+R01:S03:T013 | Peyton | Sounds like a plan. I'm ready to take this next step, even if it's a little scary.
+R01:S03:T014 | Alex | You've got this, Peyton. Just remember, we're in this together. No need to rush into anything.

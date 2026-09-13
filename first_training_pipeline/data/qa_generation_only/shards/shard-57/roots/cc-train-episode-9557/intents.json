@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-9557:P01:T001 | Emily | Finally signed the contract with the new partner yesterday. Took me a lot of effort to negotiate the terms.\n2 | cc-train-episode-9557:P01:T002 | James | That's great news! I heard that they're a tough negotiator. You must have done a great job.\n3 | cc-train-episode-9557:P01:T003 | Emily | Thank you! Yes, it was a challenging negotiation, but I was able to ensure that our company's interests were protected.\n4 | cc-train-episode-9557:P01:T004 | James | You have an excellent reputation for being competent in your field. It's no surprise that you were able to get a fair deal for us.\n5 | cc-train-episode-9557:P01:T005 | Emily | I appreciate your kind words, but it's not just about me. It's the teamwork and support I had from the rest of the team that made it happen.\n6 | cc-train-episode-9557:P01:T006 | James | Yeah, you're right. The project wouldn't have been successful without the combined effort of everyone involved.\n7 | cc-train-episode-9557:P01:T007 | Emily | Exactly. And it's important for us to recognize and acknowledge each other's contributions to celebrate our victories.\n8 | cc-train-episode-9557:P01:T008 | James | I agree. Speaking of which, remember when we successfully completed that big project last year? That was a great team effort too.\n9 | cc-train-episode-9557:P01:T009 | Emily | Yes, it was one of our best accomplishments. We should plan to celebrate it once things get back to normal after the pandemic.\n10 | cc-train-episode-9557:P01:T010 | James | Definitely. It's important to acknowledge the hard work and success of our team from time to time.\n11 | cc-train-episode-9557:P02:T001 | Emily | I can't believe how far I've come since my days as an intern.\n12 | cc-train-episode-9557:P02:T002 | James | Yes, you've really climbed the ranks. It's impressive how you've become the manager overseeing the interns.\n13 | cc-train-episode-9557:P02:T003 | Emily | It's definitely been a big adjustment. I'm still learning how to balance my workload and managing others.\n14 | cc-train-episode-9557:P02:T004 | James | I'm sure it's a challenge, but you're competent in your field and I have no doubt you'll excel in this new role.\n15 | cc-train-episode-9557:P02:T005 | Emily | Thanks. It's a great feeling to be recognized for my hard work and be trusted with more responsibilities.\n16 | cc-train-episode-9557:P02:T006 | James | I remember when you negotiated that contract a couple years ago. You really proved yourself then.\n17 | cc-train-episode-9557:P02:T007 | Emily | Yes, that was a huge accomplishment for me. That experience definitely helped me gain the confidence to take on this new role.\n18 | cc-train-episode-9557:P02:T008 | James | Your hard work and dedication definitely paid off. I look forward to seeing how you continue to grow and excel in the future.\n19 | cc-train-episode-9557:P03:T001 | Emily | Hey, don't forget to wave goodbye to the other kids!\n20 | cc-train-episode-9557:P03:T002 | James | Oh, right. Thanks for reminding me.\n21 | cc-train-episode-9557:P03:T003 | Emily | No problem. I just wanted to make sure we were being polite.\n22 | cc-train-episode-9557:P03:T004 | James | You're always so considerate like that. It's one of the reasons why you're such a competent manager.\n23 | cc-train-episode-9557:P03:T005 | Emily | Well, I believe in leading by example. Plus, I remember when I was just an intern, so I try to make sure that our team feels appreciated and supported.\n24 | cc-train-episode-9557:P03:T006 | James | Yeah, I remember when you were an intern too. It's amazing to see how far you've come since then.\n25 | cc-train-episode-9557:P03:T007 | Emily | It's been a big step up, for sure. But I'm grateful for the opportunity to lead and make a difference in the company.\n26 | cc-train-episode-9557:P03:T008 | James | And you're doing a great job at it. I'm proud to work under your guidance.\n27 | cc-train-episode-9557:P03:T009 | Emily | Thanks, that means a lot to me. It's always nice to hear positive feedback from my team.\n28 | cc-train-episode-9557:P03:T010 | James | Well, you deserve it. And speaking of guidance, I appreciate how you guided my hand just now. I always forget about proper etiquette.\n29 | cc-train-episode-9557:P03:T011 | Emily | No worries, I'm happy to help out whenever I can.\n30 | cc-train-episode-9557:P04:T001 | Emily | After much discussion, I have reached the final decision to go ahead with the project.\n31 | cc-train-episode-9557:P04:T002 | James | That's great news! What made you decide to go forward with it?\n32 | cc-train-episode-9557:P04:T003 | Emily | The potential benefits outweighed the risks, and I believe our team can handle the challenges that may arise.\n33 | cc-train-episode-9557:P04:T004 | James | That's a confident decision. You always seem to be competent in your field.\n34 | cc-train-episode-9557:P04:T005 | Emily | Thank you. It's taken a lot of hard work and dedication to get to this point.\n35 | cc-train-episode-9557:P04:T006 | James | Speaking of dedication, remember when you were just an intern with no real responsibilities?\n36 | cc-train-episode-9557:P04:T007 | Emily | Yes, I certainly do. It's amazing how far I've come since then.\n37 | cc-train-episode-9557:P04:T008 | James | Now you're managing a team of interns and have an office with a view. It's a big step up.\n38 | cc-train-episode-9557:P04:T009 | Emily | It is, and it's a role I take very seriously. I want to make sure our team is successful and accomplishes our goals.\n39 | cc-train-episode-9557:P04:T010 | James | I have no doubt that you'll achieve success. You've proven to be competent in negotiations and management.\n40 | cc-train-episode-9557:P04:T011 | Emily | Thank you. I'm looking forward to seeing this project through and making a positive impact for our company.\n41 | cc-train-episode-9557:P05:T001 | Emily | I feel foolish. I am ashamed of myself. I can't believe I was so stupid.\n42 | cc-train-episode-9557:P05:T002 | James | What happened? Did something go wrong with the project we worked on?\n43 | cc-train-episode-9557:P05:T003 | Emily | No, it's something personal. I fell for a scam and lost a lot of money.\n44 | cc-train-episode-9557:P05:T004 | James | Oh no, I'm sorry to hear that. How did it happen?\n45 | cc-train-episode-9557:P05:T005 | Emily | I got an email that looked legitimate, asking me to invest in a new company. I did some research and it seemed like a great opportunity. But now I realize I should have been more careful.\n46 | cc-train-episode-9557:P05:T006 | James | That's really tough. Don't be too hard on yourself, though. These scammers can be very convincing.\n47 | cc-train-episode-9557:P05:T007 | Emily | I know, but I feel like I should have been smarter. Especially since I'm the manager now. I don't want my team to see me as a fool.\n48 | cc-train-episode-9557:P05:T008 | James | Your competence as a manager isn't determined by falling for a scam. You're still the same competent person that negotiated a fair contract and made important decisions on the project.\n49 | cc-train-episode-9557:P05:T009 | Emily | Thanks, that means a lot. I just need to learn from this mistake and be more careful in the future.\n50 | cc-train-episode-9557:P05:T010 | James | Exactly. And don't forget, we're all here to support each other. We'll get through it together.\n51 | R01:S01:T001 | Emily | I've been thinking about the timeline for the project. I'd like to start the initial phase next week and have the first major milestone by the end of the month.\n52 | R01:S01:T002 | James | That sounds ambitious, but doable. Let me check the team's availability. I'll need to know if they can commit to those dates.\n53 | R01:S01:T003 | Emily | I hope so. I've already shared the project goals with them, but I think confirming their schedules will help solidify the plan.\n54 | R01:S01:T004 | James | I'll reach out to the team leads today and get their input. It's important to align expectations early on.\n55 | R01:S01:T005 | Emily | Thanks, James. I know this is a big step for us, and I want to make sure we're all on the same page.\n56 | R01:S01:T006 | James | You're right. I remember when you were an intern, and now you're leading this whole initiative. That's impressive.\n57 | R01:S01:T007 | Emily | I still feel like I'm learning every day. But I believe in the team and the plan we've laid out.\n58 | R01:S01:T008 | James | I have full confidence in you. You've always been the one to push through when others hesitate.\n59 | R01:S01:T009 | Emily | I appreciate that. I just want to make sure we're not rushing into anything without proper support.\n60 | R01:S01:T010 | James | Absolutely. Let's make sure we have the right people in place for each task. I'll get back to you with the team's availability by tomorrow.\n61 | R01:S01:T011 | Emily | Perfect. I'll prepare a draft schedule and send it to you once I have the team's input.\n62 | R01:S01:T012 | James | That's a smart move. We can refine it together once I have the details.\n63 | R01:S01:T013 | Emily | I think that's the way to go. Let's make this project a success, just like the last one.\n64 | R01:S01:T014 | James | Agreed. I'll meet you in the morning to go over the schedule and finalize the timeline.\n65 | R01:S02:T001 | Emily | James, I need to be honest—I'm not sure I can handle all the risks that come with this new project on my own.\n66 | R01:S02:T002 | James | That's okay, Emily. We all need help sometimes. What kind of risks are you thinking about?\n67 | R01:S02:T003 | Emily | I'm worried about things like data breaches, miscommunication with stakeholders, and maybe even something like the scam I fell for last week.\n68 | R01:S02:T004 | James | I understand. That scam must have been really stressful. But it's a good sign that you're thinking about risk management now.\n69 | R01:S02:T005 | Emily | It was. I feel like I should have been more careful, but I'm trying to learn from it and not make the same mistake again.\n70 | R01:S02:T006 | James | You're not the first person to fall for a scam, and you won't be the last. The key is to be proactive now.\n71 | R01:S02:T007 | Emily | I agree. I was wondering if you'd be willing to help me come up with a risk mitigation plan.\n72 | R01:S02:T008 | James | Of course. I can help. Let's start by listing all the potential risks you see coming up in this project.\n73 | R01:S02:T009 | Emily | That sounds like a good first step. I can compile a list and send it to you by the end of the day.\n74 | R01:S02:T010 | James | I'll be ready to go over it with you. I can also share some best practices I've picked up over the years.\n75 | R01:S02:T011 | Emily | That would be really helpful. I want to make sure we're not just reacting to problems but preventing them.\n76 | R01:S02:T012 | James | Exactly. Prevention is always better than cure. I'll meet you in the afternoon to start the discussion.\n77 | R01:S02:T013 | Emily | I'll make sure to have everything ready. Thanks for being so supportive, James.\n78 | R01:S02:T014 | James | You're welcome. I'm proud of how you're handling this. Let's make this plan as solid as your management skills.\n79 | R01:S03:T001 | James | I've been thinking about the team's readiness for this project. I'm not sure they're fully equipped to handle the complexity it brings.\n80 | R01:S03:T002 | Emily | That's a fair point. I've noticed some gaps in their understanding of certain tools and procedures.\n81 | R01:S03:T003 | James | I know a few external trainers who specialize in the areas we're dealing with. They could help bridge those gaps.\n82 | R01:S03:T004 | Emily | That would be really useful. I've been trying to find training resources, but I haven't had much luck.\n83 | R01:S03:T005 | James | Let me get their contact details and send them to you. We can set up a meeting to discuss the training plan.\n84 | R01:S03:T006 | Emily | I'd appreciate that. I want to make sure the team is as prepared as possible before we dive in.\n85 | R01:S03:T007 | James | I remember when you were an intern, and now you're managing this team. It's amazing to see how far you've come.\n86 | R01:S03:T008 | Emily | It's been a journey, but I wouldn't be where I am without the support of people like you.\n87 | R01:S03:T009 | James | You're doing great, Emily. I think this training will be a big step forward for everyone involved.\n88 | R01:S03:T010 | Emily | I hope so. I'll make sure to schedule the meeting as soon as I get the details from you.\n89 | R01:S03:T011 | James | I'll send them over by the end of the day. Let's make this a priority before we start the project.\n90 | R01:S03:T012 | Emily | Agreed. I'll set up a time for the team to meet with the trainers and make sure they're on board.\n91 | R01:S03:T013 | James | That's the right approach. I'll be there to help facilitate the discussion and answer any questions they might have.\n92 | R01:S03:T014 | Emily | Thanks, James. I really value your input and support. This team is lucky to have you.\nReturn JSON only.",
+    "prompt_sha256": "fb17a792cbc1f0269a8ff9de1b1d1c9d313de5c24b2cfa30df2d325093566412",
+    "dialogue_turn_count": 92,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-9557:P02:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-9557:P04:T002"
+          ],
+          "after_state": [
+            "cc-train-episode-9557:P05:T002"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-9557:P02:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-9557:P02:T006"
+          ],
+          "after_state": [
+            "cc-train-episode-9557:P03:T006"
+          ]
+        },
+        "discriminative_variable": "career progression recognition",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          16,
+          24
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-9557:P04:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-9557:P04:T002"
+          ],
+          "after_state": [
+            "cc-train-episode-9557:P04:T003"
+          ]
+        },
+        "discriminative_variable": "risk-benefit evaluation",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          30,
+          31,
+          32
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

@@ -1,0 +1,2354 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-225575-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-225575:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-225575:P04:T001\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-225575:P04:T012\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.\ncc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.\ncc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.\ncc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?\ncc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.\ncc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.\ncc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.\ncc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.\ncc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.\ncc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?\ncc-train-episode-225575:P02:T002 | James | What did you do?\ncc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.\ncc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?\ncc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.\ncc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?\ncc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.\ncc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.\ncc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.\ncc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.\ncc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.\ncc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?\ncc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.\ncc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.\ncc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.\ncc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.\ncc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.\ncc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.\ncc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.\ncc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.\ncc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.\ncc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.\ncc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?\ncc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.\ncc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?\ncc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.\ncc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?\ncc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.\ncc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?\ncc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.\ncc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?\ncc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.\ncc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?\ncc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.\ncc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.\ncc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.\ncc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!\ncc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.\ncc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.\ncc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?\ncc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.\ncc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.\ncc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.\ncc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?\ncc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.\ncc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.\ncc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.\nR01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.\nR01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.\nR01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.\nR01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.\nR01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.\nR01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.\nR01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.\nR01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.\nR01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.\nR01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.\nR01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.\nR01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.\nR01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.\nR01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.\nR01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.\nR01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.\nR01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?\nR01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.\nR01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.\nR01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.\nR01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.\nR01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.\nR01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.\nR01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.\nR01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.\nR01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.\nR01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.\nR01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.\nR01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.\nR01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.\nR01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.\nR01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.\nR01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.\nR01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.\nR01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.\nR01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.\nR01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.\nR01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.\nR01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.\nR01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.\nR01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.\nR01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.",
+      "prompt_sha256": "902b1c3013226a5d6786116003405749044b3516ac494527f6263bb5a3e647e2",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "candidate_count_mismatch:single_choice:1:2",
+        "candidate_total_mismatch:3:4"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Emily working on to improve her English skills?",
+          "options": {
+            "A": "Practicing spelling out loud and conversation skills",
+            "B": "Learning to swim regularly",
+            "C": "Improving her sense of humor",
+            "D": "Studying abroad in the UK"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T003",
+            "cc-train-episode-225575:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are activities Emily is working on to improve herself?",
+          "options": {
+            "A": "Practicing spelling out loud",
+            "B": "Learning to swim regularly",
+            "C": "Improving her sense of humor",
+            "D": "Studying English grammar and conversation skills",
+            "E": "Learning to be a better listener"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T003",
+            "cc-train-episode-225575:P04:T011",
+            "R01:S03:T001",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T012",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Emily's development process.",
+          "options": {},
+          "items": {
+            "I1": "Emily realized she needed to improve her listening skills.",
+            "I2": "Emily started practicing spelling out loud.",
+            "I3": "Emily began studying English grammar and conversation skills.",
+            "I4": "Emily decided to go swimming regularly."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I4",
+            "I1"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T003",
+            "cc-train-episode-225575:P04:T003",
+            "R01:S02:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T012",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        }
+      ],
+      "type_counts": {
+        "single_choice": 1,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 1
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-225575-contract_guided-repair-I001",
+    "repair_of": "cc-train-episode-225575-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-225575:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-225575:P04:T001\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-225575:P04:T012\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.\ncc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.\ncc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.\ncc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?\ncc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.\ncc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.\ncc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.\ncc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.\ncc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.\ncc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?\ncc-train-episode-225575:P02:T002 | James | What did you do?\ncc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.\ncc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?\ncc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.\ncc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?\ncc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.\ncc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.\ncc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.\ncc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.\ncc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.\ncc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?\ncc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.\ncc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.\ncc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.\ncc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.\ncc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.\ncc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.\ncc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.\ncc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.\ncc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.\ncc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.\ncc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?\ncc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.\ncc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?\ncc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.\ncc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?\ncc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.\ncc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?\ncc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.\ncc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?\ncc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.\ncc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?\ncc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.\ncc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.\ncc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.\ncc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!\ncc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.\ncc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.\ncc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?\ncc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.\ncc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.\ncc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.\ncc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?\ncc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.\ncc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.\ncc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.\nR01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.\nR01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.\nR01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.\nR01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.\nR01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.\nR01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.\nR01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.\nR01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.\nR01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.\nR01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.\nR01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.\nR01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.\nR01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.\nR01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.\nR01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.\nR01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.\nR01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?\nR01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.\nR01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.\nR01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.\nR01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.\nR01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.\nR01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.\nR01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.\nR01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.\nR01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.\nR01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.\nR01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.\nR01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.\nR01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.\nR01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.\nR01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.\nR01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.\nR01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.\nR01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.\nR01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.\nR01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.\nR01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.\nR01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.\nR01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.\nR01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.\nR01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.\nREPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"What is Emily working on to improve her English skills?\", \"options\": {\"A\": \"Practicing spelling out loud and conversation skills\", \"B\": \"Learning to swim regularly\", \"C\": \"Improving her sense of humor\", \"D\": \"Studying abroad in the UK\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"cc-train-episode-225575:P04:T003\", \"cc-train-episode-225575:P04:T011\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-225575:P02:T003\"], \"trigger\": [\"cc-train-episode-225575:P04:T001\"], \"after_state\": [\"cc-train-episode-225575:P04:T012\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"Which of the following are activities Emily is working on to improve herself?\", \"options\": {\"A\": \"Practicing spelling out loud\", \"B\": \"Learning to swim regularly\", \"C\": \"Improving her sense of humor\", \"D\": \"Studying English grammar and conversation skills\", \"E\": \"Learning to be a better listener\"}, \"correct_option\": \"A,D,E\", \"gold\": [\"A\", \"D\", \"E\"], \"evidence_refs\": [\"cc-train-episode-225575:P04:T003\", \"cc-train-episode-225575:P04:T011\", \"R01:S03:T001\", \"R01:S03:T009\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-225575:P02:T003\"], \"trigger\": [\"cc-train-episode-225575:P04:T001\"], \"after_state\": [\"cc-train-episode-225575:P04:T012\", \"R01:S03:T012\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Order the following events in the sequence they occurred in Emily's development process.\", \"options\": {\"I1\": \"Emily realized she needed to improve her listening skills.\", \"I2\": \"Emily started practicing spelling out loud.\", \"I3\": \"Emily began studying English grammar and conversation skills.\", \"I4\": \"Emily decided to go swimming regularly.\"}, \"correct_option\": \"I3,I2,I4,I1\", \"gold\": [\"I3\", \"I2\", \"I4\", \"I1\"], \"evidence_refs\": [\"cc-train-episode-225575:P02:T003\", \"cc-train-episode-225575:P04:T003\", \"R01:S02:T001\", \"R01:S03:T001\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-225575:P02:T003\"], \"trigger\": [\"cc-train-episode-225575:P04:T001\"], \"after_state\": [\"cc-train-episode-225575:P04:T012\", \"R01:S03:T001\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "c74c1562e5d19d6f774251f0a691900e4118c9aca514b2cd967e842455d4a3f3",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "candidate_count_mismatch:single_choice:1:2",
+        "candidate_total_mismatch:3:4"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Emily working on to improve her English skills?",
+          "options": {
+            "A": "Practicing spelling out loud and conversation skills",
+            "B": "Learning to swim regularly",
+            "C": "Improving her sense of humor",
+            "D": "Studying abroad in the UK"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T003",
+            "cc-train-episode-225575:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are activities Emily is working on to improve herself?",
+          "options": {
+            "A": "Practicing spelling out loud",
+            "B": "Learning to swim regularly",
+            "C": "Improving her sense of humor",
+            "D": "Studying English grammar and conversation skills",
+            "E": "Learning to be a better listener"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T003",
+            "cc-train-episode-225575:P04:T011",
+            "R01:S03:T001",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T012",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Emily's development process.",
+          "options": {},
+          "items": {
+            "I1": "Emily realized she needed to improve her listening skills.",
+            "I2": "Emily started practicing spelling out loud.",
+            "I3": "Emily began studying English grammar and conversation skills.",
+            "I4": "Emily decided to go swimming regularly."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I4",
+            "I1"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T003",
+            "cc-train-episode-225575:P04:T003",
+            "R01:S02:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T012",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        }
+      ],
+      "type_counts": {
+        "single_choice": 1,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 1
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "5b047408504fd87e93172bb33f47dc640b14ef85f2d563292bd2b8998fbb5d95"
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-225575-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.\ncc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.\ncc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.\ncc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?\ncc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.\ncc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.\ncc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.\ncc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.\ncc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.\ncc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?\ncc-train-episode-225575:P02:T002 | James | What did you do?\ncc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.\ncc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?\ncc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.\ncc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?\ncc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.\ncc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.\ncc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.\ncc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.\ncc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.\ncc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?\ncc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.\ncc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.\ncc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.\ncc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.\ncc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.\ncc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.\ncc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.\ncc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.\ncc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.\ncc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.\ncc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?\ncc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.\ncc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?\ncc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.\ncc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?\ncc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.\ncc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?\ncc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.\ncc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?\ncc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.\ncc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?\ncc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.\ncc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.\ncc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.\ncc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!\ncc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.\ncc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.\ncc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?\ncc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.\ncc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.\ncc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.\ncc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?\ncc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.\ncc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.\ncc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.\nR01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.\nR01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.\nR01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.\nR01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.\nR01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.\nR01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.\nR01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.\nR01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.\nR01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.\nR01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.\nR01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.\nR01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.\nR01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.\nR01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.\nR01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.\nR01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.\nR01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?\nR01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.\nR01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.\nR01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.\nR01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.\nR01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.\nR01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.\nR01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.\nR01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.\nR01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.\nR01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.\nR01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.\nR01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.\nR01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.\nR01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.\nR01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.\nR01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.\nR01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.\nR01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.\nR01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.\nR01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.\nR01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.\nR01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.\nR01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.\nR01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.\nR01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.",
+      "prompt_sha256": "081d41044e7ab8cb2e6b2da244a6abd40b4aa5d522721f220695b27b8c665a50",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is Emily's primary motivation for practicing English conversation skills?",
+          "options": {
+            "A": "To be able to tell jokes fluently",
+            "B": "To study abroad in an English-speaking country",
+            "C": "To impress James with her language abilities",
+            "D": "To improve her spelling out loud"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T011",
+            "cc-train-episode-225575:P04:T013",
+            "R01:S01:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P02:T011",
+              "cc-train-episode-225575:P04:T013",
+              "R01:S01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's goal for learning English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily gives for enjoying swimming?",
+          "options": {
+            "A": "It helps her relax and unwind",
+            "B": "It's a good workout",
+            "C": "It helps her beat the summer heat",
+            "D": "It helps her improve her English conversation skills"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P03:T003",
+            "cc-train-episode-225575:P03:T007",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P03:T003",
+              "cc-train-episode-225575:P03:T007",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's reasons for swimming",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest to help Emily improve her English speaking skills?",
+          "options": {
+            "A": "Practicing spelling out loud every day",
+            "B": "Studying English grammar alone",
+            "C": "Having weekly conversations in English",
+            "D": "Focusing only on making jokes in English"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T010",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S01:T010",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's suggestion for improving English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT something Emily mentions as a challenge in her English learning journey?",
+          "options": {
+            "A": "Spelling words out loud",
+            "B": "Pronunciation and sentence structure",
+            "C": "Being the only one talking in conversations",
+            "D": "Learning to swim regularly"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T001",
+            "R01:S01:T003",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P04:T001",
+              "R01:S01:T003",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "unknown",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's challenges in learning English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the reasons Emily gives for wanting to become fluent in English?",
+          "options": {
+            "A": "To study abroad in an English-speaking country",
+            "B": "To be able to tell jokes in English",
+            "C": "To improve her spelling out loud",
+            "D": "To be able to connect better with people in different cultures",
+            "E": "To be able to relax and beat the summer heat"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T011",
+            "R01:S01:T009",
+            "R01:S03:T004",
+            "R01:S03:T009",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P02:T011",
+              "R01:S01:T009",
+              "R01:S03:T004",
+              "R01:S03:T009",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's reasons for learning English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are activities Emily is currently working on to improve herself?",
+          "options": {
+            "A": "Practicing English spelling out loud",
+            "B": "Studying English grammar and conversation skills",
+            "C": "Learning to swim regularly",
+            "D": "Improving her listening skills in conversations",
+            "E": "Learning to cook new recipes"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T007",
+            "cc-train-episode-225575:P02:T003",
+            "R01:S02:T001",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P04:T007",
+              "cc-train-episode-225575:P02:T003",
+              "R01:S02:T001",
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's current activities for self-improvement",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she went swimming yesterday.",
+            "I2": "James suggests they meet every Saturday for English practice.",
+            "I3": "Emily realizes she talks too much and wants to be a better listener.",
+            "I4": "Emily mentions she's been practicing spelling out loud."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T001",
+            "cc-train-episode-225575:P03:T001",
+            "R01:S01:T004",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P04:T001",
+              "cc-train-episode-225575:P03:T001",
+              "R01:S01:T004",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's been practicing spelling out loud.",
+            "I2": "James mentions that swimming is a great workout.",
+            "I3": "Emily says she wants to be fluent in English to study abroad.",
+            "I4": "James encourages Emily to keep practicing and promises to help."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T001",
+            "cc-train-episode-225575:P02:T002",
+            "R01:S01:T009",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P04:T001",
+              "cc-train-episode-225575:P02:T002",
+              "R01:S01:T009",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of statements in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "intent_reference",
+            "discriminative_variable"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-225575-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"spelling practice effectiveness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-225575:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-225575:P04:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-225575:P04:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"spelling practice effectiveness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.\ncc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.\ncc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.\ncc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?\ncc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.\ncc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.\ncc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.\ncc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.\ncc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.\ncc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?\ncc-train-episode-225575:P02:T002 | James | What did you do?\ncc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.\ncc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?\ncc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.\ncc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?\ncc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.\ncc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.\ncc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.\ncc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.\ncc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.\ncc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?\ncc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.\ncc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.\ncc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.\ncc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.\ncc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.\ncc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.\ncc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.\ncc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.\ncc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.\ncc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.\ncc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?\ncc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.\ncc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?\ncc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.\ncc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?\ncc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.\ncc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?\ncc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.\ncc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?\ncc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.\ncc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?\ncc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.\ncc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.\ncc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.\ncc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!\ncc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.\ncc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.\ncc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?\ncc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.\ncc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.\ncc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.\ncc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?\ncc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.\ncc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.\ncc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.\nR01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.\nR01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.\nR01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.\nR01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.\nR01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.\nR01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.\nR01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.\nR01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.\nR01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.\nR01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.\nR01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.\nR01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.\nR01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.\nR01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.\nR01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.\nR01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.\nR01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?\nR01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.\nR01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.\nR01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.\nR01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.\nR01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.\nR01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.\nR01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.\nR01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.\nR01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.\nR01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.\nR01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.\nR01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.\nR01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.\nR01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.\nR01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.\nR01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.\nR01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.\nR01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.\nR01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.\nR01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.\nR01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.\nR01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.\nR01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.\nR01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.\nR01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.",
+      "prompt_sha256": "894f7a1896da38b89909bcdf2eb4096bae125dc876960346546002967de53f45",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily is practicing spelling out loud?",
+          "options": {
+            "A": "To become fluent in English and study abroad",
+            "B": "To impress James with her spelling skills",
+            "C": "To improve her swimming performance",
+            "D": "To make people laugh with her jokes"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T004",
+            "cc-train-episode-225575:P04:T009",
+            "R01:S01:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P04:T004"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T009",
+              "R01:S01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "spelling practice effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best reflects Emily's progress in spelling practice?",
+          "options": {
+            "A": "She can now spell all words without difficulty",
+            "B": "She finds it easier to spell out loud now than before",
+            "C": "She no longer needs to practice spelling",
+            "D": "She only practices spelling when she feels like it"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T009",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P04:T004"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "spelling practice effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What are the factors that contribute to Emily's spelling practice effectiveness?",
+          "options": {
+            "A": "She practices every day for at least 30 minutes",
+            "B": "She has a goal to become fluent in English",
+            "C": "She enjoys swimming and finds it relaxing",
+            "D": "She receives encouragement and support from James",
+            "E": "She tells jokes at parties to improve her English"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T007",
+            "cc-train-episode-225575:P04:T004",
+            "R01:S01:T008",
+            "R01:S01:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P04:T004"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T009",
+              "R01:S01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "spelling practice effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they appear in Emily's journey of improving her spelling practice.",
+          "options": {},
+          "items": {
+            "I1": "I can't spell out loud.",
+            "I2": "I've been practicing every day.",
+            "I3": "I'm definitely making progress.",
+            "I4": "I spent the whole night studying English grammar and practicing conversation skills."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T001",
+            "cc-train-episode-225575:P02:T003",
+            "cc-train-episode-225575:P04:T007",
+            "cc-train-episode-225575:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P02:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-225575:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "spelling practice effectiveness",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-225575-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.\ncc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.\ncc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.\ncc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?\ncc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.\ncc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.\ncc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.\ncc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.\ncc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.\ncc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?\ncc-train-episode-225575:P02:T002 | James | What did you do?\ncc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.\ncc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?\ncc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.\ncc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?\ncc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.\ncc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.\ncc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.\ncc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.\ncc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.\ncc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?\ncc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.\ncc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.\ncc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.\ncc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.\ncc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.\ncc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.\ncc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.\ncc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.\ncc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.\ncc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.\ncc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?\ncc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.\ncc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?\ncc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.\ncc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?\ncc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.\ncc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?\ncc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.\ncc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?\ncc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.\ncc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?\ncc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.\ncc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.\ncc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.\ncc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!\ncc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.\ncc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.\ncc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?\ncc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.\ncc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.\ncc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.\ncc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?\ncc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.\ncc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.\ncc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.\nR01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.\nR01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.\nR01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.\nR01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.\nR01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.\nR01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.\nR01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.\nR01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.\nR01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.\nR01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.\nR01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.\nR01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.\nR01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.\nR01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.\nR01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.\nR01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.\nR01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?\nR01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.\nR01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.\nR01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.\nR01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.\nR01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.\nR01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.\nR01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.\nR01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.\nR01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.\nR01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.\nR01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.\nR01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.\nR01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.\nR01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.\nR01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.\nR01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.\nR01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.\nR01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.\nR01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.\nR01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.\nR01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.\nR01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.\nR01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.\nR01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.\nR01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.",
+      "prompt_sha256": "29a0870844617f3df0e9b5c2362c215ad2ae96521d764eff6ec1da112b44eeab",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is practicing English conversation skills?",
+          "options": {
+            "A": "To be able to tell jokes fluently",
+            "B": "To improve her spelling abilities",
+            "C": "To study abroad and experience different cultures",
+            "D": "To impress James with her language skills"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T009",
+            "R01:S03:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T009",
+              "R01:S03:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "goal of studying abroad",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which activity does Emily plan to do every Saturday afternoon?",
+          "options": {
+            "A": "Practice English conversation",
+            "B": "Attend a party",
+            "C": "Go swimming",
+            "D": "Review grammar and spelling"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Saturday afternoon activity",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James believe will help Emily connect better with people in different cultures?",
+          "options": {
+            "A": "Practicing spelling out loud",
+            "B": "Being more humorous",
+            "C": "Being a better listener",
+            "D": "Swimming regularly"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S03:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "cultural connection",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily believe is the best way to make someone feel special?",
+          "options": {
+            "A": "Giving them a wooden box",
+            "B": "Practicing English conversation",
+            "C": "Personalizing gifts",
+            "D": "Swimming together"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P01:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "gift personalization",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the reasons Emily is practicing English?",
+          "options": {
+            "A": "To study abroad",
+            "B": "To improve her spelling",
+            "C": "To become more fluent in conversation",
+            "D": "To be able to tell jokes in English",
+            "E": "To become a better listener"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T009",
+            "R01:S01:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T009",
+              "R01:S01:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reasons for practicing English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the benefits of swimming that Emily mentions?",
+          "options": {
+            "A": "It helps her relax",
+            "B": "It helps her improve her English",
+            "C": "It helps her beat the summer heat",
+            "D": "It helps her stay active",
+            "E": "It helps her make friends"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "R01:S02:T007",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T001",
+              "R01:S02:T007",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "benefits of swimming",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she went swimming yesterday.",
+            "I2": "James suggests swimming every Saturday afternoon.",
+            "I3": "Emily says she's been practicing English conversation skills.",
+            "I4": "James encourages Emily to keep practicing English."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "R01:S02:T001",
+            "R01:S02:T002",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T001",
+              "R01:S02:T001",
+              "R01:S02:T002",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's been practicing spelling out loud.",
+            "I2": "James suggests meeting every Saturday morning to practice English.",
+            "I3": "Emily mentions she went swimming yesterday.",
+            "I4": "James encourages Emily to bring her sense of humor to the swim."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S01:T004",
+            "R01:S02:T001",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S01:T004",
+              "R01:S02:T001",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "statement sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-225575-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"social interaction balance\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-225575:P05:T005\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-225575:P05:T006\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T003\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"social interaction balance\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.\ncc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.\ncc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.\ncc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?\ncc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.\ncc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.\ncc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.\ncc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.\ncc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.\ncc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?\ncc-train-episode-225575:P02:T002 | James | What did you do?\ncc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.\ncc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?\ncc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.\ncc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?\ncc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.\ncc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.\ncc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.\ncc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.\ncc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.\ncc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?\ncc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.\ncc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.\ncc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.\ncc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.\ncc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.\ncc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.\ncc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.\ncc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.\ncc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.\ncc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.\ncc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?\ncc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.\ncc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?\ncc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.\ncc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?\ncc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.\ncc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?\ncc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.\ncc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?\ncc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.\ncc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?\ncc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.\ncc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.\ncc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.\ncc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!\ncc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.\ncc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.\ncc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?\ncc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.\ncc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.\ncc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.\ncc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?\ncc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.\ncc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.\ncc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.\nR01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.\nR01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.\nR01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.\nR01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.\nR01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.\nR01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.\nR01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.\nR01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.\nR01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.\nR01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.\nR01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.\nR01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.\nR01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.\nR01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.\nR01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.\nR01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.\nR01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?\nR01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.\nR01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.\nR01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.\nR01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.\nR01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.\nR01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.\nR01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.\nR01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.\nR01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.\nR01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.\nR01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.\nR01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.\nR01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.\nR01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.\nR01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.\nR01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.\nR01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.\nR01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.\nR01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.\nR01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.\nR01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.\nR01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.\nR01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.\nR01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.\nR01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.",
+      "prompt_sha256": "73f6d30a037bc794246420aef9ba6949ba2ed005a3993a4d62144a0084d956ce",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Emily trying to improve in her social interactions?",
+          "options": {
+            "A": "Her ability to tell jokes",
+            "B": "Her listening skills",
+            "C": "Her swimming technique",
+            "D": "Her spelling out loud"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T003",
+            "R01:S03:T004",
+            "R01:S03:T009",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P05:T006"
+            ],
+            "after_state": [
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social interaction balance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily is working on to improve herself?",
+          "options": {
+            "A": "Spelling out loud",
+            "B": "Swimming regularly",
+            "C": "English conversation skills",
+            "D": "English grammar",
+            "E": "Joke-telling abilities"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T007",
+            "cc-train-episode-225575:P02:T005",
+            "cc-train-episode-225575:P02:T003",
+            "R01:S01:T001",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P05:T006"
+            ],
+            "after_state": [
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social interaction balance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's development journey.",
+          "options": {},
+          "items": {
+            "I1": "Emily realized she needed to improve her listening skills.",
+            "I2": "Emily started practicing spelling out loud.",
+            "I3": "Emily began studying English grammar and conversation skills.",
+            "I4": "Emily decided to go swimming regularly."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I4",
+            "I1"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T003",
+            "cc-train-episode-225575:P04:T007",
+            "cc-train-episode-225575:P04:T013",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P05:T006"
+            ],
+            "after_state": [
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social interaction balance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What does James suggest Emily should focus on to achieve a better balance in social interactions?",
+          "options": {
+            "A": "Telling more jokes",
+            "B": "Listening more and asking questions",
+            "C": "Practicing swimming more often",
+            "D": "Improving her spelling skills"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T002",
+            "R01:S03:T008",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-225575:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-225575:P05:T006"
+            ],
+            "after_state": [
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social interaction balance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-225575-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.\ncc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.\ncc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.\ncc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?\ncc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.\ncc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.\ncc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.\ncc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.\ncc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.\ncc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?\ncc-train-episode-225575:P02:T002 | James | What did you do?\ncc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.\ncc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?\ncc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.\ncc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?\ncc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.\ncc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.\ncc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.\ncc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.\ncc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.\ncc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?\ncc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.\ncc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.\ncc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.\ncc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.\ncc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.\ncc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.\ncc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.\ncc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.\ncc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.\ncc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.\ncc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?\ncc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.\ncc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?\ncc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.\ncc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?\ncc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.\ncc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?\ncc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.\ncc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?\ncc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.\ncc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?\ncc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.\ncc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.\ncc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.\ncc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!\ncc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.\ncc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.\ncc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?\ncc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.\ncc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.\ncc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.\ncc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?\ncc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.\ncc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.\ncc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.\nR01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.\nR01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.\nR01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.\nR01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.\nR01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.\nR01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.\nR01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.\nR01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.\nR01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.\nR01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.\nR01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.\nR01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.\nR01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.\nR01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.\nR01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.\nR01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.\nR01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?\nR01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.\nR01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.\nR01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.\nR01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.\nR01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.\nR01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.\nR01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.\nR01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.\nR01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.\nR01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.\nR01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.\nR01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.\nR01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.\nR01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.\nR01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.\nR01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.\nR01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.\nR01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.\nR01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.\nR01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.\nR01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.\nR01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.\nR01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.\nR01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.\nR01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.",
+      "prompt_sha256": "0e3b5cb9b94ae0e2d8e9e1a990dfeab203e36b24e8ee08da94116627784a1450",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is practicing English conversation skills?",
+          "options": {
+            "A": "To be able to tell jokes fluently",
+            "B": "To study abroad in an English-speaking country",
+            "C": "To impress James with her language abilities",
+            "D": "To improve her spelling out loud"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T011",
+            "cc-train-episode-225575:P04:T013",
+            "R01:S01:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P02:T011",
+              "cc-train-episode-225575:P04:T013",
+              "R01:S01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "goal for practicing English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest to help Emily improve her English speaking skills?",
+          "options": {
+            "A": "Reading books in English",
+            "B": "Practicing spelling out loud",
+            "C": "Having regular conversations in English",
+            "D": "Learning grammar from online videos"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T010",
+            "R01:S01:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S01:T010",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "method for improving English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily say is the main benefit of swimming for her?",
+          "options": {
+            "A": "It helps her stay physically fit",
+            "B": "It helps her relax and reduce stress",
+            "C": "It helps her improve her English skills",
+            "D": "It helps her meet new people"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P03:T003",
+            "R01:S02:T001",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P03:T003",
+              "R01:S02:T001",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "benefit of swimming",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James believe will help Emily achieve her goal of studying abroad?",
+          "options": {
+            "A": "Practicing swimming regularly",
+            "B": "Being the center of attention at parties",
+            "C": "Improving her English fluency and social skills",
+            "D": "Focusing only on spelling practice"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S03:T004",
+            "R01:S01:T009",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T004",
+              "R01:S01:T009",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "path to studying abroad",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the reasons Emily gives for wanting to become fluent in English?",
+          "options": {
+            "A": "To study abroad",
+            "B": "To be able to tell jokes in English",
+            "C": "To improve her spelling out loud",
+            "D": "To be more present in conversations",
+            "E": "To be able to relax and reduce stress"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T009",
+            "R01:S03:T009",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T009",
+              "R01:S03:T009",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for learning English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the ways Emily is working to improve her English skills?",
+          "options": {
+            "A": "Practicing spelling out loud",
+            "B": "Studying grammar",
+            "C": "Practicing conversation skills",
+            "D": "Learning to be a better listener",
+            "E": "Swimming regularly"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T003",
+            "cc-train-episode-225575:P04:T007",
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P02:T003",
+              "cc-train-episode-225575:P04:T007",
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "methods of improving English",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she can't spell out loud.",
+            "I2": "James suggests practicing English conversation regularly.",
+            "I3": "Emily talks about going swimming.",
+            "I4": "James encourages Emily to be a better listener."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P04:T001",
+            "R01:S01:T003",
+            "R01:S02:T001",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P04:T001",
+              "R01:S01:T003",
+              "R01:S02:T001",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she wants to study abroad someday.",
+            "I2": "James mentions he's jealous of her swimming experience.",
+            "I3": "Emily says she's been practicing English grammar.",
+            "I4": "James suggests swimming every Saturday afternoon."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-225575:P02:T003",
+            "cc-train-episode-225575:P02:T011",
+            "cc-train-episode-225575:P04:T014",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-225575:P02:T003",
+              "cc-train-episode-225575:P02:T011",
+              "cc-train-episode-225575:P04:T014",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

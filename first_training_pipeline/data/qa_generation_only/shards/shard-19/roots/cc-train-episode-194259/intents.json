@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-194259:P01:T001 | Liam | Mentor, I'm being considered for a reward for all the work I've done to help others. I hope I get it.\n2 | cc-train-episode-194259:P01:T002 | Elena | That's great news, Mentee. What kind of reward is it?\n3 | cc-train-episode-194259:P01:T003 | Liam | It's a community service award. I've been volunteering at the local homeless shelter, organizing food drives, and tutoring kids in need.\n4 | cc-train-episode-194259:P01:T004 | Elena | That's truly inspiring, Mentee. You deserve it. Do you know when you'll find out if you've won?\n5 | cc-train-episode-194259:P01:T005 | Liam | They'll be announcing the winner next week. I'm keeping my fingers crossed.\n6 | cc-train-episode-194259:P01:T006 | Elena | I'm sure you'll win, Mentee. You've been doing great work for the community. I remember when you first came to me, you were looking for ways to contribute to society. Now, you're a role model for others.\n7 | cc-train-episode-194259:P01:T007 | Liam | Thank you, Mentor. I've come a long way with your help and guidance. I remember you showed me how to use my skills and passions for the greater good.\n8 | cc-train-episode-194259:P01:T008 | Elena | It's always a pleasure to see my mentees thrive and make a positive impact. Keep up the good work, Mentee, and don't forget to inspire others along the way.\n9 | cc-train-episode-194259:P01:T009 | Liam | I won't, Mentor. I'll continue to pay it forward and give back whenever I can. Thank you again for your support.\n10 | cc-train-episode-194259:P02:T001 | Liam | Hi Mentor, I was wondering if you would like some help carrying your groceries today?\n11 | cc-train-episode-194259:P02:T002 | Elena | Oh, that's very kind of you, Mentee. I would appreciate the help.\n12 | cc-train-episode-194259:P02:T003 | Liam | No problem at all. I'd be happy to help. So, how has your week been so far?\n13 | cc-train-episode-194259:P02:T004 | Elena | It's been busy as usual. I've been meeting with different mentees and answering their questions.\n14 | cc-train-episode-194259:P02:T005 | Liam | That's great. Speaking of mentoring, I think you've been an amazing mentor to me. You've helped me grow and become a better person. Thank you for that.\n15 | cc-train-episode-194259:P02:T006 | Elena | I'm glad to hear that, Mentee. It's always rewarding to see mentees like you succeed and reach their goals.\n16 | cc-train-episode-194259:P02:T007 | Liam | Actually, I was also hoping we could be friends. I admire your kindness and I think we have a lot in common.\n17 | cc-train-episode-194259:P02:T008 | Elena | I appreciate that, Mentee. While I'm flattered, I think it's important to maintain a professional relationship as well. But don't worry, we can still have a positive mentor-mentee dynamic.\n18 | cc-train-episode-194259:P02:T009 | Liam | Of course, I completely understand. Thank you for being such a great mentor. I'll see you next week for our scheduled session.\n19 | cc-train-episode-194259:P02:T010 | Elena | Looking forward to it, Mentee. Have a great day.\n20 | cc-train-episode-194259:P03:T001 | Liam | Hey Mentor, I replaced the engine in my car last weekend.\n21 | cc-train-episode-194259:P03:T002 | Elena | That's impressive, Mentee. What made you decide to replace the engine?\n22 | cc-train-episode-194259:P03:T003 | Liam | I wasn't happy with the current engine performance. It was giving me a lot of trouble, and I had to keep taking it to the mechanic every few months. So I thought it was time for a change.\n23 | cc-train-episode-194259:P03:T004 | Elena | It sounds like you took a proactive approach to fix the problem. Did you manage to get the car running smoothly now?\n24 | cc-train-episode-194259:P03:T005 | Liam | Yes, the new engine is working great, and the car is running more smoothly than ever before. It's amazing how much of a difference a good engine can make.\n25 | cc-train-episode-194259:P03:T006 | Elena | I'm glad to hear that. It's important to keep your car running efficiently to avoid unnecessary expenses down the road.\n26 | cc-train-episode-194259:P03:T007 | Liam | Absolutely. It's also a good feeling to know that I did something beneficial for my car.\n27 | cc-train-episode-194259:P03:T008 | Elena | That's a great attitude, Mentee. Your willingness to take action and fix things is an admirable quality.\n28 | cc-train-episode-194259:P03:T009 | Liam | Thank you, Mentor. I learned a lot by doing it myself. It was a challenging task, but ultimately rewarding.\n29 | cc-train-episode-194259:P03:T010 | Elena | I commend you for your initiative and determination, Mentee. You are setting a great example for others to follow.\n30 | cc-train-episode-194259:P03:T011 | Liam | Thanks again, Mentor. I'm just glad I could do something to improve the state of my car.\n31 | cc-train-episode-194259:P04:T001 | Liam | Hey Mentor, have you ever played tennis?\n32 | cc-train-episode-194259:P04:T002 | Elena | Yes, I have played tennis a few times in the past. Why do you ask?\n33 | cc-train-episode-194259:P04:T003 | Liam | I recently took an interest in tennis and have been watching a lot of matches at Wimbledon. I really enjoy it!\n34 | cc-train-episode-194259:P04:T004 | Elena | That's great to hear, Mentee. Tennis is a wonderful sport and watching matches in person can be quite an experience.\n35 | cc-train-episode-194259:P04:T005 | Liam | I actually went to Wimbledon to watch a few matches last year. It was amazing! I loved the atmosphere and the energy of the crowd.\n36 | cc-train-episode-194259:P04:T006 | Elena | That sounds like a wonderful experience. Did you play tennis when you were there too?\n37 | cc-train-episode-194259:P04:T007 | Liam | No, I just watched the matches. I haven't played tennis yet, but I'm interested in learning. Do you have any tips or suggestions for me?\n38 | cc-train-episode-194259:P04:T008 | Elena | Sure, I can definitely help you out. We can start by finding a local tennis court and practicing your swings and shots. We can also watch some instructional videos and work on your technique.\n39 | cc-train-episode-194259:P04:T009 | Liam | That sounds great, Mentor. I'm really excited to get started and become a better tennis player.\n40 | cc-train-episode-194259:P04:T010 | Elena | I'm excited for you too, Mentee. Learning a new sport can be a great way to stay active and have fun. Let me know when you're ready to get started and we'll make a plan.\n41 | cc-train-episode-194259:P05:T001 | Liam | Mentor, I still can't believe how much my life has changed since finding out I'm pregnant.\n42 | cc-train-episode-194259:P05:T002 | Elena | I know, Mentee, it's a big change. But it can also be a wonderful and exciting opportunity.\n43 | cc-train-episode-194259:P05:T003 | Liam | Yes, I've been trying to stay positive and make plans for the future. I'm just a bit nervous about the whole thing.\n44 | cc-train-episode-194259:P05:T004 | Elena | That's completely understandable. It's a big responsibility, but I know you're going to be a great mom.\n45 | cc-train-episode-194259:P05:T005 | Liam | Thank you, Mentor. It means a lot to hear that. I'm just trying to figure out how to balance everything and make sure I have everything ready for the baby.\n46 | cc-train-episode-194259:P05:T006 | Elena | Have you thought about talking to other moms in your community or joining a support group? It can be really helpful to have a network of people going through the same experience.\n47 | cc-train-episode-194259:P05:T007 | Liam | That's a great idea, Mentor. I'll definitely look into that. It's just hard because I've been struggling to make friends at my new school since my parents' divorce.\n48 | cc-train-episode-194259:P05:T008 | Elena | I understand. It can be tough to make new connections, especially during a difficult time. But don't worry, you'll find your people. And in the meantime, remember that you always have me to talk to.\n49 | cc-train-episode-194259:P05:T009 | Liam | Thank you so much, Mentor. You've been such a great support system for me.\n50 | cc-train-episode-194259:P05:T010 | Elena | Of course, Mentee. Just know that I'm here for you, every step of the way.\n51 | R01:S01:T001 | Liam | Hey Mentor, I just found out I might be getting a community service award for all the work I've done at the shelter and with the kids.\n52 | R01:S01:T002 | Elena | That's incredible, Mentee. You've been making a real difference in people's lives.\n53 | R01:S01:T003 | Liam | I'm really excited, but I'm also a bit nervous about what comes next.\n54 | R01:S01:T004 | Elena | Nervous? Why would you be nervous about something like this?\n55 | R01:S01:T005 | Liam | Well, I don't know if I'll actually win, and I'm not sure how to handle it if I do.\n56 | R01:S01:T006 | Elena | You should be prepared, just in case. Have you thought about what you'd say if you were asked to give a speech?\n57 | R01:S01:T007 | Liam | Not really. I'm not the best at public speaking, to be honest.\n58 | R01:S01:T008 | Elena | That's okay, Mentee. I can help you work on it. It's important to share your story and the impact you've made.\n59 | R01:S01:T009 | Liam | That would be amazing, Mentor. I'd really appreciate your help with that.\n60 | R01:S01:T010 | Elena | Of course. Let's start by talking about what you want to highlight in your speech.\n61 | R01:S01:T011 | Liam | I want to talk about how volunteering changed my perspective and how I hope to keep helping others.\n62 | R01:S01:T012 | Elena | That's a great message. It shows growth and purpose. I can help you structure it and make it more engaging.\n63 | R01:S01:T013 | Liam | Thank you, Mentor. I think having your guidance will make all the difference.\n64 | R01:S01:T014 | Elena | You're very welcome, Mentee. I'm proud of you and excited to see where this award takes you.\n65 | R01:S02:T001 | Elena | I've been thinking about how meaningful this award could be for you, Mentee.\n66 | R01:S02:T002 | Liam | I know, Mentor. It's a big deal, and I want to make the most of it.\n67 | R01:S02:T003 | Elena | What if you used part of the award to support the very projects you've been working on?\n68 | R01:S02:T004 | Liam | You mean like funding more food drives or expanding the tutoring program?\n69 | R01:S02:T005 | Elena | Exactly. It would be a great way to give back and ensure your impact continues even after the award is given.\n70 | R01:S02:T006 | Liam | That sounds like a really good idea. I hadn't considered that yet.\n71 | R01:S02:T007 | Elena | I think it would be a powerful statement. You could talk to the shelter director about how the award could be used to benefit their programs.\n72 | R01:S02:T008 | Liam | I'll definitely reach out to them. I want to make sure I'm using this opportunity to help others.\n73 | R01:S02:T009 | Elena | That's the spirit, Mentee. I'm confident you'll make the right decisions with this chance.\n74 | R01:S02:T010 | Liam | Thank you for helping me see it that way, Mentor. I'm going to take your advice seriously.\n75 | R01:S02:T011 | Elena | You're very welcome. I'm here to help you every step of the way, whether it's with the speech or the award itself.\n76 | R01:S02:T012 | Liam | I'm really grateful, Mentor. I don't know where I'd be without your support.\n77 | R01:S02:T013 | Elena | You've come so far, Mentee. I'm just happy to have been a part of that journey.\n78 | R01:S02:T014 | Liam | I'll make sure to keep you updated on everything, Mentor. Thank you again.\n79 | R01:S03:T001 | Liam | Mentor, I've been thinking about how this experience might shape my future career.\n80 | R01:S03:T002 | Elena | That's a wise thing to consider, Mentee. What are you thinking?\n81 | R01:S03:T003 | Liam | I want to work in social services or education, maybe something that helps people like those I've met at the shelter.\n82 | R01:S03:T004 | Elena | That's a noble path. You should highlight these experiences in your applications and interviews.\n83 | R01:S03:T005 | Liam | I hadn't thought about that yet. I guess I should start writing down all the things I've done and how they've impacted others.\n84 | R01:S03:T006 | Elena | Yes, and when you apply for scholarships or jobs, make sure to include these details in your personal statement.\n85 | R01:S03:T007 | Liam | I'll do that. I think these experiences could really set me apart from other candidates.\n86 | R01:S03:T008 | Elena | They definitely will. People look for passion and purpose in applicants, and you've got both.\n87 | R01:S03:T009 | Liam | I just hope I can do as much good in my career as I have in my volunteer work.\n88 | R01:S03:T010 | Elena | You already have, Mentee. Every hour you've spent helping others has been valuable.\n89 | R01:S03:T011 | Liam | I'm going to start drafting my application materials and include all these details. Thank you for the advice.\n90 | R01:S03:T012 | Elena | You're very welcome. I'm proud of you and your vision for the future.\n91 | R01:S03:T013 | Liam | I'm going to make sure I use this award as a stepping stone toward that future. I owe a lot to you, Mentor.\n92 | R01:S03:T014 | Elena | You're more than welcome, Mentee. Keep up the good work, and I'll be here to support you.\nReturn JSON only.",
+    "prompt_sha256": "6b73763de7eeabf3370f6c57624e329fa2c94ba067a37f8d7f0a43bde3b6e2f1",
+    "dialogue_turn_count": 92,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-194259:P02:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-194259:P04:T001"
+          ],
+          "after_state": [
+            "cc-train-episode-194259:P05:T002"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-194259:P03:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-194259:P03:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-194259:P03:T009"
+          ]
+        },
+        "discriminative_variable": "problem resolution effectiveness",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          22,
+          24,
+          28
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S01:T006"
+          ],
+          "trigger": [
+            "R01:S02:T003"
+          ],
+          "after_state": [
+            "R01:S02:T008"
+          ]
+        },
+        "discriminative_variable": "resource allocation strategy",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          56,
+          67,
+          72
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

@@ -1,0 +1,109 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-249232:P01:T001 | Emily | I have to say, my intelligence has definitely helped me climb the ranks in this company.
+cc-train-episode-249232:P01:T002 | David | I can see that. You always seem to understand new concepts quickly.
+cc-train-episode-249232:P01:T003 | Emily | Yes, and that's why I've been promoted so many times in such a short amount of time.
+cc-train-episode-249232:P01:T004 | David | Well, it's not just your intelligence. You also work hard and are a great leader.
+cc-train-episode-249232:P01:T005 | Emily | Thank you, I appreciate that. But I do think my intelligence gives me an advantage.
+cc-train-episode-249232:P01:T006 | David | I don't doubt that. But there are plenty of intelligent people who don't achieve as much success as you have in their careers.
+cc-train-episode-249232:P01:T007 | Emily | That's true. It's all about how you use your strengths and skills to your advantage.
+cc-train-episode-249232:P01:T008 | David | Absolutely. And I've learned a lot from watching you use your strengths to lead our team.
+cc-train-episode-249232:P01:T009 | Emily | That means a lot, thank you. It's important to recognize and utilize our strengths in the workplace.
+cc-train-episode-249232:P02:T001 | David | Hey, have you heard? I'm going on holiday to the beach next week!
+cc-train-episode-249232:P02:T002 | Emily | Really? That sounds amazing! Which beach are you going to?
+cc-train-episode-249232:P02:T003 | David | I'm going to Bali, actually. I can't wait to just relax and soak up the sun.
+cc-train-episode-249232:P02:T004 | Emily | That sounds like my kind of vacation. You know, I love the beach too. Do you think there's any chance I could join you?
+cc-train-episode-249232:P02:T005 | David | Oh, I don't know. It's kind of a trip for my family and friends. I'm not sure how that would work.
+cc-train-episode-249232:P02:T006 | Emily | That's okay, I understand. Maybe we can plan a beach trip together sometime in the future?
+cc-train-episode-249232:P02:T007 | David | Yeah, that would be great! I'm sure we could find a time that works. 
+cc-train-episode-249232:P02:T008 | Emily | Awesome, I'll start looking into some destinations. By the way, have you ever been to Hawaii?
+cc-train-episode-249232:P02:T009 | David | No, I haven't. But it's definitely on my travel list. You've been there before, right?
+cc-train-episode-249232:P02:T010 | Emily | Yeah, a few years ago. It was incredible. The beaches there are unlike any other I've seen.
+cc-train-episode-249232:P02:T011 | David | That sounds amazing. Maybe Hawaii can be our next beach adventure!
+cc-train-episode-249232:P03:T001 | Emily | I just can't stop thinking about him. He was everything I thought I wanted in a partner.
+cc-train-episode-249232:P03:T002 | David | I'm so sorry, Emily. Breakups are never easy. Would you like to talk about it?
+cc-train-episode-249232:P03:T003 | Emily | I don't even know where to start. I just feel so sad and alone.
+cc-train-episode-249232:P03:T004 | David | Have you been taking care of yourself? Going out, seeing friends, doing things you enjoy?
+cc-train-episode-249232:P03:T005 | Emily | Not really. I've just been moping around at home.
+cc-train-episode-249232:P03:T006 | David | Maybe you should take some time off and do something fun for yourself. Like a trip to the beach, for example.
+cc-train-episode-249232:P03:T007 | Emily | That's not a bad idea. I do love the beach. Hey, do you still have plans to go there soon?
+cc-train-episode-249232:P03:T008 | David | Yeah, I'm leaving next week. Why don't you come with me? It could be a nice change of scenery.
+cc-train-episode-249232:P03:T009 | Emily | That sounds perfect. I could definitely use a break from all of this. Thank you for inviting me, David.
+cc-train-episode-249232:P03:T010 | David | Of course, anytime. And maybe while we're there, you can talk to me more about what's been on your mind. Sometimes it helps to just get things off your chest.
+cc-train-episode-249232:P04:T001 | Emily | I finally found my calling in life and I'm so happy about it.
+cc-train-episode-249232:P04:T002 | David | That's great to hear! What made you decide to become a doctor?
+cc-train-episode-249232:P04:T003 | Emily | Well, after going through my own struggles and healing myself, I realized that I wanted to help others do the same. There's no better feeling than knowing you've made a positive impact on someone's life.
+cc-train-episode-249232:P04:T004 | David | That's a noble profession for sure. It takes a lot of dedication and hard work.
+cc-train-episode-249232:P04:T005 | Emily | Yes, it definitely does. It's been a challenging journey but it's also been incredibly rewarding.
+cc-train-episode-249232:P04:T006 | David | I'm sure it has been. It's amazing to see you pursuing your passion and making a difference in people's lives.
+cc-train-episode-249232:P04:T007 | Emily | Thank you, I appreciate that. It's something I've always been interested in, and I'm glad I finally took the leap and pursued it.
+cc-train-episode-249232:P04:T008 | David | It takes a lot of courage to follow your dreams, but it seems like it's paid off for you. I'm proud of you!
+cc-train-episode-249232:P04:T009 | Emily | Thanks, it means a lot to hear that from you. I'm happy with where I am in life right now, and I just hope I can continue to have a positive impact on those around me.
+cc-train-episode-249232:P05:T001 | Emily | You know what? I've always been confident in myself.
+cc-train-episode-249232:P05:T002 | David | Yeah, I've noticed that about you. It's a great quality to have.
+cc-train-episode-249232:P05:T003 | Emily | Thanks! It's just important to me to know my worth and not be afraid to show it.
+cc-train-episode-249232:P05:T004 | David | Absolutely. Confidence can take you far in life.
+cc-train-episode-249232:P05:T005 | Emily | Speaking of which, remember when we talked about me becoming a doctor?
+cc-train-episode-249232:P05:T006 | David | Of course! Did you end up pursuing that career?
+cc-train-episode-249232:P05:T007 | Emily | Yes, I did. It was definitely a challenge, but I love being able to help others and make a difference in their lives.
+cc-train-episode-249232:P05:T008 | David | That's amazing! You've always been so intelligent and compassionate, so it's no surprise that you're excelling in your career.
+cc-train-episode-249232:P05:T009 | Emily | Thank you, that means a lot coming from you.
+cc-train-episode-249232:P05:T010 | David | So, what's next for you in your career?
+cc-train-episode-249232:P05:T011 | Emily | I'm considering specializing in a certain area, but I'm still exploring my options. The possibilities are endless, and I love that about my career.
+cc-train-episode-249232:P05:T012 | David | That's great! Keep striving for your goals, you're truly an inspiration.
+R01:S01:T001 | David | So, you mentioned you're considering specializing in a certain area. I'm curious, what's on your mind now?
+R01:S01:T002 | Emily | Actually, I've narrowed it down to pediatric care. I think I want to focus on that.
+R01:S01:T003 | David | Pediatric care? That's a big decision. Why that field specifically?
+R01:S01:T004 | Emily | I've always felt a strong connection to children. They're so resilient, and it's rewarding to help them and their families through tough times.
+R01:S01:T005 | David | That's a beautiful reason. I can see how your compassion would shine in that role.
+R01:S01:T006 | Emily | Yeah, I think I'd be really good at it. Plus, I remember how much I needed support during my own healing journey, and I want to be that support for others.
+R01:S01:T007 | David | You're already doing that, Emily. Just by being there for your friends and even for me.
+R01:S01:T008 | Emily | Thank you, David. I know I'm lucky to have people like you in my life.
+R01:S01:T009 | David | So, are you going to apply for any pediatric programs soon?
+R01:S01:T010 | Emily | I'm looking into a few options. I want to make sure I choose the right path.
+R01:S01:T011 | David | That's smart. You're not rushing into it. I admire your thoughtfulness.
+R01:S01:T012 | Emily | I do want to be sure. It's a big step, but I feel ready for it.
+R01:S01:T013 | David | You've always been ready for challenges. I have no doubt you'll excel in that specialty.
+R01:S01:T014 | Emily | I hope so. I just know that this is where I'm meant to be.
+R01:S01:T015 | Emily | I think I'll start applying next week. There's a program at the local university that seems perfect for me.
+R01:S01:T016 | David | That sounds like a great plan. I'm sure you'll do amazing there.
+R01:S01:T017 | Emily | Thanks, David. I'm really excited about this next step.
+R01:S01:T018 | David | You deserve all the excitement. Pediatric care is such an important field, and you're going to make a difference.
+R01:S02:T001 | Emily | I'm really excited about the trip, David. I haven't been to Bali before, but I've heard it's stunning.
+R01:S02:T002 | David | I've already booked a flight and a hotel for you. Everything's set for when you're ready to go.
+R01:S02:T003 | Emily | You did? That's amazing. I didn't expect you to go through the trouble of booking for me.
+R01:S02:T004 | David | It's the least I can do. You've been through a lot lately, and I think this trip will do you some good.
+R01:S02:T005 | Emily | I really appreciate that. I think I need this more than I realized.
+R01:S02:T006 | David | I'm glad. I've been meaning to take some time off, and it'll be nice to have someone to talk to while I'm there.
+R01:S02:T007 | Emily | You know I'm always here for you, David. This is going to be a great way to recharge.
+R01:S02:T008 | David | Exactly. I'm going to make sure we have time to relax and also to talk about whatever's on your mind.
+R01:S02:T009 | Emily | That means a lot. I think I'll be able to sort through some things with your help.
+R01:S02:T010 | David | You're not alone in this, Emily. I'm here for you, no matter what.
+R01:S02:T011 | Emily | Thank you. I'm really looking forward to it. It's going to be a much-needed escape.
+R01:S02:T012 | David | I'm sure it will. I'll send you the details of the flight and hotel as soon as I get them.
+R01:S02:T013 | Emily | Please do. I'll start packing right away. I can't wait to see the beaches and just be away from everything.
+R01:S02:T014 | David | You're going to love it. I promise you'll come back feeling refreshed and ready for anything.
+R01:S03:T001 | David | So, what do you think about going to Hawaii next? I've never been, but I'd love to see it with you.
+R01:S03:T002 | Emily | I'd be up for that. I can help you research the best times to go and what to expect.
+R01:S03:T003 | David | That would be great. I'm not sure when I can go, but I'm definitely interested.
+R01:S03:T004 | Emily | I can look into flight deals and maybe even some local guides or recommendations.
+R01:S03:T005 | David | You're a lifesaver, Emily. I'll take whatever you find.
+R01:S03:T006 | Emily | I think we should check travel forums too. They often have tips about the best seasons to visit.
+R01:S03:T007 | David | Yeah, that makes sense. I don't want to miss the best weather or events.
+R01:S03:T008 | Emily | I remember the beaches in Hawaii were so different from anywhere else I've been. It's a place that feels like paradise.
+R01:S03:T009 | David | I can't wait to see that. Maybe we can even plan a few activities there.
+R01:S03:T010 | Emily | Absolutely. I can help you find some good spots for snorkeling or hiking.
+R01:S03:T011 | David | That sounds perfect. I'm really looking forward to this, Emily.
+R01:S03:T012 | Emily | Me too. It'll be nice to have a trip planned that we can both enjoy.
+R01:S03:T013 | David | I'm glad you're excited. I'll start looking into dates and let you know when I can go.
+R01:S03:T014 | Emily | I'll be ready. Just promise me we'll take a lot of pictures and enjoy every moment.

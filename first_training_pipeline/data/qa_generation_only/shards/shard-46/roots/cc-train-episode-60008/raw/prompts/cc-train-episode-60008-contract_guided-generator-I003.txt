@@ -1,0 +1,129 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "response to setbacks",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-60008:P05:T007"
+    ],
+    "trigger": [
+      "cc-train-episode-60008:P05:T008"
+    ],
+    "after_state": [
+      "cc-train-episode-60008:P05:T009"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "response to setbacks", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-60008:P01:T001 | Liam | I spent all morning trying to put together this model airplane, but I just couldn't get it to work.
+cc-train-episode-60008:P01:T002 | Elena | I'm sorry to hear that. Was it a difficult model to assemble?
+cc-train-episode-60008:P01:T003 | Liam | Yes, it was. I was really looking forward to playing with it all day, but now I just feel disappointed and frustrated.
+cc-train-episode-60008:P01:T004 | Elena | I understand how you feel. Building models can be challenging, especially when it's your first time. Did you follow the instructions closely?
+cc-train-episode-60008:P01:T005 | Liam | I did, but I still couldn't get it to work. I feel like I wasted my time and money on this.
+cc-train-episode-60008:P01:T006 | Elena | It's important to remember that success isn't always guaranteed, especially when trying something new. Remember when we talked about the importance of trying new things and embracing failure as a learning opportunity?
+cc-train-episode-60008:P01:T007 | Liam | Yes, I remember. But it's still frustrating to not get something right the first time.
+cc-train-episode-60008:P01:T008 | Elena | That's understandable. But think of it this way - you learned what doesn't work and now you can approach it differently next time. And you can always ask for help or look up tutorials online. Don't let this one setback discourage you from trying new things in the future.
+cc-train-episode-60008:P02:T001 | Liam | Thank you so much for meeting with me today, Mentor. 
+cc-train-episode-60008:P02:T002 | Elena | Of course, Mentee. How are you feeling today?
+cc-train-episode-60008:P02:T003 | Liam | I'm feeling pretty good! I was actually thinking about something today.
+cc-train-episode-60008:P02:T004 | Elena | What's that?
+cc-train-episode-60008:P02:T005 | Liam | I think I'm pretty good at bringing positive energy to people around me. 
+cc-train-episode-60008:P02:T006 | Elena | That's great to hear! It's always good to be a positive influence on those around you.
+cc-train-episode-60008:P02:T007 | Liam | Yeah, I just notice that even when people are feeling down, they seem to feel better around me.
+cc-train-episode-60008:P02:T008 | Elena | That's a wonderful trait to have. What do you think contributes to your uplifting presence?
+cc-train-episode-60008:P02:T009 | Liam | I think it's just my natural enthusiasm for life. I try to see the good in everything and always look for reasons to be happy.
+cc-train-episode-60008:P02:T010 | Elena | That's definitely a key factor in radiating positivity. It's important to focus on the good in life, rather than dwelling on the negative.
+cc-train-episode-60008:P02:T011 | Liam | I agree. I think it's especially important when someone else is feeling down. Sometimes all it takes is a smile or a kind word to lift someone's spirits.
+cc-train-episode-60008:P02:T012 | Elena | Absolutely. Have you ever had a time where you were the one feeling down and someone else's positive energy helped you?
+cc-train-episode-60008:P02:T013 | Liam | Definitely. I remember after struggling with that model airplane a few days ago, I was feeling really frustrated. But then a friend of mine called me up and we talked for a while. By the end of the conversation, I was feeling so much better.
+cc-train-episode-60008:P02:T014 | Elena | That's a great example of how positive energy can make a difference. Keep up the good work, Mentee. You have a special gift and it's wonderful that you're able to share it with others. 
+cc-train-episode-60008:P02:T015 | Liam | Thank you, Mentor. Your support means a lot to me.
+cc-train-episode-60008:P03:T001 | Liam | Mentor, I had quite an adventure last week. I went swimming to a nearby foreign shore and saw people talking in a language that I don't understand. It made me realize how important it is to know a foreign language.
+cc-train-episode-60008:P03:T002 | Elena | That's great, Mentee! Learning a new language opens up a whole new world of opportunities and experiences. Which language do they speak on that shore?
+cc-train-episode-60008:P03:T003 | Liam | I'm not really sure, but I think it's Spanish. I'm really interested in learning it, so I can communicate with the locals and learn more about their culture.
+cc-train-episode-60008:P03:T004 | Elena | Learning a new language is not easy, but it's definitely worth it. Have you thought about how you're going to go about learning Spanish? 
+cc-train-episode-60008:P03:T005 | Liam | I haven't yet. Do you have any suggestions, Mentor?
+cc-train-episode-60008:P03:T006 | Elena | Well, there are a lot of resources available online or in your local community. You could start with a beginner's course on an app or a book. You could also look for language exchange programs or classes offered by community centers.
+cc-train-episode-60008:P03:T007 | Liam | That's a good idea, Mentor. I'll definitely look into those resources. 
+cc-train-episode-60008:P03:T008 | Elena | And don't forget to practice speaking with native speakers whenever you can. It's the best way to improve your language skills. 
+cc-train-episode-60008:P03:T009 | Liam | Thank you for the advice, Mentor. I'm really excited to start learning Spanish and communicating with the people on that foreign shore.
+cc-train-episode-60008:P03:T010 | Elena | I'm excited for you too, Mentee. And remember, your positive attitude and willingness to learn will take you far in your language learning journey, just like it has in other areas of your life.
+cc-train-episode-60008:P04:T001 | Liam | Mentor, I spent the morning making my bed and making sure all the sheets were tucked in and even on both sides. I just feel like everything looks better when it's neat and tidy.
+cc-train-episode-60008:P04:T002 | Elena | That's great, Mentee. It's important to take pride in your surroundings and keeping things organized can definitely help with that.
+cc-train-episode-60008:P04:T003 | Liam | Yeah, I feel like having a clean and tidy space just helps me feel better overall. It's like it clears my mind.
+cc-train-episode-60008:P04:T004 | Elena | I know what you mean. It's been proven that a cluttered space can cause stress and anxiety, so it's good to keep things in order. It's also just more visually appealing and welcoming.
+cc-train-episode-60008:P04:T005 | Liam | That's true. I remember when we talked about my positive energy and how I make people feel comfortable. I feel like having a clean and organized space is part of that.
+cc-train-episode-60008:P04:T006 | Elena | Absolutely. When you radiate positive energy and have a neat and welcoming space, it just makes people feel happy and comfortable. It's great that you're taking pride in your surroundings and using it to enhance your uplifting personality.
+cc-train-episode-60008:P04:T007 | Liam | Thanks, Mentor. I just want to be the best version of myself that I can be, and having a clean and organized space is just one way I can do that.
+cc-train-episode-60008:P04:T008 | Elena | You're doing a great job, Mentee. And remember when you went swimming to a foreign shore and wanted to learn the language to communicate with the people there? Keeping your mind and surroundings organized can also help enhance your ability to learn and communicate with others.
+cc-train-episode-60008:P04:T009 | Liam | That's a great point, Mentor. Thanks for reminding me. Keeping things in order can definitely clear my mind and allow me to focus on learning new things.
+cc-train-episode-60008:P05:T001 | Liam | I'm so cold and wet. I just want to go inside.
+cc-train-episode-60008:P05:T002 | Elena | That sounds uncomfortable. Do you have a plan for getting dry and warm?
+cc-train-episode-60008:P05:T003 | Liam | Not really. I didn't bring an umbrella or a jacket.
+cc-train-episode-60008:P05:T004 | Elena | Well, it may be helpful to find a nearby shelter or store to wait out the rain. And in the future, it's always a good idea to be prepared for unexpected weather changes.
+cc-train-episode-60008:P05:T005 | Liam | I guess that's true. It's just hard to think of everything you might need.
+cc-train-episode-60008:P05:T006 | Elena | That's why it's helpful to have a backup plan or a few extra supplies in case of emergencies. It's always better to be safe than sorry.
+cc-train-episode-60008:P05:T007 | Liam | That's a good point. Kind of like how I wanted to learn a new language so I could communicate better with people.
+cc-train-episode-60008:P05:T008 | Elena | Exactly. You never know when a new skill or knowledge could come in handy. And speaking of learning, how's your model airplane coming along?
+cc-train-episode-60008:P05:T009 | Liam | Ugh, don't even get me started. I spent all morning trying to put it together, but I just can't get it to work. It's so frustrating.
+cc-train-episode-60008:P05:T010 | Elena | It can be tough when things don't go the way we want them to. But remember, it's all about the learning process and the effort you put in. Maybe try taking a break and coming back to it later with a fresh perspective.
+cc-train-episode-60008:P05:T011 | Liam | Yeah, you're right. I just need to take a step back and regroup. Kind of like how I took the time to make my bed perfectly and admire my work.
+cc-train-episode-60008:P05:T012 | Elena | Exactly. Taking pride in our work and paying attention to the details can be rewarding in its own way. And who knows, maybe all that persistence with your bed-making skills will pay off in other areas of your life too.
+cc-train-episode-60008:P05:T013 | Liam | I hope so. And with a positive attitude, like you said, I'm sure I'll get through this rainy day too. Thanks for the advice, Mentor. 
+cc-train-episode-60008:P05:T014 | Elena | Anytime, Mentee. Just remember, rain or shine, you've got this.
+R01:S01:T001 | Liam | I found a Spanish course online called 'SpeakEasy' and I've already signed up for it. It looks pretty beginner-friendly.
+R01:S01:T002 | Elena | That's fantastic, Mentee. I'm glad you found something that suits your learning style. What made you choose that particular course?
+R01:S01:T003 | Liam | Well, the reviews were really positive, and it had a lot of interactive exercises. Plus, it's free for the first month, so I thought I'd give it a try.
+R01:S01:T004 | Elena | Free is a great incentive to start. I hope you enjoy it. What's your plan for practicing with native speakers?
+R01:S01:T005 | Liam | I'm going to look for a language exchange group in the city. I saw a post on the community board about people meeting up to practice Spanish.
+R01:S01:T006 | Elena | That's a great idea. Language exchange groups are a wonderful way to practice in a real-world setting. Would you like me to help you find one?
+R01:S01:T007 | Liam | That would be really helpful, Mentor. I'm not sure how to reach out to them, but I'd appreciate your guidance.
+R01:S01:T008 | Elena | Of course. I can share some contacts with you or even set up a meeting with a few people I know who are learning English. It's a win-win for both of you.
+R01:S01:T009 | Liam | I'd love that. I think I'll also use the course to build my vocabulary and grammar before the first meeting.
+R01:S01:T010 | Elena | That's a solid strategy. Start with the basics and then move into conversation. You're already on the right track.
+R01:S01:T011 | Liam | Thanks, Mentor. I'm really excited to start. I can't wait to speak with someone who actually uses Spanish every day.
+R01:S01:T012 | Elena | I'm sure you'll do great. Just remember, it's not about being perfect right away. It's about showing up and being willing to learn.
+R01:S01:T013 | Liam | You're right. I've been thinking about how my positive energy helps others, and I want to bring that to my language learning too.
+R01:S01:T014 | Elena | That's exactly what I was saying earlier. Your enthusiasm is a huge asset. Keep that in mind as you go through the course and your practice sessions.
+R01:S01:T015 | Liam | I just scheduled my first meeting with a language exchange group this Saturday. I'm going to start with the basics from the course and try to introduce myself in Spanish.
+R01:S01:T016 | Elena | Excellent! I'm glad you've taken the next step. Let me know how it goes, and I'll be happy to help you prepare for it.
+R01:S02:T001 | Liam | I watched the tutorial video you suggested, and I think I finally got the hang of it. I'm going to try assembling the model again.
+R01:S02:T002 | Elena | That's a great step forward, Mentee. I'm glad you found the tutorial helpful. What part was the hardest to figure out?
+R01:S02:T003 | Liam | The wings were tricky. The instructions didn't explain how to attach them properly, but the video showed a technique I hadn't seen before.
+R01:S02:T004 | Elena | I'm not surprised. Sometimes written instructions can be confusing. The video probably gave you a clearer visual guide.
+R01:S02:T005 | Liam | Yeah, it did. I'm going to take my time this time and not rush through it. I want to make sure I get everything right.
+R01:S02:T006 | Elena | That's the right mindset. Taking your time and being methodical can make all the difference. I'm here if you need help with the instructions.
+R01:S02:T007 | Liam | Thanks, Mentor. I might need that. I'm going to start with the fuselage first and work my way up to the wings.
+R01:S02:T008 | Elena | That's a smart approach. If you get stuck, don't hesitate to reach out. I'd be happy to walk through it with you.
+R01:S02:T009 | Liam | I will. I'm not going to let this one failure stop me from trying again. I'm going to keep going until I get it right.
+R01:S02:T010 | Elena | That's the spirit. Every time you try, you're learning something new. I'm proud of your persistence.
+R01:S02:T011 | Liam | I'm going to give it another shot now. If I finish it, I'll show you the result.
+R01:S02:T012 | Elena | I look forward to seeing it. And if you need a break, just take one. You're doing great work, Mentee.
+R01:S02:T013 | Liam | I'll try my best. I'm going to take it slow and not get frustrated if I make a mistake.
+R01:S02:T014 | Elena | Exactly. Mistakes are part of the process. You're already doing better than you were before. Keep it up!
+R01:S02:T015 | Liam | I've finished assembling the model airplane! It's working perfectly now, and I'm really proud of it.
+R01:S02:T016 | Elena | That's amazing, Mentee! I knew you'd get it with the right approach. You've definitely learned from your earlier attempt.
+R01:S03:T001 | Liam | I went to the store today and bought an umbrella and a lightweight jacket based on your advice.
+R01:S03:T002 | Elena | That's excellent, Mentee. I'm glad you took my suggestion seriously. Where did you buy them?
+R01:S03:T003 | Liam | A small shop near the library. The jacket was pretty cheap, and the umbrella has a nice design.
+R01:S03:T004 | Elena | That's great. It's always good to invest in practical items. Did you try them out yet?
+R01:S03:T005 | Liam | I did. The jacket is warm enough, and the umbrella actually keeps the rain off pretty well. I feel more prepared now.
+R01:S03:T006 | Elena | I'm glad to hear that. It's important to be ready for the unexpected. What made you feel more confident about the future now?
+R01:S03:T007 | Liam | Knowing I have these items with me gives me peace of mind. I don't want to be caught off guard again.
+R01:S03:T008 | Elena | That's a wise attitude. Preparation is key. I hope you never have to use them, but it's good to be ready.
+R01:S03:T009 | Liam | I agree. I think this is a small step toward being more responsible and proactive in my life.
+R01:S03:T010 | Elena | Yes, and it's a step that shows you're learning from your experiences. That's what I admire most about you, Mentee.
+R01:S03:T011 | Liam | Thanks, Mentor. I'm going to keep this in mind for other situations too. Like when I'm learning Spanish or working on my model airplane.
+R01:S03:T012 | Elena | Exactly. You're applying what you've learned across different areas of your life. That's a sign of growth and maturity.
+R01:S03:T013 | Liam | I'm trying my best. I want to be someone who can handle challenges and stay positive through them.
+R01:S03:T014 | Elena | You're already that person, Mentee. Keep up the good work, and don't hesitate to reach out if you need anything else.

@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-162896:P01:T001 | Remy | It's really good to see you up and about again, neighbor. I was so worried about you.\n2 | cc-train-episode-162896:P01:T002 | Rory | Thanks for your concern, buddy. It means a lot to me.\n3 | cc-train-episode-162896:P01:T003 | Remy | I couldn't imagine losing a friend like you. The thought of it kept me up at night.\n4 | cc-train-episode-162896:P01:T004 | Rory | I appreciate your friendship, neighbor. You're always there for me.\n5 | cc-train-episode-162896:P01:T005 | Remy | That's what neighbors are for, right? To look out for each other.\n6 | cc-train-episode-162896:P01:T006 | Rory | Absolutely. And speaking of looking out for each other, did you hear about the new Neighborhood Watch program that's starting up?\n7 | cc-train-episode-162896:P01:T007 | Remy | No, I haven't. What's that about?\n8 | cc-train-episode-162896:P01:T008 | Rory | Basically, it's a group of neighbors who work together to keep our community safe. We'll be on the lookout for any suspicious activity and report it to the police.\n9 | cc-train-episode-162896:P01:T009 | Remy | That sounds like a great idea. Count me in.\n10 | cc-train-episode-162896:P01:T010 | Rory | Great! I'll make sure to give you more information on it later.\n11 | cc-train-episode-162896:P02:T001 | Remy | I'm so excited for my trip! I've got my suitcase all packed and ready to go.\n12 | cc-train-episode-162896:P02:T002 | Rory | Where are you going?\n13 | cc-train-episode-162896:P02:T003 | Remy | I'm going to visit my family in Florida. It should be a nice break from the cold weather here.\n14 | cc-train-episode-162896:P02:T004 | Rory | That sounds like a fun trip. Did you pack everything you need?\n15 | cc-train-episode-162896:P02:T005 | Remy | Yeah, I made sure to bring all the essentials. Clothes, toiletries, and a few books to read on the plane.\n16 | cc-train-episode-162896:P02:T006 | Rory | I always forget something when I pack for a trip. I need to make a list next time.\n17 | cc-train-episode-162896:P02:T007 | Remy | That's a good idea. Do you have any fun trips planned in the future?\n18 | cc-train-episode-162896:P02:T008 | Rory | Not at the moment, but I'm hoping to plan a beach vacation in the summer.\n19 | cc-train-episode-162896:P02:T009 | Remy | That sounds like a great idea. Maybe I'll join you on that one.\n20 | cc-train-episode-162896:P03:T001 | Remy | I feel so alone and worthless.\n21 | cc-train-episode-162896:P03:T002 | Rory | What's been going on? Why do you feel that way?\n22 | cc-train-episode-162896:P03:T003 | Remy | I don't know... I was just looking at these photos of my family and friends and it hit me that I'm not with them. I miss them so much and I just can't seem to shake this feeling of loneliness.\n23 | cc-train-episode-162896:P03:T004 | Rory | It's tough being away from loved ones, especially when you're feeling down. But remember, you're not alone. You have me and other friends who care about you.\n24 | cc-train-episode-162896:P03:T005 | Remy | I know but it's just not the same. Sometimes I feel like I'd be better off dead.\n25 | cc-train-episode-162896:P03:T006 | Rory | That's a really dark thought, and I'm concerned about you. Have you spoken to anyone else about this? Maybe a therapist or a doctor?\n26 | cc-train-episode-162896:P03:T007 | Remy | I haven't, but maybe I should. It's just hard admitting that I need help.\n27 | cc-train-episode-162896:P03:T008 | Rory | It's okay to need help. We all do at some point. And there's no shame in seeking professional help.\n28 | cc-train-episode-162896:P03:T009 | Remy | Thanks. I think I'll look into it when I get back from my trip.\n29 | cc-train-episode-162896:P03:T010 | Rory | That's a good plan. And speaking of your trip, how are you feeling about it?\n30 | cc-train-episode-162896:P03:T011 | Remy | I'm excited but also a little nervous. I hope I packed everything I need.\n31 | cc-train-episode-162896:P03:T012 | Rory | I'm sure you did. And remember, if you need anything while you're away, just give me a call. We'll be here for you.\n32 | cc-train-episode-162896:P04:T001 | Remy | I've been doing some research, and I'm pretty sure that investing in Company X is a smart move.\n33 | cc-train-episode-162896:P04:T002 | Rory | Really? What makes you say that?\n34 | cc-train-episode-162896:P04:T003 | Remy | The company has been growing steadily for the past few years, and they have some exciting new products in development. Plus, their stock price has been rising consistently.\n35 | cc-train-episode-162896:P04:T004 | Rory | Hmm, that does sound promising. But what if something goes wrong? What if the stock price drops?\n36 | cc-train-episode-162896:P04:T005 | Remy | Well, there's always some risk involved in investing. But I've looked at the company's financials and their management team, and I'm confident that they're a solid choice.\n37 | cc-train-episode-162896:P04:T006 | Rory | Okay, I see your point. Have you decided how much you want to invest?\n38 | cc-train-episode-162896:P04:T007 | Remy | I think I'll start with a smaller amount, just to see how things go. Maybe a few thousand dollars.\n39 | cc-train-episode-162896:P04:T008 | Rory | That's probably a good idea. You don't want to dive in too deep right away.\n40 | cc-train-episode-162896:P04:T009 | Remy | Exactly. I'm hoping this investment will give me a solid return, though. I have some debts to pay off.\n41 | cc-train-episode-162896:P04:T010 | Rory | Speaking of debts, how's your business doing lately?\n42 | cc-train-episode-162896:P04:T011 | Remy | It's been a bit slow, to be honest. But I'm confident that things will pick up soon. I have some new marketing strategies I want to try out.\n43 | cc-train-episode-162896:P04:T012 | Rory | I hope those strategies work out for you. Let me know if there's anything I can do to help.\n44 | cc-train-episode-162896:P04:T013 | Remy | Thanks, I appreciate it. And thanks for talking to me about this investment. I feel a lot better about my decision now.\n45 | cc-train-episode-162896:P05:T001 | Remy | Hey there, did you notice that the wind has picked up and the temperature has dropped a few degrees?\n46 | cc-train-episode-162896:P05:T002 | Rory | No, I haven't. Why do you ask?\n47 | cc-train-episode-162896:P05:T003 | Remy | Well, I've been tracking the weather patterns for the past few days and I think we might be in for a storm soon.\n48 | cc-train-episode-162896:P05:T004 | Rory | Really? That's interesting. It reminds me of the time when you were packing for your trip and you mentioned how you always prepare for any situation, even packing books just in case you get bored on the plane.\n49 | cc-train-episode-162896:P05:T005 | Remy | Yeah, that's true. I like to be prepared for anything. But back to the weather, I think we should start preparing ourselves just in case the storm does hit.\n50 | cc-train-episode-162896:P05:T006 | Rory | That's a good idea. You're always so observant with things like this. It reminds me of when you were feeling down and looking at old photos on your bed. I'm glad you're feeling better now and focusing on something positive like this.\n51 | cc-train-episode-162896:P05:T007 | Remy | Thanks, I appreciate that. And speaking of focusing on something positive, have you thought about investing in Company X like I mentioned a while ago?\n52 | cc-train-episode-162896:P05:T008 | Rory | Actually, I have been thinking about it. You're quite the smart businessman and I trust your judgment on this.\n53 | cc-train-episode-162896:P05:T009 | Remy | Great to hear that. It's important to invest wisely, just like how it's important to prepare for a storm. You never know what might happen, right?\n54 | R01:S01:T001 | Remy | Hey Rory, I think we should put together a list of storm preparedness tips. It might help others in the neighborhood get ready too.\n55 | R01:S01:T002 | Rory | That's a great idea, Remy. We can start with what we've done so far and add some general advice.\n56 | R01:S01:T003 | Remy | Yeah, like checking gutters, securing outdoor items, and having an emergency kit. We should also mention the community shelter location.\n57 | R01:S01:T004 | Rory | And maybe include tips on staying safe during the storm, like avoiding flooded areas and keeping a flashlight handy.\n58 | R01:S01:T005 | Remy | I'll print out copies and we can hand them out during our walk tomorrow. Let's make sure it's clear and easy to follow.\n59 | R01:S01:T006 | Rory | Agreed. We can also offer to help anyone who needs extra supplies or has questions about the plan.\n60 | R01:S01:T007 | Remy | Tomorrow, we'll start at the first house on Maple Street and work our way down. Let's make it a friendly reminder, not a lecture.\n61 | R01:S01:T008 | Rory | Sounds good. I'll bring some extra flyers and maybe a few emergency kits to hand out as well.\n62 | R01:S01:T009 | Neighbor on Maple Street | Hey there, I heard you two were preparing for the storm. Do you have any tips you'd be willing to share?\n63 | R01:S01:T010 | Remy | Absolutely! Here's a list of things we recommend doing to stay safe. Would you like a copy?\n64 | R01:S01:T011 | Neighbor on Maple Street | Yes, please. I'm going to be helping my elderly parents too. Any advice for them?\n65 | R01:S01:T012 | Rory | Definitely. Make sure they have their medications secured and a battery-powered radio. Also, keep them on the lower floor if there's a risk of flooding.\n66 | R01:S01:T013 | Remy | Great point. We can also help them set up an emergency kit if they need it.\n67 | R01:S01:T014 | Neighbor on Maple Street | That would be really helpful. I'll spread the word to my other neighbors too.\n68 | R01:S01:T015 | Rory | Thanks! We're happy to help. Let's keep moving down the street and see who else we can reach.\n69 | R01:S01:T016 | Remy | Right. We'll make sure everyone gets the information they need to stay safe.\n70 | R01:S01:T017 | Neighbor on Elm Street | Hey, I saw you handing out flyers. Can I get one? I'm not too familiar with storm safety.\n71 | R01:S01:T018 | Remy | Of course! Here you go. Let me know if you need help putting together a kit or have any questions.\n72 | R01:S01:T019 | Neighbor on Elm Street | I appreciate it. I think I'll ask my kids to help me go through the list tonight.\n73 | R01:S01:T020 | Rory | That's smart. The more prepared we all are, the better.\n74 | R01:S01:T021 | Remy | Exactly. We're not just doing this for ourselves, but for the whole neighborhood.\n75 | R01:S01:T022 | Rory | I think we've covered most of the houses. Let's check back with the ones we missed later this week.\n76 | R01:S01:T023 | Remy | Agreed. We'll make sure no one is left out. Storm safety is everyone's responsibility.\n77 | R01:S02:T001 | Remy | I've been going over the numbers again, and I think Company X is a really strong bet. Their growth is steady, and they're working on some innovative products.\n78 | R01:S02:T002 | Rory | I've been thinking about it too. You've got a good eye for these things, Remy.\n79 | R01:S02:T003 | Remy | Thanks. I just want to make sure I'm not rushing into anything. I'm starting with a small investment, maybe around $3,000.\n80 | R01:S02:T004 | Rory | That's a smart move. You don't want to risk too much at first, especially with the storm coming up.\n81 | R01:S02:T005 | Remy | Exactly. I'm hoping to see some returns in the next few months to help with my debts.\n82 | R01:S02:T006 | Rory | I can see why you're doing it. But what if the market takes a hit? What's your backup plan?\n83 | R01:S02:T007 | Remy | I've got a few other investments lined up, but Company X is the one I'm most confident in. Their management team is solid.\n84 | R01:S02:T008 | Rory | I trust your judgment. I'll start with a smaller amount too, maybe $2,000, just to test the waters.\n85 | R01:S02:T009 | Remy | That's perfect. I can help you with the research if you need it. I've got a lot of notes from my analysis.\n86 | R01:S02:T010 | Rory | I'd really appreciate that. I want to make sure I'm not making a mistake here.\n87 | R01:S02:T011 | Remy | No problem. I'll send you the details I've gathered. It's important to be informed before committing.\n88 | R01:S02:T012 | Rory | Thanks. I'll take a look at them tonight. I'm glad I'm not going it alone on this one.\n89 | R01:S02:T013 | Remy | Me too. We can keep each other updated on how things go. It's good to have a partner in this.\n90 | R01:S02:T014 | Rory | Agreed. Let's make this work.\n91 | R01:S03:T001 | Remy | I've been going through my storage closet and found a few things we can use for the storm kit. I'll bring them over later.\n92 | R01:S03:T002 | Rory | That's great. I've got some flashlights and batteries at my place. I'll start gathering those today.\n93 | R01:S03:T003 | Remy | I was thinking we should include a first-aid kit, some blankets, and a portable radio. Those are essentials in a storm.\n94 | R01:S03:T004 | Rory | You're right. I've got a few of those things already. I can add them to the list.\n95 | R01:S03:T005 | Remy | I also found some bottled water and non-perishable food. We can stock up on those for the neighborhood.\n96 | R01:S03:T006 | Rory | I'll check with the local store and see if they have any discounts on emergency supplies. That might help us save some money.\n97 | R01:S03:T007 | Remy | That's a good idea. I'm sure others will want to contribute too. We should let them know we're starting a kit.\n98 | R01:S03:T008 | Rory | I'll send out a message to the neighbors tonight. Maybe we can all pitch in and share the supplies.\n99 | R01:S03:T009 | Remy | I think that's a great way to build community spirit. It's not just about the storm—it's about being ready for anything.\n100 | R01:S03:T010 | Rory | You're always thinking ahead, Remy. That's one of the things I admire most about you.\n101 | R01:S03:T011 | Remy | I just want to make sure we're all safe. I remember how you helped me when I was feeling down, and I want to return the favor.\n102 | R01:S03:T012 | Rory | You don't have to return the favor. I'm just glad we're doing this together. It's good to have someone to rely on.\n103 | R01:S03:T013 | Remy | I'm glad we're on the same page. I'll bring the supplies over tomorrow after work.\n104 | R01:S03:T014 | Rory | Perfect. I'll be here waiting. Let's make this kit the best one in the neighborhood.\nReturn JSON only.",
+    "prompt_sha256": "95e9703990ed499dc78c8a3e69df78aee10cf756fe2df559caceca9e7e2c4c02",
+    "dialogue_turn_count": 104,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-162896:P02:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-162896:P03:T012"
+          ],
+          "after_state": [
+            "cc-train-episode-162896:P04:T011"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-162896:P03:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-162896:P03:T006"
+          ],
+          "after_state": [
+            "cc-train-episode-162896:P03:T009"
+          ]
+        },
+        "discriminative_variable": "emotional support effectiveness",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          20,
+          25,
+          28
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-162896:P04:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-162896:P04:T008"
+          ],
+          "after_state": [
+            "cc-train-episode-162896:P04:T011"
+          ]
+        },
+        "discriminative_variable": "investment risk assessment",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          32,
+          39,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

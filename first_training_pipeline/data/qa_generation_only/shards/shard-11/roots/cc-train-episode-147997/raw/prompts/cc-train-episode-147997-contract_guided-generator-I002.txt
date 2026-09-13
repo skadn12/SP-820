@@ -1,0 +1,135 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I002",
+  "intent_type": "causal_chain",
+  "discriminative_variable": "decision-making autonomy",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-147997:P01:T001"
+    ],
+    "trigger": [
+      "cc-train-episode-147997:P01:T003"
+    ],
+    "after_state": [
+      "cc-train-episode-147997:P04:T005"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I002", "discriminative_variable": "decision-making autonomy", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-147997:P01:T001 | Emily | I really don't agree with Luke about the changes he wants to make in our relationship. I feel like he's being unreasonable and I should have a say in what happens between us.
+cc-train-episode-147997:P01:T002 | James | What kind of changes is he proposing?
+cc-train-episode-147997:P01:T003 | Emily | He wants to take on more responsibility in our partnership and make all the decisions without consulting me.
+cc-train-episode-147997:P01:T004 | James | That does sound unfair. Have you tried talking to him about your concerns?
+cc-train-episode-147997:P01:T005 | Emily | Yes, but he just brushes me off and tells me to trust him. I don't think that's good enough.
+cc-train-episode-147997:P01:T006 | James | You're right, it's important to have open communication and make decisions together in a partnership. Maybe you should try again and really explain how you're feeling.
+cc-train-episode-147997:P01:T007 | Emily | I will, but I don't want to come off as nagging or causing issues between us.
+cc-train-episode-147997:P01:T008 | James | I understand, but it's better to address the problem now before it becomes a bigger issue. And remember, communication is key in any relationship.
+cc-train-episode-147997:P01:T009 | Emily | You're right. I'll try talking to him again and see if we can come to a compromise.
+cc-train-episode-147997:P01:T010 | James | Good luck, I hope everything works out for you both.
+cc-train-episode-147997:P02:T001 | James | Hey, Emily! How was your trip back home?
+cc-train-episode-147997:P02:T002 | Emily | It was great! I missed my family so much, and it feels good to be home.
+cc-train-episode-147997:P02:T003 | James | That's awesome. I'm sure your family must be very happy to have you back.
+cc-train-episode-147997:P02:T004 | Emily | Yeah, they are. I haven't seen them in years, and I think I made the right decision to come back.
+cc-train-episode-147997:P02:T005 | James | I agree. Family is important, and it's always good to be close to them.
+cc-train-episode-147997:P02:T006 | Emily | That's exactly what I was thinking. I know we talked about this before, but I just couldn't stay away from them any longer.
+cc-train-episode-147997:P02:T007 | James | I understand. Sometimes, we have to follow our hearts.
+cc-train-episode-147997:P02:T008 | Emily | Speaking of following our hearts, do you remember when we talked about Luke and the changes that needed to be made in our relationship?
+cc-train-episode-147997:P02:T009 | James | Yes, I do. What about it?
+cc-train-episode-147997:P02:T010 | Emily | Well, I think my decision to come home was also influenced by that conversation. I realized that I was not happy with the way things were going, and I needed to make some changes.
+cc-train-episode-147997:P02:T011 | James | I see. So, are you saying that you want to change your relationship with Luke?
+cc-train-episode-147997:P02:T012 | Emily | Yes, exactly. I want us to have a more equal partnership, and I want to have a say in what happens between us.
+cc-train-episode-147997:P02:T013 | James | That's understandable. It's important to have a relationship that is based on mutual respect and understanding.
+cc-train-episode-147997:P02:T014 | Emily | Exactly. That's why I decided to come home. I want to be with my family who understands and supports me.
+cc-train-episode-147997:P02:T015 | James | Well, I'm glad you made that decision, and I hope everything works out for you.
+cc-train-episode-147997:P02:T016 | Emily | Thank you. I hope so too.
+cc-train-episode-147997:P03:T001 | Emily | Hey, congrats on getting that new job, James! I'm really happy for you.
+cc-train-episode-147997:P03:T002 | James | Thanks! I'm really excited about it.
+cc-train-episode-147997:P03:T003 | Emily | I've been looking for a new job myself, but I haven't had any luck so far.
+cc-train-episode-147997:P03:T004 | James | I know how that feels. It took me a while to find this one. But don't give up, Emily. I'm sure you'll find something soon.
+cc-train-episode-147997:P03:T005 | Emily | I hope so. It's just been really discouraging with all the rejections I've been getting.
+cc-train-episode-147997:P03:T006 | James | It's tough out there, for sure. What kind of job are you looking for?
+cc-train-episode-147997:P03:T007 | Emily | Ideally, something in marketing or advertising. But at this point, I'm open to anything that will pay the bills.
+cc-train-episode-147997:P03:T008 | James | Well, keep networking and sending out those resumes. You never know when something might come up.
+cc-train-episode-147997:P03:T009 | Emily | Yeah, I guess you're right. Hearing about your new job definitely gives me some motivation to keep trying.
+cc-train-episode-147997:P03:T010 | James | Anytime you need some support, I'm here for you. We're in this together.
+cc-train-episode-147997:P03:T011 | Emily | Thanks, James. I appreciate it. And hey, speaking of being in things together, remember when we talked about my desire to be closer to my family?
+cc-train-episode-147997:P03:T012 | James | Yeah, I do. Did you end up making any moves to make that happen?
+cc-train-episode-147997:P03:T013 | Emily | Actually, I did. I ended up moving back home to be closer to my parents and siblings. It's been great being able to spend more time with them.
+cc-train-episode-147997:P03:T014 | James | That's awesome. Family is so important. I'm glad you were able to make that happen.
+cc-train-episode-147997:P03:T015 | Emily | Me too. It's been a nice change of pace. But now it's back to the job search grind. Thanks again for the encouragement, James.
+cc-train-episode-147997:P03:T016 | James | Anytime, Emily. We're a team.
+cc-train-episode-147997:P04:T001 | Emily | I can't believe I started as the CEO! It's a dream come true.
+cc-train-episode-147997:P04:T002 | James | Congratulations! That's a huge accomplishment. You must be thrilled.
+cc-train-episode-147997:P04:T003 | Emily | I definitely am. The salary and bonuses are just a cherry on top.
+cc-train-episode-147997:P04:T004 | James | So, what's your plan for the company now that you're in charge?
+cc-train-episode-147997:P04:T005 | Emily | I want to focus on innovation and growth. I think we can really expand our reach and make a big impact.
+cc-train-episode-147997:P04:T006 | James | That sounds great. I know you'll do amazing things in this role.
+cc-train-episode-147997:P04:T007 | Emily | Thanks, I appreciate your support. Speaking of career goals, have you had any luck finding a new job?
+cc-train-episode-147997:P04:T008 | James | Actually, yes! I accepted an offer last week. I start in a couple of weeks.
+cc-train-episode-147997:P04:T009 | Emily | That's fantastic news. Congrats! How did you find the new position?
+cc-train-episode-147997:P04:T010 | James | I had a recruiter approach me on LinkedIn. I wasn't even actively looking, but the offer was too good to pass up.
+cc-train-episode-147997:P04:T011 | Emily | That's amazing. I've been having a bit of a tough time finding something new, but hearing your success story gives me motivation to keep searching.
+cc-train-episode-147997:P04:T012 | James | Absolutely. I have no doubt that you'll find something even better soon. Just keep putting yourself out there and networking. It'll pay off in the end.
+cc-train-episode-147997:P04:T013 | Emily | Thanks for the encouragement. I'll definitely keep at it.
+cc-train-episode-147997:P05:T001 | Emily | Thanks for coming to the party, James. I'm glad you trusted my judgement.
+cc-train-episode-147997:P05:T002 | James | Yeah, it's been a good time so far. And you were right, I've already made a few new connections.
+cc-train-episode-147997:P05:T003 | Emily | See? Networking is so important in our field. You never know when those connections will come in handy.
+cc-train-episode-147997:P05:T004 | James | That's true. Speaking of our field, how are things going with your CEO position?
+cc-train-episode-147997:P05:T005 | Emily | It's been a challenge, but I'm learning a lot and enjoying the responsibility. The salary and bonuses aren't too bad either!
+cc-train-episode-147997:P05:T006 | James | Wow, that's amazing. Congrats on that, Emily.
+cc-train-episode-147997:P05:T007 | Emily | Thanks, James. It wasn't an easy climb to the top, but it's definitely worth it. How about you, any luck on the job front?
+cc-train-episode-147997:P05:T008 | James | Actually, yes! Remember how we talked about that new company that was hiring? I ended up applying and I got the job!
+cc-train-episode-147997:P05:T009 | Emily | That's fantastic news, James! I'm so happy for you. I hope that motivates me to keep searching for my next opportunity.
+cc-train-episode-147997:P05:T010 | James | Absolutely. Keep at it, Emily. I have no doubt that you'll find something great soon enough.
+cc-train-episode-147997:P05:T011 | Emily | Thanks, James. You always know the right things to say.
+R01:S01:T001 | Emily | Hey, I just saw you walking the same route to the grocery store every morning. I thought I'd say hello and maybe ask if you're new to the neighborhood.
+R01:S01:T002 | Elena | Oh, hi! Yes, I just moved in last week. I'm Elena. I'm still getting the lay of the land.
+R01:S01:T003 | Emily | Nice to meet you, Elena. I'm Emily. I'm actually new here too, just moved back home after being away for a while.
+R01:S01:T004 | Elena | That's great! I hope you're settling in well. It's always nice to have a friendly face nearby.
+R01:S01:T005 | Emily | Thanks, I appreciate that. I'm still figuring out how things work around here, but it's a nice change of pace.
+R01:S01:T006 | Elena | I can imagine. It's a bit of a shock when you move back in with family after being away so long.
+R01:S01:T007 | Emily | Exactly. I was away for years, and it's been a good reminder of how important family is. It's also helped me realize I need to make some changes in my personal life.
+R01:S01:T008 | Elena | Like what? You seem like you've got your life together, but I'm sure it's not all perfect.
+R01:S01:T009 | Emily | Well, I'm in a relationship where I feel like I'm not being heard. My partner, Luke, wants to take over most of the decision-making without consulting me.
+R01:S01:T010 | Elena | That sounds tough. It's important to have a voice in your relationship, especially when it's a partnership.
+R01:S01:T011 | Emily | I know. I've tried talking to him, but he just tells me to trust him. I don't think that's fair, and I'm working on setting boundaries.
+R01:S01:T012 | Elena | Boundaries are crucial. I had a friend who went through something similar, and it took a lot of courage to stand up for herself.
+R01:S01:T013 | Emily | I hope I can find that courage. I'm still figuring out how to approach it without causing more conflict.
+R01:S01:T014 | Elena | Maybe start small. Just let him know how you feel, and see where that takes you. I'm here if you ever want to talk about it.
+R01:S02:T001 | Emily | James, I've been thinking a lot about what we talked about the other day. Your support has really helped me feel more confident in making changes.
+R01:S02:T002 | James | I'm glad to hear that. It's not easy to go through a transition, especially when it's something as personal as your relationships or career.
+R01:S02:T003 | Emily | Yeah, it's been a lot. I'm trying to be more open with Luke, but it's not always easy.
+R01:S02:T004 | James | I know. You're not alone in this. I've been going through my own changes with the new job, and it's been a bit of a rollercoaster.
+R01:S02:T005 | Emily | I can imagine. It's strange how life keeps throwing us new challenges, isn't it?
+R01:S02:T006 | James | Absolutely. But I think it's important to have someone to talk to through it all. Like you and me.
+R01:S02:T007 | Emily | That's true. I've been relying on you a lot, and I really appreciate it.
+R01:S02:T008 | James | You're welcome. I think we should keep this up. Maybe we can meet once a week to check in on how things are going.
+R01:S02:T009 | Emily | A weekly check-in? That sounds like a good idea. It would help me stay on track with both my job search and my relationship.
+R01:S02:T010 | James | Exactly. I'll be starting my new job soon, but I still want to be there for you. It's not just about our careers, it's about our friendship too.
+R01:S02:T011 | Emily | I agree. I don't want to lose touch, especially since we've both been through so much lately.
+R01:S02:T012 | James | Then let's set it up. How about next Monday at the same time we talked before?
+R01:S02:T013 | Emily | That works for me. I'll make sure to be free. Thanks for being so understanding, James.
+R01:S02:T014 | James | No problem. I'm here for you, and I know you'll be here for me too.
+R01:S03:T001 | James | Emily, I've been looking at your LinkedIn profile, and I think it's a solid start, but there are a few tweaks that could make it more effective for your job search.
+R01:S03:T002 | Emily | Wait, really? You've been looking at it? I didn't think you'd have the time with your new job coming up.
+R01:S03:T003 | James | I made time. I know how important it is to make a good impression, and your profile is a bit generic. Let's make it stand out.
+R01:S03:T004 | Emily | That would be amazing. I've been getting so many rejections, and I'm starting to wonder if I'm not presenting myself well enough.
+R01:S03:T005 | James | You're definitely presenting yourself well, but there's room for improvement. Let's go through it together and see what we can do.
+R01:S03:T006 | Emily | Okay, I'd really appreciate that. I've been trying to network, but it's hard to know what to highlight.
+R01:S03:T007 | James | I get it. You need to show your strengths, your goals, and what you bring to the table. Right now, it's more like a resume than a personal brand.
+R01:S03:T008 | Emily | I didn't think about it that way. I guess I just wanted to list everything I've done.
+R01:S03:T009 | James | That's a common mistake. Employers want to see who you are, not just what you've done. Let's make it more engaging and professional.
+R01:S03:T010 | Emily | I'm all for that. I'll let you take a look at it and give me your honest opinion.
+R01:S03:T011 | James | Deal. I'll help you rework it, and maybe even connect you with some people I know in the marketing field.
+R01:S03:T012 | Emily | You're a lifesaver, James. I can't thank you enough for this.
+R01:S03:T013 | James | Don't mention it. I'm just glad I could help. You've got this, Emily. I believe in you.
+R01:S03:T014 | Emily | Thanks. I'll take your advice and see where it takes me.

@@ -1,0 +1,112 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "decision_boundary"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-147355:P01:T001 | Oakley | I just love dressing up! It gives me so much confidence.
+cc-train-episode-147355:P01:T002 | Pat | I’ve noticed that about you! You always look so put together.
+cc-train-episode-147355:P01:T003 | Oakley | Thank you! I really enjoy putting thought into my outfits.
+cc-train-episode-147355:P01:T004 | Pat | I wish I had that kind of dedication to fashion. I always end up wearing the same thing.
+cc-train-episode-147355:P01:T005 | Oakley | It can be a lot of work, but I think it’s worth it. It’s important to feel good about yourself.
+cc-train-episode-147355:P01:T006 | Pat | I totally agree. Maybe I’ll take some fashion tips from you!
+cc-train-episode-147355:P01:T007 | Oakley | Of course! I would love to go shopping with you sometime.
+cc-train-episode-147355:P01:T008 | Pat | That sounds like fun. We could make a whole day out of it.
+cc-train-episode-147355:P01:T009 | Oakley | Definitely! Maybe we could even grab lunch or something.
+cc-train-episode-147355:P01:T010 | Pat | Sounds perfect. I’m looking forward to it.
+cc-train-episode-147355:P02:T001 | Oakley | You know, I realized something important recently.
+cc-train-episode-147355:P02:T002 | Pat | What's that?
+cc-train-episode-147355:P02:T003 | Oakley | That I should always respect authority figures.
+cc-train-episode-147355:P02:T004 | Pat | Why's that?
+cc-train-episode-147355:P02:T005 | Oakley | Well, I've had some experiences that made me realize how important it is to listen to people in positions of power.
+cc-train-episode-147355:P02:T006 | Pat | Can you give me an example?
+cc-train-episode-147355:P02:T007 | Oakley | Sure. Remember that time I got into an argument with our boss over that project?
+cc-train-episode-147355:P02:T008 | Pat | Yeah, I remember.
+cc-train-episode-147355:P02:T009 | Oakley | Well, I realized that I was being really stubborn and unwilling to compromise. I was so focused on proving my point that I wasn't listening to what he had to say.
+cc-train-episode-147355:P02:T010 | Pat | And what happened?
+cc-train-episode-147355:P02:T011 | Oakley | I ended up making things worse, and I didn't get the outcome I wanted. After that, I knew I had to work on respecting authority figures and being more obedient.
+cc-train-episode-147355:P02:T012 | Pat | That's a good lesson to learn. I think it's important to remember that authority figures are usually in that position for a reason.
+cc-train-episode-147355:P02:T013 | Oakley | Exactly. And I think it's all about finding a balance between standing up for yourself and being respectful.
+cc-train-episode-147355:P02:T014 | Pat | I agree. And hey, on a completely different note, your outfit is amazing today!
+cc-train-episode-147355:P02:T015 | Oakley | Haha, thanks! I always like to look my best. It's just something that makes me feel good.
+cc-train-episode-147355:P02:T016 | Pat | I hear ya. You always look so put together.
+cc-train-episode-147355:P03:T001 | Oakley | I'm getting so anxious waiting to hear back from that company. I really want that job.
+cc-train-episode-147355:P03:T002 | Pat | I can imagine. But you don't want to come off as too desperate. You don't want to turn them off.
+cc-train-episode-147355:P03:T003 | Oakley | I know, but I feel like I have to do everything in my power to show them how much I want this job.
+cc-train-episode-147355:P03:T004 | Pat | Have you tried reaching out to any other companies? It's always good to have backup options.
+cc-train-episode-147355:P03:T005 | Oakley | No, I've been so focused on this one. I just hope I get an interview soon.
+cc-train-episode-147355:P03:T006 | Pat | Just remember to be confident and sell yourself. And don't forget to mention your ability to respect authority figures.
+cc-train-episode-147355:P03:T007 | Oakley | Yes, I have definitely learned to do that. And I'm willing to do whatever it takes to succeed in this job.
+cc-train-episode-147355:P03:T008 | Pat | That's the attitude to have. Keep pushing and I'm sure something good will come your way. And if not, keep your head up and keep trying.
+cc-train-episode-147355:P03:T009 | Oakley | Thanks for the support. I won't let my desperation show, but I am determined to land this job.
+cc-train-episode-147355:P04:T001 | Oakley | I cannot believe I stood up to the bully the other day. I never thought I had it in me.
+cc-train-episode-147355:P04:T002 | Pat | That's impressive, Oakley. What happened?
+cc-train-episode-147355:P04:T003 | Oakley | The bully was trying to intimidate me in front of everyone, but I didn't back down. I remained calm and firm, and it worked.
+cc-train-episode-147355:P04:T004 | Pat | That's great to hear! You should be proud of yourself. It's not easy to stand up to those types of people.
+cc-train-episode-147355:P04:T005 | Oakley | Thank you. I think my experience with authority figures taught me that standing up for myself is important.
+cc-train-episode-147355:P04:T006 | Pat | Speaking of your experience, how did your job search go? Did you get the job you wanted?
+cc-train-episode-147355:P04:T007 | Oakley | Yes, I did! I got the job, and I love it. I think my persistence paid off.
+cc-train-episode-147355:P04:T008 | Pat | Well done, Oakley! It's impressive that you were so determined to get the job you wanted.
+cc-train-episode-147355:P04:T009 | Oakley | Thank you. I think my determination comes from always wanting to look my best and be successful in whatever I do.
+cc-train-episode-147355:P05:T001 | Oakley | I just put a spider in my brother's bed last night.
+cc-train-episode-147355:P05:T002 | Pat | What?! Why would you do that?
+cc-train-episode-147355:P05:T003 | Oakley | He made me so mad. He kept using my things without asking and leaving them all over the place. I had to teach him a lesson.
+cc-train-episode-147355:P05:T004 | Pat | I don't think that's the right way to handle the situation. There are other ways to communicate your frustrations with your brother.
+cc-train-episode-147355:P05:T005 | Oakley | I know, but I was just so angry. I couldn't think of anything else to do.
+cc-train-episode-147355:P05:T006 | Pat | Maybe next time you could try talking to him about how you feel. Communication is key in any relationship, especially with family.
+cc-train-episode-147355:P05:T007 | Oakley | You're right. I'll try to remember that. Speaking of handling situations, remember when we talked about how I learned to respect authority figures?
+cc-train-episode-147355:P05:T008 | Pat | Yes, that was a while ago. How has that been going for you?
+cc-train-episode-147355:P05:T009 | Oakley | I've definitely noticed a change in how I approach people in positions of power. I try to be more mindful of their authority and follow their rules and guidelines. It's helped me in both my personal and professional life.
+cc-train-episode-147355:P05:T010 | Pat | That's great to hear. Respect goes a long way in any relationship, even with authority figures. And speaking of relationships, remember when we talked about your job search process?
+cc-train-episode-147355:P05:T011 | Oakley | Yes, I do. I finally landed a job, thanks to the persistent effort I put in. It wasn't the company I originally wanted, but I'm happy with the outcome.
+cc-train-episode-147355:P05:T012 | Pat | Congratulations! That's a great accomplishment. Persistence really does pay off when you're trying to reach your goals.
+cc-train-episode-147355:P05:T013 | Oakley | Definitely. And it reminds me of when I stood up to the bully we talked about a few months ago. It took persistence and strength, but I was able to come out on top.
+cc-train-episode-147355:P05:T014 | Pat | Yes, that was a great example of how standing up for yourself can lead to positive outcomes. It's important to remember that in any difficult situation.
+R01:S01:T001 | Oakley | I've been thinking a lot about how I handled that argument with my boss. I really want to make sure I don't repeat that mistake in the future.
+R01:S01:T002 | Pat | That's a good sign, Oakley. It shows you're reflecting on your actions and learning from them.
+R01:S01:T003 | Oakley | Yeah, I realized that I was too focused on proving my point instead of listening. It didn't help anyone, least of all me.
+R01:S01:T004 | Pat | Exactly. It's not about being right, it's about being effective in your communication.
+R01:S01:T005 | Oakley | I think I need to start approaching authority figures with more openness. Maybe I can ask for their input instead of just pushing my own ideas.
+R01:S01:T006 | Pat | That's a great step. Small changes can lead to big improvements in how people perceive you.
+R01:S01:T007 | Oakley | I'm going to try that. I'll start by asking my manager for feedback on my current project instead of just assuming I know best.
+R01:S01:T008 | Pat | That sounds like a solid plan. It shows respect and a willingness to grow, which are both really valuable traits.
+R01:S01:T009 | Oakley | Thanks, Pat. I know I can't change the past, but I can definitely change how I handle things moving forward.
+R01:S01:T010 | Pat | You're welcome. And remember, if you ever feel stuck, I'm here to help you work through it.
+R01:S01:T011 | Oakley | I appreciate that. I think this balance between standing up for myself and respecting others is going to be key in my career.
+R01:S01:T012 | Pat | I agree. It's a skill that will serve you well in any position you take.
+R01:S01:T013 | Oakley | I'm going to make a point of being more collaborative and less confrontational in my next meetings with my manager.
+R01:S01:T014 | Pat | That's exactly what I was hoping to hear. You're on the right track, Oakley.
+R01:S02:T001 | Oakley | I feel kind of bad about putting that spider in my brother's bed. It was a childish thing to do, and I know it wasn't the best way to handle my frustration.
+R01:S02:T002 | Pat | I understand. It's easy to feel like you need to act out when you're upset, but it's not always the healthiest choice.
+R01:S02:T003 | Oakley | Yeah, I was just so fed up with him using my stuff and not asking. I didn't think about how it might make him feel or how it could backfire.
+R01:S02:T004 | Pat | That's a good realization. It's important to think about the impact of your actions, even when you're angry.
+R01:S02:T005 | Oakley | I think I need to talk to him about it. I want to explain how his actions are affecting me and set some boundaries.
+R01:S02:T006 | Pat | That's the mature thing to do. You can still be firm without being mean or using pranks.
+R01:S02:T007 | Oakley | I agree. I'll set up a time to talk with him this weekend. I want to be calm and honest about how I feel.
+R01:S02:T008 | Pat | I think that's a great idea. You might be surprised how willing he is to listen if you approach it the right way.
+R01:S02:T009 | Oakley | I hope so. I don't want to lose the relationship with him over something so trivial.
+R01:S02:T010 | Pat | You're right. Relationships are built on communication and understanding, not on pranks or passive-aggressive behavior.
+R01:S02:T011 | Oakley | I'll make sure to apologize for the spider thing and explain why I did it. I don't want him to think I'm trying to scare him.
+R01:S02:T012 | Pat | That's a good way to start. It shows you're taking responsibility and trying to fix things.
+R01:S02:T013 | Oakley | I'm going to be clear about what I need from him and how I want to be treated. I think that will help us both feel more respected.
+R01:S02:T014 | Pat | That's exactly the kind of conversation that can lead to real change and better understanding.
+R01:S03:T001 | Oakley | I've got this new project coming up, and I'm a little nervous about how to approach my manager with my ideas.
+R01:S03:T002 | Pat | Why's that? You've already learned a lot about how to handle authority figures, right?
+R01:S03:T003 | Oakley | I know, but I still feel like I need to be careful not to come off as too pushy or too quiet.
+R01:S03:T004 | Pat | That's a common fear. But I think you can frame your ideas as suggestions rather than demands.
+R01:S03:T005 | Oakley | Like, instead of saying 'I think this is the only way to do it,' I could say 'I have some ideas that might help, and I'd love to hear your thoughts.'
+R01:S03:T006 | Pat | Exactly. That shows respect for their authority and gives them a chance to guide the process.
+R01:S03:T007 | Oakley | I think I can do that. I'll start by outlining my plan and then ask if there's anything they'd like to add or change.
+R01:S03:T008 | Pat | That's a smart approach. It keeps the conversation collaborative and shows you're open to feedback.
+R01:S03:T009 | Oakley | I also want to make sure I don't interrupt them or talk over them. I'll let them speak first and then respond.
+R01:S03:T010 | Pat | That's a great way to practice active listening. It's a skill that will help you in more ways than you think.
+R01:S03:T011 | Oakley | I'm going to be respectful of their experience and not dismiss their ideas, even if I don't agree with them.
+R01:S03:T012 | Pat | That's exactly the balance we talked about earlier. You're standing up for your ideas, but also respecting the people in charge.
+R01:S03:T013 | Oakley | I think this will help me feel more confident and less anxious when I talk to my manager.
+R01:S03:T014 | Pat | I'm sure it will. You've got a solid plan, Oakley. I'm proud of you for taking this step.

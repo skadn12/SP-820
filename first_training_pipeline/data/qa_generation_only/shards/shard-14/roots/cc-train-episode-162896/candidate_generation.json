@@ -1,0 +1,2176 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-162896-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-162896:P02:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-162896:P03:T012\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-162896:P04:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-162896:P01:T001 | Remy | It's really good to see you up and about again, neighbor. I was so worried about you.\ncc-train-episode-162896:P01:T002 | Rory | Thanks for your concern, buddy. It means a lot to me.\ncc-train-episode-162896:P01:T003 | Remy | I couldn't imagine losing a friend like you. The thought of it kept me up at night.\ncc-train-episode-162896:P01:T004 | Rory | I appreciate your friendship, neighbor. You're always there for me.\ncc-train-episode-162896:P01:T005 | Remy | That's what neighbors are for, right? To look out for each other.\ncc-train-episode-162896:P01:T006 | Rory | Absolutely. And speaking of looking out for each other, did you hear about the new Neighborhood Watch program that's starting up?\ncc-train-episode-162896:P01:T007 | Remy | No, I haven't. What's that about?\ncc-train-episode-162896:P01:T008 | Rory | Basically, it's a group of neighbors who work together to keep our community safe. We'll be on the lookout for any suspicious activity and report it to the police.\ncc-train-episode-162896:P01:T009 | Remy | That sounds like a great idea. Count me in.\ncc-train-episode-162896:P01:T010 | Rory | Great! I'll make sure to give you more information on it later.\ncc-train-episode-162896:P02:T001 | Remy | I'm so excited for my trip! I've got my suitcase all packed and ready to go.\ncc-train-episode-162896:P02:T002 | Rory | Where are you going?\ncc-train-episode-162896:P02:T003 | Remy | I'm going to visit my family in Florida. It should be a nice break from the cold weather here.\ncc-train-episode-162896:P02:T004 | Rory | That sounds like a fun trip. Did you pack everything you need?\ncc-train-episode-162896:P02:T005 | Remy | Yeah, I made sure to bring all the essentials. Clothes, toiletries, and a few books to read on the plane.\ncc-train-episode-162896:P02:T006 | Rory | I always forget something when I pack for a trip. I need to make a list next time.\ncc-train-episode-162896:P02:T007 | Remy | That's a good idea. Do you have any fun trips planned in the future?\ncc-train-episode-162896:P02:T008 | Rory | Not at the moment, but I'm hoping to plan a beach vacation in the summer.\ncc-train-episode-162896:P02:T009 | Remy | That sounds like a great idea. Maybe I'll join you on that one.\ncc-train-episode-162896:P03:T001 | Remy | I feel so alone and worthless.\ncc-train-episode-162896:P03:T002 | Rory | What's been going on? Why do you feel that way?\ncc-train-episode-162896:P03:T003 | Remy | I don't know... I was just looking at these photos of my family and friends and it hit me that I'm not with them. I miss them so much and I just can't seem to shake this feeling of loneliness.\ncc-train-episode-162896:P03:T004 | Rory | It's tough being away from loved ones, especially when you're feeling down. But remember, you're not alone. You have me and other friends who care about you.\ncc-train-episode-162896:P03:T005 | Remy | I know but it's just not the same. Sometimes I feel like I'd be better off dead.\ncc-train-episode-162896:P03:T006 | Rory | That's a really dark thought, and I'm concerned about you. Have you spoken to anyone else about this? Maybe a therapist or a doctor?\ncc-train-episode-162896:P03:T007 | Remy | I haven't, but maybe I should. It's just hard admitting that I need help.\ncc-train-episode-162896:P03:T008 | Rory | It's okay to need help. We all do at some point. And there's no shame in seeking professional help.\ncc-train-episode-162896:P03:T009 | Remy | Thanks. I think I'll look into it when I get back from my trip.\ncc-train-episode-162896:P03:T010 | Rory | That's a good plan. And speaking of your trip, how are you feeling about it?\ncc-train-episode-162896:P03:T011 | Remy | I'm excited but also a little nervous. I hope I packed everything I need.\ncc-train-episode-162896:P03:T012 | Rory | I'm sure you did. And remember, if you need anything while you're away, just give me a call. We'll be here for you.\ncc-train-episode-162896:P04:T001 | Remy | I've been doing some research, and I'm pretty sure that investing in Company X is a smart move.\ncc-train-episode-162896:P04:T002 | Rory | Really? What makes you say that?\ncc-train-episode-162896:P04:T003 | Remy | The company has been growing steadily for the past few years, and they have some exciting new products in development. Plus, their stock price has been rising consistently.\ncc-train-episode-162896:P04:T004 | Rory | Hmm, that does sound promising. But what if something goes wrong? What if the stock price drops?\ncc-train-episode-162896:P04:T005 | Remy | Well, there's always some risk involved in investing. But I've looked at the company's financials and their management team, and I'm confident that they're a solid choice.\ncc-train-episode-162896:P04:T006 | Rory | Okay, I see your point. Have you decided how much you want to invest?\ncc-train-episode-162896:P04:T007 | Remy | I think I'll start with a smaller amount, just to see how things go. Maybe a few thousand dollars.\ncc-train-episode-162896:P04:T008 | Rory | That's probably a good idea. You don't want to dive in too deep right away.\ncc-train-episode-162896:P04:T009 | Remy | Exactly. I'm hoping this investment will give me a solid return, though. I have some debts to pay off.\ncc-train-episode-162896:P04:T010 | Rory | Speaking of debts, how's your business doing lately?\ncc-train-episode-162896:P04:T011 | Remy | It's been a bit slow, to be honest. But I'm confident that things will pick up soon. I have some new marketing strategies I want to try out.\ncc-train-episode-162896:P04:T012 | Rory | I hope those strategies work out for you. Let me know if there's anything I can do to help.\ncc-train-episode-162896:P04:T013 | Remy | Thanks, I appreciate it. And thanks for talking to me about this investment. I feel a lot better about my decision now.\ncc-train-episode-162896:P05:T001 | Remy | Hey there, did you notice that the wind has picked up and the temperature has dropped a few degrees?\ncc-train-episode-162896:P05:T002 | Rory | No, I haven't. Why do you ask?\ncc-train-episode-162896:P05:T003 | Remy | Well, I've been tracking the weather patterns for the past few days and I think we might be in for a storm soon.\ncc-train-episode-162896:P05:T004 | Rory | Really? That's interesting. It reminds me of the time when you were packing for your trip and you mentioned how you always prepare for any situation, even packing books just in case you get bored on the plane.\ncc-train-episode-162896:P05:T005 | Remy | Yeah, that's true. I like to be prepared for anything. But back to the weather, I think we should start preparing ourselves just in case the storm does hit.\ncc-train-episode-162896:P05:T006 | Rory | That's a good idea. You're always so observant with things like this. It reminds me of when you were feeling down and looking at old photos on your bed. I'm glad you're feeling better now and focusing on something positive like this.\ncc-train-episode-162896:P05:T007 | Remy | Thanks, I appreciate that. And speaking of focusing on something positive, have you thought about investing in Company X like I mentioned a while ago?\ncc-train-episode-162896:P05:T008 | Rory | Actually, I have been thinking about it. You're quite the smart businessman and I trust your judgment on this.\ncc-train-episode-162896:P05:T009 | Remy | Great to hear that. It's important to invest wisely, just like how it's important to prepare for a storm. You never know what might happen, right?\nR01:S01:T001 | Remy | Hey Rory, I think we should put together a list of storm preparedness tips. It might help others in the neighborhood get ready too.\nR01:S01:T002 | Rory | That's a great idea, Remy. We can start with what we've done so far and add some general advice.\nR01:S01:T003 | Remy | Yeah, like checking gutters, securing outdoor items, and having an emergency kit. We should also mention the community shelter location.\nR01:S01:T004 | Rory | And maybe include tips on staying safe during the storm, like avoiding flooded areas and keeping a flashlight handy.\nR01:S01:T005 | Remy | I'll print out copies and we can hand them out during our walk tomorrow. Let's make sure it's clear and easy to follow.\nR01:S01:T006 | Rory | Agreed. We can also offer to help anyone who needs extra supplies or has questions about the plan.\nR01:S01:T007 | Remy | Tomorrow, we'll start at the first house on Maple Street and work our way down. Let's make it a friendly reminder, not a lecture.\nR01:S01:T008 | Rory | Sounds good. I'll bring some extra flyers and maybe a few emergency kits to hand out as well.\nR01:S01:T009 | Neighbor on Maple Street | Hey there, I heard you two were preparing for the storm. Do you have any tips you'd be willing to share?\nR01:S01:T010 | Remy | Absolutely! Here's a list of things we recommend doing to stay safe. Would you like a copy?\nR01:S01:T011 | Neighbor on Maple Street | Yes, please. I'm going to be helping my elderly parents too. Any advice for them?\nR01:S01:T012 | Rory | Definitely. Make sure they have their medications secured and a battery-powered radio. Also, keep them on the lower floor if there's a risk of flooding.\nR01:S01:T013 | Remy | Great point. We can also help them set up an emergency kit if they need it.\nR01:S01:T014 | Neighbor on Maple Street | That would be really helpful. I'll spread the word to my other neighbors too.\nR01:S01:T015 | Rory | Thanks! We're happy to help. Let's keep moving down the street and see who else we can reach.\nR01:S01:T016 | Remy | Right. We'll make sure everyone gets the information they need to stay safe.\nR01:S01:T017 | Neighbor on Elm Street | Hey, I saw you handing out flyers. Can I get one? I'm not too familiar with storm safety.\nR01:S01:T018 | Remy | Of course! Here you go. Let me know if you need help putting together a kit or have any questions.\nR01:S01:T019 | Neighbor on Elm Street | I appreciate it. I think I'll ask my kids to help me go through the list tonight.\nR01:S01:T020 | Rory | That's smart. The more prepared we all are, the better.\nR01:S01:T021 | Remy | Exactly. We're not just doing this for ourselves, but for the whole neighborhood.\nR01:S01:T022 | Rory | I think we've covered most of the houses. Let's check back with the ones we missed later this week.\nR01:S01:T023 | Remy | Agreed. We'll make sure no one is left out. Storm safety is everyone's responsibility.\nR01:S02:T001 | Remy | I've been going over the numbers again, and I think Company X is a really strong bet. Their growth is steady, and they're working on some innovative products.\nR01:S02:T002 | Rory | I've been thinking about it too. You've got a good eye for these things, Remy.\nR01:S02:T003 | Remy | Thanks. I just want to make sure I'm not rushing into anything. I'm starting with a small investment, maybe around $3,000.\nR01:S02:T004 | Rory | That's a smart move. You don't want to risk too much at first, especially with the storm coming up.\nR01:S02:T005 | Remy | Exactly. I'm hoping to see some returns in the next few months to help with my debts.\nR01:S02:T006 | Rory | I can see why you're doing it. But what if the market takes a hit? What's your backup plan?\nR01:S02:T007 | Remy | I've got a few other investments lined up, but Company X is the one I'm most confident in. Their management team is solid.\nR01:S02:T008 | Rory | I trust your judgment. I'll start with a smaller amount too, maybe $2,000, just to test the waters.\nR01:S02:T009 | Remy | That's perfect. I can help you with the research if you need it. I've got a lot of notes from my analysis.\nR01:S02:T010 | Rory | I'd really appreciate that. I want to make sure I'm not making a mistake here.\nR01:S02:T011 | Remy | No problem. I'll send you the details I've gathered. It's important to be informed before committing.\nR01:S02:T012 | Rory | Thanks. I'll take a look at them tonight. I'm glad I'm not going it alone on this one.\nR01:S02:T013 | Remy | Me too. We can keep each other updated on how things go. It's good to have a partner in this.\nR01:S02:T014 | Rory | Agreed. Let's make this work.\nR01:S03:T001 | Remy | I've been going through my storage closet and found a few things we can use for the storm kit. I'll bring them over later.\nR01:S03:T002 | Rory | That's great. I've got some flashlights and batteries at my place. I'll start gathering those today.\nR01:S03:T003 | Remy | I was thinking we should include a first-aid kit, some blankets, and a portable radio. Those are essentials in a storm.\nR01:S03:T004 | Rory | You're right. I've got a few of those things already. I can add them to the list.\nR01:S03:T005 | Remy | I also found some bottled water and non-perishable food. We can stock up on those for the neighborhood.\nR01:S03:T006 | Rory | I'll check with the local store and see if they have any discounts on emergency supplies. That might help us save some money.\nR01:S03:T007 | Remy | That's a good idea. I'm sure others will want to contribute too. We should let them know we're starting a kit.\nR01:S03:T008 | Rory | I'll send out a message to the neighbors tonight. Maybe we can all pitch in and share the supplies.\nR01:S03:T009 | Remy | I think that's a great way to build community spirit. It's not just about the storm—it's about being ready for anything.\nR01:S03:T010 | Rory | You're always thinking ahead, Remy. That's one of the things I admire most about you.\nR01:S03:T011 | Remy | I just want to make sure we're all safe. I remember how you helped me when I was feeling down, and I want to return the favor.\nR01:S03:T012 | Rory | You don't have to return the favor. I'm just glad we're doing this together. It's good to have someone to rely on.\nR01:S03:T013 | Remy | I'm glad we're on the same page. I'll bring the supplies over tomorrow after work.\nR01:S03:T014 | Rory | Perfect. I'll be here waiting. Let's make this kit the best one in the neighborhood.",
+      "prompt_sha256": "a74d66037cf83a53c6413ec455aa378cdc099e27ba46f94519455b3ce9840cf5",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Remy is feeling nervous about his trip?",
+          "options": {
+            "A": "He is worried about the weather and potential storm conditions.",
+            "B": "He is concerned about his business performance.",
+            "C": "He is unsure about the investment he plans to make.",
+            "D": "He is anxious about being away from his family."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P02:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P03:T011"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes Remy's emotional state before the trigger event?",
+          "options": {
+            "A": "Excited and confident about his business.",
+            "B": "Feeling isolated and contemplating self-harm.",
+            "C": "Anxious about the upcoming storm.",
+            "D": "Distracted by a new investment opportunity."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P03:T001",
+              "cc-train-episode-162896:P03:T003",
+              "cc-train-episode-162896:P03:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P03:T012"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Remy's actions that demonstrate his focus on workload sustainability?",
+          "options": {
+            "A": "He is preparing for a storm by gathering supplies.",
+            "B": "He is investing in Company X to help with his debts.",
+            "C": "He is helping his neighbor with storm preparedness.",
+            "D": "He is planning a beach vacation with his friend.",
+            "E": "He is researching and analyzing investment opportunities."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T011",
+            "R01:S03:T001",
+            "R01:S01:T008",
+            "R01:S02:T001",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P03:T001",
+              "cc-train-episode-162896:P03:T005",
+              "cc-train-episode-162896:P03:T011"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P03:T012"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P04:T011",
+              "R01:S01:T001",
+              "R01:S01:T003",
+              "R01:S03:T001",
+              "R01:S03:T005",
+              "R01:S02:T001",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on the transition of Remy's focus from emotional distress to workload sustainability.",
+          "options": {},
+          "items": {
+            "I1": "Remy expresses feelings of loneliness and worthlessness.",
+            "I2": "Remy discusses his plans to invest in Company X.",
+            "I3": "Remy and Rory prepare storm kits for the neighborhood.",
+            "I4": "Remy shares his excitement about a trip to Florida."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T005",
+            "cc-train-episode-162896:P02:T001",
+            "R01:S02:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P03:T001",
+              "cc-train-episode-162896:P03:T005",
+              "cc-train-episode-162896:P03:T011"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P03:T012"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P04:T011",
+              "R01:S01:T001",
+              "R01:S03:T001",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-162896-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-162896:P01:T001 | Remy | It's really good to see you up and about again, neighbor. I was so worried about you.\ncc-train-episode-162896:P01:T002 | Rory | Thanks for your concern, buddy. It means a lot to me.\ncc-train-episode-162896:P01:T003 | Remy | I couldn't imagine losing a friend like you. The thought of it kept me up at night.\ncc-train-episode-162896:P01:T004 | Rory | I appreciate your friendship, neighbor. You're always there for me.\ncc-train-episode-162896:P01:T005 | Remy | That's what neighbors are for, right? To look out for each other.\ncc-train-episode-162896:P01:T006 | Rory | Absolutely. And speaking of looking out for each other, did you hear about the new Neighborhood Watch program that's starting up?\ncc-train-episode-162896:P01:T007 | Remy | No, I haven't. What's that about?\ncc-train-episode-162896:P01:T008 | Rory | Basically, it's a group of neighbors who work together to keep our community safe. We'll be on the lookout for any suspicious activity and report it to the police.\ncc-train-episode-162896:P01:T009 | Remy | That sounds like a great idea. Count me in.\ncc-train-episode-162896:P01:T010 | Rory | Great! I'll make sure to give you more information on it later.\ncc-train-episode-162896:P02:T001 | Remy | I'm so excited for my trip! I've got my suitcase all packed and ready to go.\ncc-train-episode-162896:P02:T002 | Rory | Where are you going?\ncc-train-episode-162896:P02:T003 | Remy | I'm going to visit my family in Florida. It should be a nice break from the cold weather here.\ncc-train-episode-162896:P02:T004 | Rory | That sounds like a fun trip. Did you pack everything you need?\ncc-train-episode-162896:P02:T005 | Remy | Yeah, I made sure to bring all the essentials. Clothes, toiletries, and a few books to read on the plane.\ncc-train-episode-162896:P02:T006 | Rory | I always forget something when I pack for a trip. I need to make a list next time.\ncc-train-episode-162896:P02:T007 | Remy | That's a good idea. Do you have any fun trips planned in the future?\ncc-train-episode-162896:P02:T008 | Rory | Not at the moment, but I'm hoping to plan a beach vacation in the summer.\ncc-train-episode-162896:P02:T009 | Remy | That sounds like a great idea. Maybe I'll join you on that one.\ncc-train-episode-162896:P03:T001 | Remy | I feel so alone and worthless.\ncc-train-episode-162896:P03:T002 | Rory | What's been going on? Why do you feel that way?\ncc-train-episode-162896:P03:T003 | Remy | I don't know... I was just looking at these photos of my family and friends and it hit me that I'm not with them. I miss them so much and I just can't seem to shake this feeling of loneliness.\ncc-train-episode-162896:P03:T004 | Rory | It's tough being away from loved ones, especially when you're feeling down. But remember, you're not alone. You have me and other friends who care about you.\ncc-train-episode-162896:P03:T005 | Remy | I know but it's just not the same. Sometimes I feel like I'd be better off dead.\ncc-train-episode-162896:P03:T006 | Rory | That's a really dark thought, and I'm concerned about you. Have you spoken to anyone else about this? Maybe a therapist or a doctor?\ncc-train-episode-162896:P03:T007 | Remy | I haven't, but maybe I should. It's just hard admitting that I need help.\ncc-train-episode-162896:P03:T008 | Rory | It's okay to need help. We all do at some point. And there's no shame in seeking professional help.\ncc-train-episode-162896:P03:T009 | Remy | Thanks. I think I'll look into it when I get back from my trip.\ncc-train-episode-162896:P03:T010 | Rory | That's a good plan. And speaking of your trip, how are you feeling about it?\ncc-train-episode-162896:P03:T011 | Remy | I'm excited but also a little nervous. I hope I packed everything I need.\ncc-train-episode-162896:P03:T012 | Rory | I'm sure you did. And remember, if you need anything while you're away, just give me a call. We'll be here for you.\ncc-train-episode-162896:P04:T001 | Remy | I've been doing some research, and I'm pretty sure that investing in Company X is a smart move.\ncc-train-episode-162896:P04:T002 | Rory | Really? What makes you say that?\ncc-train-episode-162896:P04:T003 | Remy | The company has been growing steadily for the past few years, and they have some exciting new products in development. Plus, their stock price has been rising consistently.\ncc-train-episode-162896:P04:T004 | Rory | Hmm, that does sound promising. But what if something goes wrong? What if the stock price drops?\ncc-train-episode-162896:P04:T005 | Remy | Well, there's always some risk involved in investing. But I've looked at the company's financials and their management team, and I'm confident that they're a solid choice.\ncc-train-episode-162896:P04:T006 | Rory | Okay, I see your point. Have you decided how much you want to invest?\ncc-train-episode-162896:P04:T007 | Remy | I think I'll start with a smaller amount, just to see how things go. Maybe a few thousand dollars.\ncc-train-episode-162896:P04:T008 | Rory | That's probably a good idea. You don't want to dive in too deep right away.\ncc-train-episode-162896:P04:T009 | Remy | Exactly. I'm hoping this investment will give me a solid return, though. I have some debts to pay off.\ncc-train-episode-162896:P04:T010 | Rory | Speaking of debts, how's your business doing lately?\ncc-train-episode-162896:P04:T011 | Remy | It's been a bit slow, to be honest. But I'm confident that things will pick up soon. I have some new marketing strategies I want to try out.\ncc-train-episode-162896:P04:T012 | Rory | I hope those strategies work out for you. Let me know if there's anything I can do to help.\ncc-train-episode-162896:P04:T013 | Remy | Thanks, I appreciate it. And thanks for talking to me about this investment. I feel a lot better about my decision now.\ncc-train-episode-162896:P05:T001 | Remy | Hey there, did you notice that the wind has picked up and the temperature has dropped a few degrees?\ncc-train-episode-162896:P05:T002 | Rory | No, I haven't. Why do you ask?\ncc-train-episode-162896:P05:T003 | Remy | Well, I've been tracking the weather patterns for the past few days and I think we might be in for a storm soon.\ncc-train-episode-162896:P05:T004 | Rory | Really? That's interesting. It reminds me of the time when you were packing for your trip and you mentioned how you always prepare for any situation, even packing books just in case you get bored on the plane.\ncc-train-episode-162896:P05:T005 | Remy | Yeah, that's true. I like to be prepared for anything. But back to the weather, I think we should start preparing ourselves just in case the storm does hit.\ncc-train-episode-162896:P05:T006 | Rory | That's a good idea. You're always so observant with things like this. It reminds me of when you were feeling down and looking at old photos on your bed. I'm glad you're feeling better now and focusing on something positive like this.\ncc-train-episode-162896:P05:T007 | Remy | Thanks, I appreciate that. And speaking of focusing on something positive, have you thought about investing in Company X like I mentioned a while ago?\ncc-train-episode-162896:P05:T008 | Rory | Actually, I have been thinking about it. You're quite the smart businessman and I trust your judgment on this.\ncc-train-episode-162896:P05:T009 | Remy | Great to hear that. It's important to invest wisely, just like how it's important to prepare for a storm. You never know what might happen, right?\nR01:S01:T001 | Remy | Hey Rory, I think we should put together a list of storm preparedness tips. It might help others in the neighborhood get ready too.\nR01:S01:T002 | Rory | That's a great idea, Remy. We can start with what we've done so far and add some general advice.\nR01:S01:T003 | Remy | Yeah, like checking gutters, securing outdoor items, and having an emergency kit. We should also mention the community shelter location.\nR01:S01:T004 | Rory | And maybe include tips on staying safe during the storm, like avoiding flooded areas and keeping a flashlight handy.\nR01:S01:T005 | Remy | I'll print out copies and we can hand them out during our walk tomorrow. Let's make sure it's clear and easy to follow.\nR01:S01:T006 | Rory | Agreed. We can also offer to help anyone who needs extra supplies or has questions about the plan.\nR01:S01:T007 | Remy | Tomorrow, we'll start at the first house on Maple Street and work our way down. Let's make it a friendly reminder, not a lecture.\nR01:S01:T008 | Rory | Sounds good. I'll bring some extra flyers and maybe a few emergency kits to hand out as well.\nR01:S01:T009 | Neighbor on Maple Street | Hey there, I heard you two were preparing for the storm. Do you have any tips you'd be willing to share?\nR01:S01:T010 | Remy | Absolutely! Here's a list of things we recommend doing to stay safe. Would you like a copy?\nR01:S01:T011 | Neighbor on Maple Street | Yes, please. I'm going to be helping my elderly parents too. Any advice for them?\nR01:S01:T012 | Rory | Definitely. Make sure they have their medications secured and a battery-powered radio. Also, keep them on the lower floor if there's a risk of flooding.\nR01:S01:T013 | Remy | Great point. We can also help them set up an emergency kit if they need it.\nR01:S01:T014 | Neighbor on Maple Street | That would be really helpful. I'll spread the word to my other neighbors too.\nR01:S01:T015 | Rory | Thanks! We're happy to help. Let's keep moving down the street and see who else we can reach.\nR01:S01:T016 | Remy | Right. We'll make sure everyone gets the information they need to stay safe.\nR01:S01:T017 | Neighbor on Elm Street | Hey, I saw you handing out flyers. Can I get one? I'm not too familiar with storm safety.\nR01:S01:T018 | Remy | Of course! Here you go. Let me know if you need help putting together a kit or have any questions.\nR01:S01:T019 | Neighbor on Elm Street | I appreciate it. I think I'll ask my kids to help me go through the list tonight.\nR01:S01:T020 | Rory | That's smart. The more prepared we all are, the better.\nR01:S01:T021 | Remy | Exactly. We're not just doing this for ourselves, but for the whole neighborhood.\nR01:S01:T022 | Rory | I think we've covered most of the houses. Let's check back with the ones we missed later this week.\nR01:S01:T023 | Remy | Agreed. We'll make sure no one is left out. Storm safety is everyone's responsibility.\nR01:S02:T001 | Remy | I've been going over the numbers again, and I think Company X is a really strong bet. Their growth is steady, and they're working on some innovative products.\nR01:S02:T002 | Rory | I've been thinking about it too. You've got a good eye for these things, Remy.\nR01:S02:T003 | Remy | Thanks. I just want to make sure I'm not rushing into anything. I'm starting with a small investment, maybe around $3,000.\nR01:S02:T004 | Rory | That's a smart move. You don't want to risk too much at first, especially with the storm coming up.\nR01:S02:T005 | Remy | Exactly. I'm hoping to see some returns in the next few months to help with my debts.\nR01:S02:T006 | Rory | I can see why you're doing it. But what if the market takes a hit? What's your backup plan?\nR01:S02:T007 | Remy | I've got a few other investments lined up, but Company X is the one I'm most confident in. Their management team is solid.\nR01:S02:T008 | Rory | I trust your judgment. I'll start with a smaller amount too, maybe $2,000, just to test the waters.\nR01:S02:T009 | Remy | That's perfect. I can help you with the research if you need it. I've got a lot of notes from my analysis.\nR01:S02:T010 | Rory | I'd really appreciate that. I want to make sure I'm not making a mistake here.\nR01:S02:T011 | Remy | No problem. I'll send you the details I've gathered. It's important to be informed before committing.\nR01:S02:T012 | Rory | Thanks. I'll take a look at them tonight. I'm glad I'm not going it alone on this one.\nR01:S02:T013 | Remy | Me too. We can keep each other updated on how things go. It's good to have a partner in this.\nR01:S02:T014 | Rory | Agreed. Let's make this work.\nR01:S03:T001 | Remy | I've been going through my storage closet and found a few things we can use for the storm kit. I'll bring them over later.\nR01:S03:T002 | Rory | That's great. I've got some flashlights and batteries at my place. I'll start gathering those today.\nR01:S03:T003 | Remy | I was thinking we should include a first-aid kit, some blankets, and a portable radio. Those are essentials in a storm.\nR01:S03:T004 | Rory | You're right. I've got a few of those things already. I can add them to the list.\nR01:S03:T005 | Remy | I also found some bottled water and non-perishable food. We can stock up on those for the neighborhood.\nR01:S03:T006 | Rory | I'll check with the local store and see if they have any discounts on emergency supplies. That might help us save some money.\nR01:S03:T007 | Remy | That's a good idea. I'm sure others will want to contribute too. We should let them know we're starting a kit.\nR01:S03:T008 | Rory | I'll send out a message to the neighbors tonight. Maybe we can all pitch in and share the supplies.\nR01:S03:T009 | Remy | I think that's a great way to build community spirit. It's not just about the storm—it's about being ready for anything.\nR01:S03:T010 | Rory | You're always thinking ahead, Remy. That's one of the things I admire most about you.\nR01:S03:T011 | Remy | I just want to make sure we're all safe. I remember how you helped me when I was feeling down, and I want to return the favor.\nR01:S03:T012 | Rory | You don't have to return the favor. I'm just glad we're doing this together. It's good to have someone to rely on.\nR01:S03:T013 | Remy | I'm glad we're on the same page. I'll bring the supplies over tomorrow after work.\nR01:S03:T014 | Rory | Perfect. I'll be here waiting. Let's make this kit the best one in the neighborhood.",
+      "prompt_sha256": "9828cc7bfd147bc4d6cebcccf050cef285ecbf7f76f7714741d812ff1960cd3d",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Remy is considering investing in Company X?",
+          "options": {
+            "A": "The company has a solid management team and consistent stock growth.",
+            "B": "Rory recommended it as a safe investment.",
+            "C": "Remy wants to fund a new marketing strategy for his business.",
+            "D": "Remy is trying to pay off his debts by investing in multiple companies."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T003",
+            "cc-train-episode-162896:P04:T007",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P04:T003",
+              "cc-train-episode-162896:P04:T007",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "investment_decision",
+            "financial_planning"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "investment rationale",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "investment_decision",
+            "financial_planning"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Remy is excited about his trip to Florida?",
+          "options": {
+            "A": "He is looking forward to the warm weather.",
+            "B": "He is planning to visit family.",
+            "C": "He is hoping to meet new people.",
+            "D": "He is taking some books to read on the plane."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P02:T003",
+            "cc-train-episode-162896:P02:T005",
+            "cc-train-episode-162896:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P02:T003",
+              "cc-train-episode-162896:P02:T005",
+              "cc-train-episode-162896:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trip_preparation",
+            "emotional_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "trip motivations",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trip_preparation",
+            "emotional_state"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Rory brings up the Neighborhood Watch program in the first conversation?",
+          "options": {
+            "A": "To remind Remy of their shared responsibility as neighbors.",
+            "B": "To ask Remy to join the program.",
+            "C": "To discuss the weather forecast.",
+            "D": "To talk about Remy's business."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P01:T006",
+            "cc-train-episode-162896:P01:T008",
+            "cc-train-episode-162896:P01:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P01:T006",
+              "cc-train-episode-162896:P01:T008",
+              "cc-train-episode-162896:P01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "neighborhood_safety",
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "neighborhood watch context",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "neighborhood_safety",
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of Remy and Rory's storm preparedness initiative?",
+          "options": {
+            "A": "To help each other with personal investments.",
+            "B": "To ensure the neighborhood is safe and prepared for emergencies.",
+            "C": "To organize a community event.",
+            "D": "To improve their business strategies."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003",
+            "R01:S01:T016",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T003",
+              "R01:S01:T016",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "community_safety",
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "storm preparedness goal",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "community_safety",
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as items to include in the emergency storm kit?",
+          "options": {
+            "A": "Flashlights and batteries",
+            "B": "Medications and a battery-powered radio",
+            "C": "Books and plane tickets",
+            "D": "First-aid kits and blankets",
+            "E": "Bottled water and non-perishable food"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T012",
+            "R01:S03:T003",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T012",
+              "R01:S03:T003",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "storm_preparedness",
+            "community_safety"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "storm kit contents",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "storm_preparedness",
+            "community_safety"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Remy is feeling nervous about his trip?",
+          "options": {
+            "A": "He is worried about the weather.",
+            "B": "He is unsure if he packed everything.",
+            "C": "He is concerned about his business performance.",
+            "D": "He is worried about his mental health.",
+            "E": "He is nervous about the investment he plans to make."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T011",
+            "R01:S01:T004",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P03:T011",
+              "R01:S01:T004",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "emotional_state",
+            "trip_preparation"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "trip-related anxiety",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "emotional_state",
+            "trip_preparation"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Remy mentions his trip to Florida.",
+            "I2": "Rory asks Remy if he packed everything.",
+            "I3": "Remy expresses nervousness about the trip.",
+            "I4": "Rory offers to help Remy with the investment."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P02:T003",
+            "cc-train-episode-162896:P02:T004",
+            "cc-train-episode-162896:P03:T011",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P02:T003",
+              "cc-train-episode-162896:P02:T004",
+              "cc-train-episode-162896:P03:T011",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trip_preparation",
+            "investment_decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trip_preparation",
+            "investment_decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Remy mentions his investment in Company X.",
+            "I2": "Rory asks Remy about his backup plan.",
+            "I3": "Remy shares his analysis notes with Rory.",
+            "I4": "Rory decides to invest a smaller amount in Company X."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T006",
+            "R01:S02:T009",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T001",
+              "R01:S02:T006",
+              "R01:S02:T009",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "investment_decision",
+            "financial_planning"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "investment discussion flow",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "investment_decision",
+            "financial_planning"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-162896-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"emotional support effectiveness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-162896:P03:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-162896:P03:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-162896:P03:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional support effectiveness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-162896:P01:T001 | Remy | It's really good to see you up and about again, neighbor. I was so worried about you.\ncc-train-episode-162896:P01:T002 | Rory | Thanks for your concern, buddy. It means a lot to me.\ncc-train-episode-162896:P01:T003 | Remy | I couldn't imagine losing a friend like you. The thought of it kept me up at night.\ncc-train-episode-162896:P01:T004 | Rory | I appreciate your friendship, neighbor. You're always there for me.\ncc-train-episode-162896:P01:T005 | Remy | That's what neighbors are for, right? To look out for each other.\ncc-train-episode-162896:P01:T006 | Rory | Absolutely. And speaking of looking out for each other, did you hear about the new Neighborhood Watch program that's starting up?\ncc-train-episode-162896:P01:T007 | Remy | No, I haven't. What's that about?\ncc-train-episode-162896:P01:T008 | Rory | Basically, it's a group of neighbors who work together to keep our community safe. We'll be on the lookout for any suspicious activity and report it to the police.\ncc-train-episode-162896:P01:T009 | Remy | That sounds like a great idea. Count me in.\ncc-train-episode-162896:P01:T010 | Rory | Great! I'll make sure to give you more information on it later.\ncc-train-episode-162896:P02:T001 | Remy | I'm so excited for my trip! I've got my suitcase all packed and ready to go.\ncc-train-episode-162896:P02:T002 | Rory | Where are you going?\ncc-train-episode-162896:P02:T003 | Remy | I'm going to visit my family in Florida. It should be a nice break from the cold weather here.\ncc-train-episode-162896:P02:T004 | Rory | That sounds like a fun trip. Did you pack everything you need?\ncc-train-episode-162896:P02:T005 | Remy | Yeah, I made sure to bring all the essentials. Clothes, toiletries, and a few books to read on the plane.\ncc-train-episode-162896:P02:T006 | Rory | I always forget something when I pack for a trip. I need to make a list next time.\ncc-train-episode-162896:P02:T007 | Remy | That's a good idea. Do you have any fun trips planned in the future?\ncc-train-episode-162896:P02:T008 | Rory | Not at the moment, but I'm hoping to plan a beach vacation in the summer.\ncc-train-episode-162896:P02:T009 | Remy | That sounds like a great idea. Maybe I'll join you on that one.\ncc-train-episode-162896:P03:T001 | Remy | I feel so alone and worthless.\ncc-train-episode-162896:P03:T002 | Rory | What's been going on? Why do you feel that way?\ncc-train-episode-162896:P03:T003 | Remy | I don't know... I was just looking at these photos of my family and friends and it hit me that I'm not with them. I miss them so much and I just can't seem to shake this feeling of loneliness.\ncc-train-episode-162896:P03:T004 | Rory | It's tough being away from loved ones, especially when you're feeling down. But remember, you're not alone. You have me and other friends who care about you.\ncc-train-episode-162896:P03:T005 | Remy | I know but it's just not the same. Sometimes I feel like I'd be better off dead.\ncc-train-episode-162896:P03:T006 | Rory | That's a really dark thought, and I'm concerned about you. Have you spoken to anyone else about this? Maybe a therapist or a doctor?\ncc-train-episode-162896:P03:T007 | Remy | I haven't, but maybe I should. It's just hard admitting that I need help.\ncc-train-episode-162896:P03:T008 | Rory | It's okay to need help. We all do at some point. And there's no shame in seeking professional help.\ncc-train-episode-162896:P03:T009 | Remy | Thanks. I think I'll look into it when I get back from my trip.\ncc-train-episode-162896:P03:T010 | Rory | That's a good plan. And speaking of your trip, how are you feeling about it?\ncc-train-episode-162896:P03:T011 | Remy | I'm excited but also a little nervous. I hope I packed everything I need.\ncc-train-episode-162896:P03:T012 | Rory | I'm sure you did. And remember, if you need anything while you're away, just give me a call. We'll be here for you.\ncc-train-episode-162896:P04:T001 | Remy | I've been doing some research, and I'm pretty sure that investing in Company X is a smart move.\ncc-train-episode-162896:P04:T002 | Rory | Really? What makes you say that?\ncc-train-episode-162896:P04:T003 | Remy | The company has been growing steadily for the past few years, and they have some exciting new products in development. Plus, their stock price has been rising consistently.\ncc-train-episode-162896:P04:T004 | Rory | Hmm, that does sound promising. But what if something goes wrong? What if the stock price drops?\ncc-train-episode-162896:P04:T005 | Remy | Well, there's always some risk involved in investing. But I've looked at the company's financials and their management team, and I'm confident that they're a solid choice.\ncc-train-episode-162896:P04:T006 | Rory | Okay, I see your point. Have you decided how much you want to invest?\ncc-train-episode-162896:P04:T007 | Remy | I think I'll start with a smaller amount, just to see how things go. Maybe a few thousand dollars.\ncc-train-episode-162896:P04:T008 | Rory | That's probably a good idea. You don't want to dive in too deep right away.\ncc-train-episode-162896:P04:T009 | Remy | Exactly. I'm hoping this investment will give me a solid return, though. I have some debts to pay off.\ncc-train-episode-162896:P04:T010 | Rory | Speaking of debts, how's your business doing lately?\ncc-train-episode-162896:P04:T011 | Remy | It's been a bit slow, to be honest. But I'm confident that things will pick up soon. I have some new marketing strategies I want to try out.\ncc-train-episode-162896:P04:T012 | Rory | I hope those strategies work out for you. Let me know if there's anything I can do to help.\ncc-train-episode-162896:P04:T013 | Remy | Thanks, I appreciate it. And thanks for talking to me about this investment. I feel a lot better about my decision now.\ncc-train-episode-162896:P05:T001 | Remy | Hey there, did you notice that the wind has picked up and the temperature has dropped a few degrees?\ncc-train-episode-162896:P05:T002 | Rory | No, I haven't. Why do you ask?\ncc-train-episode-162896:P05:T003 | Remy | Well, I've been tracking the weather patterns for the past few days and I think we might be in for a storm soon.\ncc-train-episode-162896:P05:T004 | Rory | Really? That's interesting. It reminds me of the time when you were packing for your trip and you mentioned how you always prepare for any situation, even packing books just in case you get bored on the plane.\ncc-train-episode-162896:P05:T005 | Remy | Yeah, that's true. I like to be prepared for anything. But back to the weather, I think we should start preparing ourselves just in case the storm does hit.\ncc-train-episode-162896:P05:T006 | Rory | That's a good idea. You're always so observant with things like this. It reminds me of when you were feeling down and looking at old photos on your bed. I'm glad you're feeling better now and focusing on something positive like this.\ncc-train-episode-162896:P05:T007 | Remy | Thanks, I appreciate that. And speaking of focusing on something positive, have you thought about investing in Company X like I mentioned a while ago?\ncc-train-episode-162896:P05:T008 | Rory | Actually, I have been thinking about it. You're quite the smart businessman and I trust your judgment on this.\ncc-train-episode-162896:P05:T009 | Remy | Great to hear that. It's important to invest wisely, just like how it's important to prepare for a storm. You never know what might happen, right?\nR01:S01:T001 | Remy | Hey Rory, I think we should put together a list of storm preparedness tips. It might help others in the neighborhood get ready too.\nR01:S01:T002 | Rory | That's a great idea, Remy. We can start with what we've done so far and add some general advice.\nR01:S01:T003 | Remy | Yeah, like checking gutters, securing outdoor items, and having an emergency kit. We should also mention the community shelter location.\nR01:S01:T004 | Rory | And maybe include tips on staying safe during the storm, like avoiding flooded areas and keeping a flashlight handy.\nR01:S01:T005 | Remy | I'll print out copies and we can hand them out during our walk tomorrow. Let's make sure it's clear and easy to follow.\nR01:S01:T006 | Rory | Agreed. We can also offer to help anyone who needs extra supplies or has questions about the plan.\nR01:S01:T007 | Remy | Tomorrow, we'll start at the first house on Maple Street and work our way down. Let's make it a friendly reminder, not a lecture.\nR01:S01:T008 | Rory | Sounds good. I'll bring some extra flyers and maybe a few emergency kits to hand out as well.\nR01:S01:T009 | Neighbor on Maple Street | Hey there, I heard you two were preparing for the storm. Do you have any tips you'd be willing to share?\nR01:S01:T010 | Remy | Absolutely! Here's a list of things we recommend doing to stay safe. Would you like a copy?\nR01:S01:T011 | Neighbor on Maple Street | Yes, please. I'm going to be helping my elderly parents too. Any advice for them?\nR01:S01:T012 | Rory | Definitely. Make sure they have their medications secured and a battery-powered radio. Also, keep them on the lower floor if there's a risk of flooding.\nR01:S01:T013 | Remy | Great point. We can also help them set up an emergency kit if they need it.\nR01:S01:T014 | Neighbor on Maple Street | That would be really helpful. I'll spread the word to my other neighbors too.\nR01:S01:T015 | Rory | Thanks! We're happy to help. Let's keep moving down the street and see who else we can reach.\nR01:S01:T016 | Remy | Right. We'll make sure everyone gets the information they need to stay safe.\nR01:S01:T017 | Neighbor on Elm Street | Hey, I saw you handing out flyers. Can I get one? I'm not too familiar with storm safety.\nR01:S01:T018 | Remy | Of course! Here you go. Let me know if you need help putting together a kit or have any questions.\nR01:S01:T019 | Neighbor on Elm Street | I appreciate it. I think I'll ask my kids to help me go through the list tonight.\nR01:S01:T020 | Rory | That's smart. The more prepared we all are, the better.\nR01:S01:T021 | Remy | Exactly. We're not just doing this for ourselves, but for the whole neighborhood.\nR01:S01:T022 | Rory | I think we've covered most of the houses. Let's check back with the ones we missed later this week.\nR01:S01:T023 | Remy | Agreed. We'll make sure no one is left out. Storm safety is everyone's responsibility.\nR01:S02:T001 | Remy | I've been going over the numbers again, and I think Company X is a really strong bet. Their growth is steady, and they're working on some innovative products.\nR01:S02:T002 | Rory | I've been thinking about it too. You've got a good eye for these things, Remy.\nR01:S02:T003 | Remy | Thanks. I just want to make sure I'm not rushing into anything. I'm starting with a small investment, maybe around $3,000.\nR01:S02:T004 | Rory | That's a smart move. You don't want to risk too much at first, especially with the storm coming up.\nR01:S02:T005 | Remy | Exactly. I'm hoping to see some returns in the next few months to help with my debts.\nR01:S02:T006 | Rory | I can see why you're doing it. But what if the market takes a hit? What's your backup plan?\nR01:S02:T007 | Remy | I've got a few other investments lined up, but Company X is the one I'm most confident in. Their management team is solid.\nR01:S02:T008 | Rory | I trust your judgment. I'll start with a smaller amount too, maybe $2,000, just to test the waters.\nR01:S02:T009 | Remy | That's perfect. I can help you with the research if you need it. I've got a lot of notes from my analysis.\nR01:S02:T010 | Rory | I'd really appreciate that. I want to make sure I'm not making a mistake here.\nR01:S02:T011 | Remy | No problem. I'll send you the details I've gathered. It's important to be informed before committing.\nR01:S02:T012 | Rory | Thanks. I'll take a look at them tonight. I'm glad I'm not going it alone on this one.\nR01:S02:T013 | Remy | Me too. We can keep each other updated on how things go. It's good to have a partner in this.\nR01:S02:T014 | Rory | Agreed. Let's make this work.\nR01:S03:T001 | Remy | I've been going through my storage closet and found a few things we can use for the storm kit. I'll bring them over later.\nR01:S03:T002 | Rory | That's great. I've got some flashlights and batteries at my place. I'll start gathering those today.\nR01:S03:T003 | Remy | I was thinking we should include a first-aid kit, some blankets, and a portable radio. Those are essentials in a storm.\nR01:S03:T004 | Rory | You're right. I've got a few of those things already. I can add them to the list.\nR01:S03:T005 | Remy | I also found some bottled water and non-perishable food. We can stock up on those for the neighborhood.\nR01:S03:T006 | Rory | I'll check with the local store and see if they have any discounts on emergency supplies. That might help us save some money.\nR01:S03:T007 | Remy | That's a good idea. I'm sure others will want to contribute too. We should let them know we're starting a kit.\nR01:S03:T008 | Rory | I'll send out a message to the neighbors tonight. Maybe we can all pitch in and share the supplies.\nR01:S03:T009 | Remy | I think that's a great way to build community spirit. It's not just about the storm—it's about being ready for anything.\nR01:S03:T010 | Rory | You're always thinking ahead, Remy. That's one of the things I admire most about you.\nR01:S03:T011 | Remy | I just want to make sure we're all safe. I remember how you helped me when I was feeling down, and I want to return the favor.\nR01:S03:T012 | Rory | You don't have to return the favor. I'm just glad we're doing this together. It's good to have someone to rely on.\nR01:S03:T013 | Remy | I'm glad we're on the same page. I'll bring the supplies over tomorrow after work.\nR01:S03:T014 | Rory | Perfect. I'll be here waiting. Let's make this kit the best one in the neighborhood.",
+      "prompt_sha256": "a4924d7cace48f3ba91cb5b35b9fefccaf297337485440935912aed238279aed",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Remy feels better about his investment decision after talking to Rory?",
+          "options": {
+            "A": "Rory confirmed that Company X is a solid investment based on financial analysis.",
+            "B": "Rory reminded Remy of the importance of preparing for storms.",
+            "C": "Rory offered to help Remy with his business strategies.",
+            "D": "Rory validated Remy's decision and provided emotional reassurance."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T013",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P04:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P04:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following actions demonstrate emotional support effectiveness in the dialogue?",
+          "options": {
+            "A": "Rory asks Remy about his feelings and offers to help him seek professional support.",
+            "B": "Remy shares his concerns about investing and Rory reassures him.",
+            "C": "Rory reminds Remy of his past advice about preparing for storms.",
+            "D": "Remy mentions his trip to Florida and Rory asks if he packed everything.",
+            "E": "Rory encourages Remy to be prepared for the storm and shares supplies."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T002",
+            "cc-train-episode-162896:P03:T006",
+            "R01:S01:T006",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P03:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P03:T009",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on the causal chain of emotional support effectiveness.",
+          "options": {},
+          "items": {
+            "I1": "Remy expresses feelings of loneliness and worthlessness.",
+            "I2": "Rory asks Remy if he has spoken to a professional about his feelings.",
+            "I3": "Remy mentions he will look into seeking help after his trip.",
+            "I4": "Rory reassures Remy and offers emotional support."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T001",
+            "cc-train-episode-162896:P03:T006",
+            "cc-train-episode-162896:P03:T008",
+            "cc-train-episode-162896:P03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P03:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P03:T008",
+              "cc-train-episode-162896:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents the emotional support effectiveness in the dialogue?",
+          "options": {
+            "A": "Rory helps Remy prepare for a storm by gathering supplies and offering to assist others.",
+            "B": "Rory encourages Remy to seek professional help and reassures him that it's okay to need support.",
+            "C": "Rory reminds Remy of his past advice about packing for trips.",
+            "D": "Rory discusses the financial merits of Company X with Remy."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T006",
+            "cc-train-episode-162896:P03:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P03:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional support effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-162896-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-162896:P01:T001 | Remy | It's really good to see you up and about again, neighbor. I was so worried about you.\ncc-train-episode-162896:P01:T002 | Rory | Thanks for your concern, buddy. It means a lot to me.\ncc-train-episode-162896:P01:T003 | Remy | I couldn't imagine losing a friend like you. The thought of it kept me up at night.\ncc-train-episode-162896:P01:T004 | Rory | I appreciate your friendship, neighbor. You're always there for me.\ncc-train-episode-162896:P01:T005 | Remy | That's what neighbors are for, right? To look out for each other.\ncc-train-episode-162896:P01:T006 | Rory | Absolutely. And speaking of looking out for each other, did you hear about the new Neighborhood Watch program that's starting up?\ncc-train-episode-162896:P01:T007 | Remy | No, I haven't. What's that about?\ncc-train-episode-162896:P01:T008 | Rory | Basically, it's a group of neighbors who work together to keep our community safe. We'll be on the lookout for any suspicious activity and report it to the police.\ncc-train-episode-162896:P01:T009 | Remy | That sounds like a great idea. Count me in.\ncc-train-episode-162896:P01:T010 | Rory | Great! I'll make sure to give you more information on it later.\ncc-train-episode-162896:P02:T001 | Remy | I'm so excited for my trip! I've got my suitcase all packed and ready to go.\ncc-train-episode-162896:P02:T002 | Rory | Where are you going?\ncc-train-episode-162896:P02:T003 | Remy | I'm going to visit my family in Florida. It should be a nice break from the cold weather here.\ncc-train-episode-162896:P02:T004 | Rory | That sounds like a fun trip. Did you pack everything you need?\ncc-train-episode-162896:P02:T005 | Remy | Yeah, I made sure to bring all the essentials. Clothes, toiletries, and a few books to read on the plane.\ncc-train-episode-162896:P02:T006 | Rory | I always forget something when I pack for a trip. I need to make a list next time.\ncc-train-episode-162896:P02:T007 | Remy | That's a good idea. Do you have any fun trips planned in the future?\ncc-train-episode-162896:P02:T008 | Rory | Not at the moment, but I'm hoping to plan a beach vacation in the summer.\ncc-train-episode-162896:P02:T009 | Remy | That sounds like a great idea. Maybe I'll join you on that one.\ncc-train-episode-162896:P03:T001 | Remy | I feel so alone and worthless.\ncc-train-episode-162896:P03:T002 | Rory | What's been going on? Why do you feel that way?\ncc-train-episode-162896:P03:T003 | Remy | I don't know... I was just looking at these photos of my family and friends and it hit me that I'm not with them. I miss them so much and I just can't seem to shake this feeling of loneliness.\ncc-train-episode-162896:P03:T004 | Rory | It's tough being away from loved ones, especially when you're feeling down. But remember, you're not alone. You have me and other friends who care about you.\ncc-train-episode-162896:P03:T005 | Remy | I know but it's just not the same. Sometimes I feel like I'd be better off dead.\ncc-train-episode-162896:P03:T006 | Rory | That's a really dark thought, and I'm concerned about you. Have you spoken to anyone else about this? Maybe a therapist or a doctor?\ncc-train-episode-162896:P03:T007 | Remy | I haven't, but maybe I should. It's just hard admitting that I need help.\ncc-train-episode-162896:P03:T008 | Rory | It's okay to need help. We all do at some point. And there's no shame in seeking professional help.\ncc-train-episode-162896:P03:T009 | Remy | Thanks. I think I'll look into it when I get back from my trip.\ncc-train-episode-162896:P03:T010 | Rory | That's a good plan. And speaking of your trip, how are you feeling about it?\ncc-train-episode-162896:P03:T011 | Remy | I'm excited but also a little nervous. I hope I packed everything I need.\ncc-train-episode-162896:P03:T012 | Rory | I'm sure you did. And remember, if you need anything while you're away, just give me a call. We'll be here for you.\ncc-train-episode-162896:P04:T001 | Remy | I've been doing some research, and I'm pretty sure that investing in Company X is a smart move.\ncc-train-episode-162896:P04:T002 | Rory | Really? What makes you say that?\ncc-train-episode-162896:P04:T003 | Remy | The company has been growing steadily for the past few years, and they have some exciting new products in development. Plus, their stock price has been rising consistently.\ncc-train-episode-162896:P04:T004 | Rory | Hmm, that does sound promising. But what if something goes wrong? What if the stock price drops?\ncc-train-episode-162896:P04:T005 | Remy | Well, there's always some risk involved in investing. But I've looked at the company's financials and their management team, and I'm confident that they're a solid choice.\ncc-train-episode-162896:P04:T006 | Rory | Okay, I see your point. Have you decided how much you want to invest?\ncc-train-episode-162896:P04:T007 | Remy | I think I'll start with a smaller amount, just to see how things go. Maybe a few thousand dollars.\ncc-train-episode-162896:P04:T008 | Rory | That's probably a good idea. You don't want to dive in too deep right away.\ncc-train-episode-162896:P04:T009 | Remy | Exactly. I'm hoping this investment will give me a solid return, though. I have some debts to pay off.\ncc-train-episode-162896:P04:T010 | Rory | Speaking of debts, how's your business doing lately?\ncc-train-episode-162896:P04:T011 | Remy | It's been a bit slow, to be honest. But I'm confident that things will pick up soon. I have some new marketing strategies I want to try out.\ncc-train-episode-162896:P04:T012 | Rory | I hope those strategies work out for you. Let me know if there's anything I can do to help.\ncc-train-episode-162896:P04:T013 | Remy | Thanks, I appreciate it. And thanks for talking to me about this investment. I feel a lot better about my decision now.\ncc-train-episode-162896:P05:T001 | Remy | Hey there, did you notice that the wind has picked up and the temperature has dropped a few degrees?\ncc-train-episode-162896:P05:T002 | Rory | No, I haven't. Why do you ask?\ncc-train-episode-162896:P05:T003 | Remy | Well, I've been tracking the weather patterns for the past few days and I think we might be in for a storm soon.\ncc-train-episode-162896:P05:T004 | Rory | Really? That's interesting. It reminds me of the time when you were packing for your trip and you mentioned how you always prepare for any situation, even packing books just in case you get bored on the plane.\ncc-train-episode-162896:P05:T005 | Remy | Yeah, that's true. I like to be prepared for anything. But back to the weather, I think we should start preparing ourselves just in case the storm does hit.\ncc-train-episode-162896:P05:T006 | Rory | That's a good idea. You're always so observant with things like this. It reminds me of when you were feeling down and looking at old photos on your bed. I'm glad you're feeling better now and focusing on something positive like this.\ncc-train-episode-162896:P05:T007 | Remy | Thanks, I appreciate that. And speaking of focusing on something positive, have you thought about investing in Company X like I mentioned a while ago?\ncc-train-episode-162896:P05:T008 | Rory | Actually, I have been thinking about it. You're quite the smart businessman and I trust your judgment on this.\ncc-train-episode-162896:P05:T009 | Remy | Great to hear that. It's important to invest wisely, just like how it's important to prepare for a storm. You never know what might happen, right?\nR01:S01:T001 | Remy | Hey Rory, I think we should put together a list of storm preparedness tips. It might help others in the neighborhood get ready too.\nR01:S01:T002 | Rory | That's a great idea, Remy. We can start with what we've done so far and add some general advice.\nR01:S01:T003 | Remy | Yeah, like checking gutters, securing outdoor items, and having an emergency kit. We should also mention the community shelter location.\nR01:S01:T004 | Rory | And maybe include tips on staying safe during the storm, like avoiding flooded areas and keeping a flashlight handy.\nR01:S01:T005 | Remy | I'll print out copies and we can hand them out during our walk tomorrow. Let's make sure it's clear and easy to follow.\nR01:S01:T006 | Rory | Agreed. We can also offer to help anyone who needs extra supplies or has questions about the plan.\nR01:S01:T007 | Remy | Tomorrow, we'll start at the first house on Maple Street and work our way down. Let's make it a friendly reminder, not a lecture.\nR01:S01:T008 | Rory | Sounds good. I'll bring some extra flyers and maybe a few emergency kits to hand out as well.\nR01:S01:T009 | Neighbor on Maple Street | Hey there, I heard you two were preparing for the storm. Do you have any tips you'd be willing to share?\nR01:S01:T010 | Remy | Absolutely! Here's a list of things we recommend doing to stay safe. Would you like a copy?\nR01:S01:T011 | Neighbor on Maple Street | Yes, please. I'm going to be helping my elderly parents too. Any advice for them?\nR01:S01:T012 | Rory | Definitely. Make sure they have their medications secured and a battery-powered radio. Also, keep them on the lower floor if there's a risk of flooding.\nR01:S01:T013 | Remy | Great point. We can also help them set up an emergency kit if they need it.\nR01:S01:T014 | Neighbor on Maple Street | That would be really helpful. I'll spread the word to my other neighbors too.\nR01:S01:T015 | Rory | Thanks! We're happy to help. Let's keep moving down the street and see who else we can reach.\nR01:S01:T016 | Remy | Right. We'll make sure everyone gets the information they need to stay safe.\nR01:S01:T017 | Neighbor on Elm Street | Hey, I saw you handing out flyers. Can I get one? I'm not too familiar with storm safety.\nR01:S01:T018 | Remy | Of course! Here you go. Let me know if you need help putting together a kit or have any questions.\nR01:S01:T019 | Neighbor on Elm Street | I appreciate it. I think I'll ask my kids to help me go through the list tonight.\nR01:S01:T020 | Rory | That's smart. The more prepared we all are, the better.\nR01:S01:T021 | Remy | Exactly. We're not just doing this for ourselves, but for the whole neighborhood.\nR01:S01:T022 | Rory | I think we've covered most of the houses. Let's check back with the ones we missed later this week.\nR01:S01:T023 | Remy | Agreed. We'll make sure no one is left out. Storm safety is everyone's responsibility.\nR01:S02:T001 | Remy | I've been going over the numbers again, and I think Company X is a really strong bet. Their growth is steady, and they're working on some innovative products.\nR01:S02:T002 | Rory | I've been thinking about it too. You've got a good eye for these things, Remy.\nR01:S02:T003 | Remy | Thanks. I just want to make sure I'm not rushing into anything. I'm starting with a small investment, maybe around $3,000.\nR01:S02:T004 | Rory | That's a smart move. You don't want to risk too much at first, especially with the storm coming up.\nR01:S02:T005 | Remy | Exactly. I'm hoping to see some returns in the next few months to help with my debts.\nR01:S02:T006 | Rory | I can see why you're doing it. But what if the market takes a hit? What's your backup plan?\nR01:S02:T007 | Remy | I've got a few other investments lined up, but Company X is the one I'm most confident in. Their management team is solid.\nR01:S02:T008 | Rory | I trust your judgment. I'll start with a smaller amount too, maybe $2,000, just to test the waters.\nR01:S02:T009 | Remy | That's perfect. I can help you with the research if you need it. I've got a lot of notes from my analysis.\nR01:S02:T010 | Rory | I'd really appreciate that. I want to make sure I'm not making a mistake here.\nR01:S02:T011 | Remy | No problem. I'll send you the details I've gathered. It's important to be informed before committing.\nR01:S02:T012 | Rory | Thanks. I'll take a look at them tonight. I'm glad I'm not going it alone on this one.\nR01:S02:T013 | Remy | Me too. We can keep each other updated on how things go. It's good to have a partner in this.\nR01:S02:T014 | Rory | Agreed. Let's make this work.\nR01:S03:T001 | Remy | I've been going through my storage closet and found a few things we can use for the storm kit. I'll bring them over later.\nR01:S03:T002 | Rory | That's great. I've got some flashlights and batteries at my place. I'll start gathering those today.\nR01:S03:T003 | Remy | I was thinking we should include a first-aid kit, some blankets, and a portable radio. Those are essentials in a storm.\nR01:S03:T004 | Rory | You're right. I've got a few of those things already. I can add them to the list.\nR01:S03:T005 | Remy | I also found some bottled water and non-perishable food. We can stock up on those for the neighborhood.\nR01:S03:T006 | Rory | I'll check with the local store and see if they have any discounts on emergency supplies. That might help us save some money.\nR01:S03:T007 | Remy | That's a good idea. I'm sure others will want to contribute too. We should let them know we're starting a kit.\nR01:S03:T008 | Rory | I'll send out a message to the neighbors tonight. Maybe we can all pitch in and share the supplies.\nR01:S03:T009 | Remy | I think that's a great way to build community spirit. It's not just about the storm—it's about being ready for anything.\nR01:S03:T010 | Rory | You're always thinking ahead, Remy. That's one of the things I admire most about you.\nR01:S03:T011 | Remy | I just want to make sure we're all safe. I remember how you helped me when I was feeling down, and I want to return the favor.\nR01:S03:T012 | Rory | You don't have to return the favor. I'm just glad we're doing this together. It's good to have someone to rely on.\nR01:S03:T013 | Remy | I'm glad we're on the same page. I'll bring the supplies over tomorrow after work.\nR01:S03:T014 | Rory | Perfect. I'll be here waiting. Let's make this kit the best one in the neighborhood.",
+      "prompt_sha256": "3b5b1d52a5b8446edd4f78d0d3307f121bd2f8e9057779a177315850906944fa",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most direct cause of Remy's decision to invest in Company X?",
+          "options": {
+            "A": "The company's steady growth and innovative products",
+            "B": "Rory's opinion about the company's management team",
+            "C": "The need to pay off debts",
+            "D": "The upcoming storm and the desire to be prepared"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T003",
+            "cc-train-episode-162896:P04:T007",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P04:T003",
+              "cc-train-episode-162896:P04:T007",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Remy's investment decision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is the best explanation for why Remy feels nervous about his trip?",
+          "options": {
+            "A": "He is worried about the storm that might hit during his trip",
+            "B": "He is concerned about his business performance",
+            "C": "He is unsure if he packed everything he needs",
+            "D": "He is anxious about his mental health"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T011",
+            "cc-train-episode-162896:P02:T004",
+            "cc-train-episode-162896:P02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P03:T011",
+              "cc-train-episode-162896:P02:T004",
+              "cc-train-episode-162896:P02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Remy's nervousness about the trip",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Remy is excited about the Neighborhood Watch program?",
+          "options": {
+            "A": "He wants to improve his business by working with the community",
+            "B": "He values community safety and feels it's a way to contribute",
+            "C": "He is looking for a new hobby to keep himself busy",
+            "D": "He is trying to impress Rory with his proactive behavior"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P01:T006",
+            "cc-train-episode-162896:P01:T008",
+            "R01:S01:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P01:T006",
+              "cc-train-episode-162896:P01:T008",
+              "R01:S01:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Remy's motivation for joining the Neighborhood Watch",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Remy mentions being prepared for anything?",
+          "options": {
+            "A": "He wants to be ready for the storm",
+            "B": "He wants to be ready for his trip to Florida",
+            "C": "He wants to be ready for his mental health challenges",
+            "D": "He wants to be ready for any investment risks"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P05:T005",
+            "R01:S01:T001",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P05:T005",
+              "R01:S01:T001",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Remy's preparedness mindset",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Remy gives for investing in Company X?",
+          "options": {
+            "A": "The company has a solid management team",
+            "B": "He is trying to pay off his debts",
+            "C": "The company is planning to expand to other countries",
+            "D": "The company has a consistent stock price increase",
+            "E": "He is looking for a way to improve his mental health"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T003",
+            "cc-train-episode-162896:P04:T009",
+            "R01:S02:T001",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P04:T003",
+              "cc-train-episode-162896:P04:T009",
+              "R01:S02:T001",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Remy's investment rationale",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are items Remy and Rory plan to include in the storm preparedness kit?",
+          "options": {
+            "A": "Flashlights and batteries",
+            "B": "Books for entertainment",
+            "C": "First-aid kits and blankets",
+            "D": "Non-perishable food and bottled water",
+            "E": "A list of emergency contacts"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S03:T003",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S03:T003",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Storm preparedness kit contents",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Remy mentions his trip to Florida",
+            "I2": "Rory asks Remy about his investment decision",
+            "I3": "Remy feels nervous about his trip",
+            "I4": "Remy and Rory start preparing storm kits"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P02:T003",
+            "cc-train-episode-162896:P04:T001",
+            "cc-train-episode-162896:P03:T011",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P02:T003",
+              "cc-train-episode-162896:P04:T001",
+              "cc-train-episode-162896:P03:T011",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Remy feels alone and worthless",
+            "I2": "Rory suggests Remy talk to a therapist",
+            "I3": "Remy mentions he will look into therapy after his trip",
+            "I4": "Rory reassures Remy that he is not alone"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T001",
+            "cc-train-episode-162896:P03:T006",
+            "cc-train-episode-162896:P03:T008",
+            "cc-train-episode-162896:P03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P03:T001",
+              "cc-train-episode-162896:P03:T006",
+              "cc-train-episode-162896:P03:T008",
+              "cc-train-episode-162896:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of emotional support and resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-162896-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"investment risk assessment\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-162896:P04:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-162896:P04:T008\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-162896:P04:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"investment risk assessment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-162896:P01:T001 | Remy | It's really good to see you up and about again, neighbor. I was so worried about you.\ncc-train-episode-162896:P01:T002 | Rory | Thanks for your concern, buddy. It means a lot to me.\ncc-train-episode-162896:P01:T003 | Remy | I couldn't imagine losing a friend like you. The thought of it kept me up at night.\ncc-train-episode-162896:P01:T004 | Rory | I appreciate your friendship, neighbor. You're always there for me.\ncc-train-episode-162896:P01:T005 | Remy | That's what neighbors are for, right? To look out for each other.\ncc-train-episode-162896:P01:T006 | Rory | Absolutely. And speaking of looking out for each other, did you hear about the new Neighborhood Watch program that's starting up?\ncc-train-episode-162896:P01:T007 | Remy | No, I haven't. What's that about?\ncc-train-episode-162896:P01:T008 | Rory | Basically, it's a group of neighbors who work together to keep our community safe. We'll be on the lookout for any suspicious activity and report it to the police.\ncc-train-episode-162896:P01:T009 | Remy | That sounds like a great idea. Count me in.\ncc-train-episode-162896:P01:T010 | Rory | Great! I'll make sure to give you more information on it later.\ncc-train-episode-162896:P02:T001 | Remy | I'm so excited for my trip! I've got my suitcase all packed and ready to go.\ncc-train-episode-162896:P02:T002 | Rory | Where are you going?\ncc-train-episode-162896:P02:T003 | Remy | I'm going to visit my family in Florida. It should be a nice break from the cold weather here.\ncc-train-episode-162896:P02:T004 | Rory | That sounds like a fun trip. Did you pack everything you need?\ncc-train-episode-162896:P02:T005 | Remy | Yeah, I made sure to bring all the essentials. Clothes, toiletries, and a few books to read on the plane.\ncc-train-episode-162896:P02:T006 | Rory | I always forget something when I pack for a trip. I need to make a list next time.\ncc-train-episode-162896:P02:T007 | Remy | That's a good idea. Do you have any fun trips planned in the future?\ncc-train-episode-162896:P02:T008 | Rory | Not at the moment, but I'm hoping to plan a beach vacation in the summer.\ncc-train-episode-162896:P02:T009 | Remy | That sounds like a great idea. Maybe I'll join you on that one.\ncc-train-episode-162896:P03:T001 | Remy | I feel so alone and worthless.\ncc-train-episode-162896:P03:T002 | Rory | What's been going on? Why do you feel that way?\ncc-train-episode-162896:P03:T003 | Remy | I don't know... I was just looking at these photos of my family and friends and it hit me that I'm not with them. I miss them so much and I just can't seem to shake this feeling of loneliness.\ncc-train-episode-162896:P03:T004 | Rory | It's tough being away from loved ones, especially when you're feeling down. But remember, you're not alone. You have me and other friends who care about you.\ncc-train-episode-162896:P03:T005 | Remy | I know but it's just not the same. Sometimes I feel like I'd be better off dead.\ncc-train-episode-162896:P03:T006 | Rory | That's a really dark thought, and I'm concerned about you. Have you spoken to anyone else about this? Maybe a therapist or a doctor?\ncc-train-episode-162896:P03:T007 | Remy | I haven't, but maybe I should. It's just hard admitting that I need help.\ncc-train-episode-162896:P03:T008 | Rory | It's okay to need help. We all do at some point. And there's no shame in seeking professional help.\ncc-train-episode-162896:P03:T009 | Remy | Thanks. I think I'll look into it when I get back from my trip.\ncc-train-episode-162896:P03:T010 | Rory | That's a good plan. And speaking of your trip, how are you feeling about it?\ncc-train-episode-162896:P03:T011 | Remy | I'm excited but also a little nervous. I hope I packed everything I need.\ncc-train-episode-162896:P03:T012 | Rory | I'm sure you did. And remember, if you need anything while you're away, just give me a call. We'll be here for you.\ncc-train-episode-162896:P04:T001 | Remy | I've been doing some research, and I'm pretty sure that investing in Company X is a smart move.\ncc-train-episode-162896:P04:T002 | Rory | Really? What makes you say that?\ncc-train-episode-162896:P04:T003 | Remy | The company has been growing steadily for the past few years, and they have some exciting new products in development. Plus, their stock price has been rising consistently.\ncc-train-episode-162896:P04:T004 | Rory | Hmm, that does sound promising. But what if something goes wrong? What if the stock price drops?\ncc-train-episode-162896:P04:T005 | Remy | Well, there's always some risk involved in investing. But I've looked at the company's financials and their management team, and I'm confident that they're a solid choice.\ncc-train-episode-162896:P04:T006 | Rory | Okay, I see your point. Have you decided how much you want to invest?\ncc-train-episode-162896:P04:T007 | Remy | I think I'll start with a smaller amount, just to see how things go. Maybe a few thousand dollars.\ncc-train-episode-162896:P04:T008 | Rory | That's probably a good idea. You don't want to dive in too deep right away.\ncc-train-episode-162896:P04:T009 | Remy | Exactly. I'm hoping this investment will give me a solid return, though. I have some debts to pay off.\ncc-train-episode-162896:P04:T010 | Rory | Speaking of debts, how's your business doing lately?\ncc-train-episode-162896:P04:T011 | Remy | It's been a bit slow, to be honest. But I'm confident that things will pick up soon. I have some new marketing strategies I want to try out.\ncc-train-episode-162896:P04:T012 | Rory | I hope those strategies work out for you. Let me know if there's anything I can do to help.\ncc-train-episode-162896:P04:T013 | Remy | Thanks, I appreciate it. And thanks for talking to me about this investment. I feel a lot better about my decision now.\ncc-train-episode-162896:P05:T001 | Remy | Hey there, did you notice that the wind has picked up and the temperature has dropped a few degrees?\ncc-train-episode-162896:P05:T002 | Rory | No, I haven't. Why do you ask?\ncc-train-episode-162896:P05:T003 | Remy | Well, I've been tracking the weather patterns for the past few days and I think we might be in for a storm soon.\ncc-train-episode-162896:P05:T004 | Rory | Really? That's interesting. It reminds me of the time when you were packing for your trip and you mentioned how you always prepare for any situation, even packing books just in case you get bored on the plane.\ncc-train-episode-162896:P05:T005 | Remy | Yeah, that's true. I like to be prepared for anything. But back to the weather, I think we should start preparing ourselves just in case the storm does hit.\ncc-train-episode-162896:P05:T006 | Rory | That's a good idea. You're always so observant with things like this. It reminds me of when you were feeling down and looking at old photos on your bed. I'm glad you're feeling better now and focusing on something positive like this.\ncc-train-episode-162896:P05:T007 | Remy | Thanks, I appreciate that. And speaking of focusing on something positive, have you thought about investing in Company X like I mentioned a while ago?\ncc-train-episode-162896:P05:T008 | Rory | Actually, I have been thinking about it. You're quite the smart businessman and I trust your judgment on this.\ncc-train-episode-162896:P05:T009 | Remy | Great to hear that. It's important to invest wisely, just like how it's important to prepare for a storm. You never know what might happen, right?\nR01:S01:T001 | Remy | Hey Rory, I think we should put together a list of storm preparedness tips. It might help others in the neighborhood get ready too.\nR01:S01:T002 | Rory | That's a great idea, Remy. We can start with what we've done so far and add some general advice.\nR01:S01:T003 | Remy | Yeah, like checking gutters, securing outdoor items, and having an emergency kit. We should also mention the community shelter location.\nR01:S01:T004 | Rory | And maybe include tips on staying safe during the storm, like avoiding flooded areas and keeping a flashlight handy.\nR01:S01:T005 | Remy | I'll print out copies and we can hand them out during our walk tomorrow. Let's make sure it's clear and easy to follow.\nR01:S01:T006 | Rory | Agreed. We can also offer to help anyone who needs extra supplies or has questions about the plan.\nR01:S01:T007 | Remy | Tomorrow, we'll start at the first house on Maple Street and work our way down. Let's make it a friendly reminder, not a lecture.\nR01:S01:T008 | Rory | Sounds good. I'll bring some extra flyers and maybe a few emergency kits to hand out as well.\nR01:S01:T009 | Neighbor on Maple Street | Hey there, I heard you two were preparing for the storm. Do you have any tips you'd be willing to share?\nR01:S01:T010 | Remy | Absolutely! Here's a list of things we recommend doing to stay safe. Would you like a copy?\nR01:S01:T011 | Neighbor on Maple Street | Yes, please. I'm going to be helping my elderly parents too. Any advice for them?\nR01:S01:T012 | Rory | Definitely. Make sure they have their medications secured and a battery-powered radio. Also, keep them on the lower floor if there's a risk of flooding.\nR01:S01:T013 | Remy | Great point. We can also help them set up an emergency kit if they need it.\nR01:S01:T014 | Neighbor on Maple Street | That would be really helpful. I'll spread the word to my other neighbors too.\nR01:S01:T015 | Rory | Thanks! We're happy to help. Let's keep moving down the street and see who else we can reach.\nR01:S01:T016 | Remy | Right. We'll make sure everyone gets the information they need to stay safe.\nR01:S01:T017 | Neighbor on Elm Street | Hey, I saw you handing out flyers. Can I get one? I'm not too familiar with storm safety.\nR01:S01:T018 | Remy | Of course! Here you go. Let me know if you need help putting together a kit or have any questions.\nR01:S01:T019 | Neighbor on Elm Street | I appreciate it. I think I'll ask my kids to help me go through the list tonight.\nR01:S01:T020 | Rory | That's smart. The more prepared we all are, the better.\nR01:S01:T021 | Remy | Exactly. We're not just doing this for ourselves, but for the whole neighborhood.\nR01:S01:T022 | Rory | I think we've covered most of the houses. Let's check back with the ones we missed later this week.\nR01:S01:T023 | Remy | Agreed. We'll make sure no one is left out. Storm safety is everyone's responsibility.\nR01:S02:T001 | Remy | I've been going over the numbers again, and I think Company X is a really strong bet. Their growth is steady, and they're working on some innovative products.\nR01:S02:T002 | Rory | I've been thinking about it too. You've got a good eye for these things, Remy.\nR01:S02:T003 | Remy | Thanks. I just want to make sure I'm not rushing into anything. I'm starting with a small investment, maybe around $3,000.\nR01:S02:T004 | Rory | That's a smart move. You don't want to risk too much at first, especially with the storm coming up.\nR01:S02:T005 | Remy | Exactly. I'm hoping to see some returns in the next few months to help with my debts.\nR01:S02:T006 | Rory | I can see why you're doing it. But what if the market takes a hit? What's your backup plan?\nR01:S02:T007 | Remy | I've got a few other investments lined up, but Company X is the one I'm most confident in. Their management team is solid.\nR01:S02:T008 | Rory | I trust your judgment. I'll start with a smaller amount too, maybe $2,000, just to test the waters.\nR01:S02:T009 | Remy | That's perfect. I can help you with the research if you need it. I've got a lot of notes from my analysis.\nR01:S02:T010 | Rory | I'd really appreciate that. I want to make sure I'm not making a mistake here.\nR01:S02:T011 | Remy | No problem. I'll send you the details I've gathered. It's important to be informed before committing.\nR01:S02:T012 | Rory | Thanks. I'll take a look at them tonight. I'm glad I'm not going it alone on this one.\nR01:S02:T013 | Remy | Me too. We can keep each other updated on how things go. It's good to have a partner in this.\nR01:S02:T014 | Rory | Agreed. Let's make this work.\nR01:S03:T001 | Remy | I've been going through my storage closet and found a few things we can use for the storm kit. I'll bring them over later.\nR01:S03:T002 | Rory | That's great. I've got some flashlights and batteries at my place. I'll start gathering those today.\nR01:S03:T003 | Remy | I was thinking we should include a first-aid kit, some blankets, and a portable radio. Those are essentials in a storm.\nR01:S03:T004 | Rory | You're right. I've got a few of those things already. I can add them to the list.\nR01:S03:T005 | Remy | I also found some bottled water and non-perishable food. We can stock up on those for the neighborhood.\nR01:S03:T006 | Rory | I'll check with the local store and see if they have any discounts on emergency supplies. That might help us save some money.\nR01:S03:T007 | Remy | That's a good idea. I'm sure others will want to contribute too. We should let them know we're starting a kit.\nR01:S03:T008 | Rory | I'll send out a message to the neighbors tonight. Maybe we can all pitch in and share the supplies.\nR01:S03:T009 | Remy | I think that's a great way to build community spirit. It's not just about the storm—it's about being ready for anything.\nR01:S03:T010 | Rory | You're always thinking ahead, Remy. That's one of the things I admire most about you.\nR01:S03:T011 | Remy | I just want to make sure we're all safe. I remember how you helped me when I was feeling down, and I want to return the favor.\nR01:S03:T012 | Rory | You don't have to return the favor. I'm just glad we're doing this together. It's good to have someone to rely on.\nR01:S03:T013 | Remy | I'm glad we're on the same page. I'll bring the supplies over tomorrow after work.\nR01:S03:T014 | Rory | Perfect. I'll be here waiting. Let's make this kit the best one in the neighborhood.",
+      "prompt_sha256": "dd596d03ca4156b569636af03f797264d6358ddf90abbf0d7502e01b28a13cf2",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Remy's primary reason for investing in Company X?",
+          "options": {
+            "A": "The company has a solid management team and steady growth.",
+            "B": "The company offers a high-interest savings account.",
+            "C": "The company is planning to expand into the neighborhood.",
+            "D": "The company is offering a discount on emergency supplies."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T003",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P04:T002"
+            ],
+            "after_state": [
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "investment risk assessment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as reasons for investing in Company X?",
+          "options": {
+            "A": "Steady growth over the past few years.",
+            "B": "Exciting new products in development.",
+            "C": "The company is planning to start a Neighborhood Watch program.",
+            "D": "Consistently rising stock price.",
+            "E": "The company is offering storm preparedness tips."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T003",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P04:T002"
+            ],
+            "after_state": [
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "investment risk assessment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they appear in the conversation related to Remy's investment in Company X.",
+          "options": {},
+          "items": {
+            "I1": "Remy mentions that investing in Company X is a smart move.",
+            "I2": "Rory asks Remy what makes him think that.",
+            "I3": "Remy explains the company's growth and new products.",
+            "I4": "Rory suggests starting with a smaller investment."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T001",
+            "cc-train-episode-162896:P04:T002",
+            "cc-train-episode-162896:P04:T003",
+            "cc-train-episode-162896:P04:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P04:T002"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P04:T003",
+              "cc-train-episode-162896:P04:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "investment risk assessment",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Rory's main concern when Remy talks about investing in Company X?",
+          "options": {
+            "A": "The company's stock price might drop.",
+            "B": "The company is not part of the Neighborhood Watch program.",
+            "C": "The company is not offering storm preparedness tips.",
+            "D": "The company's marketing strategies are not effective."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T004",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-162896:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-162896:P04:T002"
+            ],
+            "after_state": [
+              "cc-train-episode-162896:P04:T004",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "investment risk assessment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-162896-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-162896:P01:T001 | Remy | It's really good to see you up and about again, neighbor. I was so worried about you.\ncc-train-episode-162896:P01:T002 | Rory | Thanks for your concern, buddy. It means a lot to me.\ncc-train-episode-162896:P01:T003 | Remy | I couldn't imagine losing a friend like you. The thought of it kept me up at night.\ncc-train-episode-162896:P01:T004 | Rory | I appreciate your friendship, neighbor. You're always there for me.\ncc-train-episode-162896:P01:T005 | Remy | That's what neighbors are for, right? To look out for each other.\ncc-train-episode-162896:P01:T006 | Rory | Absolutely. And speaking of looking out for each other, did you hear about the new Neighborhood Watch program that's starting up?\ncc-train-episode-162896:P01:T007 | Remy | No, I haven't. What's that about?\ncc-train-episode-162896:P01:T008 | Rory | Basically, it's a group of neighbors who work together to keep our community safe. We'll be on the lookout for any suspicious activity and report it to the police.\ncc-train-episode-162896:P01:T009 | Remy | That sounds like a great idea. Count me in.\ncc-train-episode-162896:P01:T010 | Rory | Great! I'll make sure to give you more information on it later.\ncc-train-episode-162896:P02:T001 | Remy | I'm so excited for my trip! I've got my suitcase all packed and ready to go.\ncc-train-episode-162896:P02:T002 | Rory | Where are you going?\ncc-train-episode-162896:P02:T003 | Remy | I'm going to visit my family in Florida. It should be a nice break from the cold weather here.\ncc-train-episode-162896:P02:T004 | Rory | That sounds like a fun trip. Did you pack everything you need?\ncc-train-episode-162896:P02:T005 | Remy | Yeah, I made sure to bring all the essentials. Clothes, toiletries, and a few books to read on the plane.\ncc-train-episode-162896:P02:T006 | Rory | I always forget something when I pack for a trip. I need to make a list next time.\ncc-train-episode-162896:P02:T007 | Remy | That's a good idea. Do you have any fun trips planned in the future?\ncc-train-episode-162896:P02:T008 | Rory | Not at the moment, but I'm hoping to plan a beach vacation in the summer.\ncc-train-episode-162896:P02:T009 | Remy | That sounds like a great idea. Maybe I'll join you on that one.\ncc-train-episode-162896:P03:T001 | Remy | I feel so alone and worthless.\ncc-train-episode-162896:P03:T002 | Rory | What's been going on? Why do you feel that way?\ncc-train-episode-162896:P03:T003 | Remy | I don't know... I was just looking at these photos of my family and friends and it hit me that I'm not with them. I miss them so much and I just can't seem to shake this feeling of loneliness.\ncc-train-episode-162896:P03:T004 | Rory | It's tough being away from loved ones, especially when you're feeling down. But remember, you're not alone. You have me and other friends who care about you.\ncc-train-episode-162896:P03:T005 | Remy | I know but it's just not the same. Sometimes I feel like I'd be better off dead.\ncc-train-episode-162896:P03:T006 | Rory | That's a really dark thought, and I'm concerned about you. Have you spoken to anyone else about this? Maybe a therapist or a doctor?\ncc-train-episode-162896:P03:T007 | Remy | I haven't, but maybe I should. It's just hard admitting that I need help.\ncc-train-episode-162896:P03:T008 | Rory | It's okay to need help. We all do at some point. And there's no shame in seeking professional help.\ncc-train-episode-162896:P03:T009 | Remy | Thanks. I think I'll look into it when I get back from my trip.\ncc-train-episode-162896:P03:T010 | Rory | That's a good plan. And speaking of your trip, how are you feeling about it?\ncc-train-episode-162896:P03:T011 | Remy | I'm excited but also a little nervous. I hope I packed everything I need.\ncc-train-episode-162896:P03:T012 | Rory | I'm sure you did. And remember, if you need anything while you're away, just give me a call. We'll be here for you.\ncc-train-episode-162896:P04:T001 | Remy | I've been doing some research, and I'm pretty sure that investing in Company X is a smart move.\ncc-train-episode-162896:P04:T002 | Rory | Really? What makes you say that?\ncc-train-episode-162896:P04:T003 | Remy | The company has been growing steadily for the past few years, and they have some exciting new products in development. Plus, their stock price has been rising consistently.\ncc-train-episode-162896:P04:T004 | Rory | Hmm, that does sound promising. But what if something goes wrong? What if the stock price drops?\ncc-train-episode-162896:P04:T005 | Remy | Well, there's always some risk involved in investing. But I've looked at the company's financials and their management team, and I'm confident that they're a solid choice.\ncc-train-episode-162896:P04:T006 | Rory | Okay, I see your point. Have you decided how much you want to invest?\ncc-train-episode-162896:P04:T007 | Remy | I think I'll start with a smaller amount, just to see how things go. Maybe a few thousand dollars.\ncc-train-episode-162896:P04:T008 | Rory | That's probably a good idea. You don't want to dive in too deep right away.\ncc-train-episode-162896:P04:T009 | Remy | Exactly. I'm hoping this investment will give me a solid return, though. I have some debts to pay off.\ncc-train-episode-162896:P04:T010 | Rory | Speaking of debts, how's your business doing lately?\ncc-train-episode-162896:P04:T011 | Remy | It's been a bit slow, to be honest. But I'm confident that things will pick up soon. I have some new marketing strategies I want to try out.\ncc-train-episode-162896:P04:T012 | Rory | I hope those strategies work out for you. Let me know if there's anything I can do to help.\ncc-train-episode-162896:P04:T013 | Remy | Thanks, I appreciate it. And thanks for talking to me about this investment. I feel a lot better about my decision now.\ncc-train-episode-162896:P05:T001 | Remy | Hey there, did you notice that the wind has picked up and the temperature has dropped a few degrees?\ncc-train-episode-162896:P05:T002 | Rory | No, I haven't. Why do you ask?\ncc-train-episode-162896:P05:T003 | Remy | Well, I've been tracking the weather patterns for the past few days and I think we might be in for a storm soon.\ncc-train-episode-162896:P05:T004 | Rory | Really? That's interesting. It reminds me of the time when you were packing for your trip and you mentioned how you always prepare for any situation, even packing books just in case you get bored on the plane.\ncc-train-episode-162896:P05:T005 | Remy | Yeah, that's true. I like to be prepared for anything. But back to the weather, I think we should start preparing ourselves just in case the storm does hit.\ncc-train-episode-162896:P05:T006 | Rory | That's a good idea. You're always so observant with things like this. It reminds me of when you were feeling down and looking at old photos on your bed. I'm glad you're feeling better now and focusing on something positive like this.\ncc-train-episode-162896:P05:T007 | Remy | Thanks, I appreciate that. And speaking of focusing on something positive, have you thought about investing in Company X like I mentioned a while ago?\ncc-train-episode-162896:P05:T008 | Rory | Actually, I have been thinking about it. You're quite the smart businessman and I trust your judgment on this.\ncc-train-episode-162896:P05:T009 | Remy | Great to hear that. It's important to invest wisely, just like how it's important to prepare for a storm. You never know what might happen, right?\nR01:S01:T001 | Remy | Hey Rory, I think we should put together a list of storm preparedness tips. It might help others in the neighborhood get ready too.\nR01:S01:T002 | Rory | That's a great idea, Remy. We can start with what we've done so far and add some general advice.\nR01:S01:T003 | Remy | Yeah, like checking gutters, securing outdoor items, and having an emergency kit. We should also mention the community shelter location.\nR01:S01:T004 | Rory | And maybe include tips on staying safe during the storm, like avoiding flooded areas and keeping a flashlight handy.\nR01:S01:T005 | Remy | I'll print out copies and we can hand them out during our walk tomorrow. Let's make sure it's clear and easy to follow.\nR01:S01:T006 | Rory | Agreed. We can also offer to help anyone who needs extra supplies or has questions about the plan.\nR01:S01:T007 | Remy | Tomorrow, we'll start at the first house on Maple Street and work our way down. Let's make it a friendly reminder, not a lecture.\nR01:S01:T008 | Rory | Sounds good. I'll bring some extra flyers and maybe a few emergency kits to hand out as well.\nR01:S01:T009 | Neighbor on Maple Street | Hey there, I heard you two were preparing for the storm. Do you have any tips you'd be willing to share?\nR01:S01:T010 | Remy | Absolutely! Here's a list of things we recommend doing to stay safe. Would you like a copy?\nR01:S01:T011 | Neighbor on Maple Street | Yes, please. I'm going to be helping my elderly parents too. Any advice for them?\nR01:S01:T012 | Rory | Definitely. Make sure they have their medications secured and a battery-powered radio. Also, keep them on the lower floor if there's a risk of flooding.\nR01:S01:T013 | Remy | Great point. We can also help them set up an emergency kit if they need it.\nR01:S01:T014 | Neighbor on Maple Street | That would be really helpful. I'll spread the word to my other neighbors too.\nR01:S01:T015 | Rory | Thanks! We're happy to help. Let's keep moving down the street and see who else we can reach.\nR01:S01:T016 | Remy | Right. We'll make sure everyone gets the information they need to stay safe.\nR01:S01:T017 | Neighbor on Elm Street | Hey, I saw you handing out flyers. Can I get one? I'm not too familiar with storm safety.\nR01:S01:T018 | Remy | Of course! Here you go. Let me know if you need help putting together a kit or have any questions.\nR01:S01:T019 | Neighbor on Elm Street | I appreciate it. I think I'll ask my kids to help me go through the list tonight.\nR01:S01:T020 | Rory | That's smart. The more prepared we all are, the better.\nR01:S01:T021 | Remy | Exactly. We're not just doing this for ourselves, but for the whole neighborhood.\nR01:S01:T022 | Rory | I think we've covered most of the houses. Let's check back with the ones we missed later this week.\nR01:S01:T023 | Remy | Agreed. We'll make sure no one is left out. Storm safety is everyone's responsibility.\nR01:S02:T001 | Remy | I've been going over the numbers again, and I think Company X is a really strong bet. Their growth is steady, and they're working on some innovative products.\nR01:S02:T002 | Rory | I've been thinking about it too. You've got a good eye for these things, Remy.\nR01:S02:T003 | Remy | Thanks. I just want to make sure I'm not rushing into anything. I'm starting with a small investment, maybe around $3,000.\nR01:S02:T004 | Rory | That's a smart move. You don't want to risk too much at first, especially with the storm coming up.\nR01:S02:T005 | Remy | Exactly. I'm hoping to see some returns in the next few months to help with my debts.\nR01:S02:T006 | Rory | I can see why you're doing it. But what if the market takes a hit? What's your backup plan?\nR01:S02:T007 | Remy | I've got a few other investments lined up, but Company X is the one I'm most confident in. Their management team is solid.\nR01:S02:T008 | Rory | I trust your judgment. I'll start with a smaller amount too, maybe $2,000, just to test the waters.\nR01:S02:T009 | Remy | That's perfect. I can help you with the research if you need it. I've got a lot of notes from my analysis.\nR01:S02:T010 | Rory | I'd really appreciate that. I want to make sure I'm not making a mistake here.\nR01:S02:T011 | Remy | No problem. I'll send you the details I've gathered. It's important to be informed before committing.\nR01:S02:T012 | Rory | Thanks. I'll take a look at them tonight. I'm glad I'm not going it alone on this one.\nR01:S02:T013 | Remy | Me too. We can keep each other updated on how things go. It's good to have a partner in this.\nR01:S02:T014 | Rory | Agreed. Let's make this work.\nR01:S03:T001 | Remy | I've been going through my storage closet and found a few things we can use for the storm kit. I'll bring them over later.\nR01:S03:T002 | Rory | That's great. I've got some flashlights and batteries at my place. I'll start gathering those today.\nR01:S03:T003 | Remy | I was thinking we should include a first-aid kit, some blankets, and a portable radio. Those are essentials in a storm.\nR01:S03:T004 | Rory | You're right. I've got a few of those things already. I can add them to the list.\nR01:S03:T005 | Remy | I also found some bottled water and non-perishable food. We can stock up on those for the neighborhood.\nR01:S03:T006 | Rory | I'll check with the local store and see if they have any discounts on emergency supplies. That might help us save some money.\nR01:S03:T007 | Remy | That's a good idea. I'm sure others will want to contribute too. We should let them know we're starting a kit.\nR01:S03:T008 | Rory | I'll send out a message to the neighbors tonight. Maybe we can all pitch in and share the supplies.\nR01:S03:T009 | Remy | I think that's a great way to build community spirit. It's not just about the storm—it's about being ready for anything.\nR01:S03:T010 | Rory | You're always thinking ahead, Remy. That's one of the things I admire most about you.\nR01:S03:T011 | Remy | I just want to make sure we're all safe. I remember how you helped me when I was feeling down, and I want to return the favor.\nR01:S03:T012 | Rory | You don't have to return the favor. I'm just glad we're doing this together. It's good to have someone to rely on.\nR01:S03:T013 | Remy | I'm glad we're on the same page. I'll bring the supplies over tomorrow after work.\nR01:S03:T014 | Rory | Perfect. I'll be here waiting. Let's make this kit the best one in the neighborhood.",
+      "prompt_sha256": "f7cc9b841f88e240a2446bcb475e8f318a5c500cd7014bea047b423e92143caa",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Remy is considering investing in Company X?",
+          "options": {
+            "A": "The company has a solid management team and consistent stock price growth.",
+            "B": "Remy wants to fund a beach vacation in the summer.",
+            "C": "Rory suggested it as a way to diversify their investments.",
+            "D": "Remy is trying to pay off debts and needs a quick return."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P04:T003",
+            "cc-train-episode-162896:P04:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P04:T003",
+              "cc-train-episode-162896:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "investment rationale",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Remy gives for being excited about the trip to Florida?",
+          "options": {
+            "A": "He will be visiting family.",
+            "B": "He is looking forward to reading on the plane.",
+            "C": "He is hoping to meet new people.",
+            "D": "He is escaping the cold weather."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P02:T003",
+            "cc-train-episode-162896:P02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P02:T003",
+              "cc-train-episode-162896:P02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "trip motivations",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of the Neighborhood Watch program according to Rory?",
+          "options": {
+            "A": "To organize a community picnic.",
+            "B": "To keep the neighborhood safe by monitoring suspicious activity.",
+            "C": "To help neighbors with their investments.",
+            "D": "To provide storm preparedness tips."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "program purpose",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Remy is feeling nervous about his trip?",
+          "options": {
+            "A": "He is worried about the weather.",
+            "B": "He is concerned about his investment in Company X.",
+            "C": "He is unsure if he packed everything he needs.",
+            "D": "He is anxious about his business performance."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "trip anxiety",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Remy and Rory plan to include in the storm preparedness kit?",
+          "options": {
+            "A": "Flashlights and batteries",
+            "B": "A portable radio",
+            "C": "A list of local restaurants",
+            "D": "First-aid kits and blankets",
+            "E": "Medication storage containers"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S03:T003",
+            "R01:S03:T005",
+            "R01:S01:T012",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T003",
+              "R01:S03:T005",
+              "R01:S01:T012",
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "storm kit contents",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Remy gives for being prepared for the storm?",
+          "options": {
+            "A": "He wants to ensure his family's safety.",
+            "B": "He believes it's everyone's responsibility to be ready.",
+            "C": "He is trying to avoid being lonely.",
+            "D": "He wants to be ready for any situation.",
+            "E": "He is planning to invest in Company X."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T023",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T023",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "preparation rationale",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Remy mentions he is going to visit his family in Florida.",
+            "I2": "Rory asks Remy if he packed everything he needed for the trip.",
+            "I3": "Remy mentions he is nervous about the trip.",
+            "I4": "Rory suggests Remy should consider professional help for his feelings of loneliness."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P02:T003",
+            "cc-train-episode-162896:P02:T004",
+            "cc-train-episode-162896:P03:T011",
+            "cc-train-episode-162896:P03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P02:T003",
+              "cc-train-episode-162896:P02:T004",
+              "cc-train-episode-162896:P03:T011",
+              "cc-train-episode-162896:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Rory mentions the Neighborhood Watch program.",
+            "I2": "Remy agrees to join the Neighborhood Watch program.",
+            "I3": "Rory asks Remy if he has heard about the program.",
+            "I4": "Remy mentions he is excited about the trip to Florida."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-162896:P01:T006",
+            "cc-train-episode-162896:P01:T007",
+            "cc-train-episode-162896:P01:T009",
+            "cc-train-episode-162896:P02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-162896:P01:T006",
+              "cc-train-episode-162896:P01:T007",
+              "cc-train-episode-162896:P01:T009",
+              "cc-train-episode-162896:P02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

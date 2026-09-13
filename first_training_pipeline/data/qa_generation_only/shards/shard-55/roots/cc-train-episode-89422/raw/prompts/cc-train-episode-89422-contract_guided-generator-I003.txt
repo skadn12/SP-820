@@ -1,0 +1,119 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "information retrieval methods",
+  "required_evidence_groups": {
+    "before_state": [
+      "R01:S01:T001"
+    ],
+    "trigger": [
+      "R01:S01:T002"
+    ],
+    "after_state": [
+      "R01:S02:T001"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "information retrieval methods", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-89422:P01:T001 | Emily | Hi there, sorry for being late to the meeting yesterday. 
+cc-train-episode-89422:P01:T002 | James | It's okay, but you missed out on important information about your child's academic progress.
+cc-train-episode-89422:P01:T003 | Emily | I know, it was irresponsible of me. I had a lot going on and lost track of time.
+cc-train-episode-89422:P01:T004 | James | It's important to prioritize these kinds of meetings, especially since your child's education is at stake.
+cc-train-episode-89422:P01:T005 | Emily | I understand that now. I'll make sure to be more responsible and prioritize these meetings in the future.
+cc-train-episode-89422:P01:T006 | James | That's good to hear. It's important to stay involved in your child's education and stay updated on their progress.
+cc-train-episode-89422:P01:T007 | Emily | Yes, I agree. I'll also make sure to set reminders and plan my day better to avoid being late to important meetings like this.
+cc-train-episode-89422:P01:T008 | James | That sounds like a good plan. Let me know if you need any help or support in staying on track with your responsibilities.
+cc-train-episode-89422:P01:T009 | Emily | Thank you, I appreciate it. And I'll make sure to follow up on any missed information on my child's progress with the teacher. 
+cc-train-episode-89422:P01:T010 | James | That's a good idea. Let's make sure we both stay involved and informed about our children's education.
+cc-train-episode-89422:P02:T001 | Emily | Oh my goodness, I'm so glad I found you!
+cc-train-episode-89422:P02:T002 | James | What's going on? Why are you so out of breath?
+cc-train-episode-89422:P02:T003 | Emily | It's such a long story, but basically I lost my phone and I was afraid I wouldn't be able to find you.
+cc-train-episode-89422:P02:T004 | James | Is that all?
+cc-train-episode-89422:P02:T005 | Emily | No, it's not. I realized how much I rely on my phone and how much it consumes my life. I need to be more responsible with it.
+cc-train-episode-89422:P02:T006 | James | That's a good realization to have. It's important to disconnect sometimes.
+cc-train-episode-89422:P02:T007 | Emily | Speaking of being responsible, I wanted to apologize again for being late to that school meeting.
+cc-train-episode-89422:P02:T008 | James | It's okay, but it is important to be present for those things.
+cc-train-episode-89422:P02:T009 | Emily | I know, I know. I'm going to make sure I prioritize being on time and attending those important meetings in the future.
+cc-train-episode-89422:P02:T010 | James | That's great to hear. It's all about making progress and growth.
+cc-train-episode-89422:P03:T001 | Emily | Oh no, I just took a bad fall outside my house and I think I sprained my ankle!
+cc-train-episode-89422:P03:T002 | James | Are you okay? Do you need me to call an ambulance?
+cc-train-episode-89422:P03:T003 | Emily | No, no it's not that serious. But I can't put any weight on my foot, so I'll need some help getting inside.
+cc-train-episode-89422:P03:T004 | James | Of course, let me help you up and I'll walk you inside. Do you have any ice or anything to put on it?
+cc-train-episode-89422:P03:T005 | Emily | Yeah, I have an ice pack in the freezer. Thank you for helping me, I don't know what I would do without you.
+cc-train-episode-89422:P03:T006 | James | Don't worry about it, that's what neighbors are for. But be careful next time, we don't want you getting hurt again.
+cc-train-episode-89422:P03:T007 | Emily | You're right, I really need to start paying more attention to where I'm walking. Speaking of being careful, do you remember that time when I rushed to find you and almost knocked over a bunch of people in the process?
+cc-train-episode-89422:P03:T008 | James | Ha! Yes, I remember. You were so panicked and I was just standing there wondering what was going on.
+cc-train-episode-89422:P03:T009 | Emily | I'm sorry about that, but I was just so relieved to find you. And now, I'm relieved to have you here to help me out again.
+cc-train-episode-89422:P03:T010 | James | Anytime, neighbor. Let me grab that ice pack and we'll get you settled in.
+cc-train-episode-89422:P04:T001 | Emily | You know what, I've always loved reading books, but after volunteering at the library, I now feel inspired to pursue a degree in library science. 
+cc-train-episode-89422:P04:T002 | James | That's fantastic! I can definitely see you thriving in that field. It's great that you're following your passion.
+cc-train-episode-89422:P04:T003 | Emily | Yeah, I'm really excited about it. I think it's important for people to have access to books and information, especially in today's digital age.
+cc-train-episode-89422:P04:T004 | James | Speaking of books, have you had a chance to check out that new novel that just came out?
+cc-train-episode-89422:P04:T005 | Emily | Not yet, I've been so busy with researching library science programs. But I'm definitely looking forward to some leisure reading once I get everything sorted out.
+cc-train-episode-89422:P04:T006 | James | I completely understand. By the way, how's your ankle doing? Is it any better?
+cc-train-episode-89422:P04:T007 | Emily | It's slowly getting there. I've been doing the exercises that the doctor recommended, and it's starting to feel a bit better. Thanks for asking! 
+cc-train-episode-89422:P04:T008 | James | I'm glad to hear it. You took quite a tumble there, I was worried for you.
+cc-train-episode-89422:P04:T009 | Emily | Yeah, it was a bit scary. But I'm just glad it wasn't anything more serious.
+cc-train-episode-89422:P04:T010 | James | Definitely. And speaking of scary moments, remember when you were rushing to find me in that crowded area a few weeks ago? I was so relieved when I finally saw you.
+cc-train-episode-89422:P04:T011 | Emily | Oh, I remember. That was such a stressful situation. But I'm just glad we were able to find each other in the end.
+cc-train-episode-89422:P05:T001 | Emily | No problem at all, James. I love holding babies. 
+cc-train-episode-89422:P05:T002 | James | You're a natural at it. I don't know how you do it. My little one always squirms when I hold her. 
+cc-train-episode-89422:P05:T003 | Emily | Maybe she just likes the change of scenery. Being held by someone else can be exciting for babies. 
+cc-train-episode-89422:P05:T004 | James | That's a good point. Hey, remember that time I found you in the middle of a crowded event and we hugged? 
+cc-train-episode-89422:P05:T005 | Emily | Yes, I remember that. I was so relieved to find you. That event was overwhelming. 
+cc-train-episode-89422:P05:T006 | James | It's funny how life works out like that. Sometimes we need someone to find us and give us a hug. 
+cc-train-episode-89422:P05:T007 | Emily | Definitely. And speaking of needing help, do you remember when I sprained my ankle a few weeks ago? 
+cc-train-episode-89422:P05:T008 | James | Yes, I remember. How's your ankle doing now? 
+cc-train-episode-89422:P05:T009 | Emily | It's much better, thanks. I took it easy and stayed off of it for a few days. Now I'm walking without any issues. 
+cc-train-episode-89422:P05:T010 | James | That's great to hear. By the way, congratulations on hitting the books and pursuing a degree in library science. 
+cc-train-episode-89422:P05:T011 | Emily | Thank you, James. I'm excited to start this new chapter in my life. 
+cc-train-episode-89422:P05:T012 | James | You're going to be an amazing librarian. And speaking of amazing, thank you again for holding my baby while I put on my shoes. You're a lifesaver. 
+cc-train-episode-89422:P05:T013 | Emily | Anytime, James. Helping each other out is what neighbors are for.
+R01:S01:T001 | Emily | I need to get caught up on what happened at the school meeting yesterday. I was late, and I don’t want to miss anything important for my child.
+R01:S01:T002 | James | You're right to be concerned. I think the best way is for you to call the teacher and ask for a summary of the meeting.
+R01:S01:T003 | Emily | That’s a good idea. I’ll give her a call right now and make sure I get all the details.
+R01:S01:T004 | James | I’m sure she’ll be happy to help. Just let me know if you need anything else from me.
+R01:S01:T005 | Emily | Thanks, James. I’ll do that. I want to make sure I’m fully informed this time.
+R01:S01:T006 | James | You’re doing the right thing. It’s better to be proactive than to miss out again.
+R01:S01:T007 | Emily | I agree. I’ve been setting reminders on my phone and planning my days more carefully. It’s just a matter of time before I get this under control.
+R01:S01:T008 | James | That’s the spirit. I know you’ll do well. Just don’t forget to take it easy on your ankle while you’re at it.
+R01:S01:T009 | Emily | I won’t. I’ve been doing the exercises the doctor recommended, and I’m feeling better every day.
+R01:S01:T010 | James | Good. I’m glad you’re taking care of yourself. Now, let’s get you back on track with your child’s progress.
+R01:S01:T011 | Emily | I just called the teacher, and she said she’d send me the summary by email today.
+R01:S01:T012 | James | That’s great. You’ll have all the information you need by the end of the day.
+R01:S01:T013 | Emily | I can’t wait to read through it and make sure I understand everything that was discussed.
+R01:S01:T014 | James | You’ll be ready. And if you need help going over it, I’m here to help too.
+R01:S02:T001 | James | Hey, Emily, I was just thinking about something. I might need some help with babysitting in the future. I know you’ve got a way with kids, and I’d really appreciate it if you were willing to help out.
+R01:S02:T002 | Emily | Oh, James, that’s very kind of you to say. I’d be more than happy to help if you ever need me to.
+R01:S02:T003 | James | I’m glad to hear that. It’s reassuring to know I can count on you for that kind of support.
+R01:S02:T004 | Emily | Of course. I’ve always enjoyed helping out with kids, and I think it’s important for neighbors to look out for each other like that.
+R01:S02:T005 | James | You’re right. I’ve been trying to be more present for my daughter, but sometimes it’s just not possible. I’m grateful for your help.
+R01:S02:T006 | Emily | You’re very welcome. I remember when I helped you hold your baby the other day, and it felt good to be able to assist.
+R01:S02:T007 | James | That was a real lifesaver. I don’t know how I’d manage without people like you around.
+R01:S02:T008 | Emily | I think we all need a little help sometimes. It’s what makes a neighborhood feel like home.
+R01:S02:T009 | James | Exactly. I’ll keep that in mind, and I’ll let you know if I ever need anything.
+R01:S02:T010 | Emily | You do that. I’m always here if you need me, and I’m happy to help out whenever I can.
+R01:S02:T011 | James | That’s good to hear. I feel more confident knowing I can rely on you for support when I need it.
+R01:S02:T012 | Emily | You should. I think it’s important to build those kinds of relationships, especially with kids involved.
+R01:S02:T013 | James | Agreed. I’m looking forward to having you as a reliable neighbor in the future.
+R01:S02:T014 | Emily | Me too, James. I’m glad we can help each other out.
+R01:S03:T001 | Emily | Hey James, I was thinking about the school meeting next week. Maybe we could go together?
+R01:S03:T002 | James | That sounds like a great idea, Emily. It would be good to have some support and stay in the loop about what's going on with the kids.
+R01:S03:T003 | Emily | Yeah, I agree. We can talk to each other about it afterward too.
+R01:S03:T004 | James | Absolutely. Let me check my schedule and see what works for both of us.
+R01:S03:T005 | Emily | I'll do the same. We should pick a time that's convenient for both of us.
+R01:S03:T006 | James | I think Thursday at 3 PM might work. I have a free afternoon then.
+R01:S03:T007 | Emily | Perfect, that's when I have a meeting with the PTA too. We can combine it.
+R01:S03:T008 | James | Awesome, that way we can both be there and have a chance to discuss things.
+R01:S03:T009 | Emily | I'm glad we're on the same page. Let's make sure we both attend that meeting.
+R01:S03:T010 | James | Deal. It'll be good to have each other's support.

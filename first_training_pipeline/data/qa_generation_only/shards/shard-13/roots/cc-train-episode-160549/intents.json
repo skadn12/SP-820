@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-160549:P01:T001 | Emily | Hey, guess what? I had my fortune told at the carnival yesterday.\n2 | cc-train-episode-160549:P01:T002 | James | Oh really? How was it?\n3 | cc-train-episode-160549:P01:T003 | Emily | It was pretty interesting. The fortune teller told me that I'll have a long and happy life.\n4 | cc-train-episode-160549:P01:T004 | James | That's great news! Anything else?\n5 | cc-train-episode-160549:P01:T005 | Emily | Yeah, she also said that I'll be very successful in whatever I decide to do.\n6 | cc-train-episode-160549:P01:T006 | James | Wow, that's amazing! You must be feeling pretty good about your future now.\n7 | cc-train-episode-160549:P01:T007 | Emily | Definitely! I'm not usually one to believe in fortune tellers, but hearing that made me feel like I'm on the right path.\n8 | cc-train-episode-160549:P01:T008 | James | I can understand that. I'm glad to hear that you're feeling positive about your future. Speaking of positivity, have you been practicing any of the mindfulness techniques we talked about last time?\n9 | cc-train-episode-160549:P01:T009 | Emily | I have, actually. It's been really helpful for managing my stress levels.\n10 | cc-train-episode-160549:P01:T010 | James | That's great to hear! I've noticed some improvements in my own mental health since I started practicing mindfulness as well.\n11 | cc-train-episode-160549:P01:T011 | Emily | It's amazing how small changes can make a big difference in how we feel. I'm glad we had that conversation about mindfulness.\n12 | cc-train-episode-160549:P02:T001 | Emily | I can't stop thinking about how we treated Kaitlyn. It's been bothering me a lot lately.\n13 | cc-train-episode-160549:P02:T002 | James | Yeah, I've been feeling pretty guilty about it too. I wish we could go back and do things differently.\n14 | cc-train-episode-160549:P02:T003 | Emily | We were really mean to her. I remember calling her names and excluding her from our group.\n15 | cc-train-episode-160549:P02:T004 | James | It's true. And now that we're older, we can see how wrong that was. We should have been nicer to her.\n16 | cc-train-episode-160549:P02:T005 | Emily | I just hope she's doing okay now. I know we hurt her feelings, and I hate that.\n17 | cc-train-episode-160549:P02:T006 | James | Me too. We really owe her an apology. Do you think we should try to reach out to her?\n18 | cc-train-episode-160549:P02:T007 | Emily | Maybe. I just don't know how she would react. It's been so long since we've talked to her.\n19 | cc-train-episode-160549:P02:T008 | James | That's true. But it's worth a shot. We should at least try to make things right. \n20 | cc-train-episode-160549:P02:T009 | Emily | Yeah, you're right. Maybe we could start by sending her a message or something. \n21 | cc-train-episode-160549:P02:T010 | James | That sounds like a good idea. And who knows, maybe she's willing to forgive and forget.\n22 | cc-train-episode-160549:P03:T001 | Emily | Hey, it's good to see you again!\n23 | cc-train-episode-160549:P03:T002 | James | Yeah, it's been a while. How have you been?\n24 | cc-train-episode-160549:P03:T003 | Emily | Actually, something pretty amazing happened to me recently. I met this guy and we really hit it off.\n25 | cc-train-episode-160549:P03:T004 | James | Wow, that's great to hear! Tell me more about him.\n26 | cc-train-episode-160549:P03:T005 | Emily | Well, we met at the food court and there was just this instant connection. He's funny, charming, and we have so much in common.\n27 | cc-train-episode-160549:P03:T006 | James | That's amazing! I'm happy for you.\n28 | cc-train-episode-160549:P03:T007 | Emily | Thanks, it's just crazy how things can happen when you least expect it.\n29 | cc-train-episode-160549:P03:T008 | James | Yeah, you never know what life will bring you.\n30 | cc-train-episode-160549:P03:T009 | Emily | Speaking of unexpected things, do you remember when we talked about how guilty we felt about Kaitlyn?\n31 | cc-train-episode-160549:P03:T010 | James | Of course, I still think about it sometimes.\n32 | cc-train-episode-160549:P03:T011 | Emily | It's just funny how life works. That conversation made me realize how important it is to treat people with kindness and respect.\n33 | cc-train-episode-160549:P03:T012 | James | Yeah, it's definitely something we should strive for in our daily lives.\n34 | cc-train-episode-160549:P03:T013 | Emily | Definitely. And now, meeting this guy has made me even more grateful for the good things in my life, including our friendship.\n35 | cc-train-episode-160549:P03:T014 | James | Aww, that's so sweet. I feel the same way. We may have made mistakes in the past, but we've grown and become better people because of them.\n36 | cc-train-episode-160549:P03:T015 | Emily | Exactly. And who knows what other unexpected surprises life has in store for us.\n37 | cc-train-episode-160549:P04:T001 | Emily | This is a really interesting rock, isn't it?\n38 | cc-train-episode-160549:P04:T002 | James | Yeah, where do you think it came from?\n39 | cc-train-episode-160549:P04:T003 | Emily | I have no idea. Maybe it's from a local quarry?\n40 | cc-train-episode-160549:P04:T004 | James | It's possible. Have you tried looking up the type of rock it is?\n41 | cc-train-episode-160549:P04:T005 | Emily | No, I haven't. Do you think that would give us any clues?\n42 | cc-train-episode-160549:P04:T006 | James | It's worth a shot. You never know what you might find out.\n43 | cc-train-episode-160549:P04:T007 | Emily | That's true. I'm just really curious about where it came from.\n44 | cc-train-episode-160549:P04:T008 | James | Me too. It looks like there's a story behind it.\n45 | cc-train-episode-160549:P04:T009 | Emily | Speaking of stories, remember when we talked about feeling guilty about how we treated Kaitlyn?\n46 | cc-train-episode-160549:P04:T010 | James | Yeah, that was a heavy conversation. Do you still feel guilty?\n47 | cc-train-episode-160549:P04:T011 | Emily | Yeah, I do. But I'm trying to make up for it by being a better person and treating others with kindness.\n48 | cc-train-episode-160549:P04:T012 | James | That's a good mindset to have. I think we all make mistakes, but it's important to learn from them.\n49 | cc-train-episode-160549:P04:T013 | Emily | Absolutely. Hey, do you remember when we met in the food court a few months ago?\n50 | cc-train-episode-160549:P04:T014 | James | Of course I do. It feels like a lifetime ago.\n51 | cc-train-episode-160549:P04:T015 | Emily | It's crazy to think how fast time flies. But I'm so happy we hit it off and are still seeing each other.\n52 | cc-train-episode-160549:P04:T016 | James | Me too. It's been great getting to know you better.\n53 | cc-train-episode-160549:P04:T017 | Emily | And who knows, maybe this rock will be another memory that we can add to our story.\n54 | cc-train-episode-160549:P05:T001 | Emily | Ugh, I can't believe how bad my haircut turned out.\n55 | cc-train-episode-160549:P05:T002 | James | Oh no, what happened?\n56 | cc-train-episode-160549:P05:T003 | Emily | They cut it way too short, and it just doesn't look right.\n57 | cc-train-episode-160549:P05:T004 | James | Well, maybe you can try styling it differently. Have you thought about using some product or trying a different part?\n58 | cc-train-episode-160549:P05:T005 | Emily | I hadn't thought of that. Maybe I'll give it a try. Thanks for the suggestion.\n59 | cc-train-episode-160549:P05:T006 | James | No problem, happy to help.\n60 | cc-train-episode-160549:P05:T007 | Emily | You know, this reminds me of that time we talked about feeling guilty for not treating Kaitlyn better. I feel like I didn't treat my hair well either.\n61 | cc-train-episode-160549:P05:T008 | James | (laughs) Yeah, that's a good point. But don't worry, it's just hair. It'll grow back.\n62 | cc-train-episode-160549:P05:T009 | Emily | That's true. Hey, speaking of things that don't belong to us, remember that rock we found a few months ago?\n63 | cc-train-episode-160549:P05:T010 | James | Oh yeah, the one with the white stripe. What about it?\n64 | cc-train-episode-160549:P05:T011 | Emily | I still wonder where it came from. Do you think it's from around here or somewhere else?\n65 | cc-train-episode-160549:P05:T012 | James | I'm not sure. It could be from a nearby river or maybe even from a different state. It's hard to say.\n66 | cc-train-episode-160549:P05:T013 | Emily | Yeah, I guess we'll never really know. But thanks again for the hair advice. I feel much better now.\n67 | cc-train-episode-160549:P05:T014 | James | You're welcome. Anytime.\n68 | R01:S01:T001 | Emily | Hey James, I tried out that styling product you suggested for my haircut. I used some mousse and flipped my hair into a different part.\n69 | R01:S01:T002 | James | Oh wow, that looks way better! I can't believe how much of a difference that makes.\n70 | R01:S01:T003 | Emily | Thanks, I feel like I've got a whole new look now. It's not perfect, but it's definitely more me.\n71 | R01:S01:T004 | James | You're welcome. I knew it would work, but I'm really glad it did. You look great.\n72 | R01:S01:T005 | Emily | I'm actually feeling more confident than I did before. I didn't think I'd be able to fix it so easily.\n73 | R01:S01:T006 | James | That's the power of a little creativity. You've got this, Emily.\n74 | R01:S01:T007 | Emily | I guess I just needed to give it a chance. I was so frustrated with it at first.\n75 | R01:S01:T008 | James | Frustration is normal, but you handled it well. I'm proud of you for trying.\n76 | R01:S01:T009 | Emily | Thanks, I really appreciate that. I was even thinking about trying a different color next time.\n77 | R01:S01:T010 | James | That sounds like a fun idea. Just don't do it without me there to help you decide.\n78 | R01:S01:T011 | Emily | Deal. I'll take your advice next time too. You're a lifesaver with the hair stuff.\n79 | R01:S01:T012 | James | I'm just happy to see you happy with it. You always look good, no matter what.\n80 | R01:S01:T013 | Emily | You're too kind. I think I'll stick with this for now and see how it goes.\n81 | R01:S01:T014 | James | That's the best approach. If it doesn't work out, we can always try something else.\n82 | R01:S01:T015 | Emily | Yeah, I like that plan. Thanks again for helping me out, James.\n83 | R01:S02:T001 | Emily | James, I've been thinking about Kaitlyn a lot lately. I wonder if she's even still around here.\n84 | R01:S02:T002 | James | I hope so. I feel awful about how we treated her. It's not something I can just forget.\n85 | R01:S02:T003 | Emily | Me too. I remember how she used to smile at us, even when we were being cruel. It's so hard to believe we did that.\n86 | R01:S02:T004 | James | Yeah, we were younger and didn't know better. But that doesn't make it okay.\n87 | R01:S02:T005 | Emily | I know. I just wish we could have been kinder. Maybe we should try to find her and say something.\n88 | R01:S02:T006 | James | I agree. I think I can look up her contact info. I remember she used to post on social media.\n89 | R01:S02:T007 | Emily | That's a good idea. I'd feel better if we actually reached out to her and explained how we feel.\n90 | R01:S02:T008 | James | I'm on it. I'll start by checking her old posts and see if there's any way to contact her.\n91 | R01:S02:T009 | Emily | Thanks, James. I know it's not easy to bring this up, but I think it's important to make amends.\n92 | R01:S02:T010 | James | It's not easy, but it's the right thing to do. I'll let you know what I find out.\n93 | R01:S02:T011 | Emily | I really hope she's willing to hear us out. I just want to make sure she knows we're sorry.\n94 | R01:S02:T012 | James | Me too. I think she'd appreciate the effort, even if it's late. We owe her that much.\n95 | R01:S02:T013 | Emily | You're right. I'll be ready to apologize if she's open to it. I can't change the past, but I can try to make it better.\n96 | R01:S02:T014 | James | Exactly. Let's take this step forward and see where it leads us.\n97 | R01:S03:T001 | Emily | James, I think we should keep up with our mindfulness practice. It's helped both of us so much.\n98 | R01:S03:T002 | James | I agree. It's been a real game-changer for me, and I'd hate to lose that progress.\n99 | R01:S03:T003 | Emily | What if we set a time to meet every week and do it together? It might help us stay on track.\n100 | R01:S03:T004 | James | That's a solid idea. How about every Thursday at 6 PM? I can meet you at the park.\n101 | R01:S03:T005 | Emily | Thursday at 6 PM sounds good. I can bring my journal and we can talk about what we're feeling.\n102 | R01:S03:T006 | James | Perfect. I'll bring my phone so we can record our thoughts if we want to.\n103 | R01:S03:T007 | Emily | That's thoughtful of you. I think it'll help us stay consistent and support each other.\n104 | R01:S03:T008 | James | I'm all for it. It's not just about stress, it's about being present and understanding ourselves better.\n105 | R01:S03:T009 | Emily | Exactly. I feel like I'm more in tune with my emotions now, and I want to keep that going.\n106 | R01:S03:T010 | James | Me too. I'm going to start setting reminders for our sessions so I don't forget.\n107 | R01:S03:T011 | Emily | That's a great idea. I'll do the same. I don't want to let this habit slip away.\n108 | R01:S03:T012 | James | We'll be the best support system for each other. I'm excited to keep growing with you.\n109 | R01:S03:T013 | Emily | I'm excited too. It's like we're building something positive out of our past mistakes.\n110 | R01:S03:T014 | James | That's exactly what we're doing. Let's make this a regular thing, no matter what comes next.\nReturn JSON only.",
+    "prompt_sha256": "3c976a8da63ce6128f92788b584168085e035ce7ce1b94c6965d3d4913a10505",
+    "dialogue_turn_count": 110,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-160549:P02:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-160549:P02:T006"
+          ],
+          "after_state": [
+            "cc-train-episode-160549:P02:T009"
+          ]
+        },
+        "discriminative_variable": "effort to reconcile past mistakes",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          17,
+          20
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-160549:P03:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-160549:P03:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-160549:P03:T009"
+          ]
+        },
+        "discriminative_variable": "impact of positive experiences on self-reflection",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          24,
+          26,
+          30
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-160549:P05:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-160549:P05:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-160549:P05:T007"
+          ]
+        },
+        "discriminative_variable": "response to personal setbacks",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          54,
+          58,
+          60
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

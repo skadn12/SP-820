@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-244584:P01:T001 | Emily | Ah, my knee is killing me. I think I twisted it.\n2 | cc-train-episode-244584:P01:T002 | James | Are you okay? Do you need some help?\n3 | cc-train-episode-244584:P01:T003 | Emily | I fell to the ground, and my knee is starting to swell. I can't stand up.\n4 | cc-train-episode-244584:P01:T004 | James | Sit down and let me take a look. Does it hurt a lot?\n5 | cc-train-episode-244584:P01:T005 | Emily | Yes, it feels like a sharp pain, and it's throbbing.\n6 | cc-train-episode-244584:P01:T006 | James | It looks like it's starting to bruise. You should definitely go see a doctor.\n7 | cc-train-episode-244584:P01:T007 | Emily | I was hoping it would just go away, but I guess you're right. I'll make an appointment.\n8 | cc-train-episode-244584:P01:T008 | James | Yeah, it's better to get it checked out to make sure it's not something serious. And don't forget to rest it as much as possible. That's the best way to help it heal.\n9 | cc-train-episode-244584:P01:T009 | Emily | Thanks for your help. I hope I can go back to work soon.\n10 | cc-train-episode-244584:P01:T010 | James | No problem, take care of yourself. And if you need any help with work, just let me know.\n11 | cc-train-episode-244584:P02:T001 | Emily | I really love my job as a social worker. It's fulfilling to be able to help those who are less fortunate than myself.\n12 | cc-train-episode-244584:P02:T002 | James | That's really admirable. How did you get into that line of work?\n13 | cc-train-episode-244584:P02:T003 | Emily | Well, I've always been interested in community service and giving back to those in need. After college, I decided to pursue a degree in social work and have been doing it ever since.\n14 | cc-train-episode-244584:P02:T004 | James | That's great. It sounds like you have a real passion for it.\n15 | cc-train-episode-244584:P02:T005 | Emily | Yes, I do. It's not always easy though. Some of the stories I hear are heartbreaking, and it can be challenging at times to find the resources that these individuals need.\n16 | cc-train-episode-244584:P02:T006 | James | I can imagine. Have you ever experienced any difficult situations on the job?\n17 | cc-train-episode-244584:P02:T007 | Emily | Actually, yes. I remember one time when I was visiting a client's home and I felt a sharp pain in my knee. I ended up falling to the ground and had to be transported to the hospital. It turned out that I had torn my ACL and had to have surgery.\n18 | cc-train-episode-244584:P02:T008 | James | Oh no, that sounds awful. Did it take you long to recover?\n19 | cc-train-episode-244584:P02:T009 | Emily | It did take a while, but thankfully I had a great support system including my family, friends, and colleagues. Plus, I was able to use my experience as a social worker to navigate the healthcare system and make sure I was getting the best care possible.\n20 | cc-train-episode-244584:P02:T010 | James | That's really impressive. It's great that you were able to use your skills outside of work as well.\n21 | cc-train-episode-244584:P03:T001 | Emily | Hey, check out my new tattoo!\n22 | cc-train-episode-244584:P03:T002 | James | Wow, that's a pretty intense snake. Did it hurt to get it done?\n23 | cc-train-episode-244584:P03:T003 | Emily | Not too bad, actually. I've always wanted a snake tattoo, and I finally found an artist who could do it justice.\n24 | cc-train-episode-244584:P03:T004 | James | That's cool. So, have you gotten any other tattoos before?\n25 | cc-train-episode-244584:P03:T005 | Emily | No, this is my first one. I've always been hesitant to get one because I wasn't sure what I wanted. But when I decided on the snake, I knew it was the right choice.\n26 | cc-train-episode-244584:P03:T006 | James | I see. So, how's your knee doing? Last time we talked, you said it was pretty swollen.\n27 | cc-train-episode-244584:P03:T007 | Emily | It's much better now, thanks for asking. I saw a doctor and they gave me some medication to reduce the swelling. It's still a bit sore, but I can walk on it without any major issues.\n28 | cc-train-episode-244584:P03:T008 | James | That's good to hear. And how's your job going as a social worker? You mentioned last time that you were connecting people with services to improve their lives.\n29 | cc-train-episode-244584:P03:T009 | Emily | Yes, it's definitely a challenging job, but it's also incredibly rewarding. I feel like I'm doing something meaningful and making a difference in people's lives. It's a great feeling.\n30 | cc-train-episode-244584:P04:T001 | Emily | (laughing) Hey, I think you put too much salt in the soup today.\n31 | cc-train-episode-244584:P04:T002 | James | (joining in the joking) Oh come on, you know you love salty soup.\n32 | cc-train-episode-244584:P04:T003 | Emily | (still laughing) I guess it's better than bland soup at least.\n33 | cc-train-episode-244584:P04:T004 | James | (smiling) So what's got you in such a good mood today?\n34 | cc-train-episode-244584:P04:T005 | Emily | (feeling content) I don't know, just feeling happy and grateful for everything in my life right now.\n35 | cc-train-episode-244584:P04:T006 | James | (nodding) That's great to hear. You're still doing your social work, right?\n36 | cc-train-episode-244584:P04:T007 | Emily | (remembering the past topic) Yes, still helping out the disadvantaged and connecting them with resources whenever I can.\n37 | cc-train-episode-244584:P04:T008 | James | (impressed) That's really admirable. And what about your tattoo, how's that healing up?\n38 | cc-train-episode-244584:P04:T009 | Emily | (remembering the past topic) Oh yeah, it's healing up nicely. I'm really happy with how it turned out.\n39 | cc-train-episode-244584:P04:T010 | James | (smiling) Well it definitely adds some edge to your social worker image.\n40 | cc-train-episode-244584:P04:T011 | Emily | (chuckling) Yeah, I guess it does. But jokes aside, I love my job and I feel fulfilled knowing that I'm making a difference in people's lives.\n41 | cc-train-episode-244584:P04:T012 | James | (nodding in agreement) That's the best feeling to have in any job, no matter what field you're in.\n42 | cc-train-episode-244584:P05:T001 | Emily | I have been working out for six months now, and I can definitely feel the difference.\n43 | cc-train-episode-244584:P05:T002 | James | That's great! What kinds of workouts have you been doing?\n44 | cc-train-episode-244584:P05:T003 | Emily | Mostly weightlifting and cardio. I try to mix it up so my body doesn't get too used to the same workout routine.\n45 | cc-train-episode-244584:P05:T004 | James | That's a smart approach. Have you noticed any specific changes in your body?\n46 | cc-train-episode-244584:P05:T005 | Emily | Definitely. I feel much stronger and my endurance has increased a lot. Plus, I just feel better overall.\n47 | cc-train-episode-244584:P05:T006 | James | I bet. It's amazing how exercise can improve your mood and energy levels.\n48 | cc-train-episode-244584:P05:T007 | Emily | It really is. And I know that working out is helping me to be healthier in the long run.\n49 | cc-train-episode-244584:P05:T008 | James | That's the most important thing. Keep up the good work!\n50 | cc-train-episode-244584:P05:T009 | Emily | Thanks, I plan on it. Have you been working out at all?\n51 | cc-train-episode-244584:P05:T010 | James | Yeah, I try to go for a run a few times a week. But I need to mix it up like you said and maybe try some weightlifting too.\n52 | cc-train-episode-244584:P05:T011 | Emily | Definitely. We should go to the gym together sometime.\n53 | cc-train-episode-244584:P05:T012 | James | That sounds like a plan!\n54 | R01:S01:T001 | James | Hey, how's your knee feeling today? I heard you took your first walk after the injury.\n55 | R01:S01:T002 | Emily | It's still a bit sore, but I managed to take a short walk this morning. The pain was minimal, just a little twinge here and there.\n56 | R01:S01:T003 | James | That's a great start! I'm glad you're feeling better. Did you follow the doctor's advice about resting and taking the medication regularly?\n57 | R01:S01:T004 | Emily | Yes, I've been taking the medication every day and avoiding putting too much weight on it. It's been helping, honestly.\n58 | R01:S01:T005 | James | Good, that's exactly what you need. I think it's important to keep moving, but not push yourself too hard. How long did you walk for today?\n59 | R01:S01:T006 | Emily | Only about ten minutes, but I felt like I could do more. I'm trying to be careful and not overdo it.\n60 | R01:S01:T007 | James | That's smart. You're on the right track. I hope you're not too discouraged if it feels a bit stiff or sore sometimes.\n61 | R01:S01:T008 | Emily | Not at all. I'm just grateful it's not worse. I was really scared when I first fell.\n62 | R01:S01:T009 | James | I understand. But you're doing well, and I think with time, you'll be back to full strength. Have you been doing any gentle exercises to keep your leg active?\n63 | R01:S01:T010 | Emily | I've been doing some light stretching and using a resistance band. It's been a bit awkward, but I'm trying.\n64 | R01:S01:T011 | James | That's good. You're being proactive. I think it's important to stay engaged with your recovery. How's your swelling looking now?\n65 | R01:S01:T012 | Emily | It's gone down a lot. I can even bend my knee a little more now. I'm optimistic about the progress.\n66 | R01:S01:T013 | James | That's fantastic. I think you're doing everything right. Just keep up the good work, and maybe we can go for a walk together soon.\n67 | R01:S01:T014 | Emily | That would be nice. I'd love to get back to my normal routine, but I'm not in a rush. I want to make sure I heal properly.\n68 | R01:S02:T001 | James | So, I've been thinking about your recovery plan. I know you're doing the basics, but maybe you need something more structured to get back on your feet.\n69 | R01:S02:T002 | Emily | I was just thinking the same thing. I feel like I'm improving, but I'm not sure if I'm doing enough to get back to full mobility.\n70 | R01:S02:T003 | James | I can help you with that. I've worked with a few people who had similar injuries, and I've put together a basic physical therapy plan for you.\n71 | R01:S02:T004 | Emily | That sounds really helpful. What does it involve?\n72 | R01:S02:T005 | James | It's a mix of low-impact exercises, gentle range-of-motion work, and some strengthening routines. I can walk you through it step by step.\n73 | R01:S02:T006 | Emily | I'd really appreciate that. I've been a bit lost on what to do next, so having a plan would be a huge relief.\n74 | R01:S02:T007 | James | Of course. Let's start with some simple stretches and then move into light resistance training. You can do this at home or even in the park if you're up for it.\n75 | R01:S02:T008 | Emily | I can do that. I just need to make sure I'm not overexerting myself. I don't want to risk re-injuring it.\n76 | R01:S02:T009 | James | You're right to be cautious. I'll make sure the plan is tailored to your current condition and progresses slowly. Let's get started.\n77 | R01:S02:T010 | Emily | Okay, I'm ready. I'll follow the plan to the best of my ability. Thank you for helping me out with this.\n78 | R01:S02:T011 | James | No problem. I'm just glad you're taking this seriously. If you ever feel pain that's too intense, stop immediately and let me know.\n79 | R01:S02:T012 | Emily | I will. I'm not going to rush this. I want to be careful and make sure I heal right.\n80 | R01:S02:T013 | James | Exactly. Healing is a process, and you're doing everything right. I'll check in with you in a few days to see how you're progressing.\n81 | R01:S02:T014 | Emily | That would be great. I'm looking forward to it. Thanks again, James.\n82 | R01:S03:T001 | James | Hey, I noticed you haven't scheduled a follow-up with the doctor yet. Have you had a chance to do that?\n83 | R01:S03:T002 | Emily | No, not yet. I've been so focused on my recovery that I forgot to make the appointment. I should do that soon.\n84 | R01:S03:T003 | James | I can help you with that. I know the clinic you went to, and I can call them to set up a follow-up time that works for you.\n85 | R01:S03:T004 | Emily | That would be really helpful. I wasn't sure how to go about scheduling it, but I'm happy you're offering to help.\n86 | R01:S03:T005 | James | Of course. I want to make sure you're on track. Let me get the clinic on the phone right now.\n87 | R01:S03:T006 | Emily | Okay, I'll be here. I just hope the appointment isn't too far away. I want to keep monitoring my progress.\n88 | R01:S03:T007 | James | I called them, and they have an opening next Tuesday at 10 a.m. That should give you enough time to continue with your physical therapy plan.\n89 | R01:S03:T008 | Emily | That's perfect. I can make sure I'm not missing any signs of complications. I'll be there.\n90 | R01:S03:T009 | James | Great. I'll send you a reminder the day before. Also, if you need any help with the paperwork or preparation for the appointment, just let me know.\n91 | R01:S03:T010 | Emily | Thanks, I really appreciate that. I'm not used to dealing with medical stuff, so it's nice to have someone to rely on.\n92 | R01:S03:T011 | James | No problem at all. I'm here to help. Just focus on your recovery, and I'll handle the logistics.\n93 | R01:S03:T012 | Emily | I will. I'm feeling more confident now that I have a plan and an appointment set up. It's reassuring to know I'm not alone in this.\n94 | R01:S03:T013 | James | That's exactly what I want to hear. You're doing great, and I'm proud of you for taking this seriously.\n95 | R01:S03:T014 | Emily | Thanks, James. I'm going to stick with this plan and see where it takes me.\nReturn JSON only.",
+    "prompt_sha256": "c2cbfd8da15ca92fb1108890bf123eac76996c85d70b80c7cc1f78d9d4a355f0",
+    "dialogue_turn_count": 95,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-244584:P02:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-244584:P02:T007"
+          ],
+          "after_state": [
+            "cc-train-episode-244584:P03:T007"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          17,
+          27
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-244584:P03:T006"
+          ],
+          "trigger": [
+            "cc-train-episode-244584:P04:T009"
+          ],
+          "after_state": [
+            "cc-train-episode-244584:P05:T001"
+          ]
+        },
+        "discriminative_variable": "recovery progress",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          26,
+          38,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S03:T001"
+          ],
+          "trigger": [
+            "R01:S03:T007"
+          ],
+          "after_state": [
+            "R01:S03:T014"
+          ]
+        },
+        "discriminative_variable": "medical follow-up adherence",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          82,
+          88,
+          95
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

@@ -1,0 +1,112 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-96947:P01:T001 | Emily | Doctor, I need to talk to you about something personal.
+cc-train-episode-96947:P01:T002 | James | Of course, what's on your mind?
+cc-train-episode-96947:P01:T003 | Emily | I've developed feelings for you, Doctor. I know it's not appropriate, but I don't know how to handle it.
+cc-train-episode-96947:P01:T004 | James | I appreciate you telling me, but it's important to remember that I'm your healthcare provider and any kind of romantic or sexual relationship between us would be inappropriate and unprofessional.
+cc-train-episode-96947:P01:T005 | Emily | I understand that, but I can't help how I feel. I just started to see you in a new light and I'm attracted to your personality.
+cc-train-episode-96947:P01:T006 | James | I understand that this can be confusing and overwhelming, but it's important to remember the boundaries that exist in our relationship. As healthcare providers, we have a duty to maintain a professional relationship with our patients.
+cc-train-episode-96947:P01:T007 | Emily | I know, and I apologize for putting you in an uncomfortable situation. I just needed to get this off my chest.
+cc-train-episode-96947:P01:T008 | James | You don't need to apologize, it's important that we are open and honest with each other. Let's focus on your medical needs and work together to address any health concerns.
+cc-train-episode-96947:P01:T009 | Emily | Okay, thank you for understanding, Doctor. I appreciate your professionalism.
+cc-train-episode-96947:P02:T001 | Emily | Doctor, I feel like I have a calling to make a difference in the world. I want to use my talents and skills to help others and make this world a better place. 
+cc-train-episode-96947:P02:T002 | James | That's a wonderful goal, Patient. Have you thought about how you can achieve it?
+cc-train-episode-96947:P02:T003 | Emily | Yes, I have. I'm thinking of starting a non-profit organization that helps underprivileged families and children living in poverty.
+cc-train-episode-96947:P02:T004 | James | That's a noble idea. You must have a lot of passion and drive to make this happen.
+cc-train-episode-96947:P02:T005 | Emily | Yes, I do. I feel like I have a purpose in life, and I want to fulfill it. 
+cc-train-episode-96947:P02:T006 | James | It's great that you know what you want to do, Patient. Remember to take care of yourself along the way and seek guidance from experienced people in the field.
+cc-train-episode-96947:P02:T007 | Emily | Thank you, Doctor. I appreciate your support and advice.
+cc-train-episode-96947:P02:T008 | James | Of course, Patient. Your mental health and well-being is just as important as your goals. Let's make sure to keep both in mind as you pursue your ambitions. 
+cc-train-episode-96947:P02:T009 | Emily | Okay, I will definitely keep that in mind. Thank you again, Doctor. 
+cc-train-episode-96947:P02:T010 | James | You're welcome, Patient. It's my pleasure to help you on your journey.
+cc-train-episode-96947:P03:T001 | Emily | Doctor, I really miss the sense of community that I used to have growing up.
+cc-train-episode-96947:P03:T002 | James | What was it about that community that you found meaningful?
+cc-train-episode-96947:P03:T003 | Emily | Everyone knew each other and looked out for one another. It felt like we were all in it together.
+cc-train-episode-96947:P03:T004 | James | I can understand why that would be important to you. Have you tried to find a similar sense of community in your current environment?
+cc-train-episode-96947:P03:T005 | Emily | I've tried, but it's not the same. I feel like people are not as connected to one another as they used to be.
+cc-train-episode-96947:P03:T006 | James | That can be tough. Have you thought about ways to build community in your current environment?
+cc-train-episode-96947:P03:T007 | Emily | I have, but I'm not sure where to start.
+cc-train-episode-96947:P03:T008 | James | Well, it might be helpful to start by getting involved in local organizations or volunteer groups. You could also try hosting events or gatherings to bring people together.
+cc-train-episode-96947:P03:T009 | Emily | That's a good idea, thank you. I also think that traditions can help build a sense of community.
+cc-train-episode-96947:P03:T010 | James | That's an interesting point. How do you think traditions can help?
+cc-train-episode-96947:P03:T011 | Emily | I think they bring people together and provide a sense of shared identity and purpose. They can also be a way to pass down values and beliefs from one generation to the next.
+cc-train-episode-96947:P03:T012 | James | That's a good point. It sounds like traditions are important to you.
+cc-train-episode-96947:P03:T013 | Emily | Yes, I was raised to value tradition and I still do. I think it's important to honor our roots and where we come from.
+cc-train-episode-96947:P03:T014 | James | I can see why you would feel that way. It's important to have a sense of connection to our past and our heritage.
+cc-train-episode-96947:P04:T001 | Emily | Hi Doctor, I was wondering if I could schedule an appointment with you to talk about my allergies.
+cc-train-episode-96947:P04:T002 | James | Of course, what seems to be the problem?
+cc-train-episode-96947:P04:T003 | Emily | Well, I've been taking over-the-counter allergy medicine, but my symptoms don't seem to be getting any better. I'm worried that there might be something more serious going on.
+cc-train-episode-96947:P04:T004 | James | It's always a good idea to get checked out if your symptoms persist even after taking medication. Let's schedule an appointment for you to come in and we can discuss your symptoms and any possible underlying causes.
+cc-train-episode-96947:P04:T005 | Emily | Thank you, Doctor. I've been reading up on some of the more severe allergic reactions and it's been making me nervous.
+cc-train-episode-96947:P04:T006 | James | It's understandable to feel anxious, but let's not jump to conclusions just yet. We'll do a thorough examination and take any necessary tests to get to the bottom of your symptoms.
+cc-train-episode-96947:P04:T007 | Emily | That makes me feel better. You know, I really appreciate you taking the time to talk to me about this. You've always been a great doctor to me.
+cc-train-episode-96947:P04:T008 | James | Thank you, Patient. I'm happy to help however I can. It's always important to take care of both our physical and mental health.
+cc-train-episode-96947:P04:T009 | Emily | You're right. Speaking of mental health, do you remember when we talked a while back about my desire to make a difference in the world?
+cc-train-episode-96947:P04:T010 | James | Yes, I do. How has that been going for you?
+cc-train-episode-96947:P04:T011 | Emily | It's actually been going really well. I've been volunteering at different organizations and trying to use my skills to help those in need. It's been really fulfilling.
+cc-train-episode-96947:P04:T012 | James | That's wonderful to hear. It's always important to have a sense of purpose and contribute to something larger than ourselves.
+cc-train-episode-96947:P04:T013 | Emily | I completely agree. You know, I think part of why I feel so passionate about helping others is because of my upbringing in a tight-knit community. We always took care of one another and I miss being a part of something like that.
+cc-train-episode-96947:P04:T014 | James | That sense of community is incredibly valuable. Have you thought about finding ways to connect with others in your community and maybe starting a new group or organization?
+cc-train-episode-96947:P04:T015 | Emily | That's a great idea. I'll have to look into that. Thanks, Doctor. I'll see you at my appointment.
+cc-train-episode-96947:P05:T001 | Emily |  I feel so proud of myself. I was able to push the boundaries and overcome the obstacles I faced.
+cc-train-episode-96947:P05:T002 | James |  That's really great to hear! Can you tell me more about what you accomplished?
+cc-train-episode-96947:P05:T003 | Emily |  I was able to complete a challenging project at work that I didn't think I could handle. But I persevered, worked hard, and now it's over and done with.
+cc-train-episode-96947:P05:T004 | James |  Wow, that's fantastic! It's always such an amazing feeling when you achieve something you initially thought was impossible. Has this accomplishment changed the way you see yourself?
+cc-train-episode-96947:P05:T005 | Emily |  Yes, it has. I used to doubt my own abilities, but now I realize that I'm capable of great things.
+cc-train-episode-96947:P05:T006 | James |  That's a really important realization to have. It sounds like you've come a long way since we last spoke about your desire to make a difference in the world.
+cc-train-episode-96947:P05:T007 | Emily |  Yes, I have. But I'm also starting to realize that making a difference doesn't always have to be on a grand scale. It can be as simple as being kind to those around me and making small contributions to my community.
+cc-train-episode-96947:P05:T008 | James |  That's a really mature and insightful perspective. It's great to hear that you're finding ways to live out your values and priorities in your everyday life.
+cc-train-episode-96947:P05:T009 | Emily |  Thank you, Doctor. And actually, I have another concern that I wanted to talk to you about. I've been experiencing some allergy symptoms, but over-the-counter medications haven't been helping. Do you think there could be a more serious underlying problem?
+cc-train-episode-96947:P05:T010 | James |  It's certainly possible. Let's talk more about your symptoms and medical history, and we can assess whether further evaluation is needed.
+R01:S01:T001 | James | Let me check my calendar. I have an open slot next Tuesday at 10 a.m. Would that work for you?
+R01:S01:T002 | Emily | Yes, that works perfectly. Thank you for making time for me, Doctor.
+R01:S01:T003 | James | You're very welcome. I'll send you a reminder the day before, just to be sure.
+R01:S01:T004 | Emily | That would be great. I'll make sure to bring a list of my symptoms and the medications I've been using.
+R01:S01:T005 | James | Excellent. I'll also need you to fill out a short form about your medical history before the appointment.
+R01:S01:T006 | Emily | Sure, I can do that. I just need to know where to send it.
+R01:S01:T007 | James | I'll email it to you shortly. If you have any questions before then, feel free to reach out.
+R01:S01:T008 | Emily | I will. I'm a bit nervous, but I know I'm in good hands with you, Doctor.
+R01:S01:T009 | James | I'm glad to hear that. I want you to feel supported, both in your health and in your goals.
+R01:S01:T010 | Emily | That means a lot. I've been volunteering more lately, and it's been really rewarding.
+R01:S01:T011 | James | I'm proud of you for taking that step. It's important to give back and stay connected to your values.
+R01:S01:T012 | Emily | I feel like I'm finally living up to the example I was raised with. Everyone looked out for each other, and I want to do that now.
+R01:S01:T013 | James | That's a beautiful sentiment. Have you thought about reaching out to local community centers or schools to see if they need help?
+R01:S01:T014 | Emily | Actually, I was thinking about that. I might start by talking to the community center near my apartment. I'll let you know how it goes.
+R01:S02:T001 | James | I've reviewed the initial test results, and I want to go over them with you now.
+R01:S02:T002 | Emily | Okay, I'm ready. What did the tests show?
+R01:S02:T003 | James | It looks like you have a mild sensitivity to dust mites and a moderate reaction to tree pollen. Nothing severe, but it's possible these are contributing to your symptoms.
+R01:S02:T004 | Emily | So it's not something life-threatening? That's a relief, but I still feel like I'm not getting the full picture.
+R01:S02:T005 | James | I understand. Let me explain further. These triggers are common, but they can cause persistent symptoms if not managed properly.
+R01:S02:T006 | Emily | I see. What can I do to manage them? Are there lifestyle changes or medications that might help?
+R01:S02:T007 | James | We can start with some environmental adjustments, like using air filters and avoiding outdoor activities during high pollen seasons. I can also prescribe a stronger antihistamine if needed.
+R01:S02:T008 | Emily | That makes sense. I've been keeping my windows closed, but I didn't think about the air filters. I'll look into that.
+R01:S02:T009 | James | Good. I'll also schedule a follow-up blood test in two weeks to monitor your progress and see if we need to adjust your treatment plan.
+R01:S02:T010 | Emily | A follow-up? I'm okay with that. I just want to feel better and not be stuck in this cycle of symptoms.
+R01:S02:T011 | James | That's exactly what we're working toward. I'll make sure the results are clear and that we're on the right track.
+R01:S02:T012 | Emily | Thank you, Doctor. I feel more hopeful now that we're looking at this more closely.
+R01:S02:T013 | James | You're very welcome. I'm here to help you through this, just as I've always been.
+R01:S02:T014 | Emily | I know, and I'm grateful for that. I'll see you next Tuesday.
+R01:S03:T001 | James | I've been thinking about your interest in starting a local volunteer group, and I'd be happy to help you organize it.
+R01:S03:T002 | Emily | You would? That's amazing. I wasn't sure where to start, but I'm glad you're offering to help.
+R01:S03:T003 | James | Of course. I know how important community is to you, and I'd like to support that. Let's meet again next week after your allergy appointment to discuss the next steps.
+R01:S03:T004 | Emily | That sounds like a great plan. I can start reaching out to people and see what kind of interest there is.
+R01:S03:T005 | James | Yes, and I can help you draft a proposal or find resources. You don't have to do this alone.
+R01:S03:T006 | Emily | I really appreciate that. I've been feeling a bit overwhelmed with the idea, but your support makes it feel more doable.
+R01:S03:T007 | James | That's the goal. I want you to feel empowered and connected, not burdened. Let's make this work.
+R01:S03:T008 | Emily | I'm ready. I'll start by talking to the community center and see if they need volunteers for their programs.
+R01:S03:T009 | James | Perfect. I'll also reach out to a few local nonprofits to see if they're looking for new initiatives or partnerships.
+R01:S03:T010 | Emily | That would be so helpful. I was worried about starting something from scratch, but with your help, it might not be as hard as I thought.
+R01:S03:T011 | James | It's not about starting from scratch—it's about building on what you already care about. You have a strong foundation to work with.
+R01:S03:T012 | Emily | You're right. I feel like I finally have a direction, and I'm excited to take it further.
+R01:S03:T013 | James | I'm excited for you too. Let's meet again next week and start laying the groundwork for your new group.
+R01:S03:T014 | Emily | I'll be there. Thank you, Doctor, for believing in me and helping me take this next step.

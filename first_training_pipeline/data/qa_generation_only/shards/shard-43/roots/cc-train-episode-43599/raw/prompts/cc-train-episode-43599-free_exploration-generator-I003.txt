@@ -1,0 +1,106 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "decision_boundary"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-43599:P01:T001 | Ash | Hey, I wanted to update you on the cause I mentioned earlier. I've been raising money to help victims of human trafficking.
+cc-train-episode-43599:P01:T002 | Gray | That's amazing, how much have you raised so far?
+cc-train-episode-43599:P01:T003 | Ash | Well, I've raised $500 this week and I'm hoping to raise a lot more in the next few weeks.
+cc-train-episode-43599:P01:T004 | Gray | That's a great start. How are you planning to raise more funds?
+cc-train-episode-43599:P01:T005 | Ash | I'm thinking of reaching out to more people on social media and also hosting a fundraiser event. I want to do everything I can to make a difference.
+cc-train-episode-43599:P01:T006 | Gray | That's a great idea. You're doing a wonderful thing. Have you been involved in any other causes in the past?
+cc-train-episode-43599:P01:T007 | Ash | Yes, I have actually. Last year, I volunteered for a local animal shelter and I helped put together a fundraiser for them too.
+cc-train-episode-43599:P01:T008 | Gray | It's really great that you're using your time and energy to help others. Keep up the good work!
+cc-train-episode-43599:P01:T009 | Ash | Thanks, I really appreciate your support. It means a lot to me.
+cc-train-episode-43599:P02:T001 | Ash | Hey, did you know that I did some fundraising for victims of human trafficking?
+cc-train-episode-43599:P02:T002 | Gray | That's awesome! How much did you raise?
+cc-train-episode-43599:P02:T003 | Ash | I raised $500! I'm really proud of myself for committing to a cause and taking action to make a difference.
+cc-train-episode-43599:P02:T004 | Gray | You should be proud! It takes a lot of effort and determination to fundraise for a cause. So, what did you do with the money you raised?
+cc-train-episode-43599:P02:T005 | Ash | I donated it to a nonprofit organization that helps victims of human trafficking. It feels good to know that my efforts will make a difference in someone's life.
+cc-train-episode-43599:P02:T006 | Gray | I completely agree. It's important to give back to our communities and help those in need. On a different note, did you go shopping recently? I love your new shirt!
+cc-train-episode-43599:P02:T007 | Ash | Thank you! I actually did go shopping and found this shirt. It was hard to decide since there were so many options, but I'm glad I found one that I love.
+cc-train-episode-43599:P02:T008 | Gray | I know what you mean. It can be overwhelming when there are too many choices. But I'm glad you found something you like. Speaking of shopping, remember when we went to that thrift store a few weeks ago?
+cc-train-episode-43599:P02:T009 | Ash | Oh yeah, I remember. That was so much fun! We found some great deals and you even found that vintage jacket you were looking for.
+cc-train-episode-43599:P02:T010 | Gray | Yes! I still wear it all the time. I'm glad we went together and found some great items at affordable prices. It's important to support sustainable fashion practices whenever we can.
+cc-train-episode-43599:P03:T001 | Ash | I always arrive at the office early in the morning, before anyone else. It's my favorite time of the day to get work done.
+cc-train-episode-43599:P03:T002 | Gray | That's impressive. I typically need a good cup of coffee before I can really dive into my work.
+cc-train-episode-43599:P03:T003 | Ash | I don't drink coffee, but I completely understand the need for a little pick-me-up in the morning.
+cc-train-episode-43599:P03:T004 | Gray | Have you always been an early riser?
+cc-train-episode-43599:P03:T005 | Ash | Yes, I find that I'm the most productive in the morning when everything is quiet and I can really focus. Plus, it helps me to plan out my day before anyone else arrives.
+cc-train-episode-43599:P03:T006 | Gray | Speaking of productivity, how's the fundraising going for the victims of human trafficking?
+cc-train-episode-43599:P03:T007 | Ash | It's going well, actually. We've raised quite a bit so far and I'm working on organizing a fundraiser to help raise even more money.
+cc-train-episode-43599:P03:T008 | Gray | I'd definitely be interested in helping out with that. And hey, while we're on the topic of organizing, how was your shopping trip last weekend? Did you find everything you were looking for?
+cc-train-episode-43599:P03:T009 | Ash | Oh yes, it was great. I found the perfect shirt that I've been wanting for a while now. It's such a relief when you finally find what you're looking for, isn't it?
+cc-train-episode-43599:P03:T010 | Gray | Definitely. And I imagine that same sense of relief applies to your work projects as well. It's always a good feeling when you successfully complete a task or project.
+cc-train-episode-43599:P03:T011 | Ash | Absolutely. That's why I always strive to take on new projects and responsibilities, so that I can continue to challenge myself and grow in my career.
+cc-train-episode-43599:P04:T001 | Ash | I just want to erase that list of people who have ever made me feel bad.
+cc-train-episode-43599:P04:T002 | Gray | What list? You mean that one you mentioned a few months ago?
+cc-train-episode-43599:P04:T003 | Ash | Yeah, that's the one. I regret ever making it. It just brings up negative feelings every time I look at it.
+cc-train-episode-43599:P04:T004 | Gray | Well, it sounds like erasing it would be a good idea. Have you tried shredding it, burning it, or just throwing it away?
+cc-train-episode-43599:P04:T005 | Ash | No, I haven't. I guess I just wanted to feel like I was doing something symbolic, like erasing it from my mind.
+cc-train-episode-43599:P04:T006 | Gray | I get that, but sometimes physical actions can help us let go of negative emotions. Like when you committed to that cause and raised money for human trafficking victims. It helped you feel like you were taking action towards something positive.
+cc-train-episode-43599:P04:T007 | Ash | That's a good point. I'll try physically getting rid of the list and see if that helps me move on.
+cc-train-episode-43599:P04:T008 | Gray | Great idea. And hey, remember how you like to review your emails and plan your day early in the morning? Maybe that practice can help you focus on positive things you can control in your day-to-day work life.
+cc-train-episode-43599:P04:T009 | Ash | Yeah, you're right. It's all about taking action towards the things we can control and letting go of what we can't.
+cc-train-episode-43599:P04:T010 | Gray | Exactly. And hey, if you ever need help letting go of negative emotions, don't hesitate to reach out to me. We're in this together.
+cc-train-episode-43599:P05:T001 | Ash | I made some delicious homemade lemonade last night.
+cc-train-episode-43599:P05:T002 | Gray | That sounds refreshing, did you use any special recipe?
+cc-train-episode-43599:P05:T003 | Ash | Not really, just fresh lemons, sugar, and water. I like it tart, so I added more lemon than sugar.
+cc-train-episode-43599:P05:T004 | Gray | I'm sure it will be perfect for a hot day. Do you like cooking or baking?
+cc-train-episode-43599:P05:T005 | Ash | I enjoy both, but I think I prefer cooking. It's more spontaneous and you can adjust the flavors as you go.
+cc-train-episode-43599:P05:T006 | Gray | That's true, baking can be more precise with measurements and timing. Have you tried any new recipes lately?
+cc-train-episode-43599:P05:T007 | Ash | Actually, I made a new chicken curry recipe last week. It was a bit spicy for my taste, but my family liked it.
+cc-train-episode-43599:P05:T008 | Gray | That's great! It's always nice to have something new to add to the dinner rotation. Speaking of family, how are your kids doing?
+cc-train-episode-43599:P05:T009 | Ash | They're doing well, thanks for asking. They've been keeping busy with summer activities, and we're planning a trip to the beach next month.
+cc-train-episode-43599:P05:T010 | Gray | That sounds like fun, I hope you all have a great time. And speaking of summer, have you been able to take any time off from work to enjoy it?
+cc-train-episode-43599:P05:T011 | Ash | Not yet, but I'm planning to take a few days off soon. I've been trying to stay on top of everything at work so I can take a break without feeling guilty.
+cc-train-episode-43599:P05:T012 | Gray | That's important, taking time for yourself is necessary for your well-being. I'm sure you'll come back refreshed and ready to tackle your responsibilities again.
+R01:S01:T001 | Ash | I've been going through my social media contacts to see who might be interested in supporting the fundraiser.
+R01:S01:T002 | Gray | That's a smart move. You know who might be really supportive? The people from the community group we joined last month.
+R01:S01:T003 | Ash | Yeah, I was thinking about that too. I'm trying to reach out to people who are passionate about social causes.
+R01:S01:T004 | Gray | I can help you draft a message if you want. Just tell me what you're looking to say.
+R01:S01:T005 | Ash | Thanks, Gray. I'd really appreciate that. I want to make sure the message is clear and inspiring.
+R01:S01:T006 | Gray | Of course. Let me know when you're ready, and I'll help you put it together.
+R01:S01:T007 | Ash | I think I have a rough idea. I'll let you know later today.
+R01:S01:T008 | Gray | Sounds good. I'm excited to see how this turns out. You're making a real difference, Ash.
+R01:S01:T009 | Ash | I'm just doing what I can. It's a bit nerve-wracking, but I'm ready to take the next step.
+R01:S01:T010 | Gray | You've got this. I believe in you and your ability to bring people together for a good cause.
+R01:S01:T011 | Ash | I'm going to start by writing a post that explains the purpose of the event and how people can help.
+R01:S01:T012 | Gray | That's the first step. Once it's out there, people will start to respond. Just keep the tone positive and hopeful.
+R01:S01:T013 | Ash | I'll make sure to highlight the impact of the funds and how they'll be used to help victims directly.
+R01:S01:T014 | Gray | That's exactly what people want to hear. You're not just raising money—you're making a real change.
+R01:S02:T001 | Ash | Hey, Elena, I'm Ash. I just moved in next door and wanted to introduce myself.
+R01:S02:T002 | Elena | Oh, nice to meet you, Ash. I've heard a bit about you from the neighbors already.
+R01:S02:T003 | Ash | Thanks! I'm actually working on organizing a fundraiser to help victims of human trafficking.
+R01:S02:T004 | Elena | That's a noble cause. How can I help?
+R01:S02:T005 | Ash | Well, I was hoping you'd be interested in helping promote the event on your social media. It's still in the planning phase, but I'm excited about it.
+R01:S02:T006 | Elena | I'd be happy to help. I have a few friends who are really passionate about social justice issues.
+R01:S02:T007 | Ash | That's perfect! I'm trying to reach as many people as I can, and your network could be a big help.
+R01:S02:T008 | Elena | I'm in. I'll share the event details with my friends and maybe even help with some local outreach.
+R01:S02:T009 | Ash | Thanks so much, Elena. I'm really glad we connected. This means a lot to me.
+R01:S02:T010 | Elena | You're welcome. It's great to see someone in the neighborhood taking initiative for such an important cause.
+R01:S02:T011 | Gray | Hey, Ash! I heard you're working with Elena on the fundraiser. That's fantastic!
+R01:S02:T012 | Ash | Yeah, she's going to help promote it. I'm really grateful for her support.
+R01:S02:T013 | Elena | I'm just happy to be able to contribute. It's a cause worth fighting for.
+R01:S02:T014 | Gray | Absolutely. I'll be there too, helping out with whatever I can. Let me know when the event is set.
+R01:S03:T001 | Ash | Hey, Gray, I made a new batch of lemonade last night. I thought you might want to try it out.
+R01:S03:T002 | Gray | That sounds amazing. I'd love to try it. How does it taste?
+R01:S03:T003 | Ash | It's really tart, like I said before. I used more lemons than sugar, so it's got a nice zing to it.
+R01:S03:T004 | Gray | I can definitely use that kind of kick in the afternoon. Can I get the recipe?
+R01:S03:T005 | Ash | Sure, I just wrote it down. Let me hand it to you.
+R01:S03:T006 | Gray | Thanks, Ash. I'll give it a try this weekend. I'm sure it'll be a hit with the team.
+R01:S03:T007 | Ash | I hope so! If you need any adjustments, just let me know. I'm always happy to tweak it.
+R01:S03:T008 | Gray | I'll do that. It's really thoughtful of you to share it with me. I appreciate it.
+R01:S03:T009 | Ash | No problem at all. I just wanted you to have the chance to enjoy it too.
+R01:S03:T010 | Gray | You're always thinking of others, Ash. That's one of the things I admire most about you.
+R01:S03:T011 | Ash | I try my best. It's one of the ways I can contribute to the people around me.
+R01:S03:T012 | Gray | That's exactly what makes you a great friend and a great person to work with.
+R01:S03:T013 | Ash | I'm glad you think so. I've been trying to find more ways to give back, and this feels like a small but meaningful step.
+R01:S03:T014 | Gray | It definitely is. I can't wait to taste your lemonade and see how it turns out.

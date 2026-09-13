@@ -1,0 +1,120 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "temporal_evolution"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-134782:P01:T001 | Rowan | Hey, Skyler! You won't believe it, but I got the job I interviewed for!
+cc-train-episode-134782:P01:T002 | Skyler | Wow, that's fantastic news! Congratulations, Rowan!
+cc-train-episode-134782:P01:T003 | Rowan | Thanks, Skyler! I'm so excited. I wanted to celebrate with all my closest friends last night.
+cc-train-episode-134782:P01:T004 | Skyler | Oh, did you have a party or something?
+cc-train-episode-134782:P01:T005 | Rowan | Yeah, I invited a few people over to my apartment. We talked and laughed all night.
+cc-train-episode-134782:P01:T006 | Skyler | That sounds like a great time! Who all came over?
+cc-train-episode-134782:P01:T007 | Rowan | Just my inner circle of friends. You know, the people who have supported me throughout this whole process.
+cc-train-episode-134782:P01:T008 | Skyler | Well, I'm glad you have such great friends to celebrate with. You deserve it, Rowan.
+cc-train-episode-134782:P01:T009 | Rowan | Thanks again, Skyler. I'm just really grateful for everyone's support.
+cc-train-episode-134782:P01:T010 | Skyler | Speaking of support, how's your new boss been? Have you met them yet?
+cc-train-episode-134782:P01:T011 | Rowan | Yeah, I met them during the interview process. They seem really nice and supportive.
+cc-train-episode-134782:P01:T012 | Skyler | That's great to hear. I hope you enjoy your new job and continue to have the support of your friends and colleagues.
+cc-train-episode-134782:P02:T001 | Rowan | Hey, did you hear about my valedictory address?
+cc-train-episode-134782:P02:T002 | Skyler | Yeah, I was there! You did an amazing job, Rowan.
+cc-train-episode-134782:P02:T003 | Rowan | Thank you so much, it really meant a lot to me to have you all there.
+cc-train-episode-134782:P02:T004 | Skyler | Of course! You worked so hard to achieve this honor, and it showed in your speech.
+cc-train-episode-134782:P02:T005 | Rowan | I was honestly pretty nervous, but I tried to push that aside and just focus on delivering my message.
+cc-train-episode-134782:P02:T006 | Skyler | Well, it definitely showed. You seemed confident and composed up there.
+cc-train-episode-134782:P02:T007 | Rowan | I just hope that my message resonated with everyone, and that they were able to take something away from it.
+cc-train-episode-134782:P02:T008 | Skyler | I think they did. You spoke about the importance of kindness and inclusivity, and that's something we can all strive for.
+cc-train-episode-134782:P02:T009 | Rowan | Definitely. It's something that's been on my mind a lot lately, especially as we say goodbye to each other and move on to the next chapter of our lives.
+cc-train-episode-134782:P02:T010 | Skyler | Yeah, it's bittersweet, isn't it? But I'm grateful for the relationships we built during our time here, and I know we'll carry those with us wherever we go.
+cc-train-episode-134782:P02:T011 | Rowan | For sure. And I'm so thankful for all of the support and love I've received from my classmates and friends, especially during moments like these.
+cc-train-episode-134782:P02:T012 | Skyler | We're all proud of you, Rowan. Congrats again! 
+cc-train-episode-134782:P02:T013 | Rowan | Thank you, Skyler. I couldn't have done it without you all.
+cc-train-episode-134782:P03:T001 | Rowan | Ha! Got you good there, didn't I?
+cc-train-episode-134782:P03:T002 | Skyler | What's your problem? Why did you have to pinch me?
+cc-train-episode-134782:P03:T003 | Rowan | Relax, it was just a harmless prank. I thought it would be funny.
+cc-train-episode-134782:P03:T004 | Skyler | Well, it wasn't. That really hurt.
+cc-train-episode-134782:P03:T005 | Rowan | I'm sorry, I didn't mean to hurt you. Let me make it up to you. How about I treat you to lunch later?
+cc-train-episode-134782:P03:T006 | Skyler | Okay, that sounds like a fair deal. But no more pinching, okay?
+cc-train-episode-134782:P03:T007 | Rowan | Deal. Hey, speaking of celebrations, remember when I got the job and invited everyone over?
+cc-train-episode-134782:P03:T008 | Skyler | Yeah, that was a great night. It's good to see you doing well.
+cc-train-episode-134782:P03:T009 | Rowan | Thanks, man. And remember when I gave my valedictory address?
+cc-train-episode-134782:P03:T010 | Skyler | Of course, you killed it up there. We were all so proud of you.
+cc-train-episode-134782:P03:T011 | Rowan | It's moments like those that make me grateful for having friends like you. Anyways, let's get back to work. I don't want to get in trouble for slacking off.
+cc-train-episode-134782:P03:T012 | Skyler | Agreed. We have a lot to do today.
+cc-train-episode-134782:P04:T001 | Rowan |  Do you remember our first day of school?
+cc-train-episode-134782:P04:T002 | Skyler |  Of course! I was so nervous too.
+cc-train-episode-134782:P04:T003 | Rowan |  I remember walking into our first-period class and feeling like everyone was staring at me.
+cc-train-episode-134782:P04:T004 | Skyler |  Yeah, I felt the same way. But then we started talking to each other and it felt a lot less scary.
+cc-train-episode-134782:P04:T005 | Rowan |  Yeah, I'm so glad we became friends. I don't know what I would've done without you that day.
+cc-train-episode-134782:P04:T006 | Skyler |  Aw, I feel the same way. And remember when you gave your valedictorian speech? You were so confident and everyone was cheering for you.
+cc-train-episode-134782:P04:T007 | Rowan |  Oh yeah! That was such an amazing moment. It feels like it was just yesterday.
+cc-train-episode-134782:P04:T008 | Skyler |  Time really flies, doesn't it? Do you remember when you invited us all over to celebrate getting your job? We had such a great time.
+cc-train-episode-134782:P04:T009 | Rowan |  I do remember! It was such a happy moment, having all of my closest friends together. And do you also remember when I accidentally pinched your fingers?
+cc-train-episode-134782:P04:T010 | Skyler |  How could I forget? I still don't know why you did it.
+cc-train-episode-134782:P04:T011 | Rowan |  I have no idea either! It was totally unintentional. But looking back, it's funny how something as small as that can become a memorable moment between us.
+cc-train-episode-134782:P04:T012 | Skyler |  Yeah, it is funny how that works. But I'm just glad we've stayed friends all these years.
+cc-train-episode-134782:P04:T013 | Rowan |  Me too. It's amazing to see how much we've grown and changed, but our friendship has remained constant.
+cc-train-episode-134782:P05:T001 | Rowan | Hey, what's so funny over there?
+cc-train-episode-134782:P05:T002 | Skyler | Oh, just a meme someone sent me.
+cc-train-episode-134782:P05:T003 | Rowan | Your laugh is so infectious. I can't help but smile when I hear it.
+cc-train-episode-134782:P05:T004 | Skyler | Haha, thanks! I always feel like I have such a weird laugh.
+cc-train-episode-134782:P05:T005 | Rowan | Nah, it's great. Actually, it reminds me of when we were celebrating my job offer and we were all laughing together.
+cc-train-episode-134782:P05:T006 | Skyler | Yes, that was such a fun night! And speaking of celebrations, I still can't get over how amazing your valedictorian speech was.
+cc-train-episode-134782:P05:T007 | Rowan | Thank you so much! It really means a lot to hear that.
+cc-train-episode-134782:P05:T008 | Skyler | Of course! You deserved all the claps and cheers you got at graduation. Hey, do you remember that time you randomly pinched my fingers and I yelped?
+cc-train-episode-134782:P05:T009 | Rowan | Oh yeah, I'm sorry about that! I don't know what got into me.
+cc-train-episode-134782:P05:T010 | Skyler | Haha, it's all good. It just reminded me of that nervous feeling you had on your first day of school. Do you remember that?
+cc-train-episode-134782:P05:T011 | Rowan | How could I forget? I was so anxious about meeting new people and fitting in.
+cc-train-episode-134782:P05:T012 | Skyler | Well, you definitely proved yourself in the end. And now, seeing how confident you are, I can't believe you were ever nervous at all.
+cc-train-episode-134782:P05:T013 | Rowan | I still get nervous sometimes, but I guess that's just a part of life. Anyway, back to your laugh. Have you ever thought about doing stand-up comedy?
+cc-train-episode-134782:P05:T014 | Skyler | Haha, no way! I could never handle the pressure of performing in front of a crowd.
+cc-train-episode-134782:P05:T015 | Rowan | Well, if you ever change your mind, you've got a guaranteed audience member in me. Your laugh is worth the price of admission alone.
+cc-train-episode-134782:P05:T016 | Skyler | Thanks, I appreciate that! Maybe one day I'll work up the courage to try it out.
+R01:S01:T001 | Rowan | Hey, Skyler! I just wanted to say thanks again for being there last night when I celebrated my new job.
+R01:S01:T002 | Skyler | You're very welcome, Rowan. It was a great night, and I'm really proud of you for landing that role.
+R01:S01:T003 | Rowan | I couldn't have done it without you and the others. You've always been there for me, through the ups and downs.
+R01:S01:T004 | Skyler | That's what friends are for. I remember how nervous you were back when we first started this journey.
+R01:S01:T005 | Rowan | Yeah, I was a wreck. But I think I've grown a lot since then, and I'm really excited for what's next.
+R01:S01:T006 | Skyler | I'm excited for you too. You've got a bright future ahead, and I want to be part of it.
+R01:S01:T007 | Rowan | That's why I was thinking—maybe we could keep in touch more regularly. How about meeting for coffee every week?
+R01:S01:T008 | Skyler | Weekly coffee? That sounds perfect. I'd love to keep up with your journey and support you as you move forward.
+R01:S01:T009 | Rowan | Awesome! I'll make sure to set up a calendar reminder for us. It'll be good to have that time to talk.
+R01:S01:T010 | Skyler | Absolutely. I think it's important to stay connected, especially with how much we've been through together.
+R01:S01:T011 | Rowan | You're right. I've learned so much from you, and I want to keep learning. This is just the beginning.
+R01:S01:T012 | Skyler | I'm sure you will. And if you ever need advice or just someone to talk to, I'm always here.
+R01:S01:T013 | Rowan | Thanks, Skyler. I really appreciate that. Let's make this weekly coffee thing a thing.
+R01:S01:T014 | Skyler | Deal. I'll bring the coffee, you bring the stories. It's going to be a blast.
+R01:S02:T001 | Skyler | Rowan, your speech last week was incredible. I've been thinking about it a lot since then.
+R01:S02:T002 | Rowan | Thanks, Skyler. I was really nervous, but I wanted to make sure my message came through clearly.
+R01:S02:T003 | Skyler | It did. You spoke about kindness and inclusivity in such a heartfelt way. It really touched people.
+R01:S02:T004 | Rowan | I'm glad. I've been thinking about how I can take that message beyond just the speech.
+R01:S02:T005 | Skyler | That's exactly what I wanted to talk to you about. What if you started a community initiative based on those ideas?
+R01:S02:T006 | Rowan | A community initiative? I hadn't considered that, but it's an interesting thought.
+R01:S02:T007 | Skyler | You have a natural ability to inspire people. Why not turn that into something more tangible?
+R01:S02:T008 | Rowan | I guess it's possible. I've always wanted to give back, and this could be a way to do that.
+R01:S02:T009 | Skyler | Exactly. You could start with small events—workshops, talks, or even just casual meetups to spread the message.
+R01:S02:T010 | Rowan | That sounds doable. I could use your help with the planning, though. You're pretty organized.
+R01:S02:T011 | Skyler | Of course! I'd be honored to help. It's a chance to make a real difference in our community.
+R01:S02:T012 | Rowan | I'm starting to think this could be something really meaningful. I'll look into it more and let you know.
+R01:S02:T013 | Skyler | I can't wait to see where this goes. You've always had the vision, and now it's time to act on it.
+R01:S02:T014 | Rowan | Thanks for the push, Skyler. I'm going to take this seriously and see what I can do.
+R01:S03:T001 | Rowan | Hey, Skyler. I'm here for our lunch, just like we said. No pinching, I hope.
+R01:S03:T002 | Skyler | No pinching, remember? I'm still a little sore from that prank, so I'm holding you to that promise.
+R01:S03:T003 | Rowan | You got it. I'm not even going to try. I owe you for that one.
+R01:S03:T004 | Skyler | Good. I'm glad you're taking it seriously. So, how's the new job treating you so far?
+R01:S03:T005 | Rowan | It's going well. The team is great, and I feel like I'm already making an impact.
+R01:S03:T006 | Skyler | That's fantastic. I knew you'd do well. You've always been driven and passionate about your work.
+R01:S03:T007 | Rowan | Thanks. I'm trying to stay focused, but I've also been thinking about what you suggested—starting a community initiative.
+R01:S03:T008 | Skyler | Oh, you're thinking about it? That's great to hear. I think it's a really solid idea.
+R01:S03:T009 | Rowan | I'm still working out the details, but I'm excited. I want to make sure it's something that actually helps people.
+R01:S03:T010 | Skyler | You're already on the right track. Start small, build momentum, and see where it takes you.
+R01:S03:T011 | Rowan | I'll take that advice. I'm going to reach out to a few people I know who might be interested in helping out.
+R01:S03:T012 | Skyler | That's a smart move. Let me know when you're ready to start planning. I'm in.
+R01:S03:T013 | Rowan | Thanks, Skyler. I'm really glad we're doing this. It's going to be something special.
+R01:S03:T014 | Skyler | I can't wait to see it come to life. You've got this, Rowan.

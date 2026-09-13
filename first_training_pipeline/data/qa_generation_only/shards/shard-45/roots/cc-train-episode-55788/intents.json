@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-55788:P01:T001 | Liam | Mentor, I must confess, I worry about losing you. The thought of living without you seems unbearable.\n2 | cc-train-episode-55788:P01:T002 | Elena | Oh, Mentee, why do you worry so much? I'll always be here for you, and our bond is unbreakable.\n3 | cc-train-episode-55788:P01:T003 | Liam | I know, but sometimes I can't help but imagine the worst. When you go out of my sight, I feel so anxious and can't relax until you come back.\n4 | cc-train-episode-55788:P01:T004 | Elena | I see. It's normal to feel that way sometimes, but you mustn't let it consume you. Life is unpredictable, and we have to learn to live in the moment.\n5 | cc-train-episode-55788:P01:T005 | Liam | You're right. I need to work on living in the present and enjoying every moment I have with you.\n6 | cc-train-episode-55788:P01:T006 | Elena | Good plan, Mentee. Remember, our time together is precious, and we should cherish it.\n7 | cc-train-episode-55788:P01:T007 | Liam | I couldn't agree more. Thank you for always being there for me, Mentor.\n8 | cc-train-episode-55788:P01:T008 | Elena | It's my pleasure, Mentee. Let's make the most of our time together and create happy memories.\n9 | cc-train-episode-55788:P02:T001 | Liam | Mentor, I just want to let you know that I'm here for you as you move on from your previous relationship. \n10 | cc-train-episode-55788:P02:T002 | Elena | Thank you so much, Mentee. I really appreciate your support.\n11 | cc-train-episode-55788:P02:T003 | Liam | Of course, I want to help in any way I can. It must be hard to let go of someone you cared for deeply.\n12 | cc-train-episode-55788:P02:T004 | Elena | It is difficult, but with your help, I am starting to see that it's for the best.\n13 | cc-train-episode-55788:P02:T005 | Liam | I'm glad you're starting to feel that way. It takes time, but I know you'll come out stronger on the other side.\n14 | cc-train-episode-55788:P02:T006 | Elena | Yes, I believe so too. And thank you for being patient with me during this process.\n15 | cc-train-episode-55788:P02:T007 | Liam | No problem at all, Mentor. I care about you and want to see you happy.\n16 | cc-train-episode-55788:P02:T008 | Elena | You're such a great friend, Mentee. I don't know what I'd do without you.\n17 | cc-train-episode-55788:P02:T009 | Liam | Don't worry, Mentor. I'm not going anywhere.\n18 | cc-train-episode-55788:P03:T001 | Liam | Mentor, I have been thinking lately about how much you challenge me intellectually. I really appreciate how you ask questions that make me think deeper about things.\n19 | cc-train-episode-55788:P03:T002 | Elena | Thank you, Mentee. I believe that you have a lot of potential and it is important to push you to be the best version of yourself. What specifically have I said that has stuck with you?\n20 | cc-train-episode-55788:P03:T003 | Liam | Well, when we talked about my future career goals, you asked me what impact I wanted to make on the world. That question really made me think about what I truly want to achieve and how I want to contribute to society.\n21 | cc-train-episode-55788:P03:T004 | Elena | That's great to hear, Mentee. I'm glad our conversations have been helpful in that way. Are you still considering the same career path or have you discovered new options?\n22 | cc-train-episode-55788:P03:T005 | Liam | Actually, I have been researching different industries and I think I am leaning towards a career in environmental sustainability. I want to make a positive impact on the planet and ensure a better future for generations to come.\n23 | cc-train-episode-55788:P03:T006 | Elena | That sounds like an admirable career path, Mentee. I am proud of you for exploring different options and finding something that aligns with your values and goals.\n24 | cc-train-episode-55788:P03:T007 | Liam | Thank you, Mentor. Your support and guidance have been invaluable in helping me figure out my path in life.\n25 | cc-train-episode-55788:P03:T008 | Elena | Of course, Mentee. It is my pleasure to help and see you grow. Is there anything else you want to talk about or any past topics you want to revisit? \n26 | cc-train-episode-55788:P03:T009 | Liam | Actually, I wanted to update you on my progress with helping you move on from your previous relationship. How are you feeling these days? \n27 | cc-train-episode-55788:P03:T010 | Elena | I appreciate your concern, Mentee. I am feeling much better now thanks to your support and encouragement. You have been a great friend to me during this difficult time.\n28 | cc-train-episode-55788:P04:T001 | Liam | Sorry, Mentor. I am struggling to keep my eyes open. \n29 | cc-train-episode-55788:P04:T002 | Elena | No need to apologize, Mentee. Do you need to take a nap or get some rest?\n30 | cc-train-episode-55788:P04:T003 | Liam | Yes, I think so. But I don't want to stop our conversation.\n31 | cc-train-episode-55788:P04:T004 | Elena | It's okay, we can continue our conversation next time. Your health and well-being is important.\n32 | cc-train-episode-55788:P04:T005 | Liam | Thank you, Mentor. You always know how to make me feel better.\n33 | cc-train-episode-55788:P04:T006 | Elena | That's what I'm here for, Mentee. To support and guide you in any way I can.\n34 | cc-train-episode-55788:P04:T007 | Liam | I'm glad you're my mentor. I don't think I could have made it this far without your help.\n35 | cc-train-episode-55788:P04:T008 | Elena | You have come a long way on your own, Mentee. You should be proud of your accomplishments.\n36 | cc-train-episode-55788:P04:T009 | Liam | I am, and I'm grateful for your guidance. You've helped me think outside of the box and see things in a whole new way.\n37 | cc-train-episode-55788:P04:T010 | Elena | I'm glad to hear that, Mentee. It's important to challenge ourselves and approach things from different perspectives.\n38 | cc-train-episode-55788:P04:T011 | Liam | You're right, Mentor. I'll make sure to get some rest, so I can come back more energized next time.\n39 | cc-train-episode-55788:P04:T012 | Elena | That's a smart decision, Mentee. Take care of yourself and we'll talk soon.\n40 | cc-train-episode-55788:P05:T001 | Liam | Mentor, I made a mistake while grocery shopping today. I bought an orange tomato by mistake. I thought it was a red tomato, but now I'm not sure what to do with it.\n41 | cc-train-episode-55788:P05:T002 | Elena | Well, first things first. Don't panic about it. An orange tomato can still be used in many dishes the same way a red tomato can. In fact, some people prefer the taste of orange tomatoes.\n42 | cc-train-episode-55788:P05:T003 | Liam | Really? I didn't know that. I was worried that it wouldn't taste as good as a regular tomato.\n43 | cc-train-episode-55788:P05:T004 | Elena | It will taste different, but that doesn't mean it's bad. You can try using it in a salad or making a pasta sauce with it. It might provide a unique sweetness to the dish.\n44 | cc-train-episode-55788:P05:T005 | Liam | That's a good idea. I will try that. You always have good suggestions, Mentor.\n45 | cc-train-episode-55788:P05:T006 | Elena | Thank you, Mentee. I'm happy to help. Speaking of which, how are you doing with helping me move on from my past relationship?\n46 | cc-train-episode-55788:P05:T007 | Liam | I'm doing my best. I want to be there for you and support you. I know it's not easy and it takes time, but I'm here for you.\n47 | cc-train-episode-55788:P05:T008 | Elena | I appreciate your help more than you know, Mentee. You are such a kind and thoughtful person. And remember, if you ever need someone to talk to or any advice, I'm here for you too.\n48 | cc-train-episode-55788:P05:T009 | Liam | Thank you, Mentor. It means a lot to me. I always appreciate your intelligence and the way you challenge me to think about things in a different way.\n49 | cc-train-episode-55788:P05:T010 | Elena | You're welcome, Mentee. It's important for us to challenge each other and grow together. And speaking of growing, have you been getting enough sleep lately? I remember the last time we talked, you were feeling quite tired.\n50 | cc-train-episode-55788:P05:T011 | Liam | Actually, to be honest, I'm still struggling with sleep. My eyelids always feel heavy, and I can't seem to shake this lethargy.\n51 | cc-train-episode-55788:P05:T012 | Elena | It's important that you try to get better sleep, Mentee. Lack of rest can take a toll on your mind and body. Have you tried any relaxation techniques before sleeping?\n52 | cc-train-episode-55788:P05:T013 | Liam | I haven't, but that's a good idea. What do you suggest I try?\n53 | cc-train-episode-55788:P05:T014 | Elena | You can try meditation, deep breathing exercises, or even reading a book before bed. These can help calm your mind and make it easier for you to fall asleep.\n54 | cc-train-episode-55788:P05:T015 | Liam | I will definitely try those suggestions. Thank you for your help, Mentor.\n55 | cc-train-episode-55788:P05:T016 | Elena | You're always welcome, Mentee. Let me know how it goes and if there's anything else I can do to help.\n56 | R01:S01:T001 | Liam | Mentor, I was wondering if you've ever used orange tomatoes in pasta sauce before. I'm curious about how they compare to red ones.\n57 | R01:S01:T002 | Elena | Yes, I have. They actually have a slightly sweeter and more tangy flavor than red tomatoes, which can add a nice depth to the sauce.\n58 | R01:S01:T003 | Liam | That's interesting. I didn't know they had such a different taste. How do you usually prepare them?\n59 | R01:S01:T004 | Elena | I like to sauté them with garlic and olive oil first, then add a splash of balsamic vinegar and some fresh basil. It really brings out their natural sweetness.\n60 | R01:S01:T005 | Liam | I'll try that. I think I'll make a pasta sauce with it tonight. It sounds like a fun experiment.\n61 | R01:S01:T006 | Elena | That's a great idea. I'd love to hear how it turns out. Just make sure to let it simmer for a while to develop the flavor.\n62 | R01:S01:T007 | Liam | I will. I'm a bit nervous, but I'm excited to see what happens. I owe you for helping me not panic over this mistake.\n63 | R01:S01:T008 | Elena | You're welcome, Mentee. Mistakes are just opportunities to learn. I'm proud of you for trying something new.\n64 | R01:S01:T009 | Liam | Thank you, Mentor. I'm going to take your advice and make the most of this orange tomato.\n65 | R01:S01:T010 | Elena | I have no doubt you'll do just that. And if you need more ideas, I'm always here to help.\n66 | R01:S01:T011 | Liam | I know, and I'm grateful. I think I'll even try it in a salad tomorrow for good measure.\n67 | R01:S01:T012 | Elena | That's a smart move. You'll get a better sense of how versatile they are. Let me know if you want more recipe ideas.\n68 | R01:S01:T013 | Liam | I will. I'm looking forward to sharing my results with you, Mentor.\n69 | R01:S01:T014 | Elena | I'm looking forward to hearing about it. Keep me posted, Mentee. And take care of yourself while you're at it.\n70 | R01:S01:T015 | Liam | I made the pasta sauce with the orange tomato tonight, and it turned out amazing! The sweetness really complemented the basil and balsamic vinegar.\n71 | R01:S01:T016 | Elena | I'm thrilled to hear that, Mentee! You've taken the first step in embracing unique ingredients. What did you pair it with?\n72 | R01:S01:T017 | Liam | I used it with whole wheat spaghetti and a sprinkle of Parmesan. It was rich and flavorful, and I even added some fresh mozzarella on top.\n73 | R01:S01:T018 | Elena | That sounds delicious. You're really getting the hang of experimenting in the kitchen. I'm proud of you.\n74 | R01:S02:T001 | Elena | Mentee, I think you're ready for something more hands-on. How would you feel about joining me for a cooking session next week? I'd love to show you some more unique ingredients and techniques.\n75 | R01:S02:T002 | Liam | That sounds amazing, Mentor. I'd be honored to cook with you. What day and time would work best for you?\n76 | R01:S02:T003 | Elena | How about Saturday at 2 PM? I can prepare the kitchen and have some fresh produce ready for us to experiment with.\n77 | R01:S02:T004 | Liam | Saturday at 2 PM works for me. I'll make sure to clear my schedule and bring my apron.\n78 | R01:S02:T005 | Elena | Perfect. I'll send you a calendar invite with the details. I'm excited to see your creativity in the kitchen.\n79 | R01:S02:T006 | Liam | I'm excited too, Mentor. It's going to be a great way to learn and have fun at the same time.\n80 | R01:S02:T007 | Elena | Exactly. Cooking is not just about following recipes—it's about discovery and expression. I can't wait to see what you come up with.\n81 | R01:S02:T008 | Liam | I'll bring my notes and any questions I have. I want to make the most of this session.\n82 | R01:S02:T009 | Elena | That's the spirit. I'll also bring some of my favorite cookbooks and a few unconventional ingredients I think you'll find fascinating.\n83 | R01:S02:T010 | Liam | I can't wait to see what you have in store. This is going to be a memorable experience.\n84 | R01:S02:T011 | Elena | I hope so, Mentee. It's not just about the food—it's about the time we spend together and the growth we'll both experience.\n85 | R01:S02:T012 | Liam | You're right, Mentor. I've learned so much from you already, and I'm eager to keep learning.\n86 | R01:S02:T013 | Elena | I'm glad to hear that. Let's make this a regular thing—cooking, learning, and growing together.\n87 | R01:S02:T014 | Liam | I'd love that. Thank you for inviting me, Mentor. I'm really looking forward to it.\n88 | R01:S03:T001 | Elena | Mentee, I was thinking—what if we created a shared cooking playlist? It could be a fun way to explore new recipes and ingredients together.\n89 | R01:S03:T002 | Liam | That's a brilliant idea, Mentor. I can add some of my favorite cooking shows and maybe some music that helps me focus while I cook.\n90 | R01:S03:T003 | Elena | I'd love that. I can share some of my go-to cooking channels and maybe even some playlists that match the mood of different dishes.\n91 | R01:S03:T004 | Liam | I'm in. Let's make it a collaborative project. We can both add recipes we find interesting and try them out.\n92 | R01:S03:T005 | Elena | Exactly. It'll be like our own little cooking adventure. I'll start the playlist and send you the link right away.\n93 | R01:S03:T006 | Liam | I can't wait to see what you've got. I'll add my picks as soon as I get the link.\n94 | R01:S03:T007 | Elena | I'll make sure it's a mix of both traditional and experimental cooking. It's going to be a fun way to keep learning.\n95 | R01:S03:T008 | Liam | I agree. It's not just about the food, but also about the experience and the connection we have while making it.\n96 | R01:S03:T009 | Elena | You're absolutely right, Mentee. I think this playlist will become a staple in our time together.\n97 | R01:S03:T010 | Liam | I hope so. It's going to be a great resource for both of us. I'll start adding my favorite videos tonight.\n98 | R01:S03:T011 | Elena | That's wonderful. I'll add mine tomorrow. Let's make this a regular part of our mentorship.\n99 | R01:S03:T012 | Liam | I'd love that, Mentor. It's going to be a fun way to keep pushing our boundaries in the kitchen.\n100 | R01:S03:T013 | Elena | I'm looking forward to it. This is just the beginning of many more culinary adventures.\n101 | R01:S03:T014 | Liam | I couldn't agree more. Thank you for thinking of this, Mentor. It's going to be a great addition to our time together.\n102 | R01:S03:T015 | Elena | I've created the shared cooking playlist and sent you the link. It includes some of my favorite channels and a few experimental recipes I think you'll enjoy.\n103 | R01:S03:T016 | Liam | I just received the link, Mentor. I've added a few of my favorite cooking shows and some instrumental music that helps me focus.\n104 | R01:S03:T017 | Elena | Perfect, Mentee. I've added a few more experimental recipes and some upbeat tunes for when we're in the mood to cook something fun.\n105 | R01:S03:T018 | Liam | This is going to be so much fun. I can't wait to try some of the new recipes and see what we come up with together.\nReturn JSON only.",
+    "prompt_sha256": "232ee2f06cf2e5a29f9ff8f411e4d416ee2fa3f4ccccdd4af8ce5a49d87594db",
+    "dialogue_turn_count": 105,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-55788:P02:T004"
+          ],
+          "trigger": [
+            "cc-train-episode-55788:P04:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-55788:P05:T003"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-55788:P03:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-55788:P03:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-55788:P03:T005"
+          ]
+        },
+        "discriminative_variable": "career exploration influence",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          20,
+          21,
+          22
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-55788:P05:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-55788:P05:T002"
+          ],
+          "after_state": [
+            "cc-train-episode-55788:P05:T003"
+          ]
+        },
+        "discriminative_variable": "ingredient adaptability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          40,
+          41,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

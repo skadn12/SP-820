@@ -1,0 +1,133 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I002",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "emotional readiness for major life decisions",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-14304:P01:T011"
+    ],
+    "trigger": [
+      "cc-train-episode-14304:P04:T001"
+    ],
+    "after_state": [
+      "cc-train-episode-14304:P04:T014"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I002", "discriminative_variable": "emotional readiness for major life decisions", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-14304:P01:T001 | James | I've been thinking a lot lately about adding another addition to our family.
+cc-train-episode-14304:P01:T002 | Linda | Are you serious? We already have two children to take care of.
+cc-train-episode-14304:P01:T003 | James | I know, but I just can't shake this feeling that we are meant to have a third.
+cc-train-episode-14304:P01:T004 | Linda | What makes you think that?
+cc-train-episode-14304:P01:T005 | James | I don't know, I just have this feeling that our family isn't complete yet.
+cc-train-episode-14304:P01:T006 | Linda | But we've already discussed this before and decided that two kids are enough for us.
+cc-train-episode-14304:P01:T007 | James | I know, but things change. And now, I'm hoping for a baby girl.
+cc-train-episode-14304:P01:T008 | Linda | Why a baby girl?
+cc-train-episode-14304:P01:T009 | James | I can't help but imagine what she would look like with your dark hair and my blue eyes. She would be the perfect addition to our family.
+cc-train-episode-14304:P01:T010 | Linda | I understand your excitement, but let's think about this practically. A third child would mean more financial strain and less time for ourselves.
+cc-train-episode-14304:P01:T011 | James | I know, I understand that. But I just can't shake this feeling that we are meant to have another child.
+cc-train-episode-14304:P01:T012 | Linda | Well, let's just take some time to think about it and discuss it further. Maybe we can come up with a compromise that works for both of us.
+cc-train-episode-14304:P01:T013 | James | That sounds reasonable. I just wanted to share my feelings with you, and I appreciate your willingness to discuss this with me.
+cc-train-episode-14304:P02:T001 | James | I just got back from voting. It was a really fulfilling experience knowing that my voice counts.
+cc-train-episode-14304:P02:T002 | Linda | That's great to hear. I feel the same way. I took the time to do some research on the candidates before casting my ballot.
+cc-train-episode-14304:P02:T003 | James | Same here. It's important to know what each candidate stands for and what their plans are for our community.
+cc-train-episode-14304:P02:T004 | Linda | Absolutely. We have a responsibility to make informed decisions on who we want to represent us.
+cc-train-episode-14304:P02:T005 | James | Speaking of responsibilities, I can't help but think about our responsibility as parents to raise our children with good values and a sense of civic duty.
+cc-train-episode-14304:P02:T006 | Linda | I agree. It's important for them to know that voting is not just a right, but a duty as a citizen of our country.
+cc-train-episode-14304:P02:T007 | James | That's why I think it's important for them to see us being involved in the political process and taking the time to make informed decisions.
+cc-train-episode-14304:P02:T008 | Linda | It sets a good example for them and helps to instill those values in them as they grow up.
+cc-train-episode-14304:P02:T009 | James | And who knows, one day they may even become leaders in their own right.
+cc-train-episode-14304:P02:T010 | Linda | That's a nice thought. Speaking of our children, have you been thinking more about having a third child lately?
+cc-train-episode-14304:P02:T011 | James | Yes, I have. I can't help but imagine what it would be like to have another little one, especially a baby girl with your dark hair and my blue eyes.
+cc-train-episode-14304:P02:T012 | Linda | It's definitely something to consider. We have to weigh the pros and cons and see if it would be the right decision for our family.
+cc-train-episode-14304:P02:T013 | James | Of course, but it's exciting to think about the possibilities. For now, let's just focus on raising our two amazing children and making sure we continue to lead by example in our community.
+cc-train-episode-14304:P03:T001 | James | I have to say something. I feel like I'm angry all the time when I'm around you.
+cc-train-episode-14304:P03:T002 | Linda | What do you mean? Why are you angry?
+cc-train-episode-14304:P03:T003 | James | I can't stand the way you always have to be right and always have to be the center of attention.
+cc-train-episode-14304:P03:T004 | Linda | I don't always have to be right. And I don't always have to be the center of attention.
+cc-train-episode-14304:P03:T005 | James | Yes, you do. And I've told you how I feel, but it doesn't seem to make a difference.
+cc-train-episode-14304:P03:T006 | Linda | Well, maybe if you gave me more credit, you wouldn't be as angry around me. And maybe if we talked about this issue instead of ignoring it, we could come to a resolution.
+cc-train-episode-14304:P03:T007 | James | I just feel like I'm always walking on eggshells around you. And it's exhausting.
+cc-train-episode-14304:P03:T008 | Linda | I understand that, but we need to work on this together. Remember when we talked about how we research candidates before we vote in an election? We put in the effort to make an informed decision. We need to put in the effort to communicate and work on our relationship too.
+cc-train-episode-14304:P03:T009 | James | I see what you mean. Maybe we could try counseling or something.
+cc-train-episode-14304:P03:T010 | Linda | That's a good idea. I just want us to be happy together and work through our issues. And if we can do that, maybe we could even consider having that third child you've always wanted.
+cc-train-episode-14304:P04:T001 | James | Can you please stop for a moment? I need to talk to you.
+cc-train-episode-14304:P04:T002 | Linda | Sure, what's up?
+cc-train-episode-14304:P04:T003 | James | I feel like you're not paying attention to me lately. Every time I try to have a conversation with you, you're always running off to do something else.
+cc-train-episode-14304:P04:T004 | Linda | I'm sorry if it seems that way. I just have a lot on my plate right now with work and taking care of the kids.
+cc-train-episode-14304:P04:T005 | James | I understand that, but it's still frustrating when I'm trying to talk to you and you're not really listening.
+cc-train-episode-14304:P04:T006 | Linda | Okay, I hear you. Is there something specific you wanted to talk about?
+cc-train-episode-14304:P04:T007 | James | Not really, I just wanted to spend some time with you and chat.
+cc-train-episode-14304:P04:T008 | Linda | Okay, that sounds nice. Is there anything else on your mind that you want to talk about?
+cc-train-episode-14304:P04:T009 | James | Actually, now that you mention it, I've been thinking about our conversation a few years ago about how I get angry when I'm around you. I know we talked about it at the time, but I still feel like it's an issue that needs to be addressed.
+cc-train-episode-14304:P04:T010 | Linda | Of course, I'm willing to talk about it again. What specifically is bothering you?
+cc-train-episode-14304:P04:T011 | James | I think it's just the way you always have to be right and the center of attention. It makes me feel like you don't value my opinions and feelings.
+cc-train-episode-14304:P04:T012 | Linda | I understand where you're coming from, but sometimes I feel like you don't listen to me either. It goes both ways, you know.
+cc-train-episode-14304:P04:T013 | James | That's fair. Maybe we need to work on our communication and listening skills so that we both feel heard and respected.
+cc-train-episode-14304:P04:T014 | Linda | Agreed. And going back to your original point, I promise to try to be more present and attentive when we're having conversations from now on.
+cc-train-episode-14304:P04:T015 | James | Thank you, I appreciate that. And who knows, maybe our next conversation topic will be about planning for our third child, and I'll finally get my baby girl with your dark hair and my blue eyes.
+cc-train-episode-14304:P04:T016 | Linda | (laughs) We'll see about that. But first, let's focus on strengthening our relationship and making sure we're both happy and fulfilled.
+cc-train-episode-14304:P05:T001 | James | I had such a great time in Florida. The warm weather and the beaches were exactly what I needed to get away from my troubles.
+cc-train-episode-14304:P05:T002 | Linda | I'm glad you had fun. Did you do anything interesting while you were there?
+cc-train-episode-14304:P05:T003 | James | Yeah, I went parasailing and even tried some new seafood dishes. I also went to a botanical garden and saw some amazing plants and flowers.
+cc-train-episode-14304:P05:T004 | Linda | That sounds like a great vacation. I could use a break from the cold weather here.
+cc-train-episode-14304:P05:T005 | James | Maybe we should plan a trip together next time. We can go somewhere warm and sunny.
+cc-train-episode-14304:P05:T006 | Linda | That sounds like a good idea. It's been a while since we've gone on a vacation together.
+cc-train-episode-14304:P05:T007 | James | Speaking of vacations, do you remember when we talked about having a third child? I kind of miss having a baby around the house.
+cc-train-episode-14304:P05:T008 | Linda | We talked about that a while ago. I'm not sure if I'm ready to have another baby right now.
+cc-train-episode-14304:P05:T009 | James | I know, but I really want a little girl. I keep imagining what she would look like with your dark hair and my blue eyes.
+cc-train-episode-14304:P05:T010 | Linda | Let's think about it some more. Having a baby is a big decision, and we need to make sure we're ready for it.
+cc-train-episode-14304:P05:T011 | James | You're right. It's just a thought that keeps popping up in my mind lately.
+cc-train-episode-14304:P05:T012 | Linda | I understand. It's a big decision, and we'll make it together when the time is right.
+R01:S01:T001 | James | I think we need to take a step back for a while. I know we've talked about having another child, but I feel like we're not really hearing each other.
+R01:S01:T002 | Linda | You're right, James. We've been so caught up in our own thoughts that we haven't really listened to each other's concerns.
+R01:S01:T003 | James | I just want us to be on the same page before we make any big decisions. I don't want to bring up something that's not ready to be discussed.
+R01:S01:T004 | Linda | I agree. It's not just about the child—it's about us. If we're not in sync, it's hard to move forward with anything.
+R01:S01:T005 | James | Exactly. Maybe we can take a break from the topic for a few months and focus on our relationship first.
+R01:S01:T006 | Linda | That sounds like a good idea. We can revisit it later when we're both more grounded and ready to talk about it without stress.
+R01:S01:T007 | James | I think that would help. I know I'm not always the best at expressing my feelings, but I want to make sure we're both comfortable with whatever choice we make.
+R01:S01:T008 | Linda | I appreciate that. I'm not sure I'm ready for another child, but I also don't want to shut down the conversation entirely.
+R01:S01:T009 | James | Then maybe we can agree to not bring it up for the next three months. Let's see how we feel then.
+R01:S01:T010 | Linda | Three months sounds reasonable. I think it's important for us to be in a better place before we consider something like that.
+R01:S01:T011 | James | I think that's a fair compromise. We can use that time to reconnect and make sure we're both happy with where we are.
+R01:S01:T012 | Linda | Yes, and if we're still feeling the same way after that time, we can talk about it again. I'm willing to listen.
+R01:S01:T013 | James | I'm willing to listen too. I just want us to be a team again, Linda.
+R01:S01:T014 | Linda | We are a team, James. And I think this break will help us remember that.
+R01:S02:T001 | Linda | James, I think we need to make some time for just the two of us. I've been so busy with work and the kids that I haven't been present for you lately.
+R01:S02:T002 | James | That's what I've been trying to tell you. I feel like I'm just a footnote in your day-to-day life.
+R01:S02:T003 | Linda | I'm sorry. I didn't realize how much that was affecting you. I want to fix this, not just ignore it.
+R01:S02:T004 | James | I know you do. Maybe we can start with something simple, like a weekly date night. Just the two of us, no kids, no work.
+R01:S02:T005 | Linda | That sounds nice. I think it would help us reconnect. I'm not sure how to make it work with my schedule, but I'll try.
+R01:S02:T006 | James | I'm not asking for much. Just an hour or two each week where we can talk, laugh, and be together without distractions.
+R01:S02:T007 | Linda | I can do that. Let's pick a night next week. Maybe Thursday? I can rearrange my work meetings.
+R01:S02:T008 | James | Thursday works for me. I'll make sure I'm free that night. I think it's a good start.
+R01:S02:T009 | Linda | I think it is too. I'm looking forward to it. It'll be nice to have some quality time.
+R01:S02:T010 | James | Me too. I just hope this helps us get back on track with each other.
+R01:S02:T011 | Linda | It will. I promise. And if it helps us feel more connected, maybe we can even revisit the idea of a third child later.
+R01:S02:T012 | James | That's the spirit. I think once we're both more present for each other, we can make a better decision about our future.
+R01:S02:T013 | Linda | Agreed. Let's make this date night the first step toward that future.
+R01:S02:T014 | James | Sounds like a plan. I'll see you on Thursday.
+R01:S03:T001 | James | Hey, Linda. I just got back from Florida and wanted to tell you about it.
+R01:S03:T002 | Linda | Oh, that sounds fun. What did you do while you were there?
+R01:S03:T003 | James | I did a bunch of things. The weather was amazing, and I got to try some new seafood dishes that I can't wait to share with you.
+R01:S03:T004 | Linda | Seafood? I'm always up for trying new things. What kind of dishes were they?
+R01:S03:T005 | James | There was this grilled octopus that was so tender, and a type of fish I've never had before—something called mahi-mahi.
+R01:S03:T006 | Linda | Mahi-mahi? I've heard of that. I think it's a tropical fish. What did it taste like?
+R01:S03:T007 | James | It was light and flaky, kind of like a cross between salmon and cod. I think you'd like it.
+R01:S03:T008 | Linda | I would. Maybe we can order some of that for dinner this week. I could use a change of pace.
+R01:S03:T009 | James | That's a great idea. I can look up a good restaurant that serves it. I'll bring it up with the kids too—they might want to try it.
+R01:S03:T010 | Linda | I think the kids would enjoy it. It's been a while since we've had a real meal together without distractions.
+R01:S03:T011 | James | I know. I've been thinking about that too. Maybe this trip was a reminder of how much we've been missing out on.
+R01:S03:T012 | Linda | It was. I'm glad you had a good time, and I'm even more glad you wanted to share it with me.
+R01:S03:T013 | James | I always do. I just wanted you to know that I'm thinking about us, even when I'm away.
+R01:S03:T014 | Linda | That means a lot, James. I'm looking forward to trying that seafood and to our date night next week.

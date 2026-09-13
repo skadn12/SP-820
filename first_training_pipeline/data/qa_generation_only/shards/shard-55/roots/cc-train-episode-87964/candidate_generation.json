@@ -1,0 +1,2343 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-87964-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-87964:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-87964:P04:T001\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-87964:P04:T012\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?\ncc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?\ncc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.\ncc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?\ncc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.\ncc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.\ncc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.\ncc-train-episode-87964:P01:T008 | David | How long have you been on the road now?\ncc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.\ncc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?\ncc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.\ncc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.\ncc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.\ncc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.\ncc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?\ncc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.\ncc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.\ncc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.\ncc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?\ncc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.\ncc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?\ncc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.\ncc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.\ncc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.\ncc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.\ncc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.\ncc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.\ncc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.\ncc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.\ncc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.\ncc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a \"No Trespassing\" sign and decided to turn around?\ncc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?\ncc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.\ncc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.\ncc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.\ncc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?\ncc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.\ncc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.\ncc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.\ncc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.\ncc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.\ncc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.\ncc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.\ncc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?\ncc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?\ncc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.\ncc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?\ncc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.\ncc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?\ncc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.\ncc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.\ncc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.\ncc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.\ncc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.\ncc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!\nR01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?\nR01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.\nR01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.\nR01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.\nR01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.\nR01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.\nR01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?\nR01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.\nR01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.\nR01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.\nR01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?\nR01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.\nR01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.\nR01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.\nR01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.\nR01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.\nR01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.\nR01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.\nR01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.\nR01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.\nR01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.\nR01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.\nR01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.\nR01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.\nR01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.\nR01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.\nR01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.\nR01:S02:T014 | David | I hope so too. I don't want this to define how we work together.\nR01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?\nR01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.\nR01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?\nR01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?\nR01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.\nR01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.\nR01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.\nR01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.\nR01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.\nR01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.\nR01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.\nR01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.\nR01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.\nR01:S03:T014 | Emily | Me too. Thanks for the invite, David.",
+      "prompt_sha256": "f47497b890a2b77d1df0dd2e6175c5440bc29578904b742756fa15dbb4368ada",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "candidate_count_mismatch:single_choice:1:2",
+        "candidate_total_mismatch:3:4"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason David is considering getting an RV?",
+          "options": {
+            "A": "To enjoy road trips and explore new places",
+            "B": "To avoid court cases and legal work",
+            "C": "To attend fashion events and support local designers",
+            "D": "To improve his negotiation skills in the courtroom"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T012",
+            "cc-train-episode-87964:P04:T006",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P01:T012"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S01:T004",
+              "R01:S01:T006",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as benefits of traveling by RV?",
+          "options": {
+            "A": "Ability to explore small towns and local culture",
+            "B": "Opportunity to attend fashion events and support local designers",
+            "C": "Convenience for shopping sprees across the country",
+            "D": "Improved negotiation skills in the courtroom",
+            "E": "Making lasting memories and seeing beautiful places"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T007",
+            "cc-train-episode-87964:P05:T007",
+            "cc-train-episode-87964:P01:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-87964:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-87964:P04:T012",
+              "R01:S01:T007",
+              "R01:S01:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "David mentions his admiration for Emily's negotiation skills in court.",
+            "I2": "Emily talks about her RV road trip and the places they visited.",
+            "I3": "David asks Emily about her new jeans.",
+            "I4": "Emily suggests a mediation session to resolve their professional tension."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T012",
+            "R01:S02:T001",
+            "R01:S03:T001",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P01:T012"
+            ],
+            "trigger": [
+              "R01:S02:T001"
+            ],
+            "after_state": [
+              "R01:S02:T003",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        }
+      ],
+      "type_counts": {
+        "single_choice": 1,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 1
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-87964-contract_guided-repair-I001",
+    "repair_of": "cc-train-episode-87964-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-87964:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-87964:P04:T001\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-87964:P04:T012\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?\ncc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?\ncc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.\ncc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?\ncc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.\ncc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.\ncc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.\ncc-train-episode-87964:P01:T008 | David | How long have you been on the road now?\ncc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.\ncc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?\ncc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.\ncc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.\ncc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.\ncc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.\ncc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?\ncc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.\ncc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.\ncc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.\ncc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?\ncc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.\ncc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?\ncc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.\ncc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.\ncc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.\ncc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.\ncc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.\ncc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.\ncc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.\ncc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.\ncc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.\ncc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a \"No Trespassing\" sign and decided to turn around?\ncc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?\ncc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.\ncc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.\ncc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.\ncc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?\ncc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.\ncc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.\ncc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.\ncc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.\ncc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.\ncc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.\ncc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.\ncc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?\ncc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?\ncc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.\ncc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?\ncc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.\ncc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?\ncc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.\ncc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.\ncc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.\ncc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.\ncc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.\ncc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!\nR01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?\nR01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.\nR01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.\nR01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.\nR01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.\nR01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.\nR01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?\nR01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.\nR01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.\nR01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.\nR01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?\nR01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.\nR01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.\nR01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.\nR01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.\nR01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.\nR01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.\nR01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.\nR01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.\nR01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.\nR01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.\nR01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.\nR01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.\nR01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.\nR01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.\nR01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.\nR01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.\nR01:S02:T014 | David | I hope so too. I don't want this to define how we work together.\nR01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?\nR01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.\nR01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?\nR01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?\nR01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.\nR01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.\nR01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.\nR01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.\nR01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.\nR01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.\nR01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.\nR01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.\nR01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.\nR01:S03:T014 | Emily | Me too. Thanks for the invite, David.\nREPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"What is the most likely reason David is considering getting an RV?\", \"options\": {\"A\": \"To enjoy road trips and explore new places\", \"B\": \"To avoid court cases and legal work\", \"C\": \"To attend fashion events and support local designers\", \"D\": \"To improve his negotiation skills in the courtroom\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"cc-train-episode-87964:P01:T012\", \"cc-train-episode-87964:P04:T006\", \"R01:S01:T003\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-87964:P01:T012\"], \"trigger\": [\"R01:S01:T003\"], \"after_state\": [\"R01:S01:T004\", \"R01:S01:T006\", \"R01:S01:T012\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"Which of the following are mentioned as benefits of traveling by RV?\", \"options\": {\"A\": \"Ability to explore small towns and local culture\", \"B\": \"Opportunity to attend fashion events and support local designers\", \"C\": \"Convenience for shopping sprees across the country\", \"D\": \"Improved negotiation skills in the courtroom\", \"E\": \"Making lasting memories and seeing beautiful places\"}, \"correct_option\": \"A\", \"gold\": [\"A\", \"C\", \"E\"], \"evidence_refs\": [\"cc-train-episode-87964:P01:T007\", \"cc-train-episode-87964:P05:T007\", \"cc-train-episode-87964:P01:T009\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-87964:P01:T012\"], \"trigger\": [\"cc-train-episode-87964:P04:T001\"], \"after_state\": [\"cc-train-episode-87964:P04:T012\", \"R01:S01:T007\", \"R01:S01:T010\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Order the following events in the sequence they occurred in the dialogue.\", \"items\": {\"I1\": \"David mentions his admiration for Emily's negotiation skills in court.\", \"I2\": \"Emily talks about her RV road trip and the places they visited.\", \"I3\": \"David asks Emily about her new jeans.\", \"I4\": \"Emily suggests a mediation session to resolve their professional tension.\"}, \"gold\": [\"I2\", \"I1\", \"I3\", \"I4\"], \"evidence_refs\": [\"cc-train-episode-87964:P01:T012\", \"R01:S02:T001\", \"R01:S03:T001\", \"R01:S02:T003\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-87964:P01:T012\"], \"trigger\": [\"R01:S02:T001\"], \"after_state\": [\"R01:S02:T003\", \"R01:S03:T001\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "7cf285bbb0f5f24e99519056a35ac55a2ca19f3278ea80775bdce3d8443525d5",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason David is considering getting an RV?",
+          "options": {
+            "A": "To enjoy road trips and explore new places",
+            "B": "To avoid court cases and legal work",
+            "C": "To attend fashion events and support local designers",
+            "D": "To improve his negotiation skills in the courtroom"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T012",
+            "cc-train-episode-87964:P04:T006",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P01:T012"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S01:T004",
+              "R01:S01:T006",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as benefits of traveling by RV?",
+          "options": {
+            "A": "Ability to explore small towns and local culture",
+            "B": "Opportunity to attend fashion events and support local designers",
+            "C": "Convenience for shopping sprees across the country",
+            "D": "Improved negotiation skills in the courtroom",
+            "E": "Making lasting memories and seeing beautiful places"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T007",
+            "cc-train-episode-87964:P05:T007",
+            "cc-train-episode-87964:P01:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-87964:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-87964:P04:T012",
+              "R01:S01:T007",
+              "R01:S01:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "David mentions his admiration for Emily's negotiation skills in court.",
+            "I2": "Emily talks about her RV road trip and the places they visited.",
+            "I3": "David asks Emily about her new jeans.",
+            "I4": "Emily suggests a mediation session to resolve their professional tension."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T012",
+            "R01:S02:T001",
+            "R01:S03:T001",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P01:T012"
+            ],
+            "trigger": [
+              "R01:S02:T001"
+            ],
+            "after_state": [
+              "R01:S02:T003",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily mentions for being able to connect with locals during her travels?",
+          "options": {
+            "A": "Her ability to negotiate and understand different perspectives",
+            "B": "Her experience as a lawyer",
+            "C": "Her interest in fashion events",
+            "D": "Her love for shopping sprees"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-87964:P04:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-87964:P04:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "58b603e414cbe2eae4a57ecc6ef4face2eec8c8cb482b7527155e44f0e9e3b88"
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-87964-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?\ncc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?\ncc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.\ncc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?\ncc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.\ncc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.\ncc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.\ncc-train-episode-87964:P01:T008 | David | How long have you been on the road now?\ncc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.\ncc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?\ncc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.\ncc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.\ncc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.\ncc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.\ncc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?\ncc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.\ncc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.\ncc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.\ncc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?\ncc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.\ncc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?\ncc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.\ncc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.\ncc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.\ncc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.\ncc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.\ncc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.\ncc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.\ncc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.\ncc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.\ncc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a \"No Trespassing\" sign and decided to turn around?\ncc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?\ncc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.\ncc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.\ncc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.\ncc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?\ncc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.\ncc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.\ncc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.\ncc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.\ncc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.\ncc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.\ncc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.\ncc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?\ncc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?\ncc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.\ncc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?\ncc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.\ncc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?\ncc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.\ncc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.\ncc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.\ncc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.\ncc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.\ncc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!\nR01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?\nR01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.\nR01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.\nR01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.\nR01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.\nR01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.\nR01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?\nR01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.\nR01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.\nR01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.\nR01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?\nR01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.\nR01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.\nR01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.\nR01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.\nR01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.\nR01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.\nR01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.\nR01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.\nR01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.\nR01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.\nR01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.\nR01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.\nR01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.\nR01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.\nR01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.\nR01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.\nR01:S02:T014 | David | I hope so too. I don't want this to define how we work together.\nR01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?\nR01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.\nR01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?\nR01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?\nR01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.\nR01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.\nR01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.\nR01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.\nR01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.\nR01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.\nR01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.\nR01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.\nR01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.\nR01:S03:T014 | Emily | Me too. Thanks for the invite, David.",
+      "prompt_sha256": "9ab1738f79d6d1f21a3ba435b92679524f3015d5a739bca599b48566e5b0c270",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily mentions that she and David should work together without tension?",
+          "options": {
+            "A": "To ensure they can both focus on their professional growth.",
+            "B": "To avoid any future courtroom incidents.",
+            "C": "To improve their negotiation skills for future cases.",
+            "D": "To support local designers at the fashion event."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T011",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T011",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "professional relationship",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT mentioned as a benefit of traveling by RV?",
+          "options": {
+            "A": "Seeing beautiful places like the Grand Canyon.",
+            "B": "Meeting interesting people from different backgrounds.",
+            "C": "Negotiating better prices at local stores.",
+            "D": "Experiencing local culture and cuisine."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T007",
+            "cc-train-episode-87964:P04:T007",
+            "cc-train-episode-87964:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T007",
+              "cc-train-episode-87964:P04:T007",
+              "cc-train-episode-87964:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "RV benefits",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as things Emily and David discussed in the dialogue?",
+          "options": {
+            "A": "Road trip destinations and experiences.",
+            "B": "Fashion events and local designers.",
+            "C": "Courtroom negotiations and professional tension.",
+            "D": "RV maintenance and repair issues.",
+            "E": "Shopping sprees and finding deals."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T003",
+            "R01:S03:T005",
+            "R01:S02:T001",
+            "cc-train-episode-87964:P05:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T003",
+              "R01:S03:T005",
+              "R01:S02:T001",
+              "cc-train-episode-87964:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "topics discussed",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as things Emily enjoys about her RV travels?",
+          "options": {
+            "A": "The ability to negotiate better prices at stores.",
+            "B": "Meeting people from diverse backgrounds.",
+            "C": "Experiencing local art and culture.",
+            "D": "Avoiding the hassle of driving in small towns.",
+            "E": "Being able to take extended shopping trips."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T007",
+            "cc-train-episode-87964:P05:T007",
+            "R01:S01:T012",
+            "cc-train-episode-87964:P05:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T007",
+              "cc-train-episode-87964:P05:T007",
+              "R01:S01:T012",
+              "cc-train-episode-87964:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "RV travel benefits",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events based on the timeline of the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily and David talk about the Grand Canyon trip.",
+            "I2": "David asks Emily about her new jeans.",
+            "I3": "David and Emily discuss the courtroom incident.",
+            "I4": "David invites Emily to a fashion event."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T003",
+            "R01:S03:T001",
+            "R01:S02:T001",
+            "R01:S03:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T003",
+              "R01:S03:T001",
+              "R01:S02:T001",
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements based on the flow of the conversation.",
+          "options": {},
+          "items": {
+            "I1": "David admires Emily's negotiation skills.",
+            "I2": "Emily mentions she found her jeans at a local boutique.",
+            "I3": "David brings up the courtroom incident.",
+            "I4": "Emily suggests a mediation session."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P04:T008",
+            "R01:S02:T002",
+            "R01:S02:T007",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P04:T008",
+              "R01:S02:T002",
+              "R01:S02:T007",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "conversational flow",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason David says he needs space from Emily?",
+          "options": {
+            "A": "He wants to focus on his own growth.",
+            "B": "He is upset about the courtroom incident.",
+            "C": "He is planning a road trip and needs to avoid distractions.",
+            "D": "He is attending a fashion event and doesn't want to be seen with her."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T008",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T008",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "David's emotional state",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily gives for enjoying her RV travels?",
+          "options": {
+            "A": "Meeting interesting people.",
+            "B": "Learning about different cultures.",
+            "C": "Avoiding the need to drive in small towns.",
+            "D": "Seeing beautiful natural landscapes."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T007",
+            "cc-train-episode-87964:P05:T009",
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T007",
+              "cc-train-episode-87964:P05:T009",
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "RV travel motivations",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-87964-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"negotiation effectiveness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-87964:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-87964:P04:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-87964:P05:T005\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"negotiation effectiveness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?\ncc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?\ncc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.\ncc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?\ncc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.\ncc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.\ncc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.\ncc-train-episode-87964:P01:T008 | David | How long have you been on the road now?\ncc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.\ncc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?\ncc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.\ncc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.\ncc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.\ncc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.\ncc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?\ncc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.\ncc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.\ncc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.\ncc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?\ncc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.\ncc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?\ncc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.\ncc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.\ncc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.\ncc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.\ncc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.\ncc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.\ncc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.\ncc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.\ncc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.\ncc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a \"No Trespassing\" sign and decided to turn around?\ncc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?\ncc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.\ncc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.\ncc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.\ncc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?\ncc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.\ncc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.\ncc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.\ncc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.\ncc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.\ncc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.\ncc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.\ncc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?\ncc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?\ncc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.\ncc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?\ncc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.\ncc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?\ncc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.\ncc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.\ncc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.\ncc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.\ncc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.\ncc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!\nR01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?\nR01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.\nR01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.\nR01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.\nR01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.\nR01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.\nR01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?\nR01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.\nR01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.\nR01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.\nR01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?\nR01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.\nR01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.\nR01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.\nR01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.\nR01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.\nR01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.\nR01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.\nR01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.\nR01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.\nR01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.\nR01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.\nR01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.\nR01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.\nR01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.\nR01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.\nR01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.\nR01:S02:T014 | David | I hope so too. I don't want this to define how we work together.\nR01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?\nR01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.\nR01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?\nR01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?\nR01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.\nR01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.\nR01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.\nR01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.\nR01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.\nR01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.\nR01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.\nR01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.\nR01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.\nR01:S03:T014 | Emily | Me too. Thanks for the invite, David.",
+      "prompt_sha256": "454980f4762587824d48704c3ef4b007566f15eb0af347c6f44bc0a50974d524",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a key factor that contributes to Emily's negotiation effectiveness?",
+          "options": {
+            "A": "Her ability to understand both her client's needs and the other party's perspective",
+            "B": "Her preference for shopping sprees in different locations",
+            "C": "Her experience with RV travel and road trips",
+            "D": "Her habit of flipping people off in moments of frustration"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P02:T003"
+            ],
+            "trigger": []
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "negotiation effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is most directly linked to Emily's negotiation effectiveness in the dialogue?",
+          "options": {
+            "A": "Her ability to find common ground in negotiations",
+            "B": "Her interest in fashion events and shopping",
+            "C": "Her experience with road trips and RV travel",
+            "D": "Her tendency to flip people off when upset"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "negotiation effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following statements support Emily's negotiation effectiveness?",
+          "options": {
+            "A": "I think it's my ability to understand both my client's needs and the other party's perspective.",
+            "B": "We took our RV and went to see the Grand Canyon.",
+            "C": "I found a cute blouse that was on sale too.",
+            "D": "I'm always looking for places that are off the beaten path.",
+            "E": "I think we both want to be on the same team."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T003",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P02:T003",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "negotiation effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they support the causal chain of negotiation effectiveness.",
+          "options": {},
+          "items": {
+            "I1": "I think it's my ability to understand both my client's needs and the other party's perspective.",
+            "I2": "You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.",
+            "I3": "I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.",
+            "I4": "I think we both want to be on the same team."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T003",
+            "cc-train-episode-87964:P04:T008",
+            "cc-train-episode-87964:P03:T005",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-87964:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-87964:P04:T008",
+              "cc-train-episode-87964:P03:T005"
+            ],
+            "after_state": [
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "negotiation effectiveness",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-87964-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?\ncc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?\ncc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.\ncc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?\ncc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.\ncc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.\ncc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.\ncc-train-episode-87964:P01:T008 | David | How long have you been on the road now?\ncc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.\ncc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?\ncc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.\ncc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.\ncc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.\ncc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.\ncc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?\ncc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.\ncc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.\ncc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.\ncc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?\ncc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.\ncc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?\ncc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.\ncc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.\ncc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.\ncc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.\ncc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.\ncc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.\ncc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.\ncc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.\ncc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.\ncc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a \"No Trespassing\" sign and decided to turn around?\ncc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?\ncc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.\ncc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.\ncc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.\ncc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?\ncc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.\ncc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.\ncc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.\ncc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.\ncc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.\ncc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.\ncc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.\ncc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?\ncc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?\ncc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.\ncc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?\ncc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.\ncc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?\ncc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.\ncc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.\ncc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.\ncc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.\ncc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.\ncc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!\nR01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?\nR01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.\nR01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.\nR01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.\nR01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.\nR01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.\nR01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?\nR01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.\nR01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.\nR01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.\nR01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?\nR01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.\nR01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.\nR01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.\nR01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.\nR01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.\nR01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.\nR01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.\nR01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.\nR01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.\nR01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.\nR01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.\nR01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.\nR01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.\nR01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.\nR01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.\nR01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.\nR01:S02:T014 | David | I hope so too. I don't want this to define how we work together.\nR01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?\nR01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.\nR01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?\nR01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?\nR01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.\nR01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.\nR01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.\nR01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.\nR01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.\nR01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.\nR01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.\nR01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.\nR01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.\nR01:S03:T014 | Emily | Me too. Thanks for the invite, David.",
+      "prompt_sha256": "2f03e592707bbb35c2e94dae947dbd7d4fd78e17f71df5b1c8dd4623d5e931f1",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily mentions for being able to negotiate effectively in court?",
+          "options": {
+            "A": "Her ability to understand both her client's needs and the other party's perspective",
+            "B": "Her experience with RV travel and connecting with people from different backgrounds",
+            "C": "Her confidence in her legal skills and courtroom presence",
+            "D": "Her desire to avoid trials and find creative solutions"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "negotiation skills",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a consequence of Emily's courtroom performance that David mentions?",
+          "options": {
+            "A": "He admires her skills and wants to learn from her",
+            "B": "He feels offended and wants to avoid working with her",
+            "C": "He is inspired to take up RV travel",
+            "D": "He is planning to attend a fashion event with her"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "courtroom incident",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for enjoying her RV travels?",
+          "options": {
+            "A": "She enjoys the breathtaking views of natural landmarks like the Grand Canyon",
+            "B": "She finds it easier to avoid court cases while traveling",
+            "C": "She enjoys connecting with locals and learning about their culture",
+            "D": "She finds it a great way to escape from work stress",
+            "E": "She enjoys the convenience of shopping at different locations"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T005",
+            "cc-train-episode-87964:P02:T005",
+            "cc-train-episode-87964:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T005",
+              "cc-train-episode-87964:P02:T005",
+              "cc-train-episode-87964:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal|decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "enjoyment of RV travel",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things David admires about Emily?",
+          "options": {
+            "A": "Her ability to negotiate effectively in court",
+            "B": "Her fashion sense and new jeans",
+            "C": "Her ability to find hidden gems on the road",
+            "D": "Her ability to flip him off in class",
+            "E": "Her willingness to support local designers"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P04:T008",
+            "cc-train-episode-87964:P05:T006",
+            "cc-train-episode-87964:P03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P04:T008",
+              "cc-train-episode-87964:P05:T006",
+              "cc-train-episode-87964:P03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal|decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "admiration for Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events that occurred in the dialogue based on their chronological sequence.",
+          "options": {},
+          "items": {
+            "I1": "Emily and David talk about the Grand Canyon trip",
+            "I2": "David asks Emily about her new jeans",
+            "I3": "David brings up the courtroom incident and expresses being upset",
+            "I4": "Emily suggests a mediation session to clear the air"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T005",
+            "cc-train-episode-87964:P05:T001",
+            "cc-train-episode-87964:P03:T002",
+            "cc-train-episode-87964:P02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T005",
+              "cc-train-episode-87964:P05:T001",
+              "cc-train-episode-87964:P03:T002",
+              "cc-train-episode-87964:P02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "chronological events",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements based on the progression of their conversation about the courtroom incident.",
+          "options": {},
+          "items": {
+            "I1": "David says he's still upset about how Emily handled the case",
+            "I2": "Emily suggests a mediation session to clear the air",
+            "I3": "David says he needs time to process before talking",
+            "I4": "Emily says she's not trying to push David but is offering a solution"
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T001",
+            "cc-train-episode-87964:P02:T004",
+            "cc-train-episode-87964:P02:T008",
+            "cc-train-episode-87964:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P02:T001",
+              "cc-train-episode-87964:P02:T004",
+              "cc-train-episode-87964:P02:T008",
+              "cc-train-episode-87964:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "courtroom incident conversation flow",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason David says he needs space after the courtroom incident?",
+          "options": {
+            "A": "He wants to focus on his own growth and not let the incident affect his work",
+            "B": "He wants to avoid seeing Emily again",
+            "C": "He wants to take a break from RV travel",
+            "D": "He wants to attend a fashion event with her"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "need for space",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a reason Emily gives for being grateful in her profession?",
+          "options": {
+            "A": "She enjoys the challenge of representing clients in court",
+            "B": "She is able to travel and see beautiful places",
+            "C": "She can connect with people from different backgrounds",
+            "D": "She can attend fashion events and support local designers"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "gratitude in profession",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 1,
+          "single_choice": 3
+        },
+        "valid_candidate_count": 6,
+        "invalid_candidate_count": 2,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-87964-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"professional reconciliation\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"R01:S02:T002\"\n    ],\n    \"trigger\": [\n      \"R01:S02:T009\"\n    ],\n    \"after_state\": [\n      \"R01:S02:T014\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"professional reconciliation\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?\ncc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?\ncc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.\ncc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?\ncc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.\ncc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.\ncc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.\ncc-train-episode-87964:P01:T008 | David | How long have you been on the road now?\ncc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.\ncc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?\ncc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.\ncc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.\ncc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.\ncc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.\ncc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?\ncc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.\ncc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.\ncc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.\ncc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?\ncc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.\ncc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?\ncc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.\ncc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.\ncc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.\ncc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.\ncc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.\ncc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.\ncc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.\ncc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.\ncc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.\ncc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a \"No Trespassing\" sign and decided to turn around?\ncc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?\ncc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.\ncc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.\ncc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.\ncc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?\ncc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.\ncc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.\ncc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.\ncc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.\ncc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.\ncc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.\ncc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.\ncc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?\ncc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?\ncc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.\ncc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?\ncc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.\ncc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?\ncc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.\ncc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.\ncc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.\ncc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.\ncc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.\ncc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!\nR01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?\nR01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.\nR01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.\nR01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.\nR01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.\nR01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.\nR01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?\nR01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.\nR01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.\nR01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.\nR01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?\nR01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.\nR01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.\nR01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.\nR01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.\nR01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.\nR01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.\nR01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.\nR01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.\nR01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.\nR01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.\nR01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.\nR01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.\nR01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.\nR01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.\nR01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.\nR01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.\nR01:S02:T014 | David | I hope so too. I don't want this to define how we work together.\nR01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?\nR01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.\nR01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?\nR01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?\nR01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.\nR01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.\nR01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.\nR01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.\nR01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.\nR01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.\nR01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.\nR01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.\nR01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.\nR01:S03:T014 | Emily | Me too. Thanks for the invite, David.",
+      "prompt_sha256": "a971827c5829f21dc4581feed900263616f3e14b2179f4d0d72d414babe3f453",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily suggests a mediation session with David?",
+          "options": {
+            "A": "To clear the air from the courtroom incident and improve their professional relationship",
+            "B": "To discuss the best places to visit on an RV trip",
+            "C": "To negotiate better prices at local stores",
+            "D": "To talk about her new jeans and shopping experiences"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T003",
+            "R01:S02:T007",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S02:T001"
+            ],
+            "trigger": [
+              "R01:S02:T009"
+            ],
+            "after_state": [
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "professional reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of professional reconciliation in the dialogue?",
+          "options": {
+            "A": "Emily and David discussing their road trip experiences",
+            "B": "Emily suggesting a mediation session to address the courtroom incident",
+            "C": "David complimenting Emily on her jeans and shopping choices",
+            "D": "Emily and David talking about local designers and fashion events",
+            "E": "Emily offering to help David with RV travel planning"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T009",
+            "R01:S02:T014"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S02:T001"
+            ],
+            "trigger": [
+              "R01:S02:T009"
+            ],
+            "after_state": [
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "professional reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they appear in the dialogue related to professional reconciliation.",
+          "options": {},
+          "items": {
+            "I1": "Emily suggests a mediation session to clear the air from the courtroom incident.",
+            "I2": "David says he's still upset about how Emily handled the case.",
+            "I3": "Emily says she didn't mean to make David look bad.",
+            "I4": "David says he'll think about it but isn't ready to talk yet."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T004",
+            "R01:S02:T005",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S02:T001"
+            ],
+            "trigger": [
+              "R01:S02:T004"
+            ],
+            "after_state": [
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "professional reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following indicates a desire for professional reconciliation between Emily and David?",
+          "options": {
+            "A": "David says he needs some space after the courtroom incident.",
+            "B": "Emily says she'll be there when David is ready to talk.",
+            "C": "Emily talks about her new jeans and shopping experiences.",
+            "D": "David asks Emily about her favorite RV stops."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T011",
+            "R01:S02:T014"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S02:T001"
+            ],
+            "trigger": [
+              "R01:S02:T009"
+            ],
+            "after_state": [
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "professional reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-87964-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?\ncc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?\ncc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.\ncc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?\ncc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.\ncc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.\ncc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.\ncc-train-episode-87964:P01:T008 | David | How long have you been on the road now?\ncc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.\ncc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?\ncc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.\ncc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.\ncc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.\ncc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.\ncc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?\ncc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.\ncc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.\ncc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.\ncc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?\ncc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.\ncc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?\ncc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.\ncc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.\ncc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.\ncc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.\ncc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.\ncc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.\ncc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.\ncc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.\ncc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.\ncc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a \"No Trespassing\" sign and decided to turn around?\ncc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?\ncc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.\ncc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.\ncc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.\ncc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?\ncc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.\ncc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.\ncc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.\ncc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.\ncc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.\ncc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.\ncc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.\ncc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?\ncc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?\ncc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.\ncc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?\ncc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.\ncc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?\ncc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.\ncc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.\ncc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.\ncc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.\ncc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.\ncc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!\nR01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?\nR01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.\nR01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.\nR01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.\nR01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.\nR01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.\nR01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?\nR01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.\nR01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.\nR01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.\nR01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?\nR01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.\nR01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.\nR01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.\nR01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.\nR01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.\nR01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.\nR01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.\nR01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.\nR01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.\nR01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.\nR01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.\nR01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.\nR01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.\nR01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.\nR01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.\nR01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.\nR01:S02:T014 | David | I hope so too. I don't want this to define how we work together.\nR01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?\nR01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.\nR01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?\nR01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?\nR01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.\nR01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.\nR01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.\nR01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.\nR01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.\nR01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.\nR01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.\nR01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.\nR01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.\nR01:S03:T014 | Emily | Me too. Thanks for the invite, David.",
+      "prompt_sha256": "8e2162f5f4ae00430fab08cbb472f6cd57808ba2c7f60797187b8b1cad1a200d",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily mentions for being able to connect with locals during her travels?",
+          "options": {
+            "A": "Her ability to understand different perspectives and find common ground.",
+            "B": "Her experience as a lawyer in negotiating with people.",
+            "C": "Her RV being reliable and comfortable for travel.",
+            "D": "Her interest in local cuisine and culture."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for connecting with locals",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason David gives for wanting to get an RV?",
+          "options": {
+            "A": "To travel across the country and see beautiful places.",
+            "B": "To make the most of the experience and enjoy each stop.",
+            "C": "To avoid the need for negotiation in court.",
+            "D": "To have the freedom to explore and connect with people."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T006",
+            "cc-train-episode-87964:P01:T007",
+            "cc-train-episode-87964:P05:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T006",
+              "cc-train-episode-87964:P01:T007",
+              "cc-train-episode-87964:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for getting an RV",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason David is upset with Emily?",
+          "options": {
+            "A": "She didn't help him with his RV plans.",
+            "B": "She humiliated him in court.",
+            "C": "She didn't attend the fashion event.",
+            "D": "She didn't give him travel recommendations."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "source of David's conflict with Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a benefit Emily mentions about traveling by RV?",
+          "options": {
+            "A": "Seeing beautiful places and making lasting memories.",
+            "B": "Meeting interesting people and learning about different cultures.",
+            "C": "Avoiding the need to negotiate with local shop owners.",
+            "D": "Having the freedom to explore at one's own pace."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T007",
+            "cc-train-episode-87964:P02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T007",
+              "cc-train-episode-87964:P02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "benefits of traveling by RV",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for being a good negotiator?",
+          "options": {
+            "A": "She understands her client's needs.",
+            "B": "She has a strong sense of fashion.",
+            "C": "She can find common ground with the other party.",
+            "D": "She is always respectful of others' property.",
+            "E": "She is able to communicate effectively with people from diverse backgrounds."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P02:T003",
+            "cc-train-episode-87964:P02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P02:T003",
+              "cc-train-episode-87964:P02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "factors contributing to Emily's negotiation skills",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily and David discussed in the dialogue?",
+          "options": {
+            "A": "Road trip experiences and recommendations.",
+            "B": "Fashion events and local designers.",
+            "C": "The importance of respecting property rights.",
+            "D": "The need for a mediation session after a courtroom incident.",
+            "E": "David's interest in becoming a lawyer."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T003",
+            "cc-train-episode-87964:P03:T001",
+            "cc-train-episode-87964:P04:T003",
+            "cc-train-episode-87964:P04:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T003",
+              "cc-train-episode-87964:P03:T001",
+              "cc-train-episode-87964:P04:T003",
+              "cc-train-episode-87964:P04:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "topics discussed between Emily and David",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily and David discussed road trip recommendations.",
+            "I2": "David asked Emily about her new jeans.",
+            "I3": "David and Emily had a conflict in court.",
+            "I4": "David invited Emily to a fashion event."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P03:T002",
+            "cc-train-episode-87964:P05:T001",
+            "cc-train-episode-87964:P03:T001",
+            "cc-train-episode-87964:P05:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P03:T002",
+              "cc-train-episode-87964:P05:T001",
+              "cc-train-episode-87964:P03:T001",
+              "cc-train-episode-87964:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "David says he's thinking about getting an RV.",
+            "I2": "Emily mentions she found her jeans at a local boutique.",
+            "I3": "David asks Emily about her weekend.",
+            "I4": "Emily talks about her experience at the Grand Canyon."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I4",
+            "I1",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-87964:P01:T001",
+            "cc-train-episode-87964:P01:T003",
+            "cc-train-episode-87964:P05:T006",
+            "cc-train-episode-87964:P05:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-87964:P01:T001",
+              "cc-train-episode-87964:P01:T003",
+              "cc-train-episode-87964:P05:T006",
+              "cc-train-episode-87964:P05:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

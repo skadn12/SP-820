@@ -152,3 +152,13 @@ git diff --check
 See [`docs/ROUTE_AND_FILES.md`](docs/ROUTE_AND_FILES.md) for file ownership and
 the explicit exclusions that prevent the active route from being confused
 with QA or historical expansion code.
+
+## First B0 Training Pipeline
+
+The branch `h4-first-training-pipeline-v1` adds
+[`first_training_pipeline/`](first_training_pipeline/), a snapshot of the
+first pre-training route: plan and expansion, QA generation, filtering and
+difficulty, matched training data, B0 training reports, and evaluation results.
+The snapshot intentionally excludes model/checkpoint weights because GitHub's
+100 MB per-file limit prevents tracking them; their paths and identities remain
+in the included training and evaluation reports.

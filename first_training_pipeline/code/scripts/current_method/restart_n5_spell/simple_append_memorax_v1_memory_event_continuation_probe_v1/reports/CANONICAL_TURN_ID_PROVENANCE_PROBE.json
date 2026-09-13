@@ -1,0 +1,130 @@
+{
+  "probe_version": "canonical_turn_id_provenance_probe_v1",
+  "decision": "pass",
+  "checks": {
+    "repeat_load_refs_identical": true,
+    "turn_refs_unique": true,
+    "canonical_formula_exact": true,
+    "prompt_position_independent": true,
+    "append_child_preserves_parent_refs": true,
+    "session_rematerialization_stable": true,
+    "parent_dialogue_sha_present": true,
+    "input_sha_present": true,
+    "memorax_local_intent_retains_refs": true,
+    "memorax_messages_omit_per_turn_refs": true,
+    "memorax_bucket_lacks_exact_turn_refs": true
+  },
+  "failed_checks": [],
+  "api_calls": 0,
+  "input": {
+    "path": "/root/autodl-tmp/gxy-selfplay/restart-n5-inputs/conversation_chronicles_v1/roots/cc-train-episode-13836/unified_root.json",
+    "input_sha256": "e1a6c932e0a7b558a455e21455150c80d0279d737e89d0bafa7f33bc2f7b56ce",
+    "root_id": "cc-train-episode-13836",
+    "source_record_sha256": "5104630e6494b413d96b3d8aed235cbba6135dd2a01a4f31c0a02c2049870b3b",
+    "parent_dialogue_sha256": "9646dc68802f89c3147180093d32a3bbfdaeb36b9eee52ca33967384014c3e14",
+    "session_count": 5,
+    "turn_count": 66,
+    "parent_level_sha_fields": [
+      "source.source_file_sha256",
+      "source.source_record_sha256",
+      "dialogue.dialogue_hash"
+    ],
+    "turn_level_hash_fields": []
+  },
+  "canonical_turn_identity": {
+    "already_exists": true,
+    "reuse_recommended": true,
+    "new_parallel_id_system_needed": false,
+    "generation_source": "scripts/current_method/restart_n5_spell/conversation_chronicles_adapter.py:_turn_id",
+    "identity_tuple_recommended": [
+      "parent_dialogue_sha256",
+      "source_turn_refs"
+    ],
+    "version_boundary": "The ref is stable for the frozen source session/turn structure. Parent SHA must accompany refs because inserting or deleting a source turn would create a different Parent version.",
+    "formula_audit": {
+      "format": "{root_id}:P{source_session_index:02d}:T{source_turn_index:03d}",
+      "checked_turn_count": 66,
+      "all_match": true,
+      "mismatches": [],
+      "sample_refs": [
+        "cc-train-episode-13836:P01:T001",
+        "cc-train-episode-13836:P01:T002",
+        "cc-train-episode-13836:P01:T003"
+      ]
+    },
+    "repeat_load": {
+      "refs_identical": true,
+      "turn_count": 66
+    },
+    "position_independence": {
+      "alternate_view_turn_count": 66,
+      "prompt_positions_changed_count": 66,
+      "canonical_ref_set_unchanged": true,
+      "example": {
+        "turn_ref": "cc-train-episode-13836:P01:T001",
+        "original_prompt_position": 1,
+        "alternate_prompt_position": 33
+      }
+    },
+    "append_child": {
+      "parent_turn_count": 66,
+      "synthetic_child_turn_count": 2,
+      "parent_refs_unchanged_after_append": true,
+      "combined_refs_unique": true
+    },
+    "session_rematerialization": {
+      "session_count": 5,
+      "turn_count": 66,
+      "refs_match_original": true
+    }
+  },
+  "memorax_identity_and_provenance": {
+    "source_run": "/root/autodl-tmp/gxy-selfplay/restart-n5-runs/conversation_chronicles_episode_13836_transcript_event_verifier_v3_fresh_r1_live_1",
+    "intent_path": "/root/autodl-tmp/gxy-selfplay/restart-n5-runs/conversation_chronicles_episode_13836_transcript_event_verifier_v3_fresh_r1_live_1/memory/parent_add_intent.json",
+    "query_path": "/root/autodl-tmp/gxy-selfplay/restart-n5-runs/conversation_chronicles_episode_13836_transcript_event_verifier_v3_fresh_r1_live_1/memory/pre_generation_bucket_query.json",
+    "snapshot_path": "/root/autodl-tmp/gxy-selfplay/restart-n5-runs/conversation_chronicles_episode_13836_transcript_event_verifier_v3_fresh_r1_live_1/memory/pre_generation_bucket_snapshot.json",
+    "user_id": "gxy-selfplay:transcript-event-verifier-v3-fresh-r1-live-1:cc-train-episode-13836",
+    "derived_namespace": "gxy-selfplay:transcript-event-verifier-v3-fresh-r1-live-1",
+    "session_id": "cc-train-episode-13836:memorax:R00",
+    "root_id_metadata": "cc-train-episode-13836",
+    "source_dialogue_sha256_metadata": "9646dc68802f89c3147180093d32a3bbfdaeb36b9eee52ca33967384014c3e14",
+    "local_intent_turn_ref_count": 66,
+    "messages_count": 66,
+    "messages_with_per_turn_ref_count": 0,
+    "messages_with_per_turn_ref": false,
+    "payload_metadata_turn_boundary_only": true,
+    "bucket_snapshot_turn_ref_paths": [],
+    "bucket_has_exact_source_turn_refs": false,
+    "bucket_return_raw_text": false,
+    "document_id_present": false,
+    "memory_id_present": false,
+    "isolation_identity": "user_id = {memorax_namespace}:{root_id}",
+    "round_session_identity": "session_id = {root_id}:memorax:R{round_index:02d}",
+    "fresh_rule": {
+      "must_remain": [
+        "root_id",
+        "parent_dialogue_sha256",
+        "canonical_turn_refs"
+      ],
+      "must_change": [
+        "memorax_namespace",
+        "user_id"
+      ],
+      "not_sufficient_alone": [
+        "session_id",
+        "root_id metadata"
+      ]
+    }
+  },
+  "conclusions": {
+    "canonical_parent_identity": true,
+    "canonical_turn_refs": true,
+    "parent_sha": true,
+    "memorax_per_message_provenance": false,
+    "bucket_to_exact_source_turn_refs": false,
+    "canonical_turn_ref": "existing stable ref",
+    "parent_ref_system": "reuse",
+    "new_provenance_id_system": "unnecessary",
+    "next_interface_gap": "Reliably associate each Memorax event with existing canonical source_turn_refs without treating bucket summaries as evidence."
+  }
+}

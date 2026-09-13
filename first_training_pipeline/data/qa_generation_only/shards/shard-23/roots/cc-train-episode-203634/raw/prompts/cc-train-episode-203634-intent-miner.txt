@@ -1,0 +1,148 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-203634:P01:T001 | Finley | Hey guys, check out the new game I bought! 
+2 | cc-train-episode-203634:P01:T002 | Hayden | Wow, that looks awesome! Can we play with you? 
+3 | cc-train-episode-203634:P01:T003 | Finley | Sure, but only if you treat me the same way I treat you. 
+4 | cc-train-episode-203634:P01:T004 | Hayden | What do you mean? 
+5 | cc-train-episode-203634:P01:T005 | Finley | Well, sometimes you guys exclude me from playing or make fun of me when I lose. So, if we're playing this game together, we all have to treat each other with respect. 
+6 | cc-train-episode-203634:P01:T006 | Hayden | Oh, I see what you mean. Yeah, I'm down to play if we can all agree to that. 
+7 | cc-train-episode-203634:P01:T007 | Finley | Great! Let's make sure we have some ground rules before we start playing. 
+8 | cc-train-episode-203634:P01:T008 | Hayden | Sounds good. And speaking of games, do you remember that time we played that really intense game of capture the flag during recess last year? 
+9 | cc-train-episode-203634:P01:T009 | Finley | Yeah, that was so much fun. But remember how we got in trouble because we accidentally knocked over a trash can? 
+10 | cc-train-episode-203634:P01:T010 | Hayden | Oh yeah, I forgot about that. Good times though. 
+11 | cc-train-episode-203634:P01:T011 | Finley | Definitely. But let's focus on this new game for now. I think we're going to have a great time if we all just treat each other how we would want to be treated. 
+12 | cc-train-episode-203634:P01:T012 | Hayden | Agreed. Let's get started!
+13 | cc-train-episode-203634:P02:T001 | Finley | Hey guys, check out my new snowboard! Isn't it awesome?
+14 | cc-train-episode-203634:P02:T002 | Hayden | Wow, that's really cool! Where are you planning on using it?
+15 | cc-train-episode-203634:P02:T003 | Finley | I'm hoping to hit up some of the nearby slopes this weekend and try it out.
+16 | cc-train-episode-203634:P02:T004 | Hayden | That sounds like fun! Mind if I come along and try it out too?
+17 | cc-train-episode-203634:P02:T005 | Finley | Sure thing, but just remember that I expect you guys to treat me the same way I treat you. No hogging the snowboard all day!
+18 | cc-train-episode-203634:P02:T006 | Hayden | Don't worry, we'll take turns and make sure everyone gets a chance to use it. But now that you mention it, remember that time we played your new game and you wouldn't share the snacks?
+19 | cc-train-episode-203634:P02:T007 | Finley | Hey now, that was different! But you're right, let's make sure we all share the snacks this time too.
+20 | cc-train-episode-203634:P02:T008 | Hayden | Haha, sounds like a plan. But seriously, your snowboard looks sick. Can't wait to see it in action.
+21 | cc-train-episode-203634:P02:T009 | Finley | Thanks man, I'm really excited about it. Hopefully the weather cooperates this weekend so we can hit the slopes.
+22 | cc-train-episode-203634:P03:T001 | Finley |  I can't believe it's already been a few weeks since the attack.
+23 | cc-train-episode-203634:P03:T002 | Hayden |  How are you doing now?
+24 | cc-train-episode-203634:P03:T003 | Finley |  I'm still pretty shaken up. I've been going to therapy and it's been helping, but I still have trouble sleeping at night.
+25 | cc-train-episode-203634:P03:T004 | Hayden |  That's completely understandable. Have the police found any leads on who did this?
+26 | cc-train-episode-203634:P03:T005 | Finley |  Not yet. But I'm hopeful that they will soon.
+27 | cc-train-episode-203634:P03:T006 | Hayden |  It's just so unfair that you were targeted like that.
+28 | cc-train-episode-203634:P03:T007 | Finley |  Yeah, it is. But I'm trying not to let it get me down. I'm just grateful to be alive.
+29 | cc-train-episode-203634:P03:T008 | Hayden |  And you should be. You're strong and brave for surviving something like that.
+30 | cc-train-episode-203634:P03:T009 | Finley |  Thanks. It hasn't been easy, but I'm just taking this one day at a time.
+31 | cc-train-episode-203634:P03:T010 | Hayden |  I'm here for you, always. Just let me know if you need anything.
+32 | cc-train-episode-203634:P03:T011 | Finley |  Thanks, I really appreciate it.
+33 | cc-train-episode-203634:P04:T001 | Finley | Hey guys, check out this new outfit I got! I think it really makes me stand out.
+34 | cc-train-episode-203634:P04:T002 | Hayden | Wow, that's definitely eye-catching. But why the sudden change in style?
+35 | cc-train-episode-203634:P04:T003 | Finley | I just want to be noticed, you know? I feel like I'm always in the background, and I want to be the center of attention for once.
+36 | cc-train-episode-203634:P04:T004 | Hayden | Is everything okay? You seem a little off lately.
+37 | cc-train-episode-203634:P04:T005 | Finley | Yeah, I'm fine. I just want to have some fun and be memorable.
+38 | cc-train-episode-203634:P04:T006 | Hayden | Well, I understand wanting to be noticed, but there are other ways to do it than changing your appearance. Maybe you could join a club or start a new hobby?
+39 | cc-train-episode-203634:P04:T007 | Finley | That's a good idea. I'll think about it. Thanks for the advice." 
+40 | cc-train-episode-203634:P04:T008 | Hayden | Of course. You know, it reminds me of when you showed us that new game you bought and only let us play if we treated you a certain way. Do you remember that?" 
+41 | cc-train-episode-203634:P04:T009 | Finley | Yeah, I do. I guess maybe I was trying to be the center of attention then too." 
+42 | cc-train-episode-203634:P04:T010 | Hayden | It's okay to want to be noticed, but just remember that true friends will like you for who you are, not just because you're trying to impress them." 
+43 | cc-train-episode-203634:P04:T011 | Finley | You're right. Thanks for being a good friend.
+44 | cc-train-episode-203634:P05:T001 | Finley |  Hey guys, I just came back from my vacation!
+45 | cc-train-episode-203634:P05:T002 | Hayden |  Oh, that's great! How was it?
+46 | cc-train-episode-203634:P05:T003 | Finley |  It was amazing! I got to spend some quality time with my family.
+47 | cc-train-episode-203634:P05:T004 | Hayden |  That sounds awesome. Did you do anything exciting?
+48 | cc-train-episode-203634:P05:T005 | Finley |  Yeah, we went on a hike and visited some historic sites. It was really fun.
+49 | cc-train-episode-203634:P05:T006 | Hayden |  I'm glad you had a good time. Did you miss us while you were gone?
+50 | cc-train-episode-203634:P05:T007 | Finley |  Of course, I missed you guys a lot. It's good to be back with my friends too.
+51 | cc-train-episode-203634:P05:T008 | Hayden |  We missed you too. How was the weather where you went?
+52 | cc-train-episode-203634:P05:T009 | Finley |  It was sunny and warm, but not too hot. It was perfect weather for a vacation.
+53 | cc-train-episode-203634:P05:T010 | Hayden |  That's great. It must have been hard leaving your family, though.
+54 | cc-train-episode-203634:P05:T011 | Finley |  Yeah, it was tough, but I missed my friends and wanted to come back early.
+55 | cc-train-episode-203634:P05:T012 | Hayden |  That's understandable. It's good to have some balance between spending time with family and friends.
+56 | cc-train-episode-203634:P05:T013 | Finley |  Yeah, it's important to have both. Speaking of balance, remember when I bought that new game and we all played it together?
+57 | cc-train-episode-203634:P05:T014 | Hayden |  Yeah, that was really fun. Why do you ask?
+58 | cc-train-episode-203634:P05:T015 | Finley |  Well, I was thinking maybe we could all play it again sometime soon. But only if you treat me the same way I treat you.
+59 | cc-train-episode-203634:P05:T016 | Hayden |  Of course! We'll make sure to treat you with the same respect and consideration that you show us.
+60 | cc-train-episode-203634:P05:T017 | Finley |  Thanks guys, I appreciate it. It's important to have fair and equal treatment in our friendships.
+61 | R01:S01:T001 | Finley | Hey Hayden, I was thinking about the snowboarding trip this weekend. I'm still not sure if I'm ready for it, honestly.
+62 | R01:S01:T002 | Hayden | You don't have to be ready if you're not, Finley. We can take it slow and make sure you're comfortable.
+63 | R01:S01:T003 | Finley | Thanks, but I don't want to hold you back. I just... I don't know if I can handle the stress of being out there again.
+64 | R01:S01:T004 | Hayden | I get it. The attack still haunts you, doesn't it? I remember how shaken up you were after it happened.
+65 | R01:S01:T005 | Finley | Yeah, it does. I've been trying to push through, but some nights I still wake up in a sweat, thinking about it.
+66 | R01:S01:T006 | Hayden | That's normal, Finley. You're not alone in this. We're here for you.
+67 | R01:S01:T007 | Finley | I know, and I appreciate that. But I want to make sure we don't end up in another situation where I feel out of place or unsafe.
+68 | R01:S01:T008 | Hayden | We won't. I was thinking, maybe we can take regular breaks during the trip. Like, every hour or so, we stop and talk about how you're feeling.
+69 | R01:S01:T009 | Finley | That sounds... good. I think I'd feel better knowing we're checking in on each other.
+70 | R01:S01:T010 | Hayden | Exactly. And if at any point you feel overwhelmed, we just pack it up and go home. No pressure, no judgment.
+71 | R01:S01:T011 | Finley | You're really serious about this, aren't you?
+72 | R01:S01:T012 | Hayden | Of course. You're my friend, Finley. I want this to be a good experience for you, not a trigger.
+73 | R01:S01:T013 | Finley | Okay, I feel more confident now. With your support, I think I can do it.
+74 | R01:S01:T014 | Hayden | That's all I needed to hear. Let's make this a safe and fun trip for you.
+75 | R01:S02:T001 | Finley | I just checked the weather forecast, and it looks like Saturday morning will be clear and cold. Perfect for snowboarding.
+76 | R01:S02:T002 | Hayden | That's great news! I was thinking, I can be there by 9 a.m. if that works for you.
+77 | R01:S02:T003 | Finley | 9 a.m. sounds good. I'll be there too. I've been looking forward to showing you the slopes.
+78 | R01:S02:T004 | Hayden | I can't wait. I've been practicing my balance on the board a bit, just in case.
+79 | R01:S02:T005 | Finley | That's awesome. I think we should stick to the plan of taking turns and checking in on each other.
+80 | R01:S02:T006 | Hayden | Absolutely. I'll bring my phone so we can keep track of time and make sure we're not pushing too hard.
+81 | R01:S02:T007 | Finley | Thanks, Hayden. I was also thinking we should meet at the base of the hill near the old treehouse. It's a good spot to start and not too crowded.
+82 | R01:S02:T008 | Hayden | The treehouse? That's a solid choice. I'll be there by 9, and we can start right away.
+83 | R01:S02:T009 | Finley | Perfect. I'll send you the exact coordinates and a reminder before we leave.
+84 | R01:S02:T010 | Hayden | I'd appreciate that. I don't want to be late, and I know how important it is for you to feel in control.
+85 | R01:S02:T011 | Finley | You're right. Control helps. I'll make sure to message you before we go.
+86 | R01:S02:T012 | Hayden | Deal. And if the weather changes, we'll adjust the plan. Flexibility is key here.
+87 | R01:S02:T013 | Finley | Agreed. I'm really looking forward to this, Hayden. It's going to be a good day.
+88 | R01:S02:T014 | Hayden | It will be. Just remember, we're in this together.
+89 | R01:S03:T001 | Finley | Hey Hayden, I was thinking about the game we talked about earlier. I want to make sure we're all on the same page about how we treat each other.
+90 | R01:S03:T002 | Hayden | Yeah, I was too. I think writing down some rules would help keep things fair and clear.
+91 | R01:S03:T003 | Finley | Agreed. Let's start with the basics. No teasing, no excluding anyone, and we all take turns with the game.
+92 | R01:S03:T004 | Hayden | That's a good start. What about sharing snacks or drinks during the game? I remember you were strict about that before.
+93 | R01:S03:T005 | Finley | Right, I didn't share the snacks last time. I was trying to be the center of attention, and I see now that wasn't fair.
+94 | R01:S03:T006 | Hayden | It's okay. We all have our moments. The key is to be better now, right?
+95 | R01:S03:T007 | Finley | Exactly. So, I think we should agree that we'll all share equally and not take anything for granted.
+96 | R01:S03:T008 | Hayden | I'm on board with that. What else should we include in the rules?
+97 | R01:S03:T009 | Finley | We should also agree that if someone is struggling or losing, we don't mock them. We support them instead.
+98 | R01:S03:T010 | Hayden | That's a solid rule. I'll make sure to remind the others of that too.
+99 | R01:S03:T011 | Finley | Thanks. I think we should also have a rule that if someone feels uncomfortable, they can step out of the game without judgment.
+100 | R01:S03:T012 | Hayden | I like that. It shows we're all in this for the right reasons. Let me write that down.
+101 | R01:S03:T013 | Finley | I'll help. I want to make sure we all stick to these rules. They mean a lot to me now.
+102 | R01:S03:T014 | Hayden | We will. These rules are our way of showing we care about each other and want to have fun without stress.
+103 | R01:S03:T015 | Finley | Let me grab a notebook and pen. We can write them down together and sign them to make it official.
+104 | R01:S03:T016 | Hayden | That sounds great. I'll make sure to include everything we've talked about so far.
+105 | R01:S03:T017 | Finley | I'll start with the first rule: No teasing or excluding anyone. Then we'll add the snack-sharing policy and the support rule.
+106 | R01:S03:T018 | Hayden | I'll add the part about stepping out of the game if someone feels uncomfortable. That's important for everyone's comfort.
+107 | R01:S03:T019 | Finley | Perfect. Once we're done, we can sign them and keep them somewhere visible during the game.
+108 | R01:S03:T020 | Hayden | Deal. This will make the game more fun and respectful for all of us.
+109 | R01:S03:T021 | Finley | Thanks, Hayden. I really appreciate you helping me make this right.
+110 | R01:S03:T022 | Hayden | Of course. Now let's get this done so we can start playing with clear expectations.
+Return JSON only.

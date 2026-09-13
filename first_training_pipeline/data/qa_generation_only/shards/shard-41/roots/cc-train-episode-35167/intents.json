@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-35167:P01:T001 | Emily | Hey, sorry for being a little late. Ready to go out?\n2 | cc-train-episode-35167:P01:T002 | James | Of course! I'm excited to see what we'll do.\n3 | cc-train-episode-35167:P01:T003 | Emily | *smiling* I have a surprise planned for tonight.\n4 | cc-train-episode-35167:P01:T004 | James | Ooh, what kind of surprise?\n5 | cc-train-episode-35167:P01:T005 | Emily | You'll have to wait and see. *grabs James's hand and leads her to the car*\n6 | cc-train-episode-35167:P01:T006 | James | *blushing* You're so cute when you're being mysterious.\n7 | cc-train-episode-35167:P01:T007 | Emily | *laughs* I try my best. *drives to their destination*\n8 | cc-train-episode-35167:P01:T008 | James | We're here! Wait...this is your place?\n9 | cc-train-episode-35167:P01:T009 | Emily | Yeah, I thought we could just stay in tonight.\n10 | cc-train-episode-35167:P01:T010 | James | *surprised* That's so sweet of you.\n11 | cc-train-episode-35167:P01:T011 | Emily | *takes James in her arms* I just want to be with you. *kisses her deeply*\n12 | cc-train-episode-35167:P01:T012 | James | *melts into the kiss* I want you too.\n13 | cc-train-episode-35167:P02:T001 | Emily | Guess what I got today at the store?\n14 | cc-train-episode-35167:P02:T002 | James | What did you get?\n15 | cc-train-episode-35167:P02:T003 | Emily | I found this gorgeous dress on sale for 50% off!\n16 | cc-train-episode-35167:P02:T004 | James | That's awesome! Let me see it.\n17 | cc-train-episode-35167:P02:T005 | Emily | *shows James the dress* Isn't it amazing?\n18 | cc-train-episode-35167:P02:T006 | James | It definitely is. You're going to look stunning in it.\n19 | cc-train-episode-35167:P02:T007 | Emily | I can't wait to wear it to the next neighborhood party.\n20 | cc-train-episode-35167:P02:T008 | James | Speaking of parties, remember the night we kissed deeply when you picked me up?\n21 | cc-train-episode-35167:P02:T009 | Emily | Of course, how could I forget? It was one of the most magical moments of my life.\n22 | cc-train-episode-35167:P02:T010 | James | I felt the same way. I can't believe it's already been a few weeks since then.\n23 | cc-train-episode-35167:P02:T011 | Emily | Time really does fly by. But I'm looking forward to creating even more amazing memories with you.\n24 | cc-train-episode-35167:P02:T012 | James | Me too. And now you have a new dress to wear for our next special occasion.\n25 | cc-train-episode-35167:P02:T013 | Emily | That's right! Thanks for always supporting me and being there for me, neighbor.\n26 | cc-train-episode-35167:P02:T014 | James | Of course, anytime. That's what neighbors are for.\n27 | cc-train-episode-35167:P03:T001 | Emily | Ha! That was funny.\n28 | cc-train-episode-35167:P03:T002 | James | What's so funny?\n29 | cc-train-episode-35167:P03:T003 | Emily | Oh, just something I saw on TV.\n30 | cc-train-episode-35167:P03:T004 | James | Care to share?\n31 | cc-train-episode-35167:P03:T005 | Emily | Yeah, it was a video of a cat falling off a table. I know it's silly, but it made me chuckle.\n32 | cc-train-episode-35167:P03:T006 | James | I can see why that would be amusing.\n33 | cc-train-episode-35167:P03:T007 | Emily | It's nice to have a good laugh every now and then, you know? Especially with all the stress from work.\n34 | cc-train-episode-35167:P03:T008 | James | Speaking of work, did you end up wearing that new dress you bought?\n35 | cc-train-episode-35167:P03:T009 | Emily | Yes! I wore it to the office party and got so many compliments. It was the best 50% off purchase I've made in a while.\n36 | cc-train-episode-35167:P03:T010 | James | I'm glad you like it. You always find the best deals.\n37 | cc-train-episode-35167:P03:T011 | Emily | I have to admit, finding a good sale item is pretty satisfying. It's like a little victory.\n38 | cc-train-episode-35167:P03:T012 | James | Well, I'm happy for your shopping success. And next time you see something funny, make sure to share it with me too. I could use a good laugh.\n39 | cc-train-episode-35167:P04:T001 | Emily | I love going to your beauty parlor, James.\n40 | cc-train-episode-35167:P04:T002 | James | Oh, thank you! What do you like about it?\n41 | cc-train-episode-35167:P04:T003 | Emily | It's always so clean and the staff is really friendly. And you do a great job with customer service.\n42 | cc-train-episode-35167:P04:T004 | James | That means a lot to me, thank you. I try to make sure everyone feels refreshed when they leave.\n43 | cc-train-episode-35167:P04:T005 | Emily | You definitely accomplish that. Speaking of feeling refreshed, I still can't stop laughing about that joke you told me the other day.\n44 | cc-train-episode-35167:P04:T006 | James | Which one was that?\n45 | cc-train-episode-35167:P04:T007 | Emily | The one about the chicken crossing the playground. You have such a great sense of humor.\n46 | cc-train-episode-35167:P04:T008 | James | Oh yeah, that one was pretty good. It's nice to be able to find humor in everyday situations.\n47 | cc-train-episode-35167:P04:T009 | Emily | Definitely. Hey, speaking of finding good deals, did you hear about the big sale going on at the department store this weekend?\n48 | cc-train-episode-35167:P04:T010 | James | No, I haven't. What are they offering?\n49 | cc-train-episode-35167:P04:T011 | Emily | Well, they're having a clearance sale and a bunch of items are 50% off. I actually just got a really cute dress for half price yesterday.\n50 | cc-train-episode-35167:P04:T012 | James | Oh, that's great! I might have to check it out myself. Thanks for letting me know.\n51 | cc-train-episode-35167:P05:T001 | Emily | I really want to see the fireworks tonight, but I'm so anxious about the loud noises.\n52 | cc-train-episode-35167:P05:T002 | James | I understand how you feel, but you won't be alone. We can watch the fireworks together and I'll make sure to be there to support you.\n53 | cc-train-episode-35167:P05:T003 | Emily | Thank you so much, that means a lot to me. Remember how we talked about my anxiety when we went to that crowded concert a few months ago?\n54 | cc-train-episode-35167:P05:T004 | James | Yes, I remember. I found some noise-cancelling headphones that might help you. They really helped me when I was feeling anxious at a concert last year.\n55 | cc-train-episode-35167:P05:T005 | Emily | That's a great idea, thank you so much! You always have the best solutions. Hey, have you tried that new salon that just opened up? I heard they're really good at dealing with anxiety and making you feel comfortable.\n56 | cc-train-episode-35167:P05:T006 | James | I haven't tried it yet, but it sounds like something we should definitely check out. Speaking of salons, I really appreciate your recommendation for the one I go to. They always make me feel refreshed and confident.\n57 | cc-train-episode-35167:P05:T007 | Emily | I'm glad you like it! It's definitely important to find a place where you feel comfortable and relaxed. But let's focus on the fireworks for now. I'm really looking forward to spending time with you tonight and watching the show.\n58 | cc-train-episode-35167:P05:T008 | James | Me too, it's going to be great. And don't worry, I'll be there to help you feel calm and have a good time.\n59 | R01:S01:T001 | Emily | So, James, I was thinking... what if we don't go out tonight? I feel like we could just stay in and talk about the future.\n60 | R01:S01:T002 | James | That sounds perfect. I’ve been meaning to have this conversation for a while now.\n61 | R01:S01:T003 | Emily | I know we’ve been spending time together, but I feel like we’re on the edge of something bigger. Like, maybe... a new chapter.\n62 | R01:S01:T004 | James | You mean like moving in together?\n63 | R01:S01:T005 | Emily | Maybe. I don’t know yet, but I do know I want to be with you. Not just for tonight, but for the long haul.\n64 | R01:S01:T006 | James | I feel the same way. I’ve never been more sure about anything in my life.\n65 | R01:S01:T007 | Emily | That’s reassuring. I’ve been a little nervous about taking this step, but I trust you.\n66 | R01:S01:T008 | James | You don’t have to be nervous. I’m here, and I’m not going anywhere.\n67 | R01:S01:T009 | Emily | I know. I just want to make sure we’re on the same page. I don’t want to rush anything.\n68 | R01:S01:T010 | James | I understand. We can take it as slow as you need. But I do want to be with you, Emily.\n69 | R01:S01:T011 | Emily | I’m glad you feel that way. I’ve been thinking about how much I enjoy being around you.\n70 | R01:S01:T012 | James | I feel the same. You make me feel like I can be my truest self.\n71 | R01:S01:T013 | Emily | That’s what I want for us. To be real, to be together, and to build something.\n72 | R01:S01:T014 | James | Then let’s build it. Tonight, tomorrow, and every day after that.\n73 | R01:S01:T015 | Emily | Let’s do it. I’ve already made some dinner plans, and I’d love to share them with you.\n74 | R01:S01:T016 | James | Dinner sounds amazing. I can’t wait to see what you’ve got in store.\n75 | R01:S01:T017 | Emily | I’ll go get it ready. Just give me a minute.\n76 | R01:S01:T018 | James | Take your time. I’m right here.\n77 | R01:S01:T019 | Emily | I’ll be back in a few minutes.\n78 | R01:S01:T020 | James | I’ll be waiting.\n79 | R01:S01:T021 | Emily | I love you, James.\n80 | R01:S01:T022 | James | I love you too, Emily.\n81 | R01:S03:T001 | James | You know, Emily, I’ve been going to this salon for a while now. It’s my favorite place to go when I need a break from the world.\n82 | R01:S03:T002 | Emily | I’ve heard that place is really good. I could use a little relaxation too, honestly.\n83 | R01:S03:T003 | James | Then let’s go. I’ll take you there after we get the headphones. It’s a perfect way to spend the evening.\n84 | R01:S03:T004 | Emily | I’d love that. It’s been a while since I’ve just taken time to unwind.\n85 | R01:S03:T005 | James | I can tell. You’ve been working so hard lately. This is your time to rest.\n86 | R01:S03:T006 | Emily | Thank you for thinking of me like that. I do feel like I need it.\n87 | R01:S03:T007 | James | You’re not the only one who needs it. I’ve been feeling a bit run down myself.\n88 | R01:S03:T008 | Emily | Then let’s both take this time. I feel like we’ve earned it.\n89 | R01:S03:T009 | James | Absolutely. I’ll make sure we get there before the fireworks start.\n90 | R01:S03:T010 | Emily | That’s sweet of you. I’m really looking forward to it.\n91 | R01:S03:T011 | James | Me too. It’s going to be a great evening, just the two of us.\n92 | R01:S03:T012 | Emily | I can’t wait. I feel like we’re really starting to find our rhythm together.\n93 | R01:S03:T013 | James | We are. And I’m so glad we’re doing this. I love being with you.\n94 | R01:S03:T014 | Emily | I love being with you too, James. Let’s make tonight unforgettable.\nReturn JSON only.",
+    "prompt_sha256": "f4a2995e68918dca005399cb4453508cce0a9e674728ab627d2502150f5f6dda",
+    "dialogue_turn_count": 94,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-35167:P01:T012"
+          ],
+          "trigger": [
+            "cc-train-episode-35167:P03:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-35167:P04:T004"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-35167:P05:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-35167:P05:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-35167:P05:T008"
+          ]
+        },
+        "discriminative_variable": "anxiety management",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          51,
+          54,
+          58
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S01:T002"
+          ],
+          "trigger": [
+            "R01:S01:T005"
+          ],
+          "after_state": [
+            "R01:S01:T016"
+          ]
+        },
+        "discriminative_variable": "commitment readiness",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          60,
+          63,
+          74
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

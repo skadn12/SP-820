@@ -1,0 +1,134 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-194901:P01:T001 | Emily | Hey, did you catch the game last night? My favorite team won!
+2 | cc-train-episode-194901:P01:T002 | James | Sorry, I'm just trying to finish up this report before the deadline. Can we chat later?
+3 | cc-train-episode-194901:P01:T003 | Emily | Oh, sure, no problem. I was just excited about the win and thought I'd share. How's your work going?
+4 | cc-train-episode-194901:P01:T004 | James | It's going well, just trying to stay focused. Did you get a chance to finish that project we were working on last week?
+5 | cc-train-episode-194901:P01:T005 | Emily | Yes, I did! It took some time, but I'm happy with how it turned out. Do you need any help on your report?
+6 | cc-train-episode-194901:P01:T006 | James | Actually, yes, that would be great. Would you mind taking a look at it before I submit it?
+7 | cc-train-episode-194901:P01:T007 | Emily | Of course! I'll take a break from my work and help you out.
+8 | cc-train-episode-194901:P02:T001 | Emily | Hey, I just wanted to tell you that I really appreciate how honest you are with me.
+9 | cc-train-episode-194901:P02:T002 | James | Oh, thanks. What brought this up?
+10 | cc-train-episode-194901:P02:T003 | Emily | Well, I've noticed that you never sugarcoat things or tell me what you think I want to hear. It's refreshing to have someone who I can trust to always tell the truth.
+11 | cc-train-episode-194901:P02:T004 | James | I think that's important in any working relationship. It's better to be upfront and honest, even if it might be uncomfortable in the moment.
+12 | cc-train-episode-194901:P02:T005 | Emily | Definitely. It makes me feel like I can trust you more and that we have a stronger working relationship because of it.
+13 | cc-train-episode-194901:P02:T006 | James | That's good to hear. I feel the same way about you. You're always straightforward with me too.
+14 | cc-train-episode-194901:P02:T007 | Emily | Thanks, I try to be. It's better for us to communicate honestly and openly, rather than holding back and causing misunderstandings.
+15 | cc-train-episode-194901:P02:T008 | James | I completely agree. Speaking of communication, have you made any progress on that project we were discussing last week?
+16 | cc-train-episode-194901:P03:T001 | Emily | Hey, did you see the email about the meeting today?
+17 | cc-train-episode-194901:P03:T002 | James | Yeah, I did. What's it about?
+18 | cc-train-episode-194901:P03:T003 | Emily | It's a presentation on our team's project progress. I really want to impress our boss and get a raise.
+19 | cc-train-episode-194901:P03:T004 | James | That sounds like a good opportunity to show your value to the company.
+20 | cc-train-episode-194901:P03:T005 | Emily | Exactly! I've been putting a lot of effort into this project and I want to make sure it doesn't go unnoticed.
+21 | cc-train-episode-194901:P03:T006 | James | I understand that feeling. I always try to do my best work and be a valuable member of the team.
+22 | cc-train-episode-194901:P03:T007 | Emily | Yeah, you definitely are. I appreciate how honest you are and how I can always trust you.
+23 | cc-train-episode-194901:P03:T008 | James | Thanks, I take that as a big compliment. It's important to have trust and honesty in the workplace.
+24 | cc-train-episode-194901:P03:T009 | Emily | For sure. It makes me feel more comfortable working with you and it's easier to collaborate on projects.
+25 | cc-train-episode-194901:P03:T010 | James | Agreed. Speaking of collaboration, do you need any help with your presentation for the meeting?
+26 | cc-train-episode-194901:P03:T011 | Emily | Actually, that would be great! Thanks, I appreciate it.
+27 | cc-train-episode-194901:P04:T001 | Emily | Hey, did I ever tell you about my graduation day?
+28 | cc-train-episode-194901:P04:T002 | James | No, I don't think so. What happened?
+29 | cc-train-episode-194901:P04:T003 | Emily | Well, it was such an amazing day for me. I worked so hard for four years to get my degree and finally walking across that stage to receive my diploma was a moment I'll never forget.
+30 | cc-train-episode-194901:P04:T004 | James | That sounds incredible. What obstacles did you have to overcome to get there?
+31 | cc-train-episode-194901:P04:T005 | Emily | Oh, there were quite a few. I had to balance working part-time, studying, and taking care of my family. But I persevered and I'm grateful for everyone who supported me along the way.
+32 | cc-train-episode-194901:P04:T006 | James | That's really impressive. It shows how determined and hardworking you are. You should be proud of yourself.
+33 | cc-train-episode-194901:P04:T007 | Emily | Thanks, I am. It's moments like this that make all the hard work worth it.
+34 | cc-train-episode-194901:P04:T008 | James | Definitely. It also shows that you have a bright future ahead of you. Speaking of the future, have you been preparing for the meeting with the boss?
+35 | cc-train-episode-194901:P04:T009 | Emily | Yes, I have. I'm excited to show him my progress and how valuable I am to the company.
+36 | cc-train-episode-194901:P05:T001 | Emily | Hey, did you catch the news last night?
+37 | cc-train-episode-194901:P05:T002 | James | No, I didn't have time. What was on it?
+38 | cc-train-episode-194901:P05:T003 | Emily | They had a report on the upcoming elections and the candidates' platforms.
+39 | cc-train-episode-194901:P05:T004 | James | Ah, I see. I'm not really interested in politics.
+40 | cc-train-episode-194901:P05:T005 | Emily | That's okay, I'm also excited about the weather forecast for the weekend. It looks like we're in for some sunny days ahead.
+41 | cc-train-episode-194901:P05:T006 | James | Yeah, that sounds great. Speaking of being interested in things, I remember we talked about your passion for sports before.
+42 | cc-train-episode-194901:P05:T007 | Emily | Yes, I love sports! I follow my favorite teams closely and try to catch all their games.
+43 | cc-train-episode-194901:P05:T008 | James | That's cool. I'm not really into sports, but I remember you mentioning how you trusted me because I never lied to you.
+44 | cc-train-episode-194901:P05:T009 | Emily | Yes, that's true. Trust is so important in the workplace and it's good to know that I can count on you.
+45 | cc-train-episode-194901:P05:T010 | James | Definitely. Speaking of the workplace, I know you're working towards impressing the boss and getting a raise. How's that going?
+46 | cc-train-episode-194901:P05:T011 | Emily | It's going well, I actually organized a meeting last week to showcase my skills and ideas.
+47 | cc-train-episode-194901:P05:T012 | James | That's great to hear. I remember when we talked about your graduation and how proud you were of yourself for overcoming obstacles. It's inspiring to see you continue to strive for success.
+48 | cc-train-episode-194901:P05:T013 | Emily | Thank you, I appreciate your support. I think it's important to always set new goals and work towards them.
+49 | cc-train-episode-194901:P05:T014 | James | Absolutely, setting goals and working towards them is what keeps us motivated. Speaking of which, how do you stay updated on what's going on in the world?
+50 | cc-train-episode-194901:P05:T015 | Emily | I watch the news on TV, it's a great way to stay informed about current events and what to expect in the future.
+51 | cc-train-episode-194901:P05:T016 | James | That's a good idea. It's always good to be aware of what's happening in the world around us.
+52 | R01:S01:T001 | Emily | Hey James, I just got the email about the meeting today. It's about our team's project progress, and I really want to make sure I present it well.
+53 | R01:S01:T002 | James | Oh, I saw that too. Let me know if you need help organizing the slides or practicing your talk.
+54 | R01:S01:T003 | Emily | Actually, I was hoping you'd help me review the slides. I want to highlight the team's achievements and show how valuable I've been to the company.
+55 | R01:S01:T004 | James | Sure, I'd be happy to. Let me take a look at them first thing tomorrow. What parts are you most nervous about?
+56 | R01:S01:T005 | Emily | I think the data section is the trickiest. I want to make sure it's clear and impactful without being too technical.
+57 | R01:S01:T006 | James | That makes sense. Maybe we can simplify some of the jargon and focus on the outcomes instead of the process.
+58 | R01:S01:T007 | Emily | Yes, that sounds like a good idea. I was also thinking about who should present which part of the project.
+59 | R01:S01:T008 | James | I think you should take the lead. You've been the main driver of this project, and your enthusiasm will shine through.
+60 | R01:S01:T009 | Emily | I appreciate that. I'll make sure to structure the presentation so it flows well and everyone gets a chance to speak.
+61 | R01:S01:T010 | James | Exactly. Let's make a list of who's responsible for what and assign speaking roles. That way, we can all be on the same page.
+62 | R01:S01:T011 | Emily | Great, I'll start putting that together tonight. Can we rehearse it tomorrow before the meeting?
+63 | R01:S01:T012 | James | Absolutely, I'll block out some time. I want to make sure you're confident and ready to impress the boss.
+64 | R01:S01:T013 | Emily | Thanks, James. I know I can count on you to help me prepare. It means a lot.
+65 | R01:S01:T014 | James | Of course, Emily. We're a team, and I believe in your ability to deliver. Let's make this presentation the best it can be.
+66 | R01:S01:T015 | Emily | I'll send you the slides by this evening so we can go over them together. Also, I need to decide who will present the data, the timeline, and the budget sections.
+67 | R01:S01:T016 | James | Perfect. I'll review them and let you know if I see anything that needs simplifying or reorganizing. For the speaking roles, I think Sarah should handle the timeline since she's been tracking it, and Mark can cover the budget as he's the finance lead.
+68 | R01:S01:T017 | Emily | That works. I'll assign Sarah and Mark to those sections and let them know. What about the data part? Should I present that myself or have someone else take it?
+69 | R01:S02:T001 | Emily | Hey, Elena, I'm Emily. I just moved in next door and wanted to introduce myself.
+70 | R01:S02:T002 | Elena | Oh, nice to meet you! I've heard a bit about the new neighbor. What do you do for work?
+71 | R01:S02:T003 | Emily | I work on project development here at the company. Right now, I'm preparing for a big presentation to our boss about the team's progress.
+72 | R01:S02:T004 | Elena | That sounds important. I'm a graphic designer, so if you need any visual support for your slides, feel free to ask.
+73 | R01:S02:T005 | Emily | Thanks, that's really kind of you. I'm actually working on a presentation that could use some visuals to make the data more engaging.
+74 | R01:S02:T006 | Elena | I'd be happy to help. What's the main goal of the presentation?
+75 | R01:S02:T007 | Emily | I want to show how much I've contributed to the project and maybe even get a raise. It's a big deal for me.
+76 | R01:S02:T008 | Elena | That's impressive. I admire people who work hard and set goals for themselves. What kind of data are you presenting?
+77 | R01:S02:T009 | Emily | It's mostly about the project timeline, budget efficiency, and some key results we've achieved so far.
+78 | R01:S02:T010 | Elena | I can help you visualize the timeline and results. It might make your points stand out more clearly.
+79 | R01:S02:T011 | Emily | That would be amazing! I was just thinking about how to make the slides more dynamic. Maybe we can meet later this week to discuss it?
+80 | R01:S02:T012 | Elena | Sure, I'm free on Wednesday. Let's meet then and see how we can make your presentation shine.
+81 | R01:S02:T013 | Emily | Thanks, Elena. I'm really glad I reached out. I think this could be a great collaboration opportunity.
+82 | R01:S02:T014 | Elena | I'm looking forward to it. It's always good to connect with people who are passionate about their work.
+83 | R01:S03:T001 | Emily | Hey James, I was wondering if you'd be up for a quick run-through of the presentation before the meeting?
+84 | R01:S03:T002 | James | Of course, I'm free in an hour. Let's meet in the conference room and go over it together.
+85 | R01:S03:T003 | Emily | Thanks, I really appreciate you taking the time to help me out. I want to make sure I'm ready.
+86 | R01:S03:T004 | James | You're welcome. I'll be there. Let's start with the opening slides and work our way through.
+87 | R01:S03:T005 | Emily | Okay, I'll bring the slides and notes. I think I've got the structure down, but I'd like your input on the flow.
+88 | R01:S03:T006 | James | I'll be there with a fresh perspective. Let's make sure the key results are emphasized and the boss understands your value.
+89 | R01:S03:T007 | Emily | That's exactly what I'm aiming for. I want to show how much I've contributed and how I can help the team grow.
+90 | R01:S03:T008 | James | You're doing great, Emily. Your confidence is strong, and your clarity is improving. Keep that up.
+91 | R01:S03:T009 | Emily | Thanks, I'm trying my best. I think I'm getting better at presenting complex ideas in a simple way.
+92 | R01:S03:T010 | James | You're definitely on the right track. I noticed you're more relaxed now, and that shows in your delivery.
+93 | R01:S03:T011 | Emily | I think I'm starting to feel more at ease. It helps knowing I have someone like you to support me.
+94 | R01:S03:T012 | James | That's what I'm here for. Let's go through the slides one more time and then I'll give you a few pointers for the Q&A part.
+95 | R01:S03:T013 | Emily | Sounds good. I'm ready to practice and make sure I'm fully prepared for the meeting.
+96 | R01:S03:T014 | James | Perfect. I'll see you in an hour. You're going to do great, Emily.
+Return JSON only.

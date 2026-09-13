@@ -1,0 +1,2130 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-109164-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-109164:P02:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-109164:P04:T002\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-109164:P04:T013\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-109164:P01:T001 | Emily | I'm really struggling at school. I just can't seem to keep up with my classes.\ncc-train-episode-109164:P01:T002 | James | Have you talked to your teachers about it? Maybe they can help you come up with a plan to get back on track.\ncc-train-episode-109164:P01:T003 | Emily | I haven't yet, but I will. But it's not just school. My parents are getting a divorce and I feel like everything is falling apart.\ncc-train-episode-109164:P01:T004 | James | That's really tough. Have you talked to anyone about how you're feeling?\ncc-train-episode-109164:P01:T005 | Emily | No, I haven't. I feel like I don't have anyone to talk to. I don't have any friends.\ncc-train-episode-109164:P01:T006 | James | That must be really hard. But trust me, you're not alone. You can talk to me anytime you need to.\ncc-train-episode-109164:P01:T007 | Emily | Thank you, that means a lot to me. But honestly, everything is just making me feel really down. I think I might be depressed.\ncc-train-episode-109164:P01:T008 | James | It's important to take care of your mental health. Have you considered talking to a professional about how you're feeling?\ncc-train-episode-109164:P01:T009 | Emily | I haven't, but maybe it's a good idea. I just feel like everything is so overwhelming right now.\ncc-train-episode-109164:P01:T010 | James | It's understandable to feel that way. But remember, you're strong and you will get through this. And if you ever need someone to talk to, I'm here for you.\ncc-train-episode-109164:P02:T001 | Emily | Have you ever had that feeling where you just want to leave everything behind and start fresh somewhere else?\ncc-train-episode-109164:P02:T002 | James | I can't say that I have. Is everything okay?\ncc-train-episode-109164:P02:T003 | Emily | I don't know. I feel like everywhere I look, there are reminders of my problems. School, home, even my neighborhood. I just want a change of scenery.\ncc-train-episode-109164:P02:T004 | James | I get where you're coming from, but running away won't solve your problems. You'll just be taking them with you.\ncc-train-episode-109164:P02:T005 | Emily | I know, but sometimes I feel like I'm suffocating. The world below me looks so vast and full of possibilities. Maybe there's something out there for me.\ncc-train-episode-109164:P02:T006 | James | It's natural to feel that way, especially with everything going on in your life. But instead of running away, maybe you could try to make small changes in your current environment to improve it.\ncc-train-episode-109164:P02:T007 | Emily | That's true. Maybe I could join a club or talk to a therapist about my feelings. It's just hard to see the light at the end of the tunnel sometimes.\ncc-train-episode-109164:P02:T008 | James | I understand. Just remember, you're not alone in this. You have friends who care about you and are here to support you through it all.\ncc-train-episode-109164:P03:T001 | Emily | Hey, have you noticed that I've lost some weight?\ncc-train-episode-109164:P03:T002 | James | Really? Congratulations! How did you do it?\ncc-train-episode-109164:P03:T003 | Emily | I'm on a strict diet and I exercise regularly. It's been really challenging, but I feel great now!\ncc-train-episode-109164:P03:T004 | James | I've been trying to eat healthier too, but it's hard to stick to a diet sometimes.\ncc-train-episode-109164:P03:T005 | Emily | Yeah, it definitely takes discipline and dedication. But it's worth it in the end.\ncc-train-episode-109164:P03:T006 | James | I can imagine. So, have you been doing anything else besides eating well and working out?\ncc-train-episode-109164:P03:T007 | Emily | Not really. I've just been focusing on taking care of myself. It's been a nice change of pace from everything else that's been going on in my life.\ncc-train-episode-109164:P03:T008 | James | I understand. How have things been with your family and in school lately?\ncc-train-episode-109164:P03:T009 | Emily | It's been tough, but I'm managing. I try not to let everything else affect my progress with my diet and exercise. It's been a good distraction for me.\ncc-train-episode-109164:P03:T010 | James | That's good to hear. Just remember to take care of yourself mentally as well. Your health is important in all aspects.\ncc-train-episode-109164:P03:T011 | Emily | Definitely. Thanks for the reminder. I'll keep that in mind.\ncc-train-episode-109164:P04:T001 | Emily |  I'm having a hard time comprehending what was discussed during class. Do you understand it better?\ncc-train-episode-109164:P04:T002 | James |  Yeah, I have a better understanding. Do you want me to explain it to you?\ncc-train-episode-109164:P04:T003 | Emily |  Yes, please. I'm just trying to make sure there isn't anything important that I missed.\ncc-train-episode-109164:P04:T004 | James |  So, basically, the professor was discussing the different types of renewable energy sources that we can use to help the environment. He mentioned solar, wind, and hydro energy.\ncc-train-episode-109164:P04:T005 | Emily |  Oh, I see. That makes sense now. Thanks for explaining it to me.\ncc-train-episode-109164:P04:T006 | James |  No problem. Do you remember our conversation about your diet a few weeks ago?\ncc-train-episode-109164:P04:T007 | Emily |  Yes, I do. I'm still keeping up with it.\ncc-train-episode-109164:P04:T008 | James |  That's great! I can see that you have lost a few pounds already.\ncc-train-episode-109164:P04:T009 | Emily |  Thank you for noticing. It hasn't been easy, but I'm determined to stick with it.\ncc-train-episode-109164:P04:T010 | James |  You got this! Keep up the good work. By the way, how have you been feeling lately?\ncc-train-episode-109164:P04:T011 | Emily |  Honestly, I've been feeling a bit overwhelmed with school and my personal life.\ncc-train-episode-109164:P04:T012 | James |  I'm sorry to hear that. Do you want to talk about it?\ncc-train-episode-109164:P04:T013 | Emily |  Yeah, that would be nice.\ncc-train-episode-109164:P05:T001 | Emily |  I can't believe she's here. Why did she have to come?\ncc-train-episode-109164:P05:T002 | James |  Who are you talking about?\ncc-train-episode-109164:P05:T003 | Emily |  My ex-girlfriend. She's trying to approach me.\ncc-train-episode-109164:P05:T004 | James |  Do you want me to distract her for you?\ncc-train-episode-109164:P05:T005 | Emily |  No, it's fine. I'll just walk the other way.\ncc-train-episode-109164:P05:T006 | James |  Are you okay? You seem really upset.\ncc-train-episode-109164:P05:T007 | Emily |  I just don't want to deal with her right now. It brings up a lot of painful memories.\ncc-train-episode-109164:P05:T008 | James |  I understand. Have you thought about talking to a therapist about it?\ncc-train-episode-109164:P05:T009 | Emily |  Yeah, I've been seeing someone for a while now. It does help, but sometimes the memories still come back to haunt me.\ncc-train-episode-109164:P05:T010 | James |  It's okay to take your time and move on at your own pace. You're strong enough to get through this.\ncc-train-episode-109164:P05:T011 | Emily |  Thanks, I needed to hear that. \ncc-train-episode-109164:P05:T012 | James |  Of course. We all have our struggles, but it's important to remember that we're not alone and that we have people who support us.\ncc-train-episode-109164:P05:T013 | Emily |  Yeah, you're right. It feels good to have friends who understand.\nR01:S01:T001 | James | You know, I've been thinking about how you've been doing with your workouts and your studies. Maybe we could find a way to combine them so you can feel more balanced.\nR01:S01:T002 | Emily | That sounds good, but I'm not sure how I'd manage both without getting overwhelmed.\nR01:S01:T003 | James | It doesn't have to be complicated. What if we set aside specific times each day for both? Like, 30 minutes for exercise and 15 for reviewing notes?\nR01:S01:T004 | Emily | I guess that could work. But I'm worried I won't have the energy to do both after a long day.\nR01:S01:T005 | James | I understand. But remember, even a short workout can help clear your mind and make studying more effective.\nR01:S01:T006 | Emily | You're right. I feel more focused after I work out, even if it's just a quick session.\nR01:S01:T007 | James | Exactly. And if you ever feel like you're not keeping up, we can adjust the schedule together.\nR01:S01:T008 | Emily | That would be really helpful. I just need someone to help me stay on track.\nR01:S01:T009 | James | I'm here for that. Let's start by picking a time that works best for you, and we'll build from there.\nR01:S01:T010 | Emily | Maybe after dinner? I usually have some time then before I go to bed.\nR01:S01:T011 | James | Perfect. We can do a short walk or some light stretching, and then review your notes. It'll help you unwind and prepare for the next day.\nR01:S01:T012 | Emily | I like that idea. It feels like it would give me a chance to breathe and not feel so stuck.\nR01:S01:T013 | James | That's the goal. Let's make this a habit, and see how it helps you with everything else.\nR01:S01:T014 | Emily | Okay, I'm in. Let's try it out and see how it goes.\nR01:S02:T001 | James | I remember when you mentioned feeling overwhelmed with school and your personal life. I've been in a similar situation before, and talking to someone helped me a lot.\nR01:S02:T002 | Emily | Yeah, I know. I've been going to a therapist, but sometimes it's hard to move past the pain.\nR01:S02:T003 | James | I get that. But there are other people who can help too, like your school counselor. I've spoken with them before, and they're really good at what they do.\nR01:S02:T004 | Emily | A school counselor? I hadn't thought about that. What do they do exactly?\nR01:S02:T005 | James | They help students with academic planning, stress management, and even personal issues. They can connect you with resources you might not know about.\nR01:S02:T006 | Emily | That does sound useful. I'm not sure if I should reach out, though.\nR01:S02:T007 | James | You don't have to do it alone. I can give you their contact information if you'd like. They're really approachable.\nR01:S02:T008 | Emily | You would do that? I don't know what to say.\nR01:S02:T009 | James | Of course. I just want to help you feel better. You've helped me through a lot, and I want to return the favor.\nR01:S02:T010 | Emily | Thank you, James. I'll think about it. It's just hard to take another step when everything feels so heavy.\nR01:S02:T011 | James | I know it's hard, but taking that step could be the beginning of something positive for you.\nR01:S02:T012 | Emily | You're right. I'll give them a call sometime this week.\nR01:S02:T013 | James | Great. I'll send you their info right away. And if you ever need to talk, I'm here.\nR01:S02:T014 | Emily | I really appreciate that. I don't know what I'd do without you.\nR01:S03:T001 | Emily | I just don't know how to deal with seeing her again. It's like everything I thought I had moved on from comes rushing back.\nR01:S03:T002 | James | I can see how that would be really hard. You don't have to face her right away if you're not ready.\nR01:S03:T003 | Emily | I know, but it's just so frustrating. I feel like I'm stuck in the past, and I can't seem to let go.\nR01:S03:T004 | James | It's not easy, but it's important to understand why you're avoiding her. Is it because of what happened, or because of how you're feeling now?\nR01:S03:T005 | Emily | It's both, honestly. I still feel hurt from what happened, and I don't want to relive that pain.\nR01:S03:T006 | James | That makes sense. You're not alone in feeling that way. It's okay to take time to process things.\nR01:S03:T007 | Emily | I just don't want to be reminded of how things fell apart. It's like every time I see her, I feel like I'm back to square one.\nR01:S03:T008 | James | I can see how that would be really tough. But maybe talking about it can help you feel less trapped by those memories.\nR01:S03:T009 | Emily | I guess I've been avoiding dealing with it. I just want to move on, but I don't know how.\nR01:S03:T010 | James | It's not about moving on quickly. It's about finding a way to heal at your own pace. I'm here to help you through that.\nR01:S03:T011 | Emily | Thank you, James. I didn't realize how much I needed someone to talk to about this.\nR01:S03:T012 | James | You're not the only one who's ever felt this way. It's okay to feel stuck, but it's also okay to take small steps forward.\nR01:S03:T013 | Emily | I'll try. I think I've been holding on to too much, and it's time to let some of it go.\nR01:S03:T014 | James | That's a brave step, Emily. You're doing the right thing by facing it, even if it's hard.",
+      "prompt_sha256": "9809bee8cf08006397531b110270d663e22f5670aa3f7d76dc86d3ca84694486",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily feels overwhelmed with her current workload?",
+          "options": {
+            "A": "She is dealing with personal issues and academic challenges simultaneously.",
+            "B": "She is struggling with a strict diet and exercise routine.",
+            "C": "She is trying to avoid her ex-girlfriend and is emotionally stressed.",
+            "D": "She is trying to manage her mental health through therapy."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-109164:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are factors that contribute to Emily's workload sustainability challenges?",
+          "options": {
+            "A": "Academic struggles",
+            "B": "Personal life issues",
+            "C": "Weight loss progress",
+            "D": "Emotional distress from past relationships",
+            "E": "Physical fitness goals"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P04:T011",
+            "cc-train-episode-109164:P05:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-109164:P04:T011",
+              "cc-train-episode-109164:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's conversation with James, based on the impact on her workload sustainability.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions feeling overwhelmed with school and personal life.",
+            "I2": "Emily discusses her weight loss and fitness progress.",
+            "I3": "Emily talks about seeing her ex-girlfriend and the emotional impact.",
+            "I4": "James suggests combining workouts with study time to help her balance."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P03:T001",
+            "cc-train-episode-109164:P04:T011",
+            "cc-train-episode-109164:P05:T003",
+            "R01:S01:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-109164:P04:T011",
+              "cc-train-episode-109164:P05:T003"
+            ],
+            "after_state": [
+              "R01:S01:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is the most direct trigger for Emily's discussion about workload sustainability?",
+          "options": {
+            "A": "Emily mentions her parents' divorce.",
+            "B": "Emily talks about her ex-girlfriend.",
+            "C": "Emily says she's having trouble comprehending class material.",
+            "D": "Emily mentions she's been feeling overwhelmed with school and personal life."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P04:T011"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "cc-train-episode-109164:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-109164-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-109164:P01:T001 | Emily | I'm really struggling at school. I just can't seem to keep up with my classes.\ncc-train-episode-109164:P01:T002 | James | Have you talked to your teachers about it? Maybe they can help you come up with a plan to get back on track.\ncc-train-episode-109164:P01:T003 | Emily | I haven't yet, but I will. But it's not just school. My parents are getting a divorce and I feel like everything is falling apart.\ncc-train-episode-109164:P01:T004 | James | That's really tough. Have you talked to anyone about how you're feeling?\ncc-train-episode-109164:P01:T005 | Emily | No, I haven't. I feel like I don't have anyone to talk to. I don't have any friends.\ncc-train-episode-109164:P01:T006 | James | That must be really hard. But trust me, you're not alone. You can talk to me anytime you need to.\ncc-train-episode-109164:P01:T007 | Emily | Thank you, that means a lot to me. But honestly, everything is just making me feel really down. I think I might be depressed.\ncc-train-episode-109164:P01:T008 | James | It's important to take care of your mental health. Have you considered talking to a professional about how you're feeling?\ncc-train-episode-109164:P01:T009 | Emily | I haven't, but maybe it's a good idea. I just feel like everything is so overwhelming right now.\ncc-train-episode-109164:P01:T010 | James | It's understandable to feel that way. But remember, you're strong and you will get through this. And if you ever need someone to talk to, I'm here for you.\ncc-train-episode-109164:P02:T001 | Emily | Have you ever had that feeling where you just want to leave everything behind and start fresh somewhere else?\ncc-train-episode-109164:P02:T002 | James | I can't say that I have. Is everything okay?\ncc-train-episode-109164:P02:T003 | Emily | I don't know. I feel like everywhere I look, there are reminders of my problems. School, home, even my neighborhood. I just want a change of scenery.\ncc-train-episode-109164:P02:T004 | James | I get where you're coming from, but running away won't solve your problems. You'll just be taking them with you.\ncc-train-episode-109164:P02:T005 | Emily | I know, but sometimes I feel like I'm suffocating. The world below me looks so vast and full of possibilities. Maybe there's something out there for me.\ncc-train-episode-109164:P02:T006 | James | It's natural to feel that way, especially with everything going on in your life. But instead of running away, maybe you could try to make small changes in your current environment to improve it.\ncc-train-episode-109164:P02:T007 | Emily | That's true. Maybe I could join a club or talk to a therapist about my feelings. It's just hard to see the light at the end of the tunnel sometimes.\ncc-train-episode-109164:P02:T008 | James | I understand. Just remember, you're not alone in this. You have friends who care about you and are here to support you through it all.\ncc-train-episode-109164:P03:T001 | Emily | Hey, have you noticed that I've lost some weight?\ncc-train-episode-109164:P03:T002 | James | Really? Congratulations! How did you do it?\ncc-train-episode-109164:P03:T003 | Emily | I'm on a strict diet and I exercise regularly. It's been really challenging, but I feel great now!\ncc-train-episode-109164:P03:T004 | James | I've been trying to eat healthier too, but it's hard to stick to a diet sometimes.\ncc-train-episode-109164:P03:T005 | Emily | Yeah, it definitely takes discipline and dedication. But it's worth it in the end.\ncc-train-episode-109164:P03:T006 | James | I can imagine. So, have you been doing anything else besides eating well and working out?\ncc-train-episode-109164:P03:T007 | Emily | Not really. I've just been focusing on taking care of myself. It's been a nice change of pace from everything else that's been going on in my life.\ncc-train-episode-109164:P03:T008 | James | I understand. How have things been with your family and in school lately?\ncc-train-episode-109164:P03:T009 | Emily | It's been tough, but I'm managing. I try not to let everything else affect my progress with my diet and exercise. It's been a good distraction for me.\ncc-train-episode-109164:P03:T010 | James | That's good to hear. Just remember to take care of yourself mentally as well. Your health is important in all aspects.\ncc-train-episode-109164:P03:T011 | Emily | Definitely. Thanks for the reminder. I'll keep that in mind.\ncc-train-episode-109164:P04:T001 | Emily |  I'm having a hard time comprehending what was discussed during class. Do you understand it better?\ncc-train-episode-109164:P04:T002 | James |  Yeah, I have a better understanding. Do you want me to explain it to you?\ncc-train-episode-109164:P04:T003 | Emily |  Yes, please. I'm just trying to make sure there isn't anything important that I missed.\ncc-train-episode-109164:P04:T004 | James |  So, basically, the professor was discussing the different types of renewable energy sources that we can use to help the environment. He mentioned solar, wind, and hydro energy.\ncc-train-episode-109164:P04:T005 | Emily |  Oh, I see. That makes sense now. Thanks for explaining it to me.\ncc-train-episode-109164:P04:T006 | James |  No problem. Do you remember our conversation about your diet a few weeks ago?\ncc-train-episode-109164:P04:T007 | Emily |  Yes, I do. I'm still keeping up with it.\ncc-train-episode-109164:P04:T008 | James |  That's great! I can see that you have lost a few pounds already.\ncc-train-episode-109164:P04:T009 | Emily |  Thank you for noticing. It hasn't been easy, but I'm determined to stick with it.\ncc-train-episode-109164:P04:T010 | James |  You got this! Keep up the good work. By the way, how have you been feeling lately?\ncc-train-episode-109164:P04:T011 | Emily |  Honestly, I've been feeling a bit overwhelmed with school and my personal life.\ncc-train-episode-109164:P04:T012 | James |  I'm sorry to hear that. Do you want to talk about it?\ncc-train-episode-109164:P04:T013 | Emily |  Yeah, that would be nice.\ncc-train-episode-109164:P05:T001 | Emily |  I can't believe she's here. Why did she have to come?\ncc-train-episode-109164:P05:T002 | James |  Who are you talking about?\ncc-train-episode-109164:P05:T003 | Emily |  My ex-girlfriend. She's trying to approach me.\ncc-train-episode-109164:P05:T004 | James |  Do you want me to distract her for you?\ncc-train-episode-109164:P05:T005 | Emily |  No, it's fine. I'll just walk the other way.\ncc-train-episode-109164:P05:T006 | James |  Are you okay? You seem really upset.\ncc-train-episode-109164:P05:T007 | Emily |  I just don't want to deal with her right now. It brings up a lot of painful memories.\ncc-train-episode-109164:P05:T008 | James |  I understand. Have you thought about talking to a therapist about it?\ncc-train-episode-109164:P05:T009 | Emily |  Yeah, I've been seeing someone for a while now. It does help, but sometimes the memories still come back to haunt me.\ncc-train-episode-109164:P05:T010 | James |  It's okay to take your time and move on at your own pace. You're strong enough to get through this.\ncc-train-episode-109164:P05:T011 | Emily |  Thanks, I needed to hear that. \ncc-train-episode-109164:P05:T012 | James |  Of course. We all have our struggles, but it's important to remember that we're not alone and that we have people who support us.\ncc-train-episode-109164:P05:T013 | Emily |  Yeah, you're right. It feels good to have friends who understand.\nR01:S01:T001 | James | You know, I've been thinking about how you've been doing with your workouts and your studies. Maybe we could find a way to combine them so you can feel more balanced.\nR01:S01:T002 | Emily | That sounds good, but I'm not sure how I'd manage both without getting overwhelmed.\nR01:S01:T003 | James | It doesn't have to be complicated. What if we set aside specific times each day for both? Like, 30 minutes for exercise and 15 for reviewing notes?\nR01:S01:T004 | Emily | I guess that could work. But I'm worried I won't have the energy to do both after a long day.\nR01:S01:T005 | James | I understand. But remember, even a short workout can help clear your mind and make studying more effective.\nR01:S01:T006 | Emily | You're right. I feel more focused after I work out, even if it's just a quick session.\nR01:S01:T007 | James | Exactly. And if you ever feel like you're not keeping up, we can adjust the schedule together.\nR01:S01:T008 | Emily | That would be really helpful. I just need someone to help me stay on track.\nR01:S01:T009 | James | I'm here for that. Let's start by picking a time that works best for you, and we'll build from there.\nR01:S01:T010 | Emily | Maybe after dinner? I usually have some time then before I go to bed.\nR01:S01:T011 | James | Perfect. We can do a short walk or some light stretching, and then review your notes. It'll help you unwind and prepare for the next day.\nR01:S01:T012 | Emily | I like that idea. It feels like it would give me a chance to breathe and not feel so stuck.\nR01:S01:T013 | James | That's the goal. Let's make this a habit, and see how it helps you with everything else.\nR01:S01:T014 | Emily | Okay, I'm in. Let's try it out and see how it goes.\nR01:S02:T001 | James | I remember when you mentioned feeling overwhelmed with school and your personal life. I've been in a similar situation before, and talking to someone helped me a lot.\nR01:S02:T002 | Emily | Yeah, I know. I've been going to a therapist, but sometimes it's hard to move past the pain.\nR01:S02:T003 | James | I get that. But there are other people who can help too, like your school counselor. I've spoken with them before, and they're really good at what they do.\nR01:S02:T004 | Emily | A school counselor? I hadn't thought about that. What do they do exactly?\nR01:S02:T005 | James | They help students with academic planning, stress management, and even personal issues. They can connect you with resources you might not know about.\nR01:S02:T006 | Emily | That does sound useful. I'm not sure if I should reach out, though.\nR01:S02:T007 | James | You don't have to do it alone. I can give you their contact information if you'd like. They're really approachable.\nR01:S02:T008 | Emily | You would do that? I don't know what to say.\nR01:S02:T009 | James | Of course. I just want to help you feel better. You've helped me through a lot, and I want to return the favor.\nR01:S02:T010 | Emily | Thank you, James. I'll think about it. It's just hard to take another step when everything feels so heavy.\nR01:S02:T011 | James | I know it's hard, but taking that step could be the beginning of something positive for you.\nR01:S02:T012 | Emily | You're right. I'll give them a call sometime this week.\nR01:S02:T013 | James | Great. I'll send you their info right away. And if you ever need to talk, I'm here.\nR01:S02:T014 | Emily | I really appreciate that. I don't know what I'd do without you.\nR01:S03:T001 | Emily | I just don't know how to deal with seeing her again. It's like everything I thought I had moved on from comes rushing back.\nR01:S03:T002 | James | I can see how that would be really hard. You don't have to face her right away if you're not ready.\nR01:S03:T003 | Emily | I know, but it's just so frustrating. I feel like I'm stuck in the past, and I can't seem to let go.\nR01:S03:T004 | James | It's not easy, but it's important to understand why you're avoiding her. Is it because of what happened, or because of how you're feeling now?\nR01:S03:T005 | Emily | It's both, honestly. I still feel hurt from what happened, and I don't want to relive that pain.\nR01:S03:T006 | James | That makes sense. You're not alone in feeling that way. It's okay to take time to process things.\nR01:S03:T007 | Emily | I just don't want to be reminded of how things fell apart. It's like every time I see her, I feel like I'm back to square one.\nR01:S03:T008 | James | I can see how that would be really tough. But maybe talking about it can help you feel less trapped by those memories.\nR01:S03:T009 | Emily | I guess I've been avoiding dealing with it. I just want to move on, but I don't know how.\nR01:S03:T010 | James | It's not about moving on quickly. It's about finding a way to heal at your own pace. I'm here to help you through that.\nR01:S03:T011 | Emily | Thank you, James. I didn't realize how much I needed someone to talk to about this.\nR01:S03:T012 | James | You're not the only one who's ever felt this way. It's okay to feel stuck, but it's also okay to take small steps forward.\nR01:S03:T013 | Emily | I'll try. I think I've been holding on to too much, and it's time to let some of it go.\nR01:S03:T014 | James | That's a brave step, Emily. You're doing the right thing by facing it, even if it's hard.",
+      "prompt_sha256": "7d9a65618b37791f780fd803a0d15bfb75dc7e3af424c531d3958bee448ddc56",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "candidate_count_mismatch:single_choice:3:4",
+        "candidate_total_mismatch:7:8"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily feels overwhelmed according to the dialogue?",
+          "options": {
+            "A": "She is struggling with schoolwork and personal issues.",
+            "B": "She is dealing with a strict diet and exercise routine.",
+            "C": "She is trying to avoid her ex-girlfriend.",
+            "D": "She is having trouble understanding renewable energy."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason for feeling overwhelmed",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a form of support James offers Emily?",
+          "options": {
+            "A": "He suggests combining workouts with study sessions.",
+            "B": "He offers to distract her from her ex-girlfriend.",
+            "C": "He recommends talking to a school counselor.",
+            "D": "He encourages her to avoid dealing with her past."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S02:T007",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S02:T007",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "type of support offered",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some of the ways Emily is trying to cope with her stress and emotional challenges?",
+          "options": {
+            "A": "She is focusing on her diet and exercise.",
+            "B": "She is avoiding her ex-girlfriend.",
+            "C": "She is talking to a therapist.",
+            "D": "She is trying to understand renewable energy.",
+            "E": "She is seeking support from James."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P03:T001",
+            "cc-train-episode-109164:P05:T005",
+            "cc-train-episode-109164:P05:T009",
+            "R01:S01:T008",
+            "R01:S02:T007",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P03:T001",
+              "cc-train-episode-109164:P05:T005",
+              "cc-train-episode-109164:P05:T009",
+              "R01:S01:T008",
+              "R01:S02:T007",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "coping mechanisms",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of James suggesting a specific time for workouts and study sessions?",
+          "options": {
+            "A": "To help Emily manage her time better.",
+            "B": "To distract her from her personal life.",
+            "C": "To ensure she loses more weight.",
+            "D": "To help her understand renewable energy."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T005",
+            "R01:S01:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T005",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "purpose of time management",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as resources that could help Emily with her emotional and academic challenges?",
+          "options": {
+            "A": "A school counselor",
+            "B": "A therapist",
+            "C": "James",
+            "D": "Her teachers",
+            "E": "Her parents"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "cc-train-episode-109164:P01:T007",
+            "R01:S01:T008",
+            "cc-train-episode-109164:P01:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "cc-train-episode-109164:P01:T007",
+              "R01:S01:T008",
+              "cc-train-episode-109164:P01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "resources for support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is struggling at school.",
+            "I2": "James suggests talking to a school counselor.",
+            "I3": "Emily says she is feeling overwhelmed with school and personal life.",
+            "I4": "James encourages her to take small steps forward."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P04:T011",
+            "R01:S02:T007",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P04:T011",
+              "R01:S02:T007",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she is on a strict diet and exercises regularly.",
+            "I2": "James mentions he's been trying to eat healthier.",
+            "I3": "Emily says she's been focusing on taking care of herself.",
+            "I4": "James reminds her to take care of her mental health."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P03:T003",
+            "cc-train-episode-109164:P03:T004",
+            "cc-train-episode-109164:P03:T007",
+            "cc-train-episode-109164:P03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P03:T003",
+              "cc-train-episode-109164:P03:T004",
+              "cc-train-episode-109164:P03:T007",
+              "cc-train-episode-109164:P03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        }
+      ],
+      "type_counts": {
+        "single_choice": 3,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 3
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-109164-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"health improvement motivation\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-109164:P03:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-109164:P04:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-109164:P04:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"health improvement motivation\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-109164:P01:T001 | Emily | I'm really struggling at school. I just can't seem to keep up with my classes.\ncc-train-episode-109164:P01:T002 | James | Have you talked to your teachers about it? Maybe they can help you come up with a plan to get back on track.\ncc-train-episode-109164:P01:T003 | Emily | I haven't yet, but I will. But it's not just school. My parents are getting a divorce and I feel like everything is falling apart.\ncc-train-episode-109164:P01:T004 | James | That's really tough. Have you talked to anyone about how you're feeling?\ncc-train-episode-109164:P01:T005 | Emily | No, I haven't. I feel like I don't have anyone to talk to. I don't have any friends.\ncc-train-episode-109164:P01:T006 | James | That must be really hard. But trust me, you're not alone. You can talk to me anytime you need to.\ncc-train-episode-109164:P01:T007 | Emily | Thank you, that means a lot to me. But honestly, everything is just making me feel really down. I think I might be depressed.\ncc-train-episode-109164:P01:T008 | James | It's important to take care of your mental health. Have you considered talking to a professional about how you're feeling?\ncc-train-episode-109164:P01:T009 | Emily | I haven't, but maybe it's a good idea. I just feel like everything is so overwhelming right now.\ncc-train-episode-109164:P01:T010 | James | It's understandable to feel that way. But remember, you're strong and you will get through this. And if you ever need someone to talk to, I'm here for you.\ncc-train-episode-109164:P02:T001 | Emily | Have you ever had that feeling where you just want to leave everything behind and start fresh somewhere else?\ncc-train-episode-109164:P02:T002 | James | I can't say that I have. Is everything okay?\ncc-train-episode-109164:P02:T003 | Emily | I don't know. I feel like everywhere I look, there are reminders of my problems. School, home, even my neighborhood. I just want a change of scenery.\ncc-train-episode-109164:P02:T004 | James | I get where you're coming from, but running away won't solve your problems. You'll just be taking them with you.\ncc-train-episode-109164:P02:T005 | Emily | I know, but sometimes I feel like I'm suffocating. The world below me looks so vast and full of possibilities. Maybe there's something out there for me.\ncc-train-episode-109164:P02:T006 | James | It's natural to feel that way, especially with everything going on in your life. But instead of running away, maybe you could try to make small changes in your current environment to improve it.\ncc-train-episode-109164:P02:T007 | Emily | That's true. Maybe I could join a club or talk to a therapist about my feelings. It's just hard to see the light at the end of the tunnel sometimes.\ncc-train-episode-109164:P02:T008 | James | I understand. Just remember, you're not alone in this. You have friends who care about you and are here to support you through it all.\ncc-train-episode-109164:P03:T001 | Emily | Hey, have you noticed that I've lost some weight?\ncc-train-episode-109164:P03:T002 | James | Really? Congratulations! How did you do it?\ncc-train-episode-109164:P03:T003 | Emily | I'm on a strict diet and I exercise regularly. It's been really challenging, but I feel great now!\ncc-train-episode-109164:P03:T004 | James | I've been trying to eat healthier too, but it's hard to stick to a diet sometimes.\ncc-train-episode-109164:P03:T005 | Emily | Yeah, it definitely takes discipline and dedication. But it's worth it in the end.\ncc-train-episode-109164:P03:T006 | James | I can imagine. So, have you been doing anything else besides eating well and working out?\ncc-train-episode-109164:P03:T007 | Emily | Not really. I've just been focusing on taking care of myself. It's been a nice change of pace from everything else that's been going on in my life.\ncc-train-episode-109164:P03:T008 | James | I understand. How have things been with your family and in school lately?\ncc-train-episode-109164:P03:T009 | Emily | It's been tough, but I'm managing. I try not to let everything else affect my progress with my diet and exercise. It's been a good distraction for me.\ncc-train-episode-109164:P03:T010 | James | That's good to hear. Just remember to take care of yourself mentally as well. Your health is important in all aspects.\ncc-train-episode-109164:P03:T011 | Emily | Definitely. Thanks for the reminder. I'll keep that in mind.\ncc-train-episode-109164:P04:T001 | Emily |  I'm having a hard time comprehending what was discussed during class. Do you understand it better?\ncc-train-episode-109164:P04:T002 | James |  Yeah, I have a better understanding. Do you want me to explain it to you?\ncc-train-episode-109164:P04:T003 | Emily |  Yes, please. I'm just trying to make sure there isn't anything important that I missed.\ncc-train-episode-109164:P04:T004 | James |  So, basically, the professor was discussing the different types of renewable energy sources that we can use to help the environment. He mentioned solar, wind, and hydro energy.\ncc-train-episode-109164:P04:T005 | Emily |  Oh, I see. That makes sense now. Thanks for explaining it to me.\ncc-train-episode-109164:P04:T006 | James |  No problem. Do you remember our conversation about your diet a few weeks ago?\ncc-train-episode-109164:P04:T007 | Emily |  Yes, I do. I'm still keeping up with it.\ncc-train-episode-109164:P04:T008 | James |  That's great! I can see that you have lost a few pounds already.\ncc-train-episode-109164:P04:T009 | Emily |  Thank you for noticing. It hasn't been easy, but I'm determined to stick with it.\ncc-train-episode-109164:P04:T010 | James |  You got this! Keep up the good work. By the way, how have you been feeling lately?\ncc-train-episode-109164:P04:T011 | Emily |  Honestly, I've been feeling a bit overwhelmed with school and my personal life.\ncc-train-episode-109164:P04:T012 | James |  I'm sorry to hear that. Do you want to talk about it?\ncc-train-episode-109164:P04:T013 | Emily |  Yeah, that would be nice.\ncc-train-episode-109164:P05:T001 | Emily |  I can't believe she's here. Why did she have to come?\ncc-train-episode-109164:P05:T002 | James |  Who are you talking about?\ncc-train-episode-109164:P05:T003 | Emily |  My ex-girlfriend. She's trying to approach me.\ncc-train-episode-109164:P05:T004 | James |  Do you want me to distract her for you?\ncc-train-episode-109164:P05:T005 | Emily |  No, it's fine. I'll just walk the other way.\ncc-train-episode-109164:P05:T006 | James |  Are you okay? You seem really upset.\ncc-train-episode-109164:P05:T007 | Emily |  I just don't want to deal with her right now. It brings up a lot of painful memories.\ncc-train-episode-109164:P05:T008 | James |  I understand. Have you thought about talking to a therapist about it?\ncc-train-episode-109164:P05:T009 | Emily |  Yeah, I've been seeing someone for a while now. It does help, but sometimes the memories still come back to haunt me.\ncc-train-episode-109164:P05:T010 | James |  It's okay to take your time and move on at your own pace. You're strong enough to get through this.\ncc-train-episode-109164:P05:T011 | Emily |  Thanks, I needed to hear that. \ncc-train-episode-109164:P05:T012 | James |  Of course. We all have our struggles, but it's important to remember that we're not alone and that we have people who support us.\ncc-train-episode-109164:P05:T013 | Emily |  Yeah, you're right. It feels good to have friends who understand.\nR01:S01:T001 | James | You know, I've been thinking about how you've been doing with your workouts and your studies. Maybe we could find a way to combine them so you can feel more balanced.\nR01:S01:T002 | Emily | That sounds good, but I'm not sure how I'd manage both without getting overwhelmed.\nR01:S01:T003 | James | It doesn't have to be complicated. What if we set aside specific times each day for both? Like, 30 minutes for exercise and 15 for reviewing notes?\nR01:S01:T004 | Emily | I guess that could work. But I'm worried I won't have the energy to do both after a long day.\nR01:S01:T005 | James | I understand. But remember, even a short workout can help clear your mind and make studying more effective.\nR01:S01:T006 | Emily | You're right. I feel more focused after I work out, even if it's just a quick session.\nR01:S01:T007 | James | Exactly. And if you ever feel like you're not keeping up, we can adjust the schedule together.\nR01:S01:T008 | Emily | That would be really helpful. I just need someone to help me stay on track.\nR01:S01:T009 | James | I'm here for that. Let's start by picking a time that works best for you, and we'll build from there.\nR01:S01:T010 | Emily | Maybe after dinner? I usually have some time then before I go to bed.\nR01:S01:T011 | James | Perfect. We can do a short walk or some light stretching, and then review your notes. It'll help you unwind and prepare for the next day.\nR01:S01:T012 | Emily | I like that idea. It feels like it would give me a chance to breathe and not feel so stuck.\nR01:S01:T013 | James | That's the goal. Let's make this a habit, and see how it helps you with everything else.\nR01:S01:T014 | Emily | Okay, I'm in. Let's try it out and see how it goes.\nR01:S02:T001 | James | I remember when you mentioned feeling overwhelmed with school and your personal life. I've been in a similar situation before, and talking to someone helped me a lot.\nR01:S02:T002 | Emily | Yeah, I know. I've been going to a therapist, but sometimes it's hard to move past the pain.\nR01:S02:T003 | James | I get that. But there are other people who can help too, like your school counselor. I've spoken with them before, and they're really good at what they do.\nR01:S02:T004 | Emily | A school counselor? I hadn't thought about that. What do they do exactly?\nR01:S02:T005 | James | They help students with academic planning, stress management, and even personal issues. They can connect you with resources you might not know about.\nR01:S02:T006 | Emily | That does sound useful. I'm not sure if I should reach out, though.\nR01:S02:T007 | James | You don't have to do it alone. I can give you their contact information if you'd like. They're really approachable.\nR01:S02:T008 | Emily | You would do that? I don't know what to say.\nR01:S02:T009 | James | Of course. I just want to help you feel better. You've helped me through a lot, and I want to return the favor.\nR01:S02:T010 | Emily | Thank you, James. I'll think about it. It's just hard to take another step when everything feels so heavy.\nR01:S02:T011 | James | I know it's hard, but taking that step could be the beginning of something positive for you.\nR01:S02:T012 | Emily | You're right. I'll give them a call sometime this week.\nR01:S02:T013 | James | Great. I'll send you their info right away. And if you ever need to talk, I'm here.\nR01:S02:T014 | Emily | I really appreciate that. I don't know what I'd do without you.\nR01:S03:T001 | Emily | I just don't know how to deal with seeing her again. It's like everything I thought I had moved on from comes rushing back.\nR01:S03:T002 | James | I can see how that would be really hard. You don't have to face her right away if you're not ready.\nR01:S03:T003 | Emily | I know, but it's just so frustrating. I feel like I'm stuck in the past, and I can't seem to let go.\nR01:S03:T004 | James | It's not easy, but it's important to understand why you're avoiding her. Is it because of what happened, or because of how you're feeling now?\nR01:S03:T005 | Emily | It's both, honestly. I still feel hurt from what happened, and I don't want to relive that pain.\nR01:S03:T006 | James | That makes sense. You're not alone in feeling that way. It's okay to take time to process things.\nR01:S03:T007 | Emily | I just don't want to be reminded of how things fell apart. It's like every time I see her, I feel like I'm back to square one.\nR01:S03:T008 | James | I can see how that would be really tough. But maybe talking about it can help you feel less trapped by those memories.\nR01:S03:T009 | Emily | I guess I've been avoiding dealing with it. I just want to move on, but I don't know how.\nR01:S03:T010 | James | It's not about moving on quickly. It's about finding a way to heal at your own pace. I'm here to help you through that.\nR01:S03:T011 | Emily | Thank you, James. I didn't realize how much I needed someone to talk to about this.\nR01:S03:T012 | James | You're not the only one who's ever felt this way. It's okay to feel stuck, but it's also okay to take small steps forward.\nR01:S03:T013 | Emily | I'll try. I think I've been holding on to too much, and it's time to let some of it go.\nR01:S03:T014 | James | That's a brave step, Emily. You're doing the right thing by facing it, even if it's hard.",
+      "prompt_sha256": "b28df696506f5829e336751790e3eaf5e5142cf932a5a0321aec821271016167",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily started focusing on her diet and exercise?",
+          "options": {
+            "A": "To improve her mental health and cope with personal challenges",
+            "B": "Because James asked her about it directly",
+            "C": "To impress James with her physical appearance",
+            "D": "She wanted to lose weight for a specific event"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P03:T001",
+            "cc-train-episode-109164:P03:T009",
+            "cc-train-episode-109164:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-109164:P04:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-109164:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "health improvement motivation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents the causal chain in Emily's behavior related to health improvement?",
+          "options": {
+            "A": "Personal stress → Weight loss → Improved mental clarity",
+            "B": "Weight loss → Personal stress → Improved mental clarity",
+            "C": "Improved mental clarity → Weight loss → Personal stress",
+            "D": "Personal stress → Improved mental clarity → Weight loss"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P03:T009",
+            "cc-train-episode-109164:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-109164:P04:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-109164:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "health improvement motivation",
+          "distractor_strategy": "alternative_causal_order",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are factors that contributed to Emily's motivation for health improvement?",
+          "options": {
+            "A": "Feeling overwhelmed with school and personal life",
+            "B": "James encouraging her to talk to a therapist",
+            "C": "Her parents getting a divorce",
+            "D": "Her desire to feel more focused and balanced",
+            "E": "Her ex-girlfriend approaching her"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P03:T001",
+            "cc-train-episode-109164:P03:T009",
+            "cc-train-episode-109164:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-109164:P04:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-109164:P04:T011",
+              "cc-train-episode-109164:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "health improvement motivation",
+          "distractor_strategy": "irrelevant_factors",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they likely occurred in Emily's journey toward health improvement.",
+          "options": {},
+          "items": {
+            "I1": "Emily felt overwhelmed with school and personal life",
+            "I2": "Emily started focusing on diet and exercise",
+            "I3": "James noticed her weight loss and asked about it",
+            "I4": "Emily felt more focused and balanced"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P03:T001",
+            "cc-train-episode-109164:P04:T008",
+            "cc-train-episode-109164:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-109164:P04:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-109164:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "health improvement motivation",
+          "distractor_strategy": "reordered_causal_chain",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-109164-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-109164:P01:T001 | Emily | I'm really struggling at school. I just can't seem to keep up with my classes.\ncc-train-episode-109164:P01:T002 | James | Have you talked to your teachers about it? Maybe they can help you come up with a plan to get back on track.\ncc-train-episode-109164:P01:T003 | Emily | I haven't yet, but I will. But it's not just school. My parents are getting a divorce and I feel like everything is falling apart.\ncc-train-episode-109164:P01:T004 | James | That's really tough. Have you talked to anyone about how you're feeling?\ncc-train-episode-109164:P01:T005 | Emily | No, I haven't. I feel like I don't have anyone to talk to. I don't have any friends.\ncc-train-episode-109164:P01:T006 | James | That must be really hard. But trust me, you're not alone. You can talk to me anytime you need to.\ncc-train-episode-109164:P01:T007 | Emily | Thank you, that means a lot to me. But honestly, everything is just making me feel really down. I think I might be depressed.\ncc-train-episode-109164:P01:T008 | James | It's important to take care of your mental health. Have you considered talking to a professional about how you're feeling?\ncc-train-episode-109164:P01:T009 | Emily | I haven't, but maybe it's a good idea. I just feel like everything is so overwhelming right now.\ncc-train-episode-109164:P01:T010 | James | It's understandable to feel that way. But remember, you're strong and you will get through this. And if you ever need someone to talk to, I'm here for you.\ncc-train-episode-109164:P02:T001 | Emily | Have you ever had that feeling where you just want to leave everything behind and start fresh somewhere else?\ncc-train-episode-109164:P02:T002 | James | I can't say that I have. Is everything okay?\ncc-train-episode-109164:P02:T003 | Emily | I don't know. I feel like everywhere I look, there are reminders of my problems. School, home, even my neighborhood. I just want a change of scenery.\ncc-train-episode-109164:P02:T004 | James | I get where you're coming from, but running away won't solve your problems. You'll just be taking them with you.\ncc-train-episode-109164:P02:T005 | Emily | I know, but sometimes I feel like I'm suffocating. The world below me looks so vast and full of possibilities. Maybe there's something out there for me.\ncc-train-episode-109164:P02:T006 | James | It's natural to feel that way, especially with everything going on in your life. But instead of running away, maybe you could try to make small changes in your current environment to improve it.\ncc-train-episode-109164:P02:T007 | Emily | That's true. Maybe I could join a club or talk to a therapist about my feelings. It's just hard to see the light at the end of the tunnel sometimes.\ncc-train-episode-109164:P02:T008 | James | I understand. Just remember, you're not alone in this. You have friends who care about you and are here to support you through it all.\ncc-train-episode-109164:P03:T001 | Emily | Hey, have you noticed that I've lost some weight?\ncc-train-episode-109164:P03:T002 | James | Really? Congratulations! How did you do it?\ncc-train-episode-109164:P03:T003 | Emily | I'm on a strict diet and I exercise regularly. It's been really challenging, but I feel great now!\ncc-train-episode-109164:P03:T004 | James | I've been trying to eat healthier too, but it's hard to stick to a diet sometimes.\ncc-train-episode-109164:P03:T005 | Emily | Yeah, it definitely takes discipline and dedication. But it's worth it in the end.\ncc-train-episode-109164:P03:T006 | James | I can imagine. So, have you been doing anything else besides eating well and working out?\ncc-train-episode-109164:P03:T007 | Emily | Not really. I've just been focusing on taking care of myself. It's been a nice change of pace from everything else that's been going on in my life.\ncc-train-episode-109164:P03:T008 | James | I understand. How have things been with your family and in school lately?\ncc-train-episode-109164:P03:T009 | Emily | It's been tough, but I'm managing. I try not to let everything else affect my progress with my diet and exercise. It's been a good distraction for me.\ncc-train-episode-109164:P03:T010 | James | That's good to hear. Just remember to take care of yourself mentally as well. Your health is important in all aspects.\ncc-train-episode-109164:P03:T011 | Emily | Definitely. Thanks for the reminder. I'll keep that in mind.\ncc-train-episode-109164:P04:T001 | Emily |  I'm having a hard time comprehending what was discussed during class. Do you understand it better?\ncc-train-episode-109164:P04:T002 | James |  Yeah, I have a better understanding. Do you want me to explain it to you?\ncc-train-episode-109164:P04:T003 | Emily |  Yes, please. I'm just trying to make sure there isn't anything important that I missed.\ncc-train-episode-109164:P04:T004 | James |  So, basically, the professor was discussing the different types of renewable energy sources that we can use to help the environment. He mentioned solar, wind, and hydro energy.\ncc-train-episode-109164:P04:T005 | Emily |  Oh, I see. That makes sense now. Thanks for explaining it to me.\ncc-train-episode-109164:P04:T006 | James |  No problem. Do you remember our conversation about your diet a few weeks ago?\ncc-train-episode-109164:P04:T007 | Emily |  Yes, I do. I'm still keeping up with it.\ncc-train-episode-109164:P04:T008 | James |  That's great! I can see that you have lost a few pounds already.\ncc-train-episode-109164:P04:T009 | Emily |  Thank you for noticing. It hasn't been easy, but I'm determined to stick with it.\ncc-train-episode-109164:P04:T010 | James |  You got this! Keep up the good work. By the way, how have you been feeling lately?\ncc-train-episode-109164:P04:T011 | Emily |  Honestly, I've been feeling a bit overwhelmed with school and my personal life.\ncc-train-episode-109164:P04:T012 | James |  I'm sorry to hear that. Do you want to talk about it?\ncc-train-episode-109164:P04:T013 | Emily |  Yeah, that would be nice.\ncc-train-episode-109164:P05:T001 | Emily |  I can't believe she's here. Why did she have to come?\ncc-train-episode-109164:P05:T002 | James |  Who are you talking about?\ncc-train-episode-109164:P05:T003 | Emily |  My ex-girlfriend. She's trying to approach me.\ncc-train-episode-109164:P05:T004 | James |  Do you want me to distract her for you?\ncc-train-episode-109164:P05:T005 | Emily |  No, it's fine. I'll just walk the other way.\ncc-train-episode-109164:P05:T006 | James |  Are you okay? You seem really upset.\ncc-train-episode-109164:P05:T007 | Emily |  I just don't want to deal with her right now. It brings up a lot of painful memories.\ncc-train-episode-109164:P05:T008 | James |  I understand. Have you thought about talking to a therapist about it?\ncc-train-episode-109164:P05:T009 | Emily |  Yeah, I've been seeing someone for a while now. It does help, but sometimes the memories still come back to haunt me.\ncc-train-episode-109164:P05:T010 | James |  It's okay to take your time and move on at your own pace. You're strong enough to get through this.\ncc-train-episode-109164:P05:T011 | Emily |  Thanks, I needed to hear that. \ncc-train-episode-109164:P05:T012 | James |  Of course. We all have our struggles, but it's important to remember that we're not alone and that we have people who support us.\ncc-train-episode-109164:P05:T013 | Emily |  Yeah, you're right. It feels good to have friends who understand.\nR01:S01:T001 | James | You know, I've been thinking about how you've been doing with your workouts and your studies. Maybe we could find a way to combine them so you can feel more balanced.\nR01:S01:T002 | Emily | That sounds good, but I'm not sure how I'd manage both without getting overwhelmed.\nR01:S01:T003 | James | It doesn't have to be complicated. What if we set aside specific times each day for both? Like, 30 minutes for exercise and 15 for reviewing notes?\nR01:S01:T004 | Emily | I guess that could work. But I'm worried I won't have the energy to do both after a long day.\nR01:S01:T005 | James | I understand. But remember, even a short workout can help clear your mind and make studying more effective.\nR01:S01:T006 | Emily | You're right. I feel more focused after I work out, even if it's just a quick session.\nR01:S01:T007 | James | Exactly. And if you ever feel like you're not keeping up, we can adjust the schedule together.\nR01:S01:T008 | Emily | That would be really helpful. I just need someone to help me stay on track.\nR01:S01:T009 | James | I'm here for that. Let's start by picking a time that works best for you, and we'll build from there.\nR01:S01:T010 | Emily | Maybe after dinner? I usually have some time then before I go to bed.\nR01:S01:T011 | James | Perfect. We can do a short walk or some light stretching, and then review your notes. It'll help you unwind and prepare for the next day.\nR01:S01:T012 | Emily | I like that idea. It feels like it would give me a chance to breathe and not feel so stuck.\nR01:S01:T013 | James | That's the goal. Let's make this a habit, and see how it helps you with everything else.\nR01:S01:T014 | Emily | Okay, I'm in. Let's try it out and see how it goes.\nR01:S02:T001 | James | I remember when you mentioned feeling overwhelmed with school and your personal life. I've been in a similar situation before, and talking to someone helped me a lot.\nR01:S02:T002 | Emily | Yeah, I know. I've been going to a therapist, but sometimes it's hard to move past the pain.\nR01:S02:T003 | James | I get that. But there are other people who can help too, like your school counselor. I've spoken with them before, and they're really good at what they do.\nR01:S02:T004 | Emily | A school counselor? I hadn't thought about that. What do they do exactly?\nR01:S02:T005 | James | They help students with academic planning, stress management, and even personal issues. They can connect you with resources you might not know about.\nR01:S02:T006 | Emily | That does sound useful. I'm not sure if I should reach out, though.\nR01:S02:T007 | James | You don't have to do it alone. I can give you their contact information if you'd like. They're really approachable.\nR01:S02:T008 | Emily | You would do that? I don't know what to say.\nR01:S02:T009 | James | Of course. I just want to help you feel better. You've helped me through a lot, and I want to return the favor.\nR01:S02:T010 | Emily | Thank you, James. I'll think about it. It's just hard to take another step when everything feels so heavy.\nR01:S02:T011 | James | I know it's hard, but taking that step could be the beginning of something positive for you.\nR01:S02:T012 | Emily | You're right. I'll give them a call sometime this week.\nR01:S02:T013 | James | Great. I'll send you their info right away. And if you ever need to talk, I'm here.\nR01:S02:T014 | Emily | I really appreciate that. I don't know what I'd do without you.\nR01:S03:T001 | Emily | I just don't know how to deal with seeing her again. It's like everything I thought I had moved on from comes rushing back.\nR01:S03:T002 | James | I can see how that would be really hard. You don't have to face her right away if you're not ready.\nR01:S03:T003 | Emily | I know, but it's just so frustrating. I feel like I'm stuck in the past, and I can't seem to let go.\nR01:S03:T004 | James | It's not easy, but it's important to understand why you're avoiding her. Is it because of what happened, or because of how you're feeling now?\nR01:S03:T005 | Emily | It's both, honestly. I still feel hurt from what happened, and I don't want to relive that pain.\nR01:S03:T006 | James | That makes sense. You're not alone in feeling that way. It's okay to take time to process things.\nR01:S03:T007 | Emily | I just don't want to be reminded of how things fell apart. It's like every time I see her, I feel like I'm back to square one.\nR01:S03:T008 | James | I can see how that would be really tough. But maybe talking about it can help you feel less trapped by those memories.\nR01:S03:T009 | Emily | I guess I've been avoiding dealing with it. I just want to move on, but I don't know how.\nR01:S03:T010 | James | It's not about moving on quickly. It's about finding a way to heal at your own pace. I'm here to help you through that.\nR01:S03:T011 | Emily | Thank you, James. I didn't realize how much I needed someone to talk to about this.\nR01:S03:T012 | James | You're not the only one who's ever felt this way. It's okay to feel stuck, but it's also okay to take small steps forward.\nR01:S03:T013 | Emily | I'll try. I think I've been holding on to too much, and it's time to let some of it go.\nR01:S03:T014 | James | That's a brave step, Emily. You're doing the right thing by facing it, even if it's hard.",
+      "prompt_sha256": "939cfbd0aebc06261d1fcc936d1cbabac2035513369803490318b7bd65b82907",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily feels overwhelmed with school and personal life?",
+          "options": {
+            "A": "She is dealing with the emotional impact of her parents' divorce and past relationship issues.",
+            "B": "She is struggling with the physical demands of her workout routine.",
+            "C": "She is unable to focus on her studies due to lack of sleep.",
+            "D": "She is not getting enough food to maintain her energy levels."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional burden from personal life",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a direct consequence of Emily's emotional state?",
+          "options": {
+            "A": "She is more focused during her workouts.",
+            "B": "She is losing weight rapidly.",
+            "C": "She is avoiding her ex-girlfriend.",
+            "D": "She is excelling in her academic classes."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P05:T003",
+            "cc-train-episode-109164:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P05:T003",
+              "cc-train-episode-109164:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional avoidance behavior",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is considering a change of scenery?",
+          "options": {
+            "A": "She wants to escape the emotional pain of her personal life.",
+            "B": "She is tired of her workout routine.",
+            "C": "She is looking for a new academic challenge.",
+            "D": "She is trying to avoid her school counselor."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P02:T003",
+            "cc-train-episode-109164:P02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P02:T003",
+              "cc-train-episode-109164:P02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "desire to escape emotional stress",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is hesitant to reach out to the school counselor?",
+          "options": {
+            "A": "She is afraid of being judged for her personal issues.",
+            "B": "She is not interested in academic planning.",
+            "C": "She is too focused on her workout schedule.",
+            "D": "She is unsure if the counselor can help with her emotional pain."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T006",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T006",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "fear of judgment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily is struggling at school?",
+          "options": {
+            "A": "She is dealing with the emotional impact of her parents' divorce.",
+            "B": "She is not getting enough sleep.",
+            "C": "She is avoiding her ex-girlfriend.",
+            "D": "She is overwhelmed with personal issues.",
+            "E": "She is not eating enough."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional and personal stressors",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways James suggests Emily can cope with her stress?",
+          "options": {
+            "A": "Talk to a therapist.",
+            "B": "Talk to her teachers.",
+            "C": "Talk to a school counselor.",
+            "D": "Join a club.",
+            "E": "Avoid her ex-girlfriend."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T008",
+            "R01:S02:T003",
+            "R01:S02:T007",
+            "R01:S03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T008",
+              "R01:S02:T003",
+              "R01:S02:T007",
+              "R01:S03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "coping strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is struggling at school.",
+            "I2": "James suggests talking to a school counselor.",
+            "I3": "Emily says she is considering seeing a therapist.",
+            "I4": "Emily mentions she is overwhelmed with school and personal life."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P01:T007",
+            "cc-train-episode-109164:P04:T011",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P01:T007",
+              "cc-train-episode-109164:P04:T011",
+              "R01:S02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of emotional and academic challenges",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she is on a strict diet and exercises regularly.",
+            "I2": "James mentions he's been trying to eat healthier too.",
+            "I3": "Emily says she's been focusing on her diet and exercise as a distraction.",
+            "I4": "James suggests combining workouts and studying."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P03:T003",
+            "cc-train-episode-109164:P03:T004",
+            "cc-train-episode-109164:P03:T009",
+            "R01:S01:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P03:T003",
+              "cc-train-episode-109164:P03:T004",
+              "cc-train-episode-109164:P03:T009",
+              "R01:S01:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "timeline of health and emotional discussions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-109164-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"emotional readiness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-109164:P05:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S03:T004\"\n    ],\n    \"after_state\": [\n      \"R01:S03:T013\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"emotional readiness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-109164:P01:T001 | Emily | I'm really struggling at school. I just can't seem to keep up with my classes.\ncc-train-episode-109164:P01:T002 | James | Have you talked to your teachers about it? Maybe they can help you come up with a plan to get back on track.\ncc-train-episode-109164:P01:T003 | Emily | I haven't yet, but I will. But it's not just school. My parents are getting a divorce and I feel like everything is falling apart.\ncc-train-episode-109164:P01:T004 | James | That's really tough. Have you talked to anyone about how you're feeling?\ncc-train-episode-109164:P01:T005 | Emily | No, I haven't. I feel like I don't have anyone to talk to. I don't have any friends.\ncc-train-episode-109164:P01:T006 | James | That must be really hard. But trust me, you're not alone. You can talk to me anytime you need to.\ncc-train-episode-109164:P01:T007 | Emily | Thank you, that means a lot to me. But honestly, everything is just making me feel really down. I think I might be depressed.\ncc-train-episode-109164:P01:T008 | James | It's important to take care of your mental health. Have you considered talking to a professional about how you're feeling?\ncc-train-episode-109164:P01:T009 | Emily | I haven't, but maybe it's a good idea. I just feel like everything is so overwhelming right now.\ncc-train-episode-109164:P01:T010 | James | It's understandable to feel that way. But remember, you're strong and you will get through this. And if you ever need someone to talk to, I'm here for you.\ncc-train-episode-109164:P02:T001 | Emily | Have you ever had that feeling where you just want to leave everything behind and start fresh somewhere else?\ncc-train-episode-109164:P02:T002 | James | I can't say that I have. Is everything okay?\ncc-train-episode-109164:P02:T003 | Emily | I don't know. I feel like everywhere I look, there are reminders of my problems. School, home, even my neighborhood. I just want a change of scenery.\ncc-train-episode-109164:P02:T004 | James | I get where you're coming from, but running away won't solve your problems. You'll just be taking them with you.\ncc-train-episode-109164:P02:T005 | Emily | I know, but sometimes I feel like I'm suffocating. The world below me looks so vast and full of possibilities. Maybe there's something out there for me.\ncc-train-episode-109164:P02:T006 | James | It's natural to feel that way, especially with everything going on in your life. But instead of running away, maybe you could try to make small changes in your current environment to improve it.\ncc-train-episode-109164:P02:T007 | Emily | That's true. Maybe I could join a club or talk to a therapist about my feelings. It's just hard to see the light at the end of the tunnel sometimes.\ncc-train-episode-109164:P02:T008 | James | I understand. Just remember, you're not alone in this. You have friends who care about you and are here to support you through it all.\ncc-train-episode-109164:P03:T001 | Emily | Hey, have you noticed that I've lost some weight?\ncc-train-episode-109164:P03:T002 | James | Really? Congratulations! How did you do it?\ncc-train-episode-109164:P03:T003 | Emily | I'm on a strict diet and I exercise regularly. It's been really challenging, but I feel great now!\ncc-train-episode-109164:P03:T004 | James | I've been trying to eat healthier too, but it's hard to stick to a diet sometimes.\ncc-train-episode-109164:P03:T005 | Emily | Yeah, it definitely takes discipline and dedication. But it's worth it in the end.\ncc-train-episode-109164:P03:T006 | James | I can imagine. So, have you been doing anything else besides eating well and working out?\ncc-train-episode-109164:P03:T007 | Emily | Not really. I've just been focusing on taking care of myself. It's been a nice change of pace from everything else that's been going on in my life.\ncc-train-episode-109164:P03:T008 | James | I understand. How have things been with your family and in school lately?\ncc-train-episode-109164:P03:T009 | Emily | It's been tough, but I'm managing. I try not to let everything else affect my progress with my diet and exercise. It's been a good distraction for me.\ncc-train-episode-109164:P03:T010 | James | That's good to hear. Just remember to take care of yourself mentally as well. Your health is important in all aspects.\ncc-train-episode-109164:P03:T011 | Emily | Definitely. Thanks for the reminder. I'll keep that in mind.\ncc-train-episode-109164:P04:T001 | Emily |  I'm having a hard time comprehending what was discussed during class. Do you understand it better?\ncc-train-episode-109164:P04:T002 | James |  Yeah, I have a better understanding. Do you want me to explain it to you?\ncc-train-episode-109164:P04:T003 | Emily |  Yes, please. I'm just trying to make sure there isn't anything important that I missed.\ncc-train-episode-109164:P04:T004 | James |  So, basically, the professor was discussing the different types of renewable energy sources that we can use to help the environment. He mentioned solar, wind, and hydro energy.\ncc-train-episode-109164:P04:T005 | Emily |  Oh, I see. That makes sense now. Thanks for explaining it to me.\ncc-train-episode-109164:P04:T006 | James |  No problem. Do you remember our conversation about your diet a few weeks ago?\ncc-train-episode-109164:P04:T007 | Emily |  Yes, I do. I'm still keeping up with it.\ncc-train-episode-109164:P04:T008 | James |  That's great! I can see that you have lost a few pounds already.\ncc-train-episode-109164:P04:T009 | Emily |  Thank you for noticing. It hasn't been easy, but I'm determined to stick with it.\ncc-train-episode-109164:P04:T010 | James |  You got this! Keep up the good work. By the way, how have you been feeling lately?\ncc-train-episode-109164:P04:T011 | Emily |  Honestly, I've been feeling a bit overwhelmed with school and my personal life.\ncc-train-episode-109164:P04:T012 | James |  I'm sorry to hear that. Do you want to talk about it?\ncc-train-episode-109164:P04:T013 | Emily |  Yeah, that would be nice.\ncc-train-episode-109164:P05:T001 | Emily |  I can't believe she's here. Why did she have to come?\ncc-train-episode-109164:P05:T002 | James |  Who are you talking about?\ncc-train-episode-109164:P05:T003 | Emily |  My ex-girlfriend. She's trying to approach me.\ncc-train-episode-109164:P05:T004 | James |  Do you want me to distract her for you?\ncc-train-episode-109164:P05:T005 | Emily |  No, it's fine. I'll just walk the other way.\ncc-train-episode-109164:P05:T006 | James |  Are you okay? You seem really upset.\ncc-train-episode-109164:P05:T007 | Emily |  I just don't want to deal with her right now. It brings up a lot of painful memories.\ncc-train-episode-109164:P05:T008 | James |  I understand. Have you thought about talking to a therapist about it?\ncc-train-episode-109164:P05:T009 | Emily |  Yeah, I've been seeing someone for a while now. It does help, but sometimes the memories still come back to haunt me.\ncc-train-episode-109164:P05:T010 | James |  It's okay to take your time and move on at your own pace. You're strong enough to get through this.\ncc-train-episode-109164:P05:T011 | Emily |  Thanks, I needed to hear that. \ncc-train-episode-109164:P05:T012 | James |  Of course. We all have our struggles, but it's important to remember that we're not alone and that we have people who support us.\ncc-train-episode-109164:P05:T013 | Emily |  Yeah, you're right. It feels good to have friends who understand.\nR01:S01:T001 | James | You know, I've been thinking about how you've been doing with your workouts and your studies. Maybe we could find a way to combine them so you can feel more balanced.\nR01:S01:T002 | Emily | That sounds good, but I'm not sure how I'd manage both without getting overwhelmed.\nR01:S01:T003 | James | It doesn't have to be complicated. What if we set aside specific times each day for both? Like, 30 minutes for exercise and 15 for reviewing notes?\nR01:S01:T004 | Emily | I guess that could work. But I'm worried I won't have the energy to do both after a long day.\nR01:S01:T005 | James | I understand. But remember, even a short workout can help clear your mind and make studying more effective.\nR01:S01:T006 | Emily | You're right. I feel more focused after I work out, even if it's just a quick session.\nR01:S01:T007 | James | Exactly. And if you ever feel like you're not keeping up, we can adjust the schedule together.\nR01:S01:T008 | Emily | That would be really helpful. I just need someone to help me stay on track.\nR01:S01:T009 | James | I'm here for that. Let's start by picking a time that works best for you, and we'll build from there.\nR01:S01:T010 | Emily | Maybe after dinner? I usually have some time then before I go to bed.\nR01:S01:T011 | James | Perfect. We can do a short walk or some light stretching, and then review your notes. It'll help you unwind and prepare for the next day.\nR01:S01:T012 | Emily | I like that idea. It feels like it would give me a chance to breathe and not feel so stuck.\nR01:S01:T013 | James | That's the goal. Let's make this a habit, and see how it helps you with everything else.\nR01:S01:T014 | Emily | Okay, I'm in. Let's try it out and see how it goes.\nR01:S02:T001 | James | I remember when you mentioned feeling overwhelmed with school and your personal life. I've been in a similar situation before, and talking to someone helped me a lot.\nR01:S02:T002 | Emily | Yeah, I know. I've been going to a therapist, but sometimes it's hard to move past the pain.\nR01:S02:T003 | James | I get that. But there are other people who can help too, like your school counselor. I've spoken with them before, and they're really good at what they do.\nR01:S02:T004 | Emily | A school counselor? I hadn't thought about that. What do they do exactly?\nR01:S02:T005 | James | They help students with academic planning, stress management, and even personal issues. They can connect you with resources you might not know about.\nR01:S02:T006 | Emily | That does sound useful. I'm not sure if I should reach out, though.\nR01:S02:T007 | James | You don't have to do it alone. I can give you their contact information if you'd like. They're really approachable.\nR01:S02:T008 | Emily | You would do that? I don't know what to say.\nR01:S02:T009 | James | Of course. I just want to help you feel better. You've helped me through a lot, and I want to return the favor.\nR01:S02:T010 | Emily | Thank you, James. I'll think about it. It's just hard to take another step when everything feels so heavy.\nR01:S02:T011 | James | I know it's hard, but taking that step could be the beginning of something positive for you.\nR01:S02:T012 | Emily | You're right. I'll give them a call sometime this week.\nR01:S02:T013 | James | Great. I'll send you their info right away. And if you ever need to talk, I'm here.\nR01:S02:T014 | Emily | I really appreciate that. I don't know what I'd do without you.\nR01:S03:T001 | Emily | I just don't know how to deal with seeing her again. It's like everything I thought I had moved on from comes rushing back.\nR01:S03:T002 | James | I can see how that would be really hard. You don't have to face her right away if you're not ready.\nR01:S03:T003 | Emily | I know, but it's just so frustrating. I feel like I'm stuck in the past, and I can't seem to let go.\nR01:S03:T004 | James | It's not easy, but it's important to understand why you're avoiding her. Is it because of what happened, or because of how you're feeling now?\nR01:S03:T005 | Emily | It's both, honestly. I still feel hurt from what happened, and I don't want to relive that pain.\nR01:S03:T006 | James | That makes sense. You're not alone in feeling that way. It's okay to take time to process things.\nR01:S03:T007 | Emily | I just don't want to be reminded of how things fell apart. It's like every time I see her, I feel like I'm back to square one.\nR01:S03:T008 | James | I can see how that would be really tough. But maybe talking about it can help you feel less trapped by those memories.\nR01:S03:T009 | Emily | I guess I've been avoiding dealing with it. I just want to move on, but I don't know how.\nR01:S03:T010 | James | It's not about moving on quickly. It's about finding a way to heal at your own pace. I'm here to help you through that.\nR01:S03:T011 | Emily | Thank you, James. I didn't realize how much I needed someone to talk to about this.\nR01:S03:T012 | James | You're not the only one who's ever felt this way. It's okay to feel stuck, but it's also okay to take small steps forward.\nR01:S03:T013 | Emily | I'll try. I think I've been holding on to too much, and it's time to let some of it go.\nR01:S03:T014 | James | That's a brave step, Emily. You're doing the right thing by facing it, even if it's hard.",
+      "prompt_sha256": "cea7abc9d456e696078062889c0c07f2ae6f7de9e341d8620d92b68947cb389d",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is feeling overwhelmed and emotionally stuck?",
+          "options": {
+            "A": "She is struggling with schoolwork and has no friends to talk to.",
+            "B": "She is focused on her diet and exercise and has no time for anything else.",
+            "C": "She is dealing with a new job and the pressure of adult responsibilities.",
+            "D": "She is experiencing a conflict with her roommate and feels isolated."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P01:T005",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P01:T005"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "emotional readiness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are signs that Emily is emotionally struggling?",
+          "options": {
+            "A": "She feels like everything is falling apart.",
+            "B": "She has lost weight through diet and exercise.",
+            "C": "She feels like she is suffocating and wants a change of scenery.",
+            "D": "She is focused on academic progress and feels mentally balanced.",
+            "E": "She feels overwhelmed and has trouble letting go of painful memories."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P02:T003",
+            "R01:S03:T001",
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P02:T003"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "emotional readiness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they likely occurred in Emily's emotional journey.",
+          "options": {},
+          "items": {
+            "I1": "I feel like everything is falling apart.",
+            "I2": "I just want to move on, but I don't know how.",
+            "I3": "I feel like I'm back to square one.",
+            "I4": "I think I've been holding on to too much, and it's time to let some of it go."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T003",
+            "R01:S03:T007",
+            "R01:S03:T009",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T003"
+            ],
+            "trigger": [
+              "R01:S03:T007"
+            ],
+            "after_state": [
+              "R01:S03:T009",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "emotional readiness",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents a change in Emily's emotional state over the course of the conversation?",
+          "options": {
+            "A": "She moves from feeling isolated to feeling supported.",
+            "B": "She moves from being physically healthy to mentally healthy.",
+            "C": "She moves from being indifferent to being overly concerned with her appearance.",
+            "D": "She moves from being focused on school to being focused on her career."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T005",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-109164:P01:T005"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "emotional readiness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-109164-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-109164:P01:T001 | Emily | I'm really struggling at school. I just can't seem to keep up with my classes.\ncc-train-episode-109164:P01:T002 | James | Have you talked to your teachers about it? Maybe they can help you come up with a plan to get back on track.\ncc-train-episode-109164:P01:T003 | Emily | I haven't yet, but I will. But it's not just school. My parents are getting a divorce and I feel like everything is falling apart.\ncc-train-episode-109164:P01:T004 | James | That's really tough. Have you talked to anyone about how you're feeling?\ncc-train-episode-109164:P01:T005 | Emily | No, I haven't. I feel like I don't have anyone to talk to. I don't have any friends.\ncc-train-episode-109164:P01:T006 | James | That must be really hard. But trust me, you're not alone. You can talk to me anytime you need to.\ncc-train-episode-109164:P01:T007 | Emily | Thank you, that means a lot to me. But honestly, everything is just making me feel really down. I think I might be depressed.\ncc-train-episode-109164:P01:T008 | James | It's important to take care of your mental health. Have you considered talking to a professional about how you're feeling?\ncc-train-episode-109164:P01:T009 | Emily | I haven't, but maybe it's a good idea. I just feel like everything is so overwhelming right now.\ncc-train-episode-109164:P01:T010 | James | It's understandable to feel that way. But remember, you're strong and you will get through this. And if you ever need someone to talk to, I'm here for you.\ncc-train-episode-109164:P02:T001 | Emily | Have you ever had that feeling where you just want to leave everything behind and start fresh somewhere else?\ncc-train-episode-109164:P02:T002 | James | I can't say that I have. Is everything okay?\ncc-train-episode-109164:P02:T003 | Emily | I don't know. I feel like everywhere I look, there are reminders of my problems. School, home, even my neighborhood. I just want a change of scenery.\ncc-train-episode-109164:P02:T004 | James | I get where you're coming from, but running away won't solve your problems. You'll just be taking them with you.\ncc-train-episode-109164:P02:T005 | Emily | I know, but sometimes I feel like I'm suffocating. The world below me looks so vast and full of possibilities. Maybe there's something out there for me.\ncc-train-episode-109164:P02:T006 | James | It's natural to feel that way, especially with everything going on in your life. But instead of running away, maybe you could try to make small changes in your current environment to improve it.\ncc-train-episode-109164:P02:T007 | Emily | That's true. Maybe I could join a club or talk to a therapist about my feelings. It's just hard to see the light at the end of the tunnel sometimes.\ncc-train-episode-109164:P02:T008 | James | I understand. Just remember, you're not alone in this. You have friends who care about you and are here to support you through it all.\ncc-train-episode-109164:P03:T001 | Emily | Hey, have you noticed that I've lost some weight?\ncc-train-episode-109164:P03:T002 | James | Really? Congratulations! How did you do it?\ncc-train-episode-109164:P03:T003 | Emily | I'm on a strict diet and I exercise regularly. It's been really challenging, but I feel great now!\ncc-train-episode-109164:P03:T004 | James | I've been trying to eat healthier too, but it's hard to stick to a diet sometimes.\ncc-train-episode-109164:P03:T005 | Emily | Yeah, it definitely takes discipline and dedication. But it's worth it in the end.\ncc-train-episode-109164:P03:T006 | James | I can imagine. So, have you been doing anything else besides eating well and working out?\ncc-train-episode-109164:P03:T007 | Emily | Not really. I've just been focusing on taking care of myself. It's been a nice change of pace from everything else that's been going on in my life.\ncc-train-episode-109164:P03:T008 | James | I understand. How have things been with your family and in school lately?\ncc-train-episode-109164:P03:T009 | Emily | It's been tough, but I'm managing. I try not to let everything else affect my progress with my diet and exercise. It's been a good distraction for me.\ncc-train-episode-109164:P03:T010 | James | That's good to hear. Just remember to take care of yourself mentally as well. Your health is important in all aspects.\ncc-train-episode-109164:P03:T011 | Emily | Definitely. Thanks for the reminder. I'll keep that in mind.\ncc-train-episode-109164:P04:T001 | Emily |  I'm having a hard time comprehending what was discussed during class. Do you understand it better?\ncc-train-episode-109164:P04:T002 | James |  Yeah, I have a better understanding. Do you want me to explain it to you?\ncc-train-episode-109164:P04:T003 | Emily |  Yes, please. I'm just trying to make sure there isn't anything important that I missed.\ncc-train-episode-109164:P04:T004 | James |  So, basically, the professor was discussing the different types of renewable energy sources that we can use to help the environment. He mentioned solar, wind, and hydro energy.\ncc-train-episode-109164:P04:T005 | Emily |  Oh, I see. That makes sense now. Thanks for explaining it to me.\ncc-train-episode-109164:P04:T006 | James |  No problem. Do you remember our conversation about your diet a few weeks ago?\ncc-train-episode-109164:P04:T007 | Emily |  Yes, I do. I'm still keeping up with it.\ncc-train-episode-109164:P04:T008 | James |  That's great! I can see that you have lost a few pounds already.\ncc-train-episode-109164:P04:T009 | Emily |  Thank you for noticing. It hasn't been easy, but I'm determined to stick with it.\ncc-train-episode-109164:P04:T010 | James |  You got this! Keep up the good work. By the way, how have you been feeling lately?\ncc-train-episode-109164:P04:T011 | Emily |  Honestly, I've been feeling a bit overwhelmed with school and my personal life.\ncc-train-episode-109164:P04:T012 | James |  I'm sorry to hear that. Do you want to talk about it?\ncc-train-episode-109164:P04:T013 | Emily |  Yeah, that would be nice.\ncc-train-episode-109164:P05:T001 | Emily |  I can't believe she's here. Why did she have to come?\ncc-train-episode-109164:P05:T002 | James |  Who are you talking about?\ncc-train-episode-109164:P05:T003 | Emily |  My ex-girlfriend. She's trying to approach me.\ncc-train-episode-109164:P05:T004 | James |  Do you want me to distract her for you?\ncc-train-episode-109164:P05:T005 | Emily |  No, it's fine. I'll just walk the other way.\ncc-train-episode-109164:P05:T006 | James |  Are you okay? You seem really upset.\ncc-train-episode-109164:P05:T007 | Emily |  I just don't want to deal with her right now. It brings up a lot of painful memories.\ncc-train-episode-109164:P05:T008 | James |  I understand. Have you thought about talking to a therapist about it?\ncc-train-episode-109164:P05:T009 | Emily |  Yeah, I've been seeing someone for a while now. It does help, but sometimes the memories still come back to haunt me.\ncc-train-episode-109164:P05:T010 | James |  It's okay to take your time and move on at your own pace. You're strong enough to get through this.\ncc-train-episode-109164:P05:T011 | Emily |  Thanks, I needed to hear that. \ncc-train-episode-109164:P05:T012 | James |  Of course. We all have our struggles, but it's important to remember that we're not alone and that we have people who support us.\ncc-train-episode-109164:P05:T013 | Emily |  Yeah, you're right. It feels good to have friends who understand.\nR01:S01:T001 | James | You know, I've been thinking about how you've been doing with your workouts and your studies. Maybe we could find a way to combine them so you can feel more balanced.\nR01:S01:T002 | Emily | That sounds good, but I'm not sure how I'd manage both without getting overwhelmed.\nR01:S01:T003 | James | It doesn't have to be complicated. What if we set aside specific times each day for both? Like, 30 minutes for exercise and 15 for reviewing notes?\nR01:S01:T004 | Emily | I guess that could work. But I'm worried I won't have the energy to do both after a long day.\nR01:S01:T005 | James | I understand. But remember, even a short workout can help clear your mind and make studying more effective.\nR01:S01:T006 | Emily | You're right. I feel more focused after I work out, even if it's just a quick session.\nR01:S01:T007 | James | Exactly. And if you ever feel like you're not keeping up, we can adjust the schedule together.\nR01:S01:T008 | Emily | That would be really helpful. I just need someone to help me stay on track.\nR01:S01:T009 | James | I'm here for that. Let's start by picking a time that works best for you, and we'll build from there.\nR01:S01:T010 | Emily | Maybe after dinner? I usually have some time then before I go to bed.\nR01:S01:T011 | James | Perfect. We can do a short walk or some light stretching, and then review your notes. It'll help you unwind and prepare for the next day.\nR01:S01:T012 | Emily | I like that idea. It feels like it would give me a chance to breathe and not feel so stuck.\nR01:S01:T013 | James | That's the goal. Let's make this a habit, and see how it helps you with everything else.\nR01:S01:T014 | Emily | Okay, I'm in. Let's try it out and see how it goes.\nR01:S02:T001 | James | I remember when you mentioned feeling overwhelmed with school and your personal life. I've been in a similar situation before, and talking to someone helped me a lot.\nR01:S02:T002 | Emily | Yeah, I know. I've been going to a therapist, but sometimes it's hard to move past the pain.\nR01:S02:T003 | James | I get that. But there are other people who can help too, like your school counselor. I've spoken with them before, and they're really good at what they do.\nR01:S02:T004 | Emily | A school counselor? I hadn't thought about that. What do they do exactly?\nR01:S02:T005 | James | They help students with academic planning, stress management, and even personal issues. They can connect you with resources you might not know about.\nR01:S02:T006 | Emily | That does sound useful. I'm not sure if I should reach out, though.\nR01:S02:T007 | James | You don't have to do it alone. I can give you their contact information if you'd like. They're really approachable.\nR01:S02:T008 | Emily | You would do that? I don't know what to say.\nR01:S02:T009 | James | Of course. I just want to help you feel better. You've helped me through a lot, and I want to return the favor.\nR01:S02:T010 | Emily | Thank you, James. I'll think about it. It's just hard to take another step when everything feels so heavy.\nR01:S02:T011 | James | I know it's hard, but taking that step could be the beginning of something positive for you.\nR01:S02:T012 | Emily | You're right. I'll give them a call sometime this week.\nR01:S02:T013 | James | Great. I'll send you their info right away. And if you ever need to talk, I'm here.\nR01:S02:T014 | Emily | I really appreciate that. I don't know what I'd do without you.\nR01:S03:T001 | Emily | I just don't know how to deal with seeing her again. It's like everything I thought I had moved on from comes rushing back.\nR01:S03:T002 | James | I can see how that would be really hard. You don't have to face her right away if you're not ready.\nR01:S03:T003 | Emily | I know, but it's just so frustrating. I feel like I'm stuck in the past, and I can't seem to let go.\nR01:S03:T004 | James | It's not easy, but it's important to understand why you're avoiding her. Is it because of what happened, or because of how you're feeling now?\nR01:S03:T005 | Emily | It's both, honestly. I still feel hurt from what happened, and I don't want to relive that pain.\nR01:S03:T006 | James | That makes sense. You're not alone in feeling that way. It's okay to take time to process things.\nR01:S03:T007 | Emily | I just don't want to be reminded of how things fell apart. It's like every time I see her, I feel like I'm back to square one.\nR01:S03:T008 | James | I can see how that would be really tough. But maybe talking about it can help you feel less trapped by those memories.\nR01:S03:T009 | Emily | I guess I've been avoiding dealing with it. I just want to move on, but I don't know how.\nR01:S03:T010 | James | It's not about moving on quickly. It's about finding a way to heal at your own pace. I'm here to help you through that.\nR01:S03:T011 | Emily | Thank you, James. I didn't realize how much I needed someone to talk to about this.\nR01:S03:T012 | James | You're not the only one who's ever felt this way. It's okay to feel stuck, but it's also okay to take small steps forward.\nR01:S03:T013 | Emily | I'll try. I think I've been holding on to too much, and it's time to let some of it go.\nR01:S03:T014 | James | That's a brave step, Emily. You're doing the right thing by facing it, even if it's hard.",
+      "prompt_sha256": "5ce6f4227e55c8132f41e90e2c540182585d14c35f39d88327ca47c988533af8",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily feels overwhelmed according to the dialogue?",
+          "options": {
+            "A": "She is struggling with schoolwork and personal issues.",
+            "B": "She is dealing with a strict diet and exercise routine.",
+            "C": "She is trying to avoid her ex-girlfriend.",
+            "D": "She is having trouble understanding renewable energy sources."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "school_struggles",
+            "personal_life"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "source_of_overwhelm",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "school_struggles",
+            "personal_life"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest as a way for Emily to manage her stress and schoolwork?",
+          "options": {
+            "A": "To take a break from school and focus on her mental health.",
+            "B": "To combine her workouts and study sessions into a daily routine.",
+            "C": "To avoid her ex-girlfriend and focus on her diet.",
+            "D": "To move to a new city and start fresh."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T011",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T011",
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "study_and_workout_balance"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "stress_management_strategy",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "study_and_workout_balance"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is hesitant to reach out to her school counselor?",
+          "options": {
+            "A": "She doesn't think the counselor can help with her personal issues.",
+            "B": "She is afraid of being judged or misunderstood.",
+            "C": "She is not sure if she needs help with school or personal life.",
+            "D": "She is too focused on her diet and exercise to think about other things."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S02:T006",
+            "R01:S02:T007",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T006",
+              "R01:S02:T007",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "counselor_availability",
+            "uncertainty_in_needs"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "hesitation_to_reach_out",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "counselor_availability",
+            "uncertainty_in_needs"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of James offering to send Emily the school counselor's contact information?",
+          "options": {
+            "A": "To help her find a new place to live.",
+            "B": "To provide her with a resource for academic and emotional support.",
+            "C": "To distract her from her ex-girlfriend.",
+            "D": "To help her lose more weight."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T007",
+            "R01:S02:T013",
+            "R01:S02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T007",
+              "R01:S02:T013",
+              "R01:S02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "support_resources",
+            "emotional_academic_balance"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "support_offering_intention",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "support_resources",
+            "emotional_academic_balance"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily has mentioned as sources of stress?",
+          "options": {
+            "A": "Struggling with schoolwork.",
+            "B": "Her parents' divorce.",
+            "C": "Feeling isolated and not having friends.",
+            "D": "Her ex-girlfriend approaching her.",
+            "E": "Her strict diet and exercise routine."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P01:T005",
+            "cc-train-episode-109164:P05:T003",
+            "cc-train-episode-109164:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P01:T005",
+              "cc-train-episode-109164:P05:T003",
+              "cc-train-episode-109164:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "school_struggles",
+            "family_issues",
+            "social_isolation",
+            "ex_relationship"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I003",
+          "discriminative_variable": "sources_of_stress",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "school_struggles",
+            "family_issues",
+            "social_isolation",
+            "ex_relationship"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways James has suggested to help Emily cope with her problems?",
+          "options": {
+            "A": "Talk to a therapist.",
+            "B": "Avoid her ex-girlfriend.",
+            "C": "Talk to a school counselor.",
+            "D": "Combine workouts and study sessions.",
+            "E": "Move to a new city."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T008",
+            "R01:S02:T008",
+            "R01:S01:T003",
+            "R01:S01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T008",
+              "R01:S02:T008",
+              "R01:S01:T003",
+              "R01:S01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "mental_health_support",
+            "study_and_workout_balance",
+            "support_resources"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I003",
+          "discriminative_variable": "coping_strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "mental_health_support",
+            "study_and_workout_balance",
+            "support_resources"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is struggling at school.",
+            "I2": "James suggests talking to a school counselor.",
+            "I3": "Emily says she is on a strict diet and exercises regularly.",
+            "I4": "Emily mentions seeing her ex-girlfriend."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T001",
+            "cc-train-episode-109164:P03:T001",
+            "cc-train-episode-109164:P05:T003",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T001",
+              "cc-train-episode-109164:P03:T001",
+              "cc-train-episode-109164:P05:T003",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "chronological_order",
+            "event_sequence"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event_order",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "chronological_order",
+            "event_sequence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she feels like everything is falling apart.",
+            "I2": "James suggests talking to a professional.",
+            "I3": "Emily mentions she is feeling depressed.",
+            "I4": "James offers to send her the school counselor's contact information."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-109164:P01:T003",
+            "cc-train-episode-109164:P01:T007",
+            "cc-train-episode-109164:P01:T008",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-109164:P01:T003",
+              "cc-train-episode-109164:P01:T007",
+              "cc-train-episode-109164:P01:T008",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "chronological_order",
+            "event_sequence"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "statement_order",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "chronological_order",
+            "event_sequence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

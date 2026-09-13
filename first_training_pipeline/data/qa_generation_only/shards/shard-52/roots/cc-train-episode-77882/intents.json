@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-77882:P01:T001 | Arden | That was a delicious soup. I feel so warm and content now.\n2 | cc-train-episode-77882:P01:T002 | Briar | I'm glad you enjoyed it. It did look really creamy and thick.\n3 | cc-train-episode-77882:P01:T003 | Arden | Yeah, it was perfect for a cold day like today.\n4 | cc-train-episode-77882:P01:T004 | Briar | Speaking of cold weather, do you remember that snowstorm we had last year?\n5 | cc-train-episode-77882:P01:T005 | Arden | Oh, I definitely remember that. It was so bad I couldn't even make it into work.\n6 | cc-train-episode-77882:P01:T006 | Briar | Same here! I remember being stuck in my house for two days straight.\n7 | cc-train-episode-77882:P01:T007 | Arden | It's crazy how intense the weather can get sometimes. We should probably prepare for this year's winter just in case.\n8 | cc-train-episode-77882:P01:T008 | Briar | Agreed. Maybe we should stock up on some non-perishable food items in case we're stuck at home again.\n9 | cc-train-episode-77882:P01:T009 | Arden | That's a good idea. And maybe I'll try making some more hearty soups to keep us warm!\n10 | cc-train-episode-77882:P02:T001 | Arden | Hey, how have you been? It's been a while since I last saw you.\n11 | cc-train-episode-77882:P02:T002 | Briar | I've been good. How about you? We all miss you at the office.\n12 | cc-train-episode-77882:P02:T003 | Arden | Thanks, I've been keeping busy with my new venture.\n13 | cc-train-episode-77882:P02:T004 | Briar | Yeah, I heard you started your own business. Congratulations on taking that leap!\n14 | cc-train-episode-77882:P02:T005 | Arden | Thank you, it was a tough decision to leave the company, but I knew it was the right move for me.\n15 | cc-train-episode-77882:P02:T006 | Briar | I understand. It's always tough to make that kind of change, but you have to do what's best for you.\n16 | cc-train-episode-77882:P02:T007 | Arden | Exactly. And I think I can be more successful running my own company and having complete control over it.\n17 | cc-train-episode-77882:P02:T008 | Briar | I hear you. It's definitely a risk, but it can also be very rewarding.\n18 | cc-train-episode-77882:P02:T009 | Arden | Definitely. I'm excited to see where it takes me. How have things been at the office since I left?\n19 | cc-train-episode-77882:P02:T010 | Briar | It's been a bit hectic, but we're managing. We've hired some new people to fill your position, but it's not the same without you.\n20 | cc-train-episode-77882:P02:T011 | Arden | I appreciate that, but I'm sure you guys are doing great. If you need any help or advice, don't hesitate to reach out.\n21 | cc-train-episode-77882:P02:T012 | Briar | Thanks, I'll definitely keep that in mind. And if you need any help with your own business, let me know.\n22 | cc-train-episode-77882:P02:T013 | Arden | I will, thanks. It's good to catch up with you.\n23 | cc-train-episode-77882:P03:T001 | Arden | It's getting harder and harder every day. I could barely remember the soup I made for lunch yesterday.\n24 | cc-train-episode-77882:P03:T002 | Briar | I'm so sorry to hear that. Is it just recent memories that you're having trouble with?\n25 | cc-train-episode-77882:P03:T003 | Arden | It seems like it. I can still remember things from years ago, like when I left the business to start my own company.\n26 | cc-train-episode-77882:P03:T004 | Briar | Oh yes, I remember that! How's your company doing now?\n27 | cc-train-episode-77882:P03:T005 | Arden | It's doing great. I'm really proud of what I've accomplished. But honestly, sometimes I worry that I'll forget everything about my business too.\n28 | cc-train-episode-77882:P03:T006 | Briar | That must be really scary. Have you seen a doctor about it?\n29 | cc-train-episode-77882:P03:T007 | Arden | Yeah, they said it might just be age-related memory loss. But it's still hard to accept that I might forget everything that's important to me.\n30 | cc-train-episode-77882:P03:T008 | Briar | I can only imagine. Is there anything I can do to help?\n31 | cc-train-episode-77882:P03:T009 | Arden | Just keep talking to me. Maybe if I hear things enough times, they'll stick better. Thank you for being such a great friend.\n32 | cc-train-episode-77882:P04:T001 | Arden | I think the eggnog turned out pretty well. Do you want to try some?\n33 | cc-train-episode-77882:P04:T002 | Briar | Sure, I'd love to. It looks creamy and delicious.\n34 | cc-train-episode-77882:P04:T003 | Arden | I used nutmeg and vanilla extract to give it a bit of spice. Have you ever made eggnog before?\n35 | cc-train-episode-77882:P04:T004 | Briar | I haven't, but I've always wanted to try. I usually just buy it from the store.\n36 | cc-train-episode-77882:P04:T005 | Arden | Making it from scratch is definitely worth it. You can adjust the sweetness and spices to your own liking.\n37 | cc-train-episode-77882:P04:T006 | Briar | That sounds great. Speaking of starting things from scratch, how's your own business doing?\n38 | cc-train-episode-77882:P04:T007 | Arden | It's been really fulfilling to have complete control over my company. I've learned a lot about entrepreneurship. How about you? Any new projects at the business?\n39 | cc-train-episode-77882:P04:T008 | Briar | We've been expanding to online sales and it's been keeping us busy. It's important to keep up with the changing times.\n40 | cc-train-episode-77882:P04:T009 | Arden | I completely agree. Adaptability is key to success. Hey, speaking of changes, do you remember when we talked about my memory loss a couple of years ago?\n41 | cc-train-episode-77882:P04:T010 | Briar | Yes, I do. How have things been since then?\n42 | cc-train-episode-77882:P04:T011 | Arden | Unfortunately, it has been getting worse. But I'm trying to stay positive and make the best of each day. That's why making things like eggnog is important to me. It's the small joys that keep me going.\n43 | cc-train-episode-77882:P04:T012 | Briar | That's a great outlook to have. It's important to appreciate the little things in life. Your eggnog definitely brings joy to my day.\n44 | cc-train-episode-77882:P05:T001 | Arden | This philosophy class is really interesting. I'm learning so much about Kant's theories.\n45 | cc-train-episode-77882:P05:T002 | Briar | Oh, that sounds cool. What's the focus of the lecture today?\n46 | cc-train-episode-77882:P05:T003 | Arden | We're talking about Kant's concept of the categorical imperative and how it relates to moral action.\n47 | cc-train-episode-77882:P05:T004 | Briar | That sounds deep. Do you feel like you're getting a good understanding of it?\n48 | cc-train-episode-77882:P05:T005 | Arden | I think so. It's definitely challenging, but I'm really engaged in the material.\n49 | cc-train-episode-77882:P05:T006 | Briar | That's great. It's always rewarding to expand our knowledge and challenge ourselves.\n50 | cc-train-episode-77882:P05:T007 | Arden | Definitely. I hope to be able to have meaningful philosophical discussions with people in the future.\n51 | cc-train-episode-77882:P05:T008 | Briar | Speaking of challenging ourselves, remember when you resigned from my business to start your own? How's that been going?\n52 | cc-train-episode-77882:P05:T009 | Arden | It's been a lot of hard work, but I feel really good about the direction my company is heading in. It's been a big learning experience.\n53 | cc-train-episode-77882:P05:T010 | Briar | That's awesome. And how's your memory? I remember you mentioned that you were struggling with that a few years ago.\n54 | cc-train-episode-77882:P05:T011 | Arden | It's still not great, but I've been utilizing different techniques to try and improve it. It's a slow process, but I'm making progress.\n55 | cc-train-episode-77882:P05:T012 | Briar | Well, that's good to hear. On a different note, have you tried making eggnog before? It's that time of year.\n56 | cc-train-episode-77882:P05:T013 | Arden | Actually, I just made some the other day. It's so easy and delicious. I just blend milk, sugar, eggs, nutmeg, and vanilla extract together in a blender and refrigerate it.\n57 | cc-train-episode-77882:P05:T014 | Briar | Yum, that sounds great. You should bring some in for the office sometime.\n58 | cc-train-episode-77882:P05:T015 | Arden | I definitely will. And speaking of bringing things in, have you ever thought about bringing in some philosophy books for us to read and discuss together? I think it would be really cool.\n59 | cc-train-episode-77882:P05:T016 | Briar | That's a great idea. I'll definitely look into it. It would be interesting to have some intellectual discussions in the office.\n60 | cc-train-episode-77882:P05:T017 | Arden | Yes, I think it would be a great way to challenge ourselves and expand our understanding of the world.\n61 | R01:S01:T001 | Arden | I think I'll start making a new batch of soup this weekend. I've got some extra time now, and I want to get ahead with the winter stockpile.\n62 | R01:S01:T002 | Briar | That sounds like a solid plan. I was thinking, though, maybe we could add some spices to the soup to make it more flavorful and warming.\n63 | R01:S01:T003 | Arden | Spices? Like what? I usually stick to the basics, but I'm open to suggestions.\n64 | R01:S01:T004 | Briar | I love adding a bit of smoked paprika or cumin to my soups. It gives them a nice depth of flavor, especially when it's cold outside.\n65 | R01:S01:T005 | Arden | I'll try that. I've been using nutmeg and vanilla in my eggnog, so maybe I can experiment with some new combinations for the soup too.\n66 | R01:S01:T006 | Briar | That's a great idea. I can even bring over some spices from my kitchen if you want.\n67 | R01:S01:T007 | Arden | Thanks, Briar. I'd really appreciate that. Let me know when you're free to drop them off.\n68 | R01:S01:T008 | Briar | Sure thing. I'll make a list of what I have and send it to you before I come over.\n69 | R01:S01:T009 | Arden | Perfect. I'll start gathering the ingredients and get the stockpot ready. I think I'll make a big batch this time.\n70 | R01:S01:T010 | Briar | You're going to be the soup king of the winter season, Arden. I can't wait to taste it.\n71 | R01:S01:T011 | Arden | I hope so. I want to make sure we're both prepared for any snowstorm that might come our way.\n72 | R01:S01:T012 | Briar | Agreed. It's better to be safe than sorry, especially with the way the weather has been lately.\n73 | R01:S01:T013 | Arden | I'll let you know when the soup is ready. Maybe I can even bring some over for you to try.\n74 | R01:S01:T014 | Briar | That would be amazing. I'll keep my calendar free for a soup tasting session.\n75 | R01:S02:T001 | Briar | I've been thinking about how we can organize our winter stockpile better. What if we made a shared grocery list? That way we can both contribute and avoid missing anything important.\n76 | R01:S02:T002 | Arden | A shared list sounds like a good idea. I can start by adding the soup ingredients I need, like carrots, onions, and broth.\n77 | R01:S02:T003 | Briar | I'll add the non-perishables—canned beans, pasta, rice, and some snacks. Maybe we can also include some comfort items like chocolate or tea.\n78 | R01:S02:T004 | Arden | Yes, that makes sense. I'll make sure to include the spices you mentioned too. I think it's a good way to cover all bases.\n79 | R01:S02:T005 | Briar | I'll compile the list and send it to you for review. Once we both agree, we can start shopping in batches.\n80 | R01:S02:T006 | Arden | I'll check it over and let you know if I need to add anything else. I'm glad we're working together on this.\n81 | R01:S02:T007 | Briar | I'm always up for teamwork, especially when it's for something as important as being prepared for the cold.\n82 | R01:S02:T008 | Arden | I think we'll be ready for anything this winter. It's good to have a plan in place.\n83 | R01:S02:T009 | Briar | Agreed. I'll get the list together by tomorrow. You can start gathering the soup ingredients as soon as you're ready.\n84 | R01:S02:T010 | Arden | I'll be on the lookout for the best deals at the store. I want to make sure we're not overspending.\n85 | R01:S02:T011 | Briar | That's thoughtful of you. I'll make sure to include budget-friendly options too.\n86 | R01:S02:T012 | Arden | Thanks, Briar. I really appreciate your help with this. It's a relief to have someone to bounce ideas off.\n87 | R01:S02:T013 | Briar | Of course. I'm happy to help. This is about making sure we're both safe and comfortable this winter.\n88 | R01:S02:T014 | Arden | I can't wait to see what we come up with. It's going to be a great winter.\n89 | R01:S03:T001 | Briar | I've been thinking about your idea to bring philosophy books into the office. I did some research and found a few great titles that would spark some interesting discussions.\n90 | R01:S03:T002 | Arden | That's fantastic! I'm curious, what books did you find? I'd love to hear your recommendations.\n91 | R01:S03:T003 | Briar | I've got a list here. It starts with Kant's 'Groundwork of the Metaphysics of Morals' and 'Critique of Pure Reason' since you mentioned his theories in class.\n92 | R01:S03:T004 | Arden | Oh, I'm really glad you included those. I've been reading a lot about Kant lately, and I think his ideas are perfect for sparking some deep conversations.\n93 | R01:S03:T005 | Briar | I also added some modern philosophy books, like 'The Road to Wigan Pier' by George Orwell and 'The Republic' by Plato. They might be a good mix of classic and contemporary thought.\n94 | R01:S03:T006 | Arden | That's a great selection. I think 'The Republic' would be a real conversation starter. I've always found Plato's ideas on justice and the ideal society fascinating.\n95 | R01:S03:T007 | Briar | I agree. I think we can start with Kant and then move into the others as the team gets more comfortable with the concept.\n96 | R01:S03:T008 | Arden | That sounds like a solid approach. I can even bring in some discussion questions or prompts to help guide the conversations.\n97 | R01:S03:T009 | Briar | That would be really helpful. I'll set up a small bookshelf in the break room and label the titles so people can pick them up easily.\n98 | R01:S03:T010 | Arden | I like that. It makes it accessible for everyone. I'll start gathering the books and bring them over next week.\n99 | R01:S03:T011 | Briar | Perfect. I'll let the team know about the initiative and see if they're interested in joining in. It's going to be a great way to keep our minds sharp.\n100 | R01:S03:T012 | Arden | I'm excited about it. It's not just about reading, but about engaging with ideas and challenging each other's perspectives.\n101 | R01:S03:T013 | Briar | Exactly. I think it's going to be a real highlight of the winter season. Thanks for bringing this up, Arden.\n102 | R01:S03:T014 | Arden | You're welcome. I'm glad we're making this happen. It's going to be a great way to stay connected and keep learning.\nReturn JSON only.",
+    "prompt_sha256": "0b3efbfc130a7ff812b8becbb96cf6bf55dbaaf89649c6b1992135a45c2ce6aa",
+    "dialogue_turn_count": 102,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-77882:P02:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-77882:P02:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-77882:P02:T007"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          14,
+          16
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-77882:P03:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-77882:P03:T006"
+          ],
+          "after_state": [
+            "cc-train-episode-77882:P04:T011"
+          ]
+        },
+        "discriminative_variable": "memory retention strategies",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          23,
+          28,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-77882:P05:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-77882:P05:T008"
+          ],
+          "after_state": [
+            "cc-train-episode-77882:P05:T011"
+          ]
+        },
+        "discriminative_variable": "philosophical engagement over time",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          44,
+          51,
+          54
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

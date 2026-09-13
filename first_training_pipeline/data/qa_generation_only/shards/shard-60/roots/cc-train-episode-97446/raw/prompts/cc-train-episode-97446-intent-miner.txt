@@ -1,0 +1,132 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-97446:P01:T001 | Liam | Hi Mentor, how's your garden doing these days?
+2 | cc-train-episode-97446:P01:T002 | Elena | Hi Mentee, my garden is thriving! Thanks again for showing me how to use recycled materials to plant it. 
+3 | cc-train-episode-97446:P01:T003 | Liam | I'm so glad to hear that! Have you tried using any new materials since we last spoke?
+4 | cc-train-episode-97446:P01:T004 | Elena | Actually, yes. I saw some old pallets on the side of the road and decided to use them as garden beds. They work great and add a rustic touch to my garden.
+5 | cc-train-episode-97446:P01:T005 | Liam | That sounds really cool. I'm always on the lookout for new materials to use in gardening. Have you tried any new plants?
+6 | cc-train-episode-97446:P01:T006 | Elena | Yes, I added some herbs to my garden. I've been using them in my cooking and it's been great to have fresh herbs so easily accessible.
+7 | cc-train-episode-97446:P01:T007 | Liam | That's awesome! I love using fresh herbs in cooking too. It's great to hear that something I showed you is still bringing you joy.
+8 | cc-train-episode-97446:P01:T008 | Elena | It really is. I feel such a sense of pride and accomplishment looking at my garden. And it's all thanks to you, Mentee.
+9 | cc-train-episode-97446:P01:T009 | Liam | Aww, thank you, Mentor. That means a lot to me. Is there anything else you'd like to learn about gardening?
+10 | cc-train-episode-97446:P01:T010 | Elena | Actually, I was wondering if you had any advice on how to keep pests away without using harmful chemicals?
+11 | cc-train-episode-97446:P01:T011 | Liam | Yes, I do! There are several methods we can use, such as companion planting, using natural pest repellents, and practicing good garden hygiene. Do you want me to show you how to do it?
+12 | cc-train-episode-97446:P01:T012 | Elena | Absolutely! I can't wait to keep learning from you, Mentee.
+13 | cc-train-episode-97446:P02:T001 | Liam | Mentor, I just finished washing this plate and it looks brand new!
+14 | cc-train-episode-97446:P02:T002 | Elena | That's great, Mentee. Learning how to properly clean and care for your belongings is an important life skill.
+15 | cc-train-episode-97446:P02:T003 | Liam | Yeah, I remember when you taught me how to plant a garden using recycled materials. Do you still have your beautiful garden?
+16 | cc-train-episode-97446:P02:T004 | Elena | Yes, I do! It's flourishing thanks to your guidance. Speaking of recycling, have you been mindful of reducing waste in other areas of your life?
+17 | cc-train-episode-97446:P02:T005 | Liam | Definitely. I started using reusable bags and water bottles instead of disposable ones. It feels good to make a small difference in taking care of our planet.
+18 | cc-train-episode-97446:P02:T006 | Elena | That's wonderful to hear, Mentee. It's important to do our part in preserving the environment for future generations.
+19 | cc-train-episode-97446:P02:T007 | Liam | And it all started with learning how to plant a garden and taking care of my belongings. Thank you for being a great mentor, Mentor.
+20 | cc-train-episode-97446:P02:T008 | Elena | You're welcome, Mentee. It's been a joy watching you grow and develop these important skills. Keep up the good work!
+21 | cc-train-episode-97446:P03:T001 | Liam | Mentor, I finally started my own little garden at home! I planted some rosemary, basil, and mint on recycled planters.
+22 | cc-train-episode-97446:P03:T002 | Elena | That's great news! I remember when you showed me how to plant a garden with recycled materials. I'm glad you're putting that knowledge to good use.
+23 | cc-train-episode-97446:P03:T003 | Liam | Yes, I remembered how you praised me when you saw the results of my garden. It made me feel proud and motivated to do it again.
+24 | cc-train-episode-97446:P03:T004 | Elena | I think it's important to have a hobby that you can be passionate about. Watching your herbs grow and nurturing them can be therapeutic.
+25 | cc-train-episode-97446:P03:T005 | Liam | Exactly! I look forward to watering them every day and see them getting bigger. I feel proud of myself for starting something from scratch and watching it transform into something beautiful.
+26 | cc-train-episode-97446:P03:T006 | Elena | It's a great feeling, isn't it? You should be proud of yourself. It's like seeing your dish clean after scrubbing it with a sponge and some dish soap. It may seem small, but it's a sign that you took the initiative to do something.
+27 | cc-train-episode-97446:P03:T007 | Liam | Yes, exactly! It's the little things that count. Plus, cooking with herbs from my own garden adds a special touch to my meals.
+28 | cc-train-episode-97446:P03:T008 | Elena | I can imagine! Fresh herbs always taste better than dried ones. I'm excited to see what else you'll grow in your garden.
+29 | cc-train-episode-97446:P03:T009 | Liam | Me too, Mentor. Thanks for always being supportive of my endeavors.
+30 | cc-train-episode-97446:P04:T001 | Liam | Mentor, I've been trying to find you everywhere. Where have you been hiding?
+31 | cc-train-episode-97446:P04:T002 | Elena | Why are you trying to find me, Mentee? Is everything okay?
+32 | cc-train-episode-97446:P04:T003 | Liam | I've been worried about you. You disappeared without telling anyone and I had no idea where you went.
+33 | cc-train-episode-97446:P04:T004 | Elena | Oh, I see. I'm sorry for causing you worry, Mentee. I just needed some alone time to reflect on some personal matters.
+34 | cc-train-episode-97446:P04:T005 | Liam | Is everything okay now? Do you want to talk about it?
+35 | cc-train-episode-97446:P04:T006 | Elena | Yes, I'm doing much better now. Thank you for your concern. And yes, I would like to talk about it with you, Mentee.
+36 | cc-train-episode-97446:P04:T007 | Liam | Of course, I'm here to listen. Just like how you listened to me when I showed you how to plant a garden using recycled materials.
+37 | cc-train-episode-97446:P04:T008 | Elena | Yes, I remember that. It was such a great idea, and now I have a beautiful garden of my own. It's amazing how much can be achieved with just a little creativity and effort.
+38 | cc-train-episode-97446:P04:T009 | Liam | That's true. Just like how you taught me how to scrub a plate with a sponge and some dish soap. It's such a simple task but it makes a big difference.
+39 | cc-train-episode-97446:P04:T010 | Elena | Yes, and speaking of gardening, how is your garden with rosemary, basil, and mint doing?
+40 | cc-train-episode-97446:P04:T011 | Liam | It's doing great! I've been watering it every day and watching the herbs grow. It's so satisfying to have my own little garden.
+41 | cc-train-episode-97446:P04:T012 | Elena | I'm glad to hear that, Mentee. It's great to see you putting the skills and knowledge you've learned into practice. But let's get back to the topic at hand. Is there anything else you want to talk about, Mentee?
+42 | cc-train-episode-97446:P05:T001 | Liam | That was really scary! I'm glad we were able to scare the dog away from those kids.
+43 | cc-train-episode-97446:P05:T002 | Elena | Yes, it was definitely an intense moment. I'm proud of you for being brave and helping those children.
+44 | cc-train-episode-97446:P05:T003 | Liam | Thank you, Mentor. I remember how you taught me about being aware of my surroundings and always paying attention to what's going on. I guess it really paid off today.
+45 | cc-train-episode-97446:P05:T004 | Elena | Absolutely. It's important to always be aware of our surroundings and try to help if we can. Just like when you showed me how to plant a garden using recycled materials. That was a great way to be creative and environmentally friendly.
+46 | cc-train-episode-97446:P05:T005 | Liam | Yes, and now you have such a beautiful garden! It just shows how much we can accomplish when we work together and learn from each other.
+47 | cc-train-episode-97446:P05:T006 | Elena | And speaking of gardens, how's your own little herb garden doing? I bet those rosemary, basil, and mint plants are flourishing.
+48 | cc-train-episode-97446:P05:T007 | Liam | They're doing great! I've been watering them every day and I love watching them grow. It's so satisfying to be able to use fresh herbs in my cooking.
+49 | cc-train-episode-97446:P05:T008 | Elena | That's fantastic. It's really important to take care of something and watch it grow. And remember, just like with those plants, we have to take care of ourselves and our relationships with others. Like when you went out of your way to find me when I was missing.
+50 | cc-train-episode-97446:P05:T009 | Liam | Yes, I was really worried about you! But I'm glad everything worked out in the end.
+51 | cc-train-episode-97446:P05:T010 | Elena | Me too. And I think today's experience with the dog just shows how important it is to help others when we can, even if it's just a small act of kindness like scaring off a dog.
+52 | cc-train-episode-97446:P05:T011 | Liam | Definitely. It's all about being there for each other and making the world a better place in whatever way we can.
+53 | R01:S01:T001 | Liam | Mentor, I can't stop thinking about that day we scared the dog away from the kids. It was so intense, but I'm glad we were able to help them.
+54 | R01:S01:T002 | Elena | Yes, it was a real test of your situational awareness and bravery. I'm proud of how you stepped up, Mentee.
+55 | R01:S01:T003 | Liam | I remember how you taught me to be observant and ready to act. It really paid off today.
+56 | R01:S01:T004 | Elena | Exactly. It's not just about knowing what to do—it's about being prepared and having the courage to do it.
+57 | R01:S01:T005 | Liam | I think we should practice more scenarios like that. It would help us be even more ready for unexpected situations.
+58 | R01:S01:T006 | Elena | That's a great idea. Maybe we can simulate a few different community safety scenarios this week.
+59 | R01:S01:T007 | Liam | I'd love that. It'll keep me sharp and remind me of the importance of being alert and helpful.
+60 | R01:S01:T008 | Elena | And it'll give me a chance to reinforce the lessons I've taught you. You've come a long way, Mentee.
+61 | R01:S01:T009 | Liam | Thanks, Mentor. I feel like I've grown a lot since we started this journey together.
+62 | R01:S01:T010 | Elena | You have. And I think we can apply the same kind of teamwork and strategy to other areas of our lives too.
+63 | R01:S01:T011 | Liam | Like what? You mean besides scaring off dogs and planting gardens?
+64 | R01:S01:T012 | Elena | Exactly. Whether it's helping others or nurturing something, the skills we've built are transferable.
+65 | R01:S01:T013 | Liam | I see what you're saying. It's all about being proactive and using what we've learned.
+66 | R01:S01:T014 | Elena | Well said, Mentee. Let's keep building on that. I'm confident we can handle anything that comes our way.
+67 | R01:S02:T001 | Liam | Mentor, I was wondering if you'd like to come over to my place for a chat. I think we need to talk about what happened when you disappeared.
+68 | R01:S02:T002 | Elena | You're right, Mentee. I owe you an explanation. I'll come over this evening.
+69 | R01:S02:T003 | Liam | That's good to hear. I was really worried about you, and I wanted to make sure everything was okay.
+70 | R01:S02:T004 | Elena | I'm sorry for causing you so much concern. I needed some time to sort through a few personal issues.
+71 | R01:S02:T005 | Liam | I understand. Everyone needs space sometimes, but I was just glad you were safe and willing to talk.
+72 | R01:S02:T006 | Elena | Thank you for caring, Mentee. It means a lot. I've been feeling overwhelmed with some family matters.
+73 | R01:S02:T007 | Liam | I'm here for you, Mentor. If you ever need someone to talk to, I'm always willing to listen.
+74 | R01:S02:T008 | Elena | That's one of the reasons I value our relationship so much. You've always been supportive and understanding.
+75 | R01:S02:T009 | Liam | I just want us to be on the same page, you know? I don't want anything to come between us again.
+76 | R01:S02:T010 | Elena | I agree. I've been reflecting on how important it is to be open and honest with the people I care about.
+77 | R01:S02:T011 | Liam | That's a good lesson for all of us. I think we can work through anything if we keep the lines of communication open.
+78 | R01:S02:T012 | Elena | You're right. I'm grateful for your concern and your willingness to help me through this.
+79 | R01:S02:T013 | Liam | I'm just glad we could talk it out. It feels like we're stronger for it.
+80 | R01:S02:T014 | Elena | Yes, Mentee. I feel much better now, and I'm ready to move forward with you.
+81 | R01:S03:T001 | Liam | Mentor, I was thinking—maybe we should set up a weekly check-in to keep things clear between us. Just to make sure we're both on the same page.
+82 | R01:S03:T002 | Elena | That's a thoughtful suggestion, Mentee. I think it would help avoid any more misunderstandings like the one we had.
+83 | R01:S03:T003 | Liam | I mean, I know you needed space, but I just want to be sure I'm not caught off guard again.
+84 | R01:S03:T004 | Elena | I appreciate that, Mentee. It shows how much you care about our connection and how you're learning to be more considerate.
+85 | R01:S03:T005 | Liam | I want to be there for you, just like you've always been there for me. It's the least I can do.
+86 | R01:S03:T006 | Elena | You've been there for me in more ways than you know. This check-in will be a great way to keep that going.
+87 | R01:S03:T007 | Liam | So, what do you think? Maybe every Sunday evening? That way, we can catch up and plan for the week ahead.
+88 | R01:S03:T008 | Elena | Sunday evening sounds perfect. It gives us time to reflect and prepare without the rush of the week.
+89 | R01:S03:T009 | Liam | I'll set a reminder for both of us. That way, we don't forget and can keep our bond strong.
+90 | R01:S03:T010 | Elena | That's a good plan, Mentee. I think it'll help us both stay grounded and connected.
+91 | R01:S03:T011 | Liam | I'm looking forward to it. It's going to be a great way to keep learning from each other.
+92 | R01:S03:T012 | Elena | And to support each other through whatever comes next. I'm glad we're taking this step together.
+93 | R01:S03:T013 | Liam | Me too, Mentor. I think this will help us grow even closer and be more in tune with each other's needs.
+94 | R01:S03:T014 | Elena | Yes, Mentee. I'm confident we can handle anything that comes our way now.
+Return JSON only.

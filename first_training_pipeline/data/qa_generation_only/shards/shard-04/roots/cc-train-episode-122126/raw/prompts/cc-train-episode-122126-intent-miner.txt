@@ -1,0 +1,132 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-122126:P01:T001 | Emily | Doctor, I have a deep cough that rattles in my chest. I feel weak and achy all over my body. I also have a headache and my throat feels sore.
+2 | cc-train-episode-122126:P01:T002 | James | I'm sorry to hear that. How long have you been experiencing these symptoms?
+3 | cc-train-episode-122126:P01:T003 | Emily | It's been about a week now.
+4 | cc-train-episode-122126:P01:T004 | James | Have you been taking any medication or remedies to help with your symptoms?
+5 | cc-train-episode-122126:P01:T005 | Emily | I've been taking over-the-counter cough syrup and pain relievers, but they haven't really been helping.
+6 | cc-train-episode-122126:P01:T006 | James | Okay, I'd like to examine your lungs and throat. Please take a deep breath for me.
+7 | cc-train-episode-122126:P01:T007 | James | Your lungs do sound quite congested. I want to prescribe you some antibiotics to help clear up any infections in your respiratory tract. I also recommend you rest and drink plenty of fluids.
+8 | cc-train-episode-122126:P01:T008 | Emily | Okay, thank you, doctor. Is there anything else I should be doing?
+9 | cc-train-episode-122126:P01:T009 | James | It's always a good idea to get plenty of vitamin C and avoid smoking or being around people who smoke. Let's also schedule a follow-up appointment next week to make sure you're improving. And if your symptoms worsen or you develop a high fever, please call me right away.
+10 | cc-train-episode-122126:P01:T010 | Emily | Got it. Thank you, doctor.
+11 | cc-train-episode-122126:P02:T001 | Emily | Doctor, I wanted to talk to you about something that happened at work the other day.
+12 | cc-train-episode-122126:P02:T002 | James | Sure, what happened?
+13 | cc-train-episode-122126:P02:T003 | Emily | I was working at the hospice when I got a call that one of my patients was in his final hours. I rushed to his bedside and held his hand as he passed away. I felt so courageous knowing that I had been there for him in his final moments.
+14 | cc-train-episode-122126:P02:T004 | James | That must have been very difficult for you. How are you feeling?
+15 | cc-train-episode-122126:P02:T005 | Emily | I feel a mix of emotions - sad for his passing, but also grateful that I could be there for him. I feel like it's part of my job to be there for my patients, especially during their final moments.
+16 | cc-train-episode-122126:P02:T006 | James | That's a very selfless and commendable attitude. But it's important to also take care of yourself during difficult times. Have you been experiencing any symptoms of stress or anxiety?
+17 | cc-train-episode-122126:P02:T007 | Emily | Well, to be honest, I've been feeling a bit overwhelmed lately. It's been hard to balance work and my personal life, especially with all the COVID-19 restrictions. And I'm still dealing with this persistent cough, weakness, and sore throat.
+18 | cc-train-episode-122126:P02:T008 | James | I understand. It's important to prioritize your health and take time for self-care. Have you been taking any medication for your symptoms?
+19 | cc-train-episode-122126:P02:T009 | Emily | I've been taking cough syrup, but it doesn't seem to be helping much.
+20 | cc-train-episode-122126:P02:T010 | James | I suggest we run some more tests to see what's causing your symptoms. It's possible that it's a respiratory infection or something else that needs to be treated. In the meantime, make sure to rest, eat well, and take care of yourself.
+21 | cc-train-episode-122126:P02:T011 | Emily | Thank you, doctor. I will definitely take your advice.
+22 | cc-train-episode-122126:P03:T001 | Emily | , I wanted to talk to you today about something that's been on my mind lately. 
+23 | cc-train-episode-122126:P03:T002 | James | Of course, what's been bothering you?
+24 | cc-train-episode-122126:P03:T003 | Emily | Well, I've been feeling down lately. Even though I still try to smile and make others feel happy, I can't seem to shake off the sadness inside me.
+25 | cc-train-episode-122126:P03:T004 | James | I see. Is there anything in particular that's been causing you to feel this way?
+26 | cc-train-episode-122126:P03:T005 | Emily | I'm not sure. Maybe it's the stress of work or the loneliness of being single for so long.
+27 | cc-train-episode-122126:P03:T006 | James | It's normal to feel overwhelmed at times, but it's important to address these feelings. Have you considered talking to a therapist or a counselor?
+28 | cc-train-episode-122126:P03:T007 | Emily | I haven't, but maybe that would be a good idea. I remember when I worked at the hospice, we had counselors available for the families of our patients.
+29 | cc-train-episode-122126:P03:T008 | James | That's a good point. Speaking of the hospice, how have you been since our last conversation about it?
+30 | cc-train-episode-122126:P03:T009 | Emily | It was tough at first, but I think being there for my patient in his final moments gave me a sense of purpose and closure.
+31 | cc-train-episode-122126:P03:T010 | James | That's good to hear. And I'm glad that you were able to find that sense of closure. Let's focus on finding ways to support your mental health moving forward.
+32 | cc-train-episode-122126:P04:T001 | Emily | Doctor, your children are so much fun to be around. I wasn't sure at first if I would like them because they were always running and screaming, but they're just like any other kids.
+33 | cc-train-episode-122126:P04:T002 | James | I'm glad to hear that, Patient. They do have a lot of energy, but they mean well. It's great to see them make new friends like you.
+34 | cc-train-episode-122126:P04:T003 | Emily | Yes, I've enjoyed getting to know them better. It's also reminded me of when I used to babysit for my nieces and nephews. It was always chaotic but fun.
+35 | cc-train-episode-122126:P04:T004 | James | That's interesting. Speaking of chaotic situations, how is your cough and other symptoms? Are they improving?
+36 | cc-train-episode-122126:P04:T005 | Emily | Unfortunately, no. My cough is still deep and rattles in my chest, and I feel weak and achy all over my body. My headache and sore throat have also persisted.
+37 | cc-train-episode-122126:P04:T006 | James | It sounds like you may have a respiratory infection. I'll prescribe some medication for you to take.
+38 | cc-train-episode-122126:P04:T007 | Emily | Thank you, Doctor. I appreciate your help. Oh, speaking of helping people, I remember when I was working at the hospice and one of my patients was in his final moments. I rushed to his bedside and held his hand as he passed away. It was a very emotional but courageous experience.
+39 | cc-train-episode-122126:P04:T008 | James | That must have been difficult but also fulfilling for you to be there for him in his last moments. It shows how compassionate you are as a person. And it's great to see that same compassion towards my children.
+40 | cc-train-episode-122126:P05:T001 | Emily |  Doctor, I'm having a hard time adjusting to life in a wheelchair.
+41 | cc-train-episode-122126:P05:T002 | James |  I understand, it can be a big change and take some time to get used to. Have you been attending physical therapy sessions?
+42 | cc-train-episode-122126:P05:T003 | Emily |  Yes, I have. But it's frustrating that I can't do simple tasks like I used to.
+43 | cc-train-episode-122126:P05:T004 | James |  It's important to focus on what you can do now, and not just what you can't. Have you spoken with other wheelchair users or joined any support groups?
+44 | cc-train-episode-122126:P05:T005 | Emily |  No, I haven't. I guess I feel like no one else can understand what I'm going through.
+45 | cc-train-episode-122126:P05:T006 | James |  I understand why you might feel that way, but there are many people who have gone through a similar experience. They can offer insight and tips on how to make life easier as a wheelchair user.
+46 | cc-train-episode-122126:P05:T007 | Emily |  That makes sense. I'll look into joining a support group.
+47 | cc-train-episode-122126:P05:T008 | James |  That's a good idea. Also, let's make sure you have the appropriate equipment, like a properly fitted wheelchair and any necessary modifications in your home and car.
+48 | cc-train-episode-122126:P05:T009 | Emily |  Okay, thank you, Doctor.
+49 | cc-train-episode-122126:P05:T010 | James |  And remember, it's important to take care of both your physical and mental well-being. Don't hesitate to seek professional help if you're struggling emotionally.
+50 | cc-train-episode-122126:P05:T011 | Emily |  I will keep that in mind. Thank you for your help, Doctor.
+51 | cc-train-episode-122126:P05:T012 | James |  Of course, always here for you. And if you ever want to talk about anything else, don't hesitate to reach out.
+52 | cc-train-episode-122126:P05:T013 | Emily |  Thank you, I appreciate that.
+53 | R01:S01:T001 | Emily | I know this might sound strange, but I feel like I need someone to talk to.
+54 | R01:S01:T002 | James | Of course, Emily. I'm here for you.
+55 | R01:S01:T003 | Emily | I just need someone to listen, even if they can't fix it.
+56 | R01:S01:T004 | James | You're not alone in this, Emily. It's okay to feel overwhelmed. I've seen it happen to many people in your line of work.
+57 | R01:S01:T005 | Emily | I know, but it's hard to explain to others. They don't understand the weight of it.
+58 | R01:S01:T006 | James | I understand. You carry a lot of emotional burden, and it's natural to feel isolated from time to time.
+59 | R01:S01:T007 | Emily | Sometimes I wonder if I'm doing the right thing, if I'm being too much for others.
+60 | R01:S01:T008 | James | You're doing the right thing by being there for your patients. But you also need to be there for yourself.
+61 | R01:S01:T009 | Emily | I guess I've been neglecting myself in the process. I feel like I'm always giving, never receiving.
+62 | R01:S01:T010 | James | That's a common pattern, but it's not sustainable. You need to find a way to recharge your emotional battery.
+63 | R01:S01:T011 | Emily | I never thought of it that way. I just feel like I'm supposed to be strong all the time.
+64 | R01:S01:T012 | James | But strength isn't about never showing weakness. It's about knowing when to ask for help and when to rest.
+65 | R01:S01:T013 | Emily | I never realized how much I needed to talk about it. It's been eating at me for weeks.
+66 | R01:S01:T014 | James | That's why I'm here. Let's find a way to help you feel more supported, both at work and in your personal life.
+67 | R01:S02:T001 | James | I can see how emotionally draining that must be for you.
+68 | R01:S02:T002 | Emily | It's part of the job, but I don't know if I've been handling it well.
+69 | R01:S02:T003 | James | Maybe it's time you took a step back and focused on yourself for a while.
+70 | R01:S02:T004 | Emily | I've been trying to push through, but I feel like I'm barely holding on.
+71 | R01:S02:T005 | James | You're not expected to be superhuman, Emily. It's okay to take a break, even if it's just for a few days.
+72 | R01:S02:T006 | Emily | I just feel guilty about it. My patients need me, and I don't want to let them down.
+73 | R01:S02:T007 | James | You're not letting them down by taking care of yourself. In fact, you're doing them a favor by being present and emotionally available.
+74 | R01:S02:T008 | Emily | I hadn't thought of it that way. I guess I've been so focused on others that I forgot about myself.
+75 | R01:S02:T009 | James | That's understandable. But you need to start prioritizing your own well-being. Let's talk about how you can do that without feeling like you're abandoning your responsibilities.
+76 | R01:S02:T010 | Emily | I think I could use some time off, even if it's just a few days. Maybe I can take a leave of absence from the hospice.
+77 | R01:S02:T011 | James | That's a good idea. You deserve it. And if you ever feel like you're struggling, don't hesitate to reach out to me or someone else.
+78 | R01:S02:T012 | Emily | Thank you, James. I feel like I can breathe a little easier now.
+79 | R01:S02:T013 | James | I'm glad. Let's make sure you're not just taking time off, but also finding ways to reconnect with yourself and your needs.
+80 | R01:S02:T014 | Emily | I'll start looking into it. I think I need to take a step back and find some balance.
+81 | R01:S03:T001 | Emily | I was working at the hospice when I got a call that one of my patients was in his final hours. I rushed to his bedside and held his hand as he passed away.
+82 | R01:S03:T002 | James | I remember you telling me about that. It must have been a deeply moving experience for you.
+83 | R01:S03:T003 | Emily | It was. I felt so grateful that I could be there for him. It gave me a sense of purpose, even in the midst of everything else.
+84 | R01:S03:T004 | James | That's beautiful, Emily. It's rare to find someone who can carry that kind of emotional weight with such grace.
+85 | R01:S03:T005 | Emily | I didn't feel graceful at the time. I was just trying to be there for him, to make sure he wasn't alone.
+86 | R01:S03:T006 | James | And you were. That's what matters. You gave him something he needed, and that's a gift.
+87 | R01:S03:T007 | Emily | I guess I never thought of it as a gift. I just thought of it as part of my job.
+88 | R01:S03:T008 | James | It is part of your job, but it's also part of who you are. You have a heart that's meant to help others, even in the hardest moments.
+89 | R01:S03:T009 | Emily | Sometimes I wonder if I'm too much for people. If I'm too emotional or too involved.
+90 | R01:S03:T010 | James | You're not too much. You're exactly the kind of person who makes a difference in people's lives, even when it's difficult.
+91 | R01:S03:T011 | Emily | I feel like I'm losing myself in the process. I need to find a way to stay connected to my own feelings, not just others.
+92 | R01:S03:T012 | James | That's a powerful realization, Emily. It's the first step toward finding that balance.
+93 | R01:S03:T013 | Emily | I think I need to take that step. I need to find time to be with myself, to process what I've been through.
+94 | R01:S03:T014 | James | You're not alone in that. I'm here to help you through it, and I know others who can too. Let's start with that.
+Return JSON only.

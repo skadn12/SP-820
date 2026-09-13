@@ -1,0 +1,127 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-103866:P01:T001 | Emily | I started using the new math method and it's really helping me to understand the concepts better.
+cc-train-episode-103866:P01:T002 | James | What's different about the new math method compared to the old one? 
+cc-train-episode-103866:P01:T003 | Emily | Well, it's more visual and it breaks down the steps of solving a problem into smaller parts. It's easier for me to follow along and see how everything fits together.
+cc-train-episode-103866:P01:T004 | James | That sounds interesting. Maybe I should try it too.
+cc-train-episode-103866:P01:T005 | Emily | You should! It's definitely worth a try, especially if you're struggling with math.
+cc-train-episode-103866:P01:T006 | James | I've been struggling with algebra, so maybe it'll help me with that.
+cc-train-episode-103866:P01:T007 | Emily | Absolutely, the new math method is great for algebra. It's helped me to see patterns and relationships between numbers that I didn't see before.
+cc-train-episode-103866:P01:T008 | James | Thanks for the suggestion, I'll definitely check it out. 
+cc-train-episode-103866:P01:T009 | Emily | Let me know how it goes! I'm curious to see if it helps you as much as it's helped me.
+cc-train-episode-103866:P01:T010 | James | I will. Oh, and congrats on your improved grades! 
+cc-train-episode-103866:P01:T011 | Emily | Thanks! It's been a lot of hard work, but the new math method has definitely made a big difference.
+cc-train-episode-103866:P02:T001 | Emily | I had a blast playing with your kids today in the backyard! They are so much fun.
+cc-train-episode-103866:P02:T002 | James | I'm glad they enjoyed themselves. Seems like you had a great time too!
+cc-train-episode-103866:P02:T003 | Emily | Definitely! It was nice to take a break from studying and just have some good old-fashioned playtime.
+cc-train-episode-103866:P02:T004 | James | They've been asking when you can come over again. I think you've made quite an impression.
+cc-train-episode-103866:P02:T005 | Emily | Haha, that's so sweet. I'd love to come over and play with them again. Who knows, maybe we can build an even bigger fort!
+cc-train-episode-103866:P02:T006 | James | That would definitely be a hit with them. I'm just happy they have someone to play with besides me all the time.
+cc-train-episode-103866:P02:T007 | Emily | I'm happy to help out and give you a little break too. Plus, it's always nice to make new friends.
+cc-train-episode-103866:P02:T008 | James | Yes, and they already consider you their friend. I'm so grateful you're in their lives.
+cc-train-episode-103866:P02:T009 | Emily | It means a lot to me that I can make a positive impact. And who knows, maybe they'll be teaching me new things one day, just like you've been helping me with math!
+cc-train-episode-103866:P02:T010 | James | That's a possibility! But for right now, let's just focus on playing tag and building forts. Sounds like a plan, right?
+cc-train-episode-103866:P02:T011 | Emily | Sounds like the perfect plan to me!
+cc-train-episode-103866:P03:T001 | Emily | So, I decided to fake my own death. 
+cc-train-episode-103866:P03:T002 | James | Wait, what?! Why would you do that? 
+cc-train-episode-103866:P03:T003 | Emily | There were some people after me, and I didn't want to be discovered. 
+cc-train-episode-103866:P03:T004 | James | But faking your death? That seems extreme. 
+cc-train-episode-103866:P03:T005 | Emily | I had to do what was necessary to protect myself. 
+cc-train-episode-103866:P03:T006 | James | I don't know if I agree with that. How did you even stage the scene? 
+cc-train-episode-103866:P03:T007 | Emily | I made it look like I drowned in a nearby lake. I left some of my belongings near the shore and I even put a fake body in the water. 
+cc-train-episode-103866:P03:T008 | James | That's crazy. Did anyone believe it? 
+cc-train-episode-103866:P03:T009 | Emily | Yes, the plan worked. Someone found the body and called the police. I pretended to be shocked and upset when they found me. 
+cc-train-episode-103866:P03:T010 | James | I don't know what to say. That's a pretty serious thing to do. 
+cc-train-episode-103866:P03:T011 | Emily | I know, but it was the only way I could think of to protect myself. 
+cc-train-episode-103866:P03:T012 | James | Well, I hope it all works out for you. Hey, do you remember when you used the new math and improved your grades? 
+cc-train-episode-103866:P03:T013 | Emily | Yeah, that feels like a lifetime ago.
+cc-train-episode-103866:P04:T001 | Emily | I love to cook! It's so relaxing and fun to experiment with different recipes.
+cc-train-episode-103866:P04:T002 | James | That's awesome! What's your favorite thing to cook?
+cc-train-episode-103866:P04:T003 | Emily | Hmm, that's a tough one. I really enjoy making homemade pasta dishes and experimenting with different sauces.
+cc-train-episode-103866:P04:T004 | James | Oh, I love pasta! Have you tried making your own noodles from scratch?
+cc-train-episode-103866:P04:T005 | Emily | Yes, I have! It takes a bit of time, but it's so worth it. Plus, it's a great way to impress dinner guests.
+cc-train-episode-103866:P04:T006 | James | That's so cool. You'll have to show me how to do that sometime.
+cc-train-episode-103866:P04:T007 | Emily | Absolutely! Maybe we can plan a cooking night together and try out a new recipe.
+cc-train-episode-103866:P04:T008 | James | That sounds like a lot of fun. I'll have to bring over some of my favorite cookbooks and we can choose something to make together.
+cc-train-episode-103866:P04:T009 | Emily | That's a great idea. I'm always looking for new inspiration.
+cc-train-episode-103866:P04:T010 | James | Speaking of inspiration, do you remember that time you entertained my kids by playing tag with them in the backyard?
+cc-train-episode-103866:P04:T011 | Emily | Oh yeah, that was so much fun! Your kids are so sweet and energetic.
+cc-train-episode-103866:P04:T012 | James | They still talk about that day all the time. They loved playing with you and building a fort out of blankets.
+cc-train-episode-103866:P04:T013 | Emily | I'm glad they had a good time. Sometimes it's nice to take a break and just be silly with kids.
+cc-train-episode-103866:P04:T014 | James | And do you remember that time you fake-died to avoid being discovered? That was crazy.
+cc-train-episode-103866:P04:T015 | Emily | (laughing) Yeah, I remember that. Definitely not my proudest moment, but it was kind of fun to see people's reactions.
+cc-train-episode-103866:P04:T016 | James | Well, I'm just glad it was all fake. It would've been pretty devastating if it was real.
+cc-train-episode-103866:P04:T017 | Emily | Agreed. But let's focus on happier topics, like cooking and spending time with friends and family.
+cc-train-episode-103866:P05:T001 | Emily | Ugh, I'm still waiting for a text back from my friend. It's been hours.
+cc-train-episode-103866:P05:T002 | James | Maybe they're just busy?
+cc-train-episode-103866:P05:T003 | Emily | I know, but it's frustrating. I wish they would at least let me know they're busy.
+cc-train-episode-103866:P05:T004 | James | Have you tried calling them?
+cc-train-episode-103866:P05:T005 | Emily | No, I don't want to seem too pushy.
+cc-train-episode-103866:P05:T006 | James | Well, if it's important, it's worth a call. I'm sure they'll understand.
+cc-train-episode-103866:P05:T007 | Emily | You're right. I'll give them a call and see if everything is okay.
+cc-train-episode-103866:P05:T008 | James | Good idea. So, have you been cooking any new recipes lately?
+cc-train-episode-103866:P05:T009 | Emily | Yes, actually! I tried making a vegan lasagna and it turned out really delicious.
+cc-train-episode-103866:P05:T010 | James | That's great! I've been meaning to try some vegan dishes myself.
+cc-train-episode-103866:P05:T011 | Emily | Oh, you definitely should. It's not as hard as you might think.
+cc-train-episode-103866:P05:T012 | James | I'll keep that in mind. You know, speaking of trying something new, I've been wanting to take my kids camping for the first time. Do you have any tips?
+cc-train-episode-103866:P05:T013 | Emily | Oh, yes! I love camping. You just need to make sure you have all the right gear and be prepared for any weather changes. And don't forget the bug spray!
+cc-train-episode-103866:P05:T014 | James | Haha, thanks for the advice. Maybe you could come with us and be our camping guide.
+cc-train-episode-103866:P05:T015 | Emily | I would love that! It would be so much fun to go camping with you and the kids.
+R01:S01:T001 | Emily | I've been waiting for a text from my friend for hours, and I'm starting to get worried.
+R01:S01:T002 | James | Maybe they're just really busy with something. It happens more than you'd think.
+R01:S01:T003 | Emily | I know, but it's still frustrating. I wish they would at least let me know they're okay.
+R01:S01:T004 | James | If it's something important, it's totally fine to call them. You don't have to feel pushy about it.
+R01:S01:T005 | Emily | You're right. I should give them a call. I just don't want to seem like I'm overstepping.
+R01:S01:T006 | James | No, you're not. You're just looking out for them. That's what friends do.
+R01:S01:T007 | Emily | Okay, I'll do it. I just hope they're not mad I'm calling.
+R01:S01:T008 | James | They'll be glad you're checking in. Now, go ahead and call them.
+R01:S01:T009 | Emily | Alright, I'm going to dial now. Thanks for the support, James.
+R01:S01:T010 | James | Anytime. Just remember, sometimes people just forget to respond, not that they're ignoring you.
+R01:S01:T011 | Emily | I know. I'll try not to take it personally. I'll let you know how it goes.
+R01:S01:T012 | James | I'm sure it'll be fine. Just take a deep breath and call them.
+R01:S01:T013 | Emily | Okay, here goes nothing. I'm going to pick up the phone now.
+R01:S01:T014 | James | You've got this. I'm right here if you need anything.
+R01:S01:T015 | Emily | Hello? Hey, are you okay?
+R01:S01:T016 | Friend | Hey, Emily! I'm sorry, I completely forgot to text you back. I'm fine, just had a crazy day at work.
+R01:S01:T017 | Emily | Oh, that's okay. I just wanted to make sure you were alright. I'm glad you're fine!
+R01:S01:T018 | Friend | Thanks for checking in. I owe you one!
+R01:S01:T019 | Emily | No worries, I'm just happy to hear from you. Thanks for the call, James.
+R01:S01:T020 | James | Anytime. I'm glad it worked out.
+R01:S02:T001 | James | Hey, I was thinking—maybe we can go camping this weekend at the state park near town. It's a great spot for beginners.
+R01:S02:T002 | Emily | That sounds like a lot of fun! I'd be happy to help out with the kids.
+R01:S02:T003 | James | Perfect. I'll need your guidance. I've never done this before, and I want it to be a good experience for them.
+R01:S02:T004 | Emily | I'll bring my camping gear, just in case. I always pack extra stuff for emergencies.
+R01:S02:T005 | James | That's a good idea. I'll bring the tents and sleeping bags. Let's set a time for Saturday morning.
+R01:S02:T006 | Emily | Saturday morning sounds good. I can be there by 9 if that works for you.
+R01:S02:T007 | James | 9 a.m. it is. I'll make sure the kids are up and ready to go.
+R01:S02:T008 | Emily | I'm looking forward to it. It'll be nice to get out of the house and enjoy some fresh air.
+R01:S02:T009 | James | Me too. I think they'll have a blast with you. You're like a second mom to them already.
+R01:S02:T010 | Emily | That's so sweet of you to say. I really enjoy spending time with them, and I think they enjoy it too.
+R01:S02:T011 | James | I've noticed. They always ask about you and talk about the fort we built in the backyard.
+R01:S02:T012 | Emily | I remember that day. It was such a good time. I hope we can make more memories like that.
+R01:S02:T013 | James | We definitely will. Now, let's just make sure we have all the essentials packed before we go.
+R01:S02:T014 | Emily | Agreed. I'll start organizing my gear tonight. See you Saturday!
+R01:S03:T001 | Emily | Okay, I've picked out a recipe from your cookbooks. It's a Thai green curry. I think it'll be a fun challenge for us.
+R01:S03:T002 | James | Thai green curry? I've never made that before. I'm excited to try it with you.
+R01:S03:T003 | Emily | Me too. It's a bit complex, but I think we can handle it. Let's start by chopping the vegetables.
+R01:S03:T004 | James | Sure, I'll get the knife and start with the bell peppers and carrots.
+R01:S03:T005 | Emily | Great. I'll set up the stove and get the pan ready. We need to keep the timing tight.
+R01:S03:T006 | James | I'm on it. I've got a timer set for 10 minutes. Let's make sure we don't burn anything.
+R01:S03:T007 | Emily | Exactly. I'll start the rice while we're cooking the curry. That way, we can multitask.
+R01:S03:T008 | James | Smart move. I'll add the coconut milk next. It's going to smell amazing in here.
+R01:S03:T009 | Emily | I can already tell. This is going to be a great night. I love cooking with someone who's actually interested.
+R01:S03:T010 | James | Same here. I've been meaning to try something new for a while. This is perfect.
+R01:S03:T011 | Emily | I'm glad you're enjoying it. I think we're going to make a really tasty dish tonight.
+R01:S03:T012 | James | I'm sure we will. I can't wait to taste it. It's been a while since I've cooked something this elaborate.
+R01:S03:T013 | Emily | I think we're going to impress ourselves. Let's just keep the conversation light and fun while we work.
+R01:S03:T014 | James | Deal. Let's make this a night to remember.

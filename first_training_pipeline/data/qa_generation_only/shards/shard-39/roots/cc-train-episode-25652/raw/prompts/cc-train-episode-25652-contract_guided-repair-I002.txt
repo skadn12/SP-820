@@ -1,0 +1,120 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I002",
+  "intent_type": "causal_chain",
+  "discriminative_variable": "self-care impact",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-25652:P01:T012"
+    ],
+    "trigger": [
+      "cc-train-episode-25652:P03:T004"
+    ],
+    "after_state": [
+      "cc-train-episode-25652:P04:T013"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I002", "discriminative_variable": "self-care impact", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-25652:P01:T001 | Milan | Hey, Noel, have you heard about the new project our department is getting?
+cc-train-episode-25652:P01:T002 | Noel | Yeah, I heard about it. What about it?
+cc-train-episode-25652:P01:T003 | Milan | I think it's finally my chance to take the reins and lead the project.
+cc-train-episode-25652:P01:T004 | Noel | Really? Why do you think that?
+cc-train-episode-25652:P01:T005 | Milan | I feel like I've been working hard for so long and I'm ready for a new challenge.
+cc-train-episode-25652:P01:T006 | Noel | That's great, but have you talked to our boss about it yet?
+cc-train-episode-25652:P01:T007 | Milan | Not yet, but I plan to set up a meeting with her soon to discuss it.
+cc-train-episode-25652:P01:T008 | Noel | That's a good idea. I think you're the right person for the job.
+cc-train-episode-25652:P01:T009 | Milan | Thanks, Noel. I've been waiting for this opportunity for a long time and I'm not going to let it slip away.
+cc-train-episode-25652:P01:T010 | Noel | I know you'll do a great job. Remember when you took on that difficult project last year and completed it on time?
+cc-train-episode-25652:P01:T011 | Milan | Yes, it was a bit challenging but I learned a lot from it.
+cc-train-episode-25652:P01:T012 | Noel | Exactly. Your experience will definitely come in handy for this new project. I'm excited to see how it turns out.
+cc-train-episode-25652:P02:T001 | Milan |  I feel more at ease now.
+cc-train-episode-25652:P02:T002 | Noel | What happened? Did something stress you out earlier?
+cc-train-episode-25652:P02:T003 | Milan | Not really. I just needed a moment to clear my head and calm my nerves.
+cc-train-episode-25652:P02:T004 | Noel | Ah, I see. Do you want to talk about it?
+cc-train-episode-25652:P02:T005 | Milan | Not really, it's just been a bit hectic lately. But I think I'm starting to get a handle on things.
+cc-train-episode-25652:P02:T006 | Noel | That's good to hear. It's important to take breaks and prioritize self-care.
+cc-train-episode-25652:P02:T007 | Milan | Yeah, I totally agree. It's amazing how much just a few deep breaths can do for your mental state.
+cc-train-episode-25652:P02:T008 | Noel | Definitely. You seem to be handling things well though, despite the stress.
+cc-train-episode-25652:P02:T009 | Milan | Thanks, I'm trying my best. I just keep reminding myself that everything will work out in the end.
+cc-train-episode-25652:P02:T010 | Noel | It definitely will. You've proven yourself to be a capable and competent worker.
+cc-train-episode-25652:P02:T011 | Milan |  Thank you, that means a lot coming from you.
+cc-train-episode-25652:P02:T012 | Noel | Of course. Hey, remember when we talked about how you wanted to take the reins a couple years ago?
+cc-train-episode-25652:P02:T013 | Milan |  Yeah, I remember. It's funny how things change, isn't it?
+cc-train-episode-25652:P02:T014 | Noel | It is. But now you're feeling more at ease with everything, which is a great sign.
+cc-train-episode-25652:P02:T015 | Milan | Absolutely. I'm ready to take on whatever comes my way.
+cc-train-episode-25652:P03:T001 | Milan | I can't imagine a more perfect day than lying down in a field of tall grass and daisies with the sun shining and the breeze blowing.
+cc-train-episode-25652:P03:T002 | Noel | That sounds like the perfect way to relax and unwind. Do you often find yourself in situations like that?
+cc-train-episode-25652:P03:T003 | Milan | No, not really. But lately, I've been focusing more on self-care and taking time for myself. It's been really helpful in reducing my stress levels.
+cc-train-episode-25652:P03:T004 | Noel | That's great to hear! I remember a few months ago you were talking about feeling more at ease and relaxed. Do you think that your recent focus on self-care has contributed to that?
+cc-train-episode-25652:P03:T005 | Milan | Definitely. It's amazing how much of a difference taking care of yourself can make. I feel like I'm in a better place mentally and physically.
+cc-train-episode-25652:P03:T006 | Noel | It's so important to prioritize self-care, especially in today's fast-paced world. What are some other things you've been doing to take care of yourself besides lying in fields of daisies?
+cc-train-episode-25652:P03:T007 | Milan | I've been making sure to practice mindfulness, taking walks outside, and indulging in my favorite hobbies. It's been a great way to recharge and reduce my stress levels.
+cc-train-episode-25652:P03:T008 | Noel | That's great! I might have to take a page out of your book and focus more on self-care myself. It sounds like it has made a huge difference for you.
+cc-train-episode-25652:P04:T001 | Milan | Hey, did you find your passport yet?
+cc-train-episode-25652:P04:T002 | Noel | No, not yet. I've been looking everywhere for it. 
+cc-train-episode-25652:P04:T003 | Milan | Let me take a look. I have a knack for finding things quickly. 
+cc-train-episode-25652:P04:T004 | Noel | Okay, thank you. 
+cc-train-episode-25652:P04:T005 | Milan | (after a few seconds of searching) Found it! 
+cc-train-episode-25652:P04:T006 | Noel | Wow, you really are a genius. Thank you so much! 
+cc-train-episode-25652:P04:T007 | Milan | No problem, happy to help. 
+cc-train-episode-25652:P04:T008 | Noel | You know, I'm so grateful to have you as my coworker. You always seem to know what to do and how to handle situations. 
+cc-train-episode-25652:P04:T009 | Milan | Thanks, that means a lot. I've been working hard to get to where I am now and it's nice to know it's noticed. 
+cc-train-episode-25652:P04:T010 | Noel | Speaking of working hard, I remember you mentioning a while ago that you wanted to take charge. How's that going? 
+cc-train-episode-25652:P04:T011 | Milan | It's actually going really well. I feel like I'm finally in a position to make a difference and lead the team towards success. 
+cc-train-episode-25652:P04:T012 | Noel | That's great to hear. And how about your relaxation techniques? Have you been keeping up with them? 
+cc-train-episode-25652:P04:T013 | Milan | Yeah, I have. In fact, just the other day I was lying in a field of grass and daisies, feeling completely at ease. It's amazing how much better I feel after taking a few deep breaths and letting go of tension. 
+cc-train-episode-25652:P04:T014 | Noel | I'm glad to hear you're taking care of yourself. I feel like we all get so caught up in work sometimes that we forget to prioritize our own well-being. 
+cc-train-episode-25652:P04:T015 | Milan | Exactly. We need to remember that taking care of ourselves is just as important as taking care of our work.
+cc-train-episode-25652:P05:T001 | Milan | I feel like I'm not meeting your expectations, Noel. You seem disappointed in me.
+cc-train-episode-25652:P05:T002 | Noel | I wouldn't say I'm disappointed, Milan. It's just that I thought you would be more outgoing and talkative.
+cc-train-episode-25652:P05:T003 | Milan | I understand. But I want to meet your expectations. I'll start making more of an effort to talk to you and attend social events with you.
+cc-train-episode-25652:P05:T004 | Noel | That's great, Milan. I appreciate that. But don't feel like you have to change who you are completely just to please me.
+cc-train-episode-25652:P05:T005 | Milan | Thanks for understanding, Noel. I just want to make sure our working relationship is strong.
+cc-train-episode-25652:P05:T006 | Milan | Remember when we talked about meeting your expectations, Noel? I've been trying my best to be more outgoing.
+cc-train-episode-25652:P05:T007 | Noel | Yes, I've noticed, Milan. I appreciate your effort. But please don't feel like you have to change everything about yourself. You have great qualities just the way you are.
+cc-train-episode-25652:P05:T008 | Milan | Thank you, Noel. It means a lot coming from you. And speaking of effort, remember when I found your passport so quickly? I felt like a genius!
+cc-train-episode-25652:P05:T009 | Noel | Haha, yes! I'm still amazed at how quickly you found it. You definitely have a talent for finding things.
+cc-train-episode-25652:P05:T010 | Milan | Thanks, Noel. And you know what? I've been feeling more at ease lately. I've been taking deep breaths and relaxing my muscles when I feel stressed.
+cc-train-episode-25652:P05:T011 | Noel | That's wonderful, Milan. I'm glad you've found something that helps you relax. It's important to take care of yourself.
+cc-train-episode-25652:P05:T012 | Milan | Absolutely. And I have to say, I'm looking forward to lying down in a field of tall grass and daisies again once the weather warms up.
+cc-train-episode-25652:P05:T013 | Noel | That does sound lovely, Milan. I hope we can both find time to relax and enjoy the outdoors soon.
+R01:S01:T001 | Milan | Noel, I've been thinking about what we discussed earlier. I want to make sure I'm fully prepared for the meeting with the boss.
+R01:S01:T002 | Noel | That's smart, Milan. Preparation is key. What do you need from me to help with that?
+R01:S01:T003 | Milan | Well, I was wondering if you'd be willing to help me draft a project proposal. Your insights would be really valuable.
+R01:S01:T004 | Noel | Absolutely, I'd be happy to. Let's start by outlining the main goals and structure of the project.
+R01:S01:T005 | Milan | Great. I think the proposal should highlight my experience with the last project and how it prepares me for this one.
+R01:S01:T006 | Noel | That's a solid approach. I can help you refine the language and ensure it's persuasive.
+R01:S01:T007 | Milan | Thanks, Noel. I really appreciate your support. This means a lot to me.
+R01:S01:T008 | Noel | Of course, Milan. I've always believed in your abilities. Let's get started on this proposal.
+R01:S01:T009 | Milan | I'm going to gather some data and examples from the last project to include in the proposal.
+R01:S01:T010 | Noel | That's a good start. I'll review the company's goals for the new project and align it with your experience.
+R01:S01:T011 | Milan | I think we should also mention the team's strengths and how I can lead them effectively.
+R01:S01:T012 | Noel | Yes, that's important. Leadership isn't just about your skills, but also about how you bring out the best in others.
+R01:S01:T013 | Milan | I agree. I want to show that I can not only manage the project but also inspire the team to do their best.
+R01:S01:T014 | Noel | Then we're on the same page. Let's meet tomorrow and start putting this together.
+R01:S03:T001 | Milan | Hey, I noticed you at the community picnic today. You looked like you were enjoying yourself.
+R01:S03:T002 | Elena | Yes, it was a nice event. I'm still getting used to the neighborhood, but it's a great start.
+R01:S03:T003 | Milan | I'm glad to hear that. I thought I'd come over and introduce myself properly. I'm Milan, by the way.
+R01:S03:T004 | Elena | Nice to meet you, Milan. I'm Elena. I just moved in a few days ago.
+R01:S03:T005 | Milan | Welcome to the neighborhood, Elena. I hope you're settling in well. If you need anything, feel free to ask.
+R01:S03:T006 | Elena | Thank you, Milan. That's very kind of you. I'm still figuring out where everything is, but I'm getting there.
+R01:S03:T007 | Milan | I can help you with that if you'd like. I know the area pretty well.
+R01:S03:T008 | Elena | That would be great. I'd really appreciate it. I'm not used to this kind of community event yet.
+R01:S03:T009 | Milan | No worries, Elena. It takes time to get comfortable. I'm just happy to see you here and help out if I can.
+R01:S03:T010 | Elena | You're very friendly. I think I'll enjoy living here with people like you around.
+R01:S03:T011 | Milan | I hope so. I'm always up for making new connections. Maybe we can grab coffee sometime and get to know each other better.
+R01:S03:T012 | Elena | That sounds nice. I'd like that. I'll make sure to get your number so we can plan it.
+R01:S03:T013 | Milan | Here you go. I'll text you my number. Let me know when you're free, and I'll be there.
+R01:S03:T014 | Elena | Thanks, Milan. I'm looking forward to it.
+REPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.
+{"candidates": [{"question_type": "single_choice", "question": "What is the most likely reason Milan feels more at ease now?", "options": {"A": "He has been focusing on self-care and taking time for himself.", "B": "He found Noel's passport quickly.", "C": "He is preparing for a meeting with the boss.", "D": "He is attending community events."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["cc-train-episode-25652:P02:T010", "cc-train-episode-25652:P03:T004", "cc-train-episode-25652:P04:T013"], "evidence_groups": {"before_state": ["cc-train-episode-25652:P01:T012"], "trigger": ["cc-train-episode-25652:P03:T004"], "after_state": ["cc-train-episode-25652:P04:T013"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I002", "discriminative_variable": "self-care impact", "hypothesized_reasoning_type": "causal_chain", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "multi_select", "question": "Which of the following are examples of Milan's self-care practices?", "options": {"A": "Lying in a field of tall grass and daisies.", "B": "Finding Noel's passport quickly.", "C": "Practicing mindfulness.", "D": "Taking walks outside.", "E": "Preparing for a meeting with the boss."}, "correct_option": "A,C,D", "gold": ["A", "C", "D"], "evidence_refs": ["cc-train-episode-25652:P02:T001", "cc-train-episode-25652:P03:T007", "cc-train-episode-25652:P04:T013"], "evidence_groups": {"before_state": ["cc-train-episode-25652:P01:T012"], "trigger": ["cc-train-episode-25652:P03:T004"], "after_state": ["cc-train-episode-25652:P04:T013"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I002", "discriminative_variable": "self-care impact", "hypothesized_reasoning_type": "causal_chain", "distractor_strategy": "irrelevant_actions"}, {"question_type": "ordering", "question": "Arrange the following events in the order they occurred in Milan's journey towards feeling more at ease.", "options": {"I1": "He was stressed and needed to clear his head.", "I2": "He started focusing on self-care practices.", "I3": "He mentioned feeling more at ease and relaxed.", "I4": "He was praised for his leadership and self-care."}, "correct_option": "I1,I2,I3,I4", "gold": ["I1", "I2", "I3", "I4"], "evidence_refs": ["cc-train-episode-25652:P02:T001", "cc-train-episode-25652:P02:T003", "cc-train-episode-25652:P03:T004", "cc-train-episode-25652:P04:T013"], "evidence_groups": {"before_state": ["cc-train-episode-25652:P01:T012"], "trigger": ["cc-train-episode-25652:P03:T004"], "after_state": ["cc-train-episode-25652:P04:T013"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I002", "discriminative_variable": "self-care impact", "hypothesized_reasoning_type": "causal_chain", "distractor_strategy": "chronological_misordering"}]}

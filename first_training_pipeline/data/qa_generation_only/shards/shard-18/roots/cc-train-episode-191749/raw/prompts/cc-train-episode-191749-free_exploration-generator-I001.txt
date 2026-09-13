@@ -1,0 +1,106 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I001", "intent_type": "state_transition"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I001", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-191749:P01:T001 | Lila | Mentor, I just wanted to thank you for recommending me for the position as your assistant. I am so excited to learn from you and be a part of your team.
+cc-train-episode-191749:P01:T002 | Rajiv | Of course, I knew you would be a perfect fit for the job. I'm looking forward to working with you as well.
+cc-train-episode-191749:P01:T003 | Lila | I was wondering if there were any specific tasks or projects you want me to focus on right away?
+cc-train-episode-191749:P01:T004 | Rajiv | Well, for starters, I would like you to get familiar with our team's workflow and the projects we are currently working on. And then we can talk about how you can specifically help with those projects.
+cc-train-episode-191749:P01:T005 | Lila | Sounds great. I am eager to jump in and start contributing. I also wanted to circle back to the conversation we had about communication skills. I've been practicing and studying up on effective communication techniques. Do you have any advice or tips for how I can continue to improve in this area?
+cc-train-episode-191749:P01:T006 | Rajiv | That's great to hear, Mentee. One thing you can do is actively listen to others when they speak. This means not just hearing the words they are saying, but really understanding their perspective and the emotions behind them. Additionally, be mindful of your own body language and tone of voice when communicating with others.
+cc-train-episode-191749:P01:T007 | Lila | Those are really helpful tips. Thank you, Mentor. I am eager to implement them and improve my communication skills.
+cc-train-episode-191749:P02:T001 | Lila | Hi Mentor, today was great! I took the children to the park for a walk, and we had so much fun. I pushed them on the swings and even played tag with them.
+cc-train-episode-191749:P02:T002 | Rajiv | That's wonderful to hear, Mentee. I'm glad you're enjoying your job and bonding with the children.
+cc-train-episode-191749:P02:T003 | Lila | Yes, I am. I'm also happy that I can take responsibility and ensure the safety of the children while having fun with them.
+cc-train-episode-191749:P02:T004 | Rajiv | Responsibility is a crucial trait in any job, especially when working with children. I'm impressed with your level of responsibility, Mentee.
+cc-train-episode-191749:P02:T005 | Lila | Thank you, Mentor. I've learned a lot about responsibility from you, and it has helped me in my personal and professional life.
+cc-train-episode-191749:P02:T006 | Rajiv | That's great to hear! Responsibility is a valuable skill that will benefit you in any aspect of life, and I'm glad to have played a role in helping you develop that skill.
+cc-train-episode-191749:P02:T007 | Lila | Indeed, you have, and I'm grateful for that. I hope to continue learning from you and developing more skills to become a better assistant.
+cc-train-episode-191749:P02:T008 | Rajiv | I'm happy to hear that, Mentee. Remember, never stop learning and growing in your career. It's essential to stay curious and always be willing to improve.
+cc-train-episode-191749:P02:T009 | Lila | I will, Mentor. Thank you for your guidance and support.
+cc-train-episode-191749:P03:T001 | Lila | Mentor, I still cannot believe it happened. That was so scary.
+cc-train-episode-191749:P03:T002 | Rajiv | I know, Mentee. I'm grateful to have you by my side. You saved my life.
+cc-train-episode-191749:P03:T003 | Lila | I'm just glad I was able to react so quickly and get us both out of the building. I never thought I'd have to be the one carrying you.
+cc-train-episode-191749:P03:T004 | Rajiv | You were so strong, Mentee. I was impressed with how calm and collected you were, even in such a dangerous situation.
+cc-train-episode-191749:P03:T005 | Lila | I think it was the responsibility I've learned from working with you. Taking care of the children and keeping them safe definitely played a role in my ability to handle the situation.
+cc-train-episode-191749:P03:T006 | Rajiv | I agree. You've grown so much since the time you started working with me. You've become responsible and dependable, qualities that are essential not only in the workplace but also in life.
+cc-train-episode-191749:P03:T007 | Lila | Thank you, Mentor. I couldn't have done it without your guidance and support.
+cc-train-episode-191749:P03:T008 | Rajiv | You're welcome, Mentee. Keep up the great work. I'm proud of everything you've accomplished.
+cc-train-episode-191749:P04:T001 | Lila | Mentor, I just wanted to say thank you again for helping me carry my backpack to class yesterday.
+cc-train-episode-191749:P04:T002 | Rajiv | Of course, Mentee! I'm always here to assist you in any way I can. How heavy was that backpack anyway?
+cc-train-episode-191749:P04:T003 | Lila | It was pretty heavy. I had a lot of textbooks and study materials in it. Without your help, I would have been late for class.
+cc-train-episode-191749:P04:T004 | Rajiv | I'm glad I could be there for you. I remember when you used to help me with the kids back when you were my assistant.
+cc-train-episode-191749:P04:T005 | Lila | Yes, those were some of the best times. I loved taking the kids to the park and playing with them.
+cc-train-episode-191749:P04:T006 | Rajiv | And now, here you are, saving me from a burning building. You've come a long way, Mentee.
+cc-train-episode-191749:P04:T007 | Lila | It was really scary, but I knew I had to get you to safety. I'm just glad that we both made it out okay.
+cc-train-episode-191749:P04:T008 | Rajiv | And now, you're responsible and reliable, always willing to lend a helping hand. I'm proud of the person you've become.
+cc-train-episode-191749:P04:T009 | Lila | Thank you, Mentor. I couldn't have done it without your guidance and support.
+cc-train-episode-191749:P05:T001 | Lila | Mentor, I have a question. Do you think it's bad that I'm affectionate? I like giving hugs and sometimes I grab people's sleeves to get their attention.
+cc-train-episode-191749:P05:T002 | Rajiv | Well, Mentee, I don't think being affectionate is a bad thing. It's important to show people that we care about them. However, it's also important to respect people's boundaries and not invade their personal space without their permission.
+cc-train-episode-191749:P05:T003 | Lila | I understand. I've been told before that I can be a little too touchy-feely, and I don't want to make people uncomfortable.
+cc-train-episode-191749:P05:T004 | Rajiv | That's a good self-awareness, Mentee. It's important to be considerate of other people's feelings and boundaries. Maybe instead of grabbing someone's sleeve, you could try calling their name or making eye contact to get their attention.
+cc-train-episode-191749:P05:T005 | Lila | That's a good idea, I'll try that. Thanks, Mentor. 
+cc-train-episode-191749:P05:T006 | Rajiv | Of course, Mentee. It's always important to be mindful of our actions and how they affect others. Speaking of being considerate, I remember a time when you were responsible and took the children to the park for a walk. It was great to see you interacting with them and being a positive influence.
+cc-train-episode-191749:P05:T007 | Lila | Oh, thanks for remembering that, Mentor! The kids were so much fun to hang out with. Speaking of being responsible, do you remember when I saved you from the burning building a couple of years ago? I still get chills thinking about it!
+cc-train-episode-191749:P05:T008 | Rajiv | Yes, Mentee, I'll never forget that. You were so brave and selfless in that moment. It's a testament to your character and the impact you have on those around you. And going back to your responsibility, I was happy to help you carry your backpack to class that day. It's important to lean on each other and offer help when we can.
+cc-train-episode-191749:P05:T009 | Lila | Absolutely, Mentor. It's good to know we can count on each other. Thanks again for the advice about being affectionate. I'll definitely keep your suggestions in mind moving forward.
+R01:S01:T001 | Lila | Mentor, I just noticed you carrying a heavy box out of the classroom. It looked tough on you.
+R01:S01:T002 | Rajiv | Yes, it's full of old project files I need to store in my office. The weight is a bit much for me to handle alone.
+R01:S01:T003 | Lila | Let me help you with that. I'd be happy to return the favor for carrying my backpack earlier.
+R01:S01:T004 | Rajiv | That's very kind of you, Mentee. I appreciate the offer, but I think I can manage it.
+R01:S01:T005 | Lila | I'm sure you can, but I'd still like to help. It's the least I can do after you've supported me so many times.
+R01:S01:T006 | Rajiv | Well, if you're willing, I'd be glad to take you up on it. Let's walk together to the office.
+R01:S01:T007 | Lila | Great! I'll carry the box while you lead the way. I feel like we're both learning how to support each other better now.
+R01:S01:T008 | Rajiv | Exactly. It's not just about doing the task—it's about knowing when to ask for help and when to offer it.
+R01:S01:T009 | Lila | I've been thinking about that a lot. It's amazing how much I've grown since I first started working with you.
+R01:S01:T010 | Rajiv | And I've been thinking about how much I've learned from you too. You've shown me what true dedication looks like.
+R01:S01:T011 | Lila | That's very generous of you to say, Mentor. I hope I can keep being someone you can rely on.
+R01:S01:T012 | Rajiv | You already are, Mentee. I'm proud of how you've taken initiative and how you're applying what we've discussed.
+R01:S01:T013 | Lila | Thank you. I'm glad we're both getting something out of this partnership. It makes me feel more connected to the team.
+R01:S01:T014 | Rajiv | That's the spirit. Keep it up, and remember—support is a two-way street. I'm here for you, just as you're here for me.
+R01:S02:T001 | Lila | Mentor, I saw Maya in the hallway earlier and decided to greet her by calling her name instead of hugging her like I used to.
+R01:S02:T002 | Rajiv | That's a great step, Mentee. I'm glad you're taking my advice seriously.
+R01:S02:T003 | Lila | She turned around and smiled. I made eye contact and said, 'I hope you're having a good day.' It felt more respectful that way.
+R01:S02:T004 | Rajiv | You're learning to be more considerate of others' comfort levels. That's a sign of emotional intelligence.
+R01:S02:T005 | Lila | I think it's working. I even noticed her nod and say, 'You too, Lila.' It was a small moment, but it felt meaningful.
+R01:S02:T006 | Rajiv | That's exactly what I meant. Small changes can make a big difference in how others perceive you.
+R01:S02:T007 | Lila | I'm trying to be more aware of how my actions affect others. It's not always easy, but I feel like I'm getting better at it.
+R01:S02:T008 | Rajiv | That's all anyone can ask for. Growth takes time, and you're showing patience and self-awareness in the process.
+R01:S02:T009 | Lila | I'm glad you see it that way. I want to be someone people feel comfortable around, not someone who makes them uneasy.
+R01:S02:T010 | Rajiv | You're on the right track. Keep practicing, and don't be afraid to ask for feedback if you're unsure.
+R01:S02:T011 | Lila | I will. I'm really grateful for your guidance, Mentor. It's helping me become more mindful of my interactions.
+R01:S02:T012 | Rajiv | You're welcome, Mentee. I'm proud of how you're taking this seriously and adapting your behavior for the better.
+R01:S02:T013 | Lila | I'm trying to be a better assistant, and I think this is part of it. I want to be reliable and respectful in everything I do.
+R01:S02:T014 | Rajiv | You're doing just that. Keep up the good work, and remember—every small change builds into a bigger transformation.
+R01:S03:T001 | Lila | Mentor, I was thinking about organizing a group reading session for the children at the library. I believe it would be a great way to keep them engaged and continue building their literacy skills.
+R01:S03:T002 | Rajiv | That sounds like a thoughtful idea, Mentee. It's in line with the positive influence you've shown them before.
+R01:S03:T003 | Lila | I've already started preparing a list of age-appropriate books and creating a schedule for the session. I just need your approval to move forward.
+R01:S03:T004 | Rajiv | I think that's a solid start. Let me review the details and give you my thoughts. This is a big step for you, Mentee.
+R01:S03:T005 | Lila | Thank you, Mentor. I want to make sure I'm doing this right. I don't want to disappoint the kids or the team.
+R01:S03:T006 | Rajiv | You won't. You've always been responsible and attentive. This is just another way to show that.
+R01:S03:T007 | Lila | I'm going to let the children know about the session tomorrow. I think they'll be excited to try something new.
+R01:S03:T008 | Rajiv | That's a good approach. Let me know if you need help with the logistics or if you want to run it by me first.
+R01:S03:T009 | Lila | I'll definitely check in with you before the session. I want to make sure everything is set up properly.
+R01:S03:T010 | Rajiv | You're being very proactive, Mentee. That's exactly the kind of leadership we need in our team.
+R01:S03:T011 | Lila | I'm trying to take more initiative. I want to be someone the children can look up to, just like I look up to you.
+R01:S03:T012 | Rajiv | You're already doing that. The way you interact with them shows you care, and that's what makes you a great influence.
+R01:S03:T013 | Lila | I'm so glad you think that. I want to keep growing in this role and be the best assistant I can be.
+R01:S03:T014 | Rajiv | You're on the right path, Mentee. I'm excited to see how this reading session turns out. You're going to do great.
+R01:S03:T015 | Lila | I'll make sure to set up a cozy reading corner and have all the materials ready. I'm really looking forward to it.
+R01:S03:T016 | Rajiv | That's excellent, Mentee. I'm confident the children will benefit from your efforts.
+R01:S03:T017 | Lila | I'll also invite the other volunteers to help out during the session. It's going to be a team effort.
+R01:S03:T018 | Rajiv | Teamwork is key. Let me know if you need any support from me or the team.
+R01:S03:T019 | Lila | I will. Thank you for your trust and guidance, Mentor. I won't let you down.
+R01:S03:T020 | Rajiv | I know you won't. You're making great progress, and I'm proud of you.
+R01:S03:T021 | Lila | The first session is scheduled for next week. I'll send you a confirmation once I finalize the details.
+R01:S03:T022 | Rajiv | Looking forward to the confirmation. This is going to be a wonderful addition to our library programs.
+R01:S03:T023 | Lila | I'll keep you updated every step of the way. This is just the beginning!
+R01:S03:T024 | Rajiv | Indeed, Mentee. You're shaping up to be a remarkable leader.

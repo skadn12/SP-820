@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-63323:P01:T001 | Emily | Hey there, James! I just bought a new video to watch tonight.\n2 | cc-train-episode-63323:P01:T002 | James | What movie did you get?\n3 | cc-train-episode-63323:P01:T003 | Emily | I got \"The Hunger Games.\" Have you seen it?\n4 | cc-train-episode-63323:P01:T004 | James | Yeah, I watched it a while ago. It's a great movie. You'll like it.\n5 | cc-train-episode-63323:P01:T005 | Emily | That's good to hear. I've heard a lot of good things about it. Did you watch any other good movies lately?\n6 | cc-train-episode-63323:P01:T006 | James | Actually, I watched \"A Star is Born\" last week. It was amazing.\n7 | cc-train-episode-63323:P01:T007 | Emily | Oh, I've been wanting to see that one too. What did you think about Lady Gaga's performance?\n8 | cc-train-episode-63323:P01:T008 | James | It was outstanding. She really nailed that role. I heard that she received an Oscar nomination for it.\n9 | cc-train-episode-63323:P01:T009 | Emily | Wow, that's impressive. I should definitely add that one to my list.\n10 | cc-train-episode-63323:P01:T010 | James | You should. So, are you going to watch \"The Hunger Games\" tonight?\n11 | cc-train-episode-63323:P01:T011 | Emily | Yeah, I'm really excited to see it. Thanks for the recommendation, James.\n12 | cc-train-episode-63323:P01:T012 | James | No problem, enjoy the movie!\n13 | cc-train-episode-63323:P02:T001 | Emily | Hi there, I finished putting together the plane for you!\n14 | cc-train-episode-63323:P02:T002 | James | Oh, wow, thank you so much! I really appreciate all the work you put into it.\n15 | cc-train-episode-63323:P02:T003 | Emily | No problem, I enjoyed the challenge of putting it all together. Have you taken a look at the blueprints I left for you? \n16 | cc-train-episode-63323:P02:T004 | James | Yes, I did. They're very detailed and I'm excited to see how the plane will perform.\n17 | cc-train-episode-63323:P02:T005 | Emily | I'm glad you like them. So when are you taking it for a spin?\n18 | cc-train-episode-63323:P02:T006 | James | I was thinking of taking it up this weekend, weather permitting. And actually, speaking of weekends, have you watched any good movies lately?\n19 | cc-train-episode-63323:P02:T007 | Emily | Yes, I just bought \"The Hunger Games\" on video. I haven't watched it yet, but I hear it's really good.\n20 | cc-train-episode-63323:P02:T008 | James | Oh, I loved that movie! You should definitely watch it soon, especially if you're into action and adventure.\n21 | cc-train-episode-63323:P02:T009 | Emily | That's what I've heard! I'll make sure to watch it soon and let you know what I think.\n22 | cc-train-episode-63323:P03:T001 | Emily | I'm feeling really calm today. \n23 | cc-train-episode-63323:P03:T002 | James | That's great! What's making you feel so relaxed? \n24 | cc-train-episode-63323:P03:T003 | Emily | I think it's just the nice weather and the fact that I've been trying to be more mindful. \n25 | cc-train-episode-63323:P03:T004 | James | Mindful? You mean like meditation? \n26 | cc-train-episode-63323:P03:T005 | Emily | Yeah, I've been trying to meditate for a few minutes every day. It really helps me feel more centered. \n27 | cc-train-episode-63323:P03:T006 | James | That's awesome. I need to try that sometime. \n28 | cc-train-episode-63323:P03:T007 | Emily | Yeah, it's worth a shot. Speaking of trying something new, have you watched any good movies lately? I recently watched The Hunger Games. \n29 | cc-train-episode-63323:P03:T008 | James | Oh, I haven't seen that in a while. Did you like it? \n30 | cc-train-episode-63323:P03:T009 | Emily | I loved it! It was really action-packed and kept me on the edge of my seat the whole time. \n31 | cc-train-episode-63323:P03:T010 | James | I'll have to re-watch it then. Hey, speaking of trying new things, remember when you helped me build my plane? \n32 | cc-train-episode-63323:P03:T011 | Emily | Of course, it was a fun project. \n33 | cc-train-episode-63323:P03:T012 | James | Well, I've been thinking about adding some new features to it. Do you think you could help me out again? \n34 | cc-train-episode-63323:P03:T013 | Emily | Sure, I'd be happy to help. When do you want to start? \n35 | cc-train-episode-63323:P03:T014 | James | How about this weekend? \n36 | cc-train-episode-63323:P03:T015 | Emily | Sounds good. I'll bring my tools over and we can get started. \n37 | cc-train-episode-63323:P03:T016 | James | Perfect. Thanks, neighbor! \n38 | cc-train-episode-63323:P03:T017 | Emily | No problem, happy to help.\n39 | cc-train-episode-63323:P04:T001 | Emily | It’s been a while since we’ve had a movie night. Do you want to come over and watch something tonight?\n40 | cc-train-episode-63323:P04:T002 | James | Sounds great! Do you have any suggestions for what we should watch?\n41 | cc-train-episode-63323:P04:T003 | Emily | Actually, I just bought \"The Hunger Games\" on video. Have you seen it before?\n42 | cc-train-episode-63323:P04:T004 | James | No, I haven't. I've heard good things about it though. Let's watch it!\n43 | cc-train-episode-63323:P04:T005 | Emily | That movie was intense. I didn't expect to get so into it.\n44 | cc-train-episode-63323:P04:T006 | James | I know, right? I was on the edge of my seat the whole time.\n45 | cc-train-episode-63323:P04:T007 | Emily | Hey, speaking of getting immersed in something, remember when I helped you build your plane?\n46 | cc-train-episode-63323:P04:T008 | James | Yeah, that was amazing! I still can't believe you took so much time to help me.\n47 | cc-train-episode-63323:P04:T009 | Emily | It was a lot of fun, actually. I love using my hands and working on projects like that.\n48 | cc-train-episode-63323:P04:T010 | James | That's cool. Speaking of relaxing and taking in the moment, how have you been feeling lately?\n49 | cc-train-episode-63323:P04:T011 | Emily | To be honest, I've been feeling really calm. I've been practicing some deep breathing and it's been helping me let go of stress. Plus, the weather's been amazing recently.\n50 | cc-train-episode-63323:P04:T012 | James | That's wonderful to hear. It's important to find ways to take care of ourselves. Hey, do you want to grab lunch tomorrow and continue our conversation about mindfulness techniques?\n51 | cc-train-episode-63323:P04:T013 | Emily | Absolutely, that sounds great!\n52 | cc-train-episode-63323:P05:T001 | Emily | Thanks for meeting me here today, it's always great to see you.\n53 | cc-train-episode-63323:P05:T002 | James | Of course, I'm happy to be here. How have you been?\n54 | cc-train-episode-63323:P05:T003 | Emily | I've been doing really well, actually. I've been feeling a lot calmer lately, and it's been really nice.\n55 | cc-train-episode-63323:P05:T004 | James | That's great to hear! Have you been doing something different to increase your calmness?\n56 | cc-train-episode-63323:P05:T005 | Emily | Yeah, I've been practicing some mindfulness exercises and taking time each day to focus on my breathing. It's made a big difference.\n57 | cc-train-episode-63323:P05:T006 | James | That's awesome. It's always good to have a way to de-stress and relax. \n58 | cc-train-episode-63323:P05:T007 | Emily | Definitely. Speaking of relaxing, I was thinking maybe we could plan a day trip to the beach together sometime soon?\n59 | cc-train-episode-63323:P05:T008 | James | That sounds like a great idea! We could even bring a picnic and make a whole day of it.\n60 | cc-train-episode-63323:P05:T009 | Emily | Yes! And if we start planning now, we can get everything ready in time for a nice day next month.\n61 | cc-train-episode-63323:P05:T010 | James | Perfect. I'm already looking forward to it.\n62 | R01:S01:T001 | Emily | Okay, I think the movie is ready to play. Let me get the player started.\n63 | R01:S01:T002 | James | I'm right here, Emily. Just let me know when it's on.\n64 | R01:S01:T003 | Emily | Alright, it's playing now. I hope you enjoy it as much as I did.\n65 | R01:S01:T004 | James | I can't wait to see it. I've heard it's a real page-turner.\n66 | R01:S01:T005 | Emily | Yeah, the first scene is so intense. I wonder how they'll handle the action.\n67 | R01:S01:T006 | James | I think the director does a great job with pacing. Let's see what happens next.\n68 | R01:S01:T007 | Emily | You know, I remember when we built that plane together. It felt like a real adventure too.\n69 | R01:S01:T008 | James | That was a blast. I still use it for flying around the neighborhood.\n70 | R01:S01:T009 | Emily | I'm glad it's working well for you. I should've known you'd love this movie as much as I do.\n71 | R01:S01:T010 | James | I think I'll like it. It's got that same kind of energy as the plane project.\n72 | R01:S01:T011 | Emily | Exactly. It's always more fun when we're doing something together.\n73 | R01:S01:T012 | James | I agree. I'm really looking forward to this night.\n74 | R01:S01:T013 | Emily | Me too. Let's just enjoy the movie and the company.\n75 | R01:S01:T014 | James | Deal. Let's watch it all the way through.\n76 | R01:S01:T015 | Emily | Let me grab the popcorn and drinks. We can start watching now.\n77 | R01:S01:T016 | James | I'm all set. Let's get comfortable and enjoy the movie.\n78 | R01:S01:T017 | Emily | Alright, the screen is on. Let's begin.\n79 | R01:S01:T018 | James | I'm ready. Let's see how this one plays out.\n80 | R01:S02:T001 | Emily | James, I've been thinking about something new we could work on together.\n81 | R01:S02:T002 | James | Oh? What's on your mind?\n82 | R01:S02:T003 | Emily | I want to build a model spaceship. It's been a while since we worked on anything fun.\n83 | R01:S02:T004 | James | A model spaceship? That sounds like a great idea. I've always loved sci-fi models.\n84 | R01:S02:T005 | Emily | I thought you'd like that. I can start sketching out some designs if you're up for it.\n85 | R01:S02:T006 | James | Absolutely. Let's start with a design sketch. I can bring my tools over tomorrow.\n86 | R01:S02:T007 | Emily | Perfect. I've got some old blueprints I can use as a reference. It'll be a fun challenge.\n87 | R01:S02:T008 | James | I'm in. I remember how much we enjoyed the plane project, so this should be just as good.\n88 | R01:S02:T009 | Emily | I think it will. It's always better when we're working on something together.\n89 | R01:S02:T010 | James | Agreed. I'm excited to get started. What time should we meet?\n90 | R01:S02:T011 | Emily | How about 10 a.m.? That should give us enough time to plan and start building.\n91 | R01:S02:T012 | James | 10 a.m. it is. I'll be there with my tools and a fresh cup of coffee.\n92 | R01:S02:T013 | Emily | That sounds like a great way to start the day. I'll bring some snacks too.\n93 | R01:S02:T014 | James | Awesome. I can't wait to get back into this kind of project with you.\n94 | R01:S03:T001 | Emily | James, I was wondering what kind of movie you'd like to watch next time.\n95 | R01:S03:T002 | James | Hmm, I really enjoy sci-fi. What have you been thinking about lately?\n96 | R01:S03:T003 | Emily | I've been eyeing \"Interstellar.\" It's got that epic feel and some really cool visuals.\n97 | R01:S03:T004 | James | Oh, that's a fantastic choice. I've heard it's one of the best sci-fi films ever made.\n98 | R01:S03:T005 | Emily | I think it would be a great way to continue our movie nights. What do you say?\n99 | R01:S03:T006 | James | I'm in. Let's watch it next week. I'll bring some popcorn and drinks.\n100 | R01:S03:T007 | Emily | That's perfect. I can set up the player and get the video ready for you.\n101 | R01:S03:T008 | James | I appreciate that. I've been meaning to catch up on some of the newer films.\n102 | R01:S03:T009 | Emily | I'm glad you're interested. I think we'll both enjoy it.\n103 | R01:S03:T010 | James | I'm sure we will. It's always more fun when we're watching something together.\n104 | R01:S03:T011 | Emily | Exactly. I'll make sure to have the movie ready by then. Let's plan it out.\n105 | R01:S03:T012 | James | Sounds good. I'll set a reminder for next week. Thanks for the suggestion, Emily.\n106 | R01:S03:T013 | Emily | No problem. I'm just happy we can keep having these movie nights.\n107 | R01:S03:T014 | James | Me too. I can't wait to see what we'll watch next.\n108 | R01:S03:T015 | Emily | I've already ordered the video for next week. It should arrive by Thursday.\n109 | R01:S03:T016 | James | Great, I'll make sure to clear my schedule then. What time should we plan to watch it?\n110 | R01:S03:T017 | Emily | How about Saturday evening? We can have a proper movie night again.\n111 | R01:S03:T018 | James | Saturday sounds perfect. I'll set a reminder and bring the snacks.\nReturn JSON only.",
+    "prompt_sha256": "ec9d062912fbbaef664b3a267704fa68f0a2acade500a08978fa81a7bfdc84c8",
+    "dialogue_turn_count": 111,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-63323:P01:T012"
+          ],
+          "trigger": [
+            "cc-train-episode-63323:P03:T010"
+          ],
+          "after_state": [
+            "cc-train-episode-63323:P04:T004"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-63323:P03:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-63323:P03:T007"
+          ],
+          "after_state": [
+            "cc-train-episode-63323:P04:T011"
+          ]
+        },
+        "discriminative_variable": "relaxation techniques effectiveness",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          22,
+          28,
+          49
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-63323:P01:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-63323:P04:T001"
+          ],
+          "after_state": [
+            "R01:S03:T001"
+          ]
+        },
+        "discriminative_variable": "shared entertainment preferences",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          1,
+          39,
+          94
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

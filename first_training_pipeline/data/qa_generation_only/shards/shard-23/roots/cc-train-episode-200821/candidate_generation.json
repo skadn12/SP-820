@@ -1,0 +1,2081 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-200821-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-200821:P02:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-200821:P03:T010\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-200821:P04:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-200821:P01:T001 | Emily | Today was hectic! I had a client who wanted to go shopping for an outfit for a special occasion.\ncc-train-episode-200821:P01:T002 | James | That sounds interesting. Where did you take her?\ncc-train-episode-200821:P01:T003 | Emily | We went to a few different stores to find the perfect outfit. We ended up at a boutique that had something perfect for her.\ncc-train-episode-200821:P01:T004 | James | That's great. Did she find everything she was looking for?\ncc-train-episode-200821:P01:T005 | Emily | Yes, she found the perfect dress, shoes, and accessories. She was so happy with the entire outfit.\ncc-train-episode-200821:P01:T006 | James | It's always good to see your clients happy with their purchases.\ncc-train-episode-200821:P01:T007 | Emily | Definitely. It's such a rewarding feeling to help someone find what they're looking for.\ncc-train-episode-200821:P01:T008 | James | I remember when you helped me find my dress for my friend's wedding. You have a great eye for fashion.\ncc-train-episode-200821:P01:T009 | Emily | Thank you! I always try to keep up with the latest trends and styles.\ncc-train-episode-200821:P01:T010 | James | Well, your hard work definitely pays off. Your clients always look amazing.\ncc-train-episode-200821:P02:T001 | Emily | Hey, James. Can I ask you for a favor?\ncc-train-episode-200821:P02:T002 | James | Of course, what do you need?\ncc-train-episode-200821:P02:T003 | Emily | Well, I have a client who needs a last-minute wardrobe change for an event tonight. I was hoping you could come with me to a few stores and help me pick out some items.\ncc-train-episode-200821:P02:T004 | James | Sure, I'd be happy to help. When do you need to go?\ncc-train-episode-200821:P02:T005 | Emily | How about in an hour? And thanks for being willing to help me out. I wasn't sure if I could count on you since I heard you can be a bit of a flake.\ncc-train-episode-200821:P02:T006 | James | Oh, really? I'm sorry to hear that. I try my best to be dependable and reliable.\ncc-train-episode-200821:P02:T007 | Emily | That's good to know. I just need someone who can keep up with me and my client. We have a tight schedule.\ncc-train-episode-200821:P02:T008 | James | No problem. I'll make sure to be on time and ready to go.\ncc-train-episode-200821:P02:T009 | Emily | Great, thanks again. And speaking of being dependable, do you remember when we had to work on that project together last month? You really saved me by picking up my slack.\ncc-train-episode-200821:P02:T010 | James | Yeah, I remember. I'm always happy to help out when I can. Teamwork makes the dream work, right?\ncc-train-episode-200821:P02:T011 | Emily | Definitely. And knowing I can count on you makes me feel a lot better about our upcoming shopping trip. Let's go knock it out of the park!\ncc-train-episode-200821:P03:T001 | Emily | Hey, James, my grades went up this semester!\ncc-train-episode-200821:P03:T002 | James | That's great news, Emily! Congratulations! What's your secret?\ncc-train-episode-200821:P03:T003 | Emily | Well, I've been studying more and making sure to turn in all my homework on time. I realized that being proactive and consistent really pays off.\ncc-train-episode-200821:P03:T004 | James | That's a good mindset to have. Keep it up!\ncc-train-episode-200821:P03:T005 | Emily | Yeah, I really want to keep my grades up. I know I can't slack off now that I've seen the results of my hard work.\ncc-train-episode-200821:P03:T006 | James | I totally understand. It's important to stay focused and motivated. Speaking of which, how's your personal shopping business going?\ncc-train-episode-200821:P03:T007 | Emily | It's actually been really busy! I have a lot of clients lined up and I'm excited to help them find the perfect outfits for their upcoming events.\ncc-train-episode-200821:P03:T008 | James | That's great to hear. You're really good at what you do, Emily. Hey, speaking of trustworthiness, did you ever find out if I'm dependable?\ncc-train-episode-200821:P03:T009 | Emily | Actually, I did. You've been reliable and helpful every time I've needed something. Sorry for doubting you before.\ncc-train-episode-200821:P03:T010 | James | No worries, Emily. It's important to have trust in our coworkers. I'm glad I could prove myself to you.\ncc-train-episode-200821:P04:T001 | Emily | Have you heard about Ariana Grande using her platform to speak out about gun control?\ncc-train-episode-200821:P04:T002 | James | No, I haven't. What's she saying?\ncc-train-episode-200821:P04:T003 | Emily | She's urging her fans to contact their representatives and demand change. It's really important to raise awareness about this issue.\ncc-train-episode-200821:P04:T004 | James | I completely agree. It's a shame that gun violence is so prevalent in our society.\ncc-train-episode-200821:P04:T005 | Emily | Yeah, it's really scary. But it's inspiring to see celebrities like Ariana Grande using their platforms to make a difference.\ncc-train-episode-200821:P04:T006 | James | Definitely. Speaking of making a difference, remember when you helped your client find the perfect outfit as a personal shopper?\ncc-train-episode-200821:P04:T007 | Emily | Yes, that was a fun experience. But why do you bring that up now?\ncc-train-episode-200821:P04:T008 | James | I just wanted to say that you were really dependable and helpful during that shopping trip. It's important to be reliable in any job or situation.\ncc-train-episode-200821:P04:T009 | Emily | I agree. And speaking of being dependable, remember when I asked you to help me with something a while back? I had heard rumors that you were a flake and I wanted to see for myself if you could be relied on.\ncc-train-episode-200821:P04:T010 | James | I remember that. I'm glad I proved myself and was able to help you out.\ncc-train-episode-200821:P04:T011 | Emily | Definitely. And since then, I've been working on improving myself too. My grades went up a while back and I've been trying to keep them up by studying more and turning in my homework on time.\ncc-train-episode-200821:P04:T012 | James | That's great to hear! It's all about making small improvements and working towards goals, no matter how big or small they may be.\ncc-train-episode-200821:P04:T013 | Emily | Exactly. And that's why I admire Ariana Grande for using her platform to make a difference and raise awareness about important issues. It shows that even small actions can have a big impact.\ncc-train-episode-200821:P05:T001 | Emily | I'm feeling so good today! Just finished my morning jog.\ncc-train-episode-200821:P05:T002 | James | That's great, Emily! How far did you run?\ncc-train-episode-200821:P05:T003 | Emily | About 3 miles. I've been trying to keep up with my workout routine lately to stay healthy. Remember how I was talking about wanting to improve my grades a while back? Well, exercise has been helping me focus better on my studies.\ncc-train-episode-200821:P05:T004 | James | Oh yeah, I remember that. Speaking of school, I can't believe it's already been a couple of years since we last talked about Emily Grande. Did you see that she's using her platform to raise awareness about gun control?\ncc-train-episode-200821:P05:T005 | Emily | Yeah, it's really impressive. It just goes to show how much influence celebrities can have on important issues. But let's get back to my morning jog, I feel like it's going to be a productive day now that I've gotten some exercise.\ncc-train-episode-200821:P05:T006 | James | It definitely is! Exercise is so good for our mental and physical health. Maybe I should join you for a jog sometime.\ncc-train-episode-200821:P05:T007 | Emily | Sure, that would be awesome! Let's plan on it. And speaking of planning, I've actually been wondering if I can count on you to help me out with something.\ncc-train-episode-200821:P05:T008 | James | Of course, what do you need help with?\ncc-train-episode-200821:P05:T009 | Emily | Well, I've heard some rumors that you can be a bit of a flake when it comes to dependability. But since we work together, I was hoping to clear the air and make sure I can trust you.\ncc-train-episode-200821:P05:T010 | James | I understand where you're coming from. And I assure you, I take my responsibilities seriously. You can count on me to follow through on anything we agree on.\nR01:S01:T001 | Emily | I feel so energized after my jog today. It's been helping me stay focused on my studies, which is exactly what I needed.\nR01:S01:T002 | James | That's amazing, Emily. I've been thinking about getting back into shape myself. Maybe I can join you sometime?\nR01:S01:T003 | Emily | I'd love that! I've been trying to keep up with my routine, and it's made a huge difference in my productivity.\nR01:S01:T004 | James | I'm glad to hear that. I've been neglecting my health for a while, but I think it's time to change that.\nR01:S01:T005 | Emily | You're not the only one who needs to change things up. I used to be really bad about turning in homework on time, but now I'm more consistent.\nR01:S01:T006 | James | That's great. It's inspiring to see how committed you are to your goals. I'm starting to feel motivated too.\nR01:S01:T007 | Emily | I think it's all about small steps. Like how I started with a 3-mile jog and now it's part of my daily routine.\nR01:S01:T008 | James | I could definitely use a daily routine. Maybe I can start with a 3-mile jog too, just to get my feet wet.\nR01:S01:T009 | Emily | That's a solid plan. I think you'll find it helps with your focus and overall well-being.\nR01:S01:T010 | James | Thanks for the encouragement. I'm going to take it seriously. I've been meaning to get back into shape for a while now.\nR01:S01:T011 | Emily | I'm sure you'll do great. And if you ever need help staying on track, I'm always here to support you.\nR01:S01:T012 | James | That means a lot, Emily. I appreciate you believing in me and pushing me to be better.\nR01:S01:T013 | Emily | You've always been a good friend, James. I know I can count on you to follow through on your goals.\nR01:S01:T014 | James | I'll make sure to show up every morning. Let's make this a habit, and maybe even beat our own personal bests each week.\nR01:S01:T015 | Emily | I'm going to set a time for tomorrow morning, maybe 7 AM? It's early, but I think it'll be worth it.\nR01:S01:T016 | James | 7 AM sounds perfect. I'll be there, no excuses. I'm ready to start this journey with you.\nR01:S01:T017 | Emily | Awesome, James. I'll bring my headphones and maybe some music to keep us motivated.\nR01:S01:T018 | James | I'll bring a water bottle and my running shoes. Let's make this a habit, like you said.\nR01:S01:T019 | Emily | Exactly. And if we stick with it, I'm sure we'll both see some amazing results.\nR01:S01:T020 | James | I'm already feeling more positive about it. Thanks again for being such a great friend and motivator.\nR01:S01:T021 | Emily | Anytime. I'm excited to have you on board, James. Let's crush this together!\nR01:S02:T001 | Emily | Hey, James, I actually have a new neighbor named Elena. She's into fitness too, just like you and me.\nR01:S02:T002 | James | That's cool. Do you think she'd be interested in joining our morning jogs? It might be good to have someone else to keep us motivated.\nR01:S02:T003 | Emily | I think she'd love that. I've been talking to her about staying healthy, and she's really into it.\nR01:S02:T004 | James | Great! I'd be happy to meet her. It's always easier to stay consistent when you have a group to push you.\nR01:S02:T005 | Emily | I'll ask her tonight. Maybe we can all meet up tomorrow morning and start our routine together.\nR01:S02:T006 | James | That sounds like a plan. I'm excited to meet her and see what kind of energy she brings to the table.\nR01:S02:T007 | Emily | She's pretty enthusiastic about fitness. I think she'll be a great addition to our group.\nR01:S02:T008 | James | I hope so. I've been feeling a bit stuck lately, and having a new routine with others might help me break out of that.\nR01:S02:T009 | Emily | I think it will. And if you ever need a reminder to stay on track, I'll be there to help you out.\nR01:S02:T010 | James | Thanks, Emily. I know I can rely on you, and I'm glad you trust me to be dependable now.\nR01:S02:T011 | Emily | I do, James. And I think Elena will too. She's been watching me jog sometimes and seems really interested.\nR01:S02:T012 | James | That's awesome. I can't wait to see her tomorrow. Let's make sure we're all on the same page about the time and place.\nR01:S02:T013 | Emily | We'll meet at the park at 6:30 AM. I'll let her know, and I'm sure she'll be there.\nR01:S02:T014 | Elena | Hey, Emily! I heard you're inviting me to join your morning jog. I'd be happy to come along!\nR01:S03:T001 | James | Hey, Emily, I've been thinking about this. I'd like to make jogging a regular part of my life, not just a one-time thing.\nR01:S03:T002 | Emily | That's a great idea, James. It's always better to have a consistent routine than to be sporadic with it.\nR01:S03:T003 | James | Exactly. I was wondering if we could commit to jogging together every morning at the same time. Maybe even set a goal to improve our speed or endurance over time.\nR01:S03:T004 | Emily | I think that's a solid plan. If we do this every morning, it'll become a habit, and we'll both see real results.\nR01:S03:T005 | James | I'm in. Let's make it a weekly routine. I'll even track my progress and share it with you.\nR01:S03:T006 | Emily | That's perfect. I can track mine too, and we can see how far we've come together.\nR01:S03:T007 | James | I'm really looking forward to this. It's been a while since I've had a consistent fitness goal, and I think this will help me stay on track.\nR01:S03:T008 | Emily | I'm glad to hear that. You've always been a good partner in pushing each other to be better, and I know this will be no different.\nR01:S03:T009 | James | Thanks, Emily. I'm going to make sure I show up every day. I owe it to myself and to you for believing in me.\nR01:S03:T010 | Emily | You don't owe me anything, James. I just want to see you succeed, and I know you're capable of it.\nR01:S03:T011 | James | I appreciate that. I'm going to take this seriously and make it a part of my daily life.\nR01:S03:T012 | Emily | That's all I ask. And if you ever need a reminder, I'll be there to help you out.\nR01:S03:T013 | James | I'm ready to commit. Let's make this a weekly thing and see how far we can go.\nR01:S03:T014 | Emily | Deal. I can't wait to see what we accomplish together this week.",
+      "prompt_sha256": "ba28c748183848eed32ceb9e4f1c33f6ee7d419f12db3faee39fcf1abe4d0639",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily felt more confident about the shopping trip with James?",
+          "options": {
+            "A": "James proved himself to be dependable and reliable.",
+            "B": "James had a great eye for fashion.",
+            "C": "James had prior experience with shopping trips.",
+            "D": "James had a good reputation for being a flake."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T010",
+            "cc-train-episode-200821:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P02:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P02:T010"
+            ],
+            "after_state": [
+              "cc-train-episode-200821:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the change in Emily's perception of James?",
+          "options": {
+            "A": "She now sees him as unreliable.",
+            "B": "She now sees him as a flake.",
+            "C": "She now sees him as a good friend and reliable coworker.",
+            "D": "She now sees him as someone who avoids responsibilities."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T010",
+            "cc-train-episode-200821:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P02:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P02:T010"
+            ],
+            "after_state": [
+              "cc-train-episode-200821:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how James demonstrated his reliability to Emily?",
+          "options": {
+            "A": "He agreed to help her with a last-minute shopping trip.",
+            "B": "He mentioned he had been neglecting his health.",
+            "C": "He assured her he would follow through on commitments.",
+            "D": "He spoke about his own fitness goals and commitment to them.",
+            "E": "He admitted to being a flake in the past."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T003",
+            "cc-train-episode-200821:P02:T010",
+            "cc-train-episode-200821:P04:T011",
+            "R01:S01:T016",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P02:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P02:T010",
+              "R01:S01:T016"
+            ],
+            "after_state": [
+              "cc-train-episode-200821:P04:T011",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the conversation, based on the timeline of Emily's perception of James's reliability.",
+          "options": {},
+          "items": {
+            "I1": "Emily doubted James's reliability due to rumors.",
+            "I2": "James assured Emily he would follow through on commitments.",
+            "I3": "Emily expressed confidence in James's dependability.",
+            "I4": "James helped Emily with a shopping trip."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T005",
+            "cc-train-episode-200821:P02:T003",
+            "cc-train-episode-200821:P04:T011",
+            "R01:S01:T016"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P02:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P02:T003",
+              "R01:S01:T016"
+            ],
+            "after_state": [
+              "cc-train-episode-200821:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-200821-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-200821:P01:T001 | Emily | Today was hectic! I had a client who wanted to go shopping for an outfit for a special occasion.\ncc-train-episode-200821:P01:T002 | James | That sounds interesting. Where did you take her?\ncc-train-episode-200821:P01:T003 | Emily | We went to a few different stores to find the perfect outfit. We ended up at a boutique that had something perfect for her.\ncc-train-episode-200821:P01:T004 | James | That's great. Did she find everything she was looking for?\ncc-train-episode-200821:P01:T005 | Emily | Yes, she found the perfect dress, shoes, and accessories. She was so happy with the entire outfit.\ncc-train-episode-200821:P01:T006 | James | It's always good to see your clients happy with their purchases.\ncc-train-episode-200821:P01:T007 | Emily | Definitely. It's such a rewarding feeling to help someone find what they're looking for.\ncc-train-episode-200821:P01:T008 | James | I remember when you helped me find my dress for my friend's wedding. You have a great eye for fashion.\ncc-train-episode-200821:P01:T009 | Emily | Thank you! I always try to keep up with the latest trends and styles.\ncc-train-episode-200821:P01:T010 | James | Well, your hard work definitely pays off. Your clients always look amazing.\ncc-train-episode-200821:P02:T001 | Emily | Hey, James. Can I ask you for a favor?\ncc-train-episode-200821:P02:T002 | James | Of course, what do you need?\ncc-train-episode-200821:P02:T003 | Emily | Well, I have a client who needs a last-minute wardrobe change for an event tonight. I was hoping you could come with me to a few stores and help me pick out some items.\ncc-train-episode-200821:P02:T004 | James | Sure, I'd be happy to help. When do you need to go?\ncc-train-episode-200821:P02:T005 | Emily | How about in an hour? And thanks for being willing to help me out. I wasn't sure if I could count on you since I heard you can be a bit of a flake.\ncc-train-episode-200821:P02:T006 | James | Oh, really? I'm sorry to hear that. I try my best to be dependable and reliable.\ncc-train-episode-200821:P02:T007 | Emily | That's good to know. I just need someone who can keep up with me and my client. We have a tight schedule.\ncc-train-episode-200821:P02:T008 | James | No problem. I'll make sure to be on time and ready to go.\ncc-train-episode-200821:P02:T009 | Emily | Great, thanks again. And speaking of being dependable, do you remember when we had to work on that project together last month? You really saved me by picking up my slack.\ncc-train-episode-200821:P02:T010 | James | Yeah, I remember. I'm always happy to help out when I can. Teamwork makes the dream work, right?\ncc-train-episode-200821:P02:T011 | Emily | Definitely. And knowing I can count on you makes me feel a lot better about our upcoming shopping trip. Let's go knock it out of the park!\ncc-train-episode-200821:P03:T001 | Emily | Hey, James, my grades went up this semester!\ncc-train-episode-200821:P03:T002 | James | That's great news, Emily! Congratulations! What's your secret?\ncc-train-episode-200821:P03:T003 | Emily | Well, I've been studying more and making sure to turn in all my homework on time. I realized that being proactive and consistent really pays off.\ncc-train-episode-200821:P03:T004 | James | That's a good mindset to have. Keep it up!\ncc-train-episode-200821:P03:T005 | Emily | Yeah, I really want to keep my grades up. I know I can't slack off now that I've seen the results of my hard work.\ncc-train-episode-200821:P03:T006 | James | I totally understand. It's important to stay focused and motivated. Speaking of which, how's your personal shopping business going?\ncc-train-episode-200821:P03:T007 | Emily | It's actually been really busy! I have a lot of clients lined up and I'm excited to help them find the perfect outfits for their upcoming events.\ncc-train-episode-200821:P03:T008 | James | That's great to hear. You're really good at what you do, Emily. Hey, speaking of trustworthiness, did you ever find out if I'm dependable?\ncc-train-episode-200821:P03:T009 | Emily | Actually, I did. You've been reliable and helpful every time I've needed something. Sorry for doubting you before.\ncc-train-episode-200821:P03:T010 | James | No worries, Emily. It's important to have trust in our coworkers. I'm glad I could prove myself to you.\ncc-train-episode-200821:P04:T001 | Emily | Have you heard about Ariana Grande using her platform to speak out about gun control?\ncc-train-episode-200821:P04:T002 | James | No, I haven't. What's she saying?\ncc-train-episode-200821:P04:T003 | Emily | She's urging her fans to contact their representatives and demand change. It's really important to raise awareness about this issue.\ncc-train-episode-200821:P04:T004 | James | I completely agree. It's a shame that gun violence is so prevalent in our society.\ncc-train-episode-200821:P04:T005 | Emily | Yeah, it's really scary. But it's inspiring to see celebrities like Ariana Grande using their platforms to make a difference.\ncc-train-episode-200821:P04:T006 | James | Definitely. Speaking of making a difference, remember when you helped your client find the perfect outfit as a personal shopper?\ncc-train-episode-200821:P04:T007 | Emily | Yes, that was a fun experience. But why do you bring that up now?\ncc-train-episode-200821:P04:T008 | James | I just wanted to say that you were really dependable and helpful during that shopping trip. It's important to be reliable in any job or situation.\ncc-train-episode-200821:P04:T009 | Emily | I agree. And speaking of being dependable, remember when I asked you to help me with something a while back? I had heard rumors that you were a flake and I wanted to see for myself if you could be relied on.\ncc-train-episode-200821:P04:T010 | James | I remember that. I'm glad I proved myself and was able to help you out.\ncc-train-episode-200821:P04:T011 | Emily | Definitely. And since then, I've been working on improving myself too. My grades went up a while back and I've been trying to keep them up by studying more and turning in my homework on time.\ncc-train-episode-200821:P04:T012 | James | That's great to hear! It's all about making small improvements and working towards goals, no matter how big or small they may be.\ncc-train-episode-200821:P04:T013 | Emily | Exactly. And that's why I admire Ariana Grande for using her platform to make a difference and raise awareness about important issues. It shows that even small actions can have a big impact.\ncc-train-episode-200821:P05:T001 | Emily | I'm feeling so good today! Just finished my morning jog.\ncc-train-episode-200821:P05:T002 | James | That's great, Emily! How far did you run?\ncc-train-episode-200821:P05:T003 | Emily | About 3 miles. I've been trying to keep up with my workout routine lately to stay healthy. Remember how I was talking about wanting to improve my grades a while back? Well, exercise has been helping me focus better on my studies.\ncc-train-episode-200821:P05:T004 | James | Oh yeah, I remember that. Speaking of school, I can't believe it's already been a couple of years since we last talked about Emily Grande. Did you see that she's using her platform to raise awareness about gun control?\ncc-train-episode-200821:P05:T005 | Emily | Yeah, it's really impressive. It just goes to show how much influence celebrities can have on important issues. But let's get back to my morning jog, I feel like it's going to be a productive day now that I've gotten some exercise.\ncc-train-episode-200821:P05:T006 | James | It definitely is! Exercise is so good for our mental and physical health. Maybe I should join you for a jog sometime.\ncc-train-episode-200821:P05:T007 | Emily | Sure, that would be awesome! Let's plan on it. And speaking of planning, I've actually been wondering if I can count on you to help me out with something.\ncc-train-episode-200821:P05:T008 | James | Of course, what do you need help with?\ncc-train-episode-200821:P05:T009 | Emily | Well, I've heard some rumors that you can be a bit of a flake when it comes to dependability. But since we work together, I was hoping to clear the air and make sure I can trust you.\ncc-train-episode-200821:P05:T010 | James | I understand where you're coming from. And I assure you, I take my responsibilities seriously. You can count on me to follow through on anything we agree on.\nR01:S01:T001 | Emily | I feel so energized after my jog today. It's been helping me stay focused on my studies, which is exactly what I needed.\nR01:S01:T002 | James | That's amazing, Emily. I've been thinking about getting back into shape myself. Maybe I can join you sometime?\nR01:S01:T003 | Emily | I'd love that! I've been trying to keep up with my routine, and it's made a huge difference in my productivity.\nR01:S01:T004 | James | I'm glad to hear that. I've been neglecting my health for a while, but I think it's time to change that.\nR01:S01:T005 | Emily | You're not the only one who needs to change things up. I used to be really bad about turning in homework on time, but now I'm more consistent.\nR01:S01:T006 | James | That's great. It's inspiring to see how committed you are to your goals. I'm starting to feel motivated too.\nR01:S01:T007 | Emily | I think it's all about small steps. Like how I started with a 3-mile jog and now it's part of my daily routine.\nR01:S01:T008 | James | I could definitely use a daily routine. Maybe I can start with a 3-mile jog too, just to get my feet wet.\nR01:S01:T009 | Emily | That's a solid plan. I think you'll find it helps with your focus and overall well-being.\nR01:S01:T010 | James | Thanks for the encouragement. I'm going to take it seriously. I've been meaning to get back into shape for a while now.\nR01:S01:T011 | Emily | I'm sure you'll do great. And if you ever need help staying on track, I'm always here to support you.\nR01:S01:T012 | James | That means a lot, Emily. I appreciate you believing in me and pushing me to be better.\nR01:S01:T013 | Emily | You've always been a good friend, James. I know I can count on you to follow through on your goals.\nR01:S01:T014 | James | I'll make sure to show up every morning. Let's make this a habit, and maybe even beat our own personal bests each week.\nR01:S01:T015 | Emily | I'm going to set a time for tomorrow morning, maybe 7 AM? It's early, but I think it'll be worth it.\nR01:S01:T016 | James | 7 AM sounds perfect. I'll be there, no excuses. I'm ready to start this journey with you.\nR01:S01:T017 | Emily | Awesome, James. I'll bring my headphones and maybe some music to keep us motivated.\nR01:S01:T018 | James | I'll bring a water bottle and my running shoes. Let's make this a habit, like you said.\nR01:S01:T019 | Emily | Exactly. And if we stick with it, I'm sure we'll both see some amazing results.\nR01:S01:T020 | James | I'm already feeling more positive about it. Thanks again for being such a great friend and motivator.\nR01:S01:T021 | Emily | Anytime. I'm excited to have you on board, James. Let's crush this together!\nR01:S02:T001 | Emily | Hey, James, I actually have a new neighbor named Elena. She's into fitness too, just like you and me.\nR01:S02:T002 | James | That's cool. Do you think she'd be interested in joining our morning jogs? It might be good to have someone else to keep us motivated.\nR01:S02:T003 | Emily | I think she'd love that. I've been talking to her about staying healthy, and she's really into it.\nR01:S02:T004 | James | Great! I'd be happy to meet her. It's always easier to stay consistent when you have a group to push you.\nR01:S02:T005 | Emily | I'll ask her tonight. Maybe we can all meet up tomorrow morning and start our routine together.\nR01:S02:T006 | James | That sounds like a plan. I'm excited to meet her and see what kind of energy she brings to the table.\nR01:S02:T007 | Emily | She's pretty enthusiastic about fitness. I think she'll be a great addition to our group.\nR01:S02:T008 | James | I hope so. I've been feeling a bit stuck lately, and having a new routine with others might help me break out of that.\nR01:S02:T009 | Emily | I think it will. And if you ever need a reminder to stay on track, I'll be there to help you out.\nR01:S02:T010 | James | Thanks, Emily. I know I can rely on you, and I'm glad you trust me to be dependable now.\nR01:S02:T011 | Emily | I do, James. And I think Elena will too. She's been watching me jog sometimes and seems really interested.\nR01:S02:T012 | James | That's awesome. I can't wait to see her tomorrow. Let's make sure we're all on the same page about the time and place.\nR01:S02:T013 | Emily | We'll meet at the park at 6:30 AM. I'll let her know, and I'm sure she'll be there.\nR01:S02:T014 | Elena | Hey, Emily! I heard you're inviting me to join your morning jog. I'd be happy to come along!\nR01:S03:T001 | James | Hey, Emily, I've been thinking about this. I'd like to make jogging a regular part of my life, not just a one-time thing.\nR01:S03:T002 | Emily | That's a great idea, James. It's always better to have a consistent routine than to be sporadic with it.\nR01:S03:T003 | James | Exactly. I was wondering if we could commit to jogging together every morning at the same time. Maybe even set a goal to improve our speed or endurance over time.\nR01:S03:T004 | Emily | I think that's a solid plan. If we do this every morning, it'll become a habit, and we'll both see real results.\nR01:S03:T005 | James | I'm in. Let's make it a weekly routine. I'll even track my progress and share it with you.\nR01:S03:T006 | Emily | That's perfect. I can track mine too, and we can see how far we've come together.\nR01:S03:T007 | James | I'm really looking forward to this. It's been a while since I've had a consistent fitness goal, and I think this will help me stay on track.\nR01:S03:T008 | Emily | I'm glad to hear that. You've always been a good partner in pushing each other to be better, and I know this will be no different.\nR01:S03:T009 | James | Thanks, Emily. I'm going to make sure I show up every day. I owe it to myself and to you for believing in me.\nR01:S03:T010 | Emily | You don't owe me anything, James. I just want to see you succeed, and I know you're capable of it.\nR01:S03:T011 | James | I appreciate that. I'm going to take this seriously and make it a part of my daily life.\nR01:S03:T012 | Emily | That's all I ask. And if you ever need a reminder, I'll be there to help you out.\nR01:S03:T013 | James | I'm ready to commit. Let's make this a weekly thing and see how far we can go.\nR01:S03:T014 | Emily | Deal. I can't wait to see what we accomplish together this week.",
+      "prompt_sha256": "9745fa95e1f09c83d2d0939c22dd5112f573a104a5f767b75279d0daf46824a0",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "candidate_count_mismatch:single_choice:3:4",
+        "candidate_total_mismatch:7:8"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do to improve her grades?",
+          "options": {
+            "A": "She started jogging every morning.",
+            "B": "She began turning in homework on time and studied more.",
+            "C": "She asked James to help her with shopping.",
+            "D": "She started a fitness group with Elena."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P03:T003",
+            "cc-train-episode-200821:P05:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P03:T003",
+              "cc-train-episode-200821:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's grades improvement",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Why did Emily ask James to join her for a jog?",
+          "options": {
+            "A": "To help him become a better shopper.",
+            "B": "To improve his dependability.",
+            "C": "To help him get back into shape.",
+            "D": "To help him improve his grades."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006",
+            "R01:S01:T007",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T006",
+              "R01:S01:T007",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's motivation for inviting James to jog",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some ways Emily has improved her life recently?",
+          "options": {
+            "A": "She started a morning jogging routine.",
+            "B": "She began helping clients with shopping.",
+            "C": "She improved her grades by studying more and turning in homework on time.",
+            "D": "She started a fitness group with Elena.",
+            "E": "She began using her platform to speak out on social issues."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "cc-train-episode-200821:P03:T003",
+            "R01:S02:T001",
+            "R01:S02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "cc-train-episode-200821:P03:T003",
+              "R01:S02:T001",
+              "R01:S02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's recent life improvements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say about his willingness to help Emily with her shopping trip?",
+          "options": {
+            "A": "He said he would be there with no excuses.",
+            "B": "He said he would bring a water bottle and running shoes.",
+            "C": "He said he would be happy to help and be on time.",
+            "D": "He said he would track his progress and share it with her."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T008",
+            "R01:S01:T016"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T008",
+              "R01:S01:T016"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's willingness to help with shopping",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did James say about his reliability?",
+          "options": {
+            "A": "He said he was sorry for being a flake.",
+            "B": "He said he would be there with no excuses.",
+            "C": "He said he was always happy to help out when he could.",
+            "D": "He said he would bring a water bottle and running shoes.",
+            "E": "He said he would track his progress and share it with Emily."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T006",
+            "R01:S01:T016",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T006",
+              "R01:S01:T016",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's statements about reliability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her grades went up this semester.",
+            "I2": "James asks Emily how far she ran.",
+            "I3": "Emily invites James to help her with a shopping trip.",
+            "I4": "Emily talks about her new neighbor Elena who is into fitness."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T001",
+            "cc-train-episode-200821:P03:T001",
+            "cc-train-episode-200821:P05:T002",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T001",
+              "cc-train-episode-200821:P03:T001",
+              "cc-train-episode-200821:P05:T002",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the statements that reflect James's commitment to being reliable.",
+          "options": {},
+          "items": {
+            "I1": "James says he's sorry for being a flake.",
+            "I2": "James says he'll be there with no excuses.",
+            "I3": "James says he's always happy to help out when he can.",
+            "I4": "James says he'll make sure to be on time and ready to go."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T006",
+            "cc-train-episode-200821:P02:T008",
+            "R01:S01:T010",
+            "R01:S01:T016"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T006",
+              "cc-train-episode-200821:P02:T008",
+              "R01:S01:T010",
+              "R01:S01:T016"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's reliability statements in order",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        }
+      ],
+      "type_counts": {
+        "single_choice": 3,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 3
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-200821-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"health and productivity correlation\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-200821:P05:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-200821:P05:T004\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T001\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"health and productivity correlation\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-200821:P01:T001 | Emily | Today was hectic! I had a client who wanted to go shopping for an outfit for a special occasion.\ncc-train-episode-200821:P01:T002 | James | That sounds interesting. Where did you take her?\ncc-train-episode-200821:P01:T003 | Emily | We went to a few different stores to find the perfect outfit. We ended up at a boutique that had something perfect for her.\ncc-train-episode-200821:P01:T004 | James | That's great. Did she find everything she was looking for?\ncc-train-episode-200821:P01:T005 | Emily | Yes, she found the perfect dress, shoes, and accessories. She was so happy with the entire outfit.\ncc-train-episode-200821:P01:T006 | James | It's always good to see your clients happy with their purchases.\ncc-train-episode-200821:P01:T007 | Emily | Definitely. It's such a rewarding feeling to help someone find what they're looking for.\ncc-train-episode-200821:P01:T008 | James | I remember when you helped me find my dress for my friend's wedding. You have a great eye for fashion.\ncc-train-episode-200821:P01:T009 | Emily | Thank you! I always try to keep up with the latest trends and styles.\ncc-train-episode-200821:P01:T010 | James | Well, your hard work definitely pays off. Your clients always look amazing.\ncc-train-episode-200821:P02:T001 | Emily | Hey, James. Can I ask you for a favor?\ncc-train-episode-200821:P02:T002 | James | Of course, what do you need?\ncc-train-episode-200821:P02:T003 | Emily | Well, I have a client who needs a last-minute wardrobe change for an event tonight. I was hoping you could come with me to a few stores and help me pick out some items.\ncc-train-episode-200821:P02:T004 | James | Sure, I'd be happy to help. When do you need to go?\ncc-train-episode-200821:P02:T005 | Emily | How about in an hour? And thanks for being willing to help me out. I wasn't sure if I could count on you since I heard you can be a bit of a flake.\ncc-train-episode-200821:P02:T006 | James | Oh, really? I'm sorry to hear that. I try my best to be dependable and reliable.\ncc-train-episode-200821:P02:T007 | Emily | That's good to know. I just need someone who can keep up with me and my client. We have a tight schedule.\ncc-train-episode-200821:P02:T008 | James | No problem. I'll make sure to be on time and ready to go.\ncc-train-episode-200821:P02:T009 | Emily | Great, thanks again. And speaking of being dependable, do you remember when we had to work on that project together last month? You really saved me by picking up my slack.\ncc-train-episode-200821:P02:T010 | James | Yeah, I remember. I'm always happy to help out when I can. Teamwork makes the dream work, right?\ncc-train-episode-200821:P02:T011 | Emily | Definitely. And knowing I can count on you makes me feel a lot better about our upcoming shopping trip. Let's go knock it out of the park!\ncc-train-episode-200821:P03:T001 | Emily | Hey, James, my grades went up this semester!\ncc-train-episode-200821:P03:T002 | James | That's great news, Emily! Congratulations! What's your secret?\ncc-train-episode-200821:P03:T003 | Emily | Well, I've been studying more and making sure to turn in all my homework on time. I realized that being proactive and consistent really pays off.\ncc-train-episode-200821:P03:T004 | James | That's a good mindset to have. Keep it up!\ncc-train-episode-200821:P03:T005 | Emily | Yeah, I really want to keep my grades up. I know I can't slack off now that I've seen the results of my hard work.\ncc-train-episode-200821:P03:T006 | James | I totally understand. It's important to stay focused and motivated. Speaking of which, how's your personal shopping business going?\ncc-train-episode-200821:P03:T007 | Emily | It's actually been really busy! I have a lot of clients lined up and I'm excited to help them find the perfect outfits for their upcoming events.\ncc-train-episode-200821:P03:T008 | James | That's great to hear. You're really good at what you do, Emily. Hey, speaking of trustworthiness, did you ever find out if I'm dependable?\ncc-train-episode-200821:P03:T009 | Emily | Actually, I did. You've been reliable and helpful every time I've needed something. Sorry for doubting you before.\ncc-train-episode-200821:P03:T010 | James | No worries, Emily. It's important to have trust in our coworkers. I'm glad I could prove myself to you.\ncc-train-episode-200821:P04:T001 | Emily | Have you heard about Ariana Grande using her platform to speak out about gun control?\ncc-train-episode-200821:P04:T002 | James | No, I haven't. What's she saying?\ncc-train-episode-200821:P04:T003 | Emily | She's urging her fans to contact their representatives and demand change. It's really important to raise awareness about this issue.\ncc-train-episode-200821:P04:T004 | James | I completely agree. It's a shame that gun violence is so prevalent in our society.\ncc-train-episode-200821:P04:T005 | Emily | Yeah, it's really scary. But it's inspiring to see celebrities like Ariana Grande using their platforms to make a difference.\ncc-train-episode-200821:P04:T006 | James | Definitely. Speaking of making a difference, remember when you helped your client find the perfect outfit as a personal shopper?\ncc-train-episode-200821:P04:T007 | Emily | Yes, that was a fun experience. But why do you bring that up now?\ncc-train-episode-200821:P04:T008 | James | I just wanted to say that you were really dependable and helpful during that shopping trip. It's important to be reliable in any job or situation.\ncc-train-episode-200821:P04:T009 | Emily | I agree. And speaking of being dependable, remember when I asked you to help me with something a while back? I had heard rumors that you were a flake and I wanted to see for myself if you could be relied on.\ncc-train-episode-200821:P04:T010 | James | I remember that. I'm glad I proved myself and was able to help you out.\ncc-train-episode-200821:P04:T011 | Emily | Definitely. And since then, I've been working on improving myself too. My grades went up a while back and I've been trying to keep them up by studying more and turning in my homework on time.\ncc-train-episode-200821:P04:T012 | James | That's great to hear! It's all about making small improvements and working towards goals, no matter how big or small they may be.\ncc-train-episode-200821:P04:T013 | Emily | Exactly. And that's why I admire Ariana Grande for using her platform to make a difference and raise awareness about important issues. It shows that even small actions can have a big impact.\ncc-train-episode-200821:P05:T001 | Emily | I'm feeling so good today! Just finished my morning jog.\ncc-train-episode-200821:P05:T002 | James | That's great, Emily! How far did you run?\ncc-train-episode-200821:P05:T003 | Emily | About 3 miles. I've been trying to keep up with my workout routine lately to stay healthy. Remember how I was talking about wanting to improve my grades a while back? Well, exercise has been helping me focus better on my studies.\ncc-train-episode-200821:P05:T004 | James | Oh yeah, I remember that. Speaking of school, I can't believe it's already been a couple of years since we last talked about Emily Grande. Did you see that she's using her platform to raise awareness about gun control?\ncc-train-episode-200821:P05:T005 | Emily | Yeah, it's really impressive. It just goes to show how much influence celebrities can have on important issues. But let's get back to my morning jog, I feel like it's going to be a productive day now that I've gotten some exercise.\ncc-train-episode-200821:P05:T006 | James | It definitely is! Exercise is so good for our mental and physical health. Maybe I should join you for a jog sometime.\ncc-train-episode-200821:P05:T007 | Emily | Sure, that would be awesome! Let's plan on it. And speaking of planning, I've actually been wondering if I can count on you to help me out with something.\ncc-train-episode-200821:P05:T008 | James | Of course, what do you need help with?\ncc-train-episode-200821:P05:T009 | Emily | Well, I've heard some rumors that you can be a bit of a flake when it comes to dependability. But since we work together, I was hoping to clear the air and make sure I can trust you.\ncc-train-episode-200821:P05:T010 | James | I understand where you're coming from. And I assure you, I take my responsibilities seriously. You can count on me to follow through on anything we agree on.\nR01:S01:T001 | Emily | I feel so energized after my jog today. It's been helping me stay focused on my studies, which is exactly what I needed.\nR01:S01:T002 | James | That's amazing, Emily. I've been thinking about getting back into shape myself. Maybe I can join you sometime?\nR01:S01:T003 | Emily | I'd love that! I've been trying to keep up with my routine, and it's made a huge difference in my productivity.\nR01:S01:T004 | James | I'm glad to hear that. I've been neglecting my health for a while, but I think it's time to change that.\nR01:S01:T005 | Emily | You're not the only one who needs to change things up. I used to be really bad about turning in homework on time, but now I'm more consistent.\nR01:S01:T006 | James | That's great. It's inspiring to see how committed you are to your goals. I'm starting to feel motivated too.\nR01:S01:T007 | Emily | I think it's all about small steps. Like how I started with a 3-mile jog and now it's part of my daily routine.\nR01:S01:T008 | James | I could definitely use a daily routine. Maybe I can start with a 3-mile jog too, just to get my feet wet.\nR01:S01:T009 | Emily | That's a solid plan. I think you'll find it helps with your focus and overall well-being.\nR01:S01:T010 | James | Thanks for the encouragement. I'm going to take it seriously. I've been meaning to get back into shape for a while now.\nR01:S01:T011 | Emily | I'm sure you'll do great. And if you ever need help staying on track, I'm always here to support you.\nR01:S01:T012 | James | That means a lot, Emily. I appreciate you believing in me and pushing me to be better.\nR01:S01:T013 | Emily | You've always been a good friend, James. I know I can count on you to follow through on your goals.\nR01:S01:T014 | James | I'll make sure to show up every morning. Let's make this a habit, and maybe even beat our own personal bests each week.\nR01:S01:T015 | Emily | I'm going to set a time for tomorrow morning, maybe 7 AM? It's early, but I think it'll be worth it.\nR01:S01:T016 | James | 7 AM sounds perfect. I'll be there, no excuses. I'm ready to start this journey with you.\nR01:S01:T017 | Emily | Awesome, James. I'll bring my headphones and maybe some music to keep us motivated.\nR01:S01:T018 | James | I'll bring a water bottle and my running shoes. Let's make this a habit, like you said.\nR01:S01:T019 | Emily | Exactly. And if we stick with it, I'm sure we'll both see some amazing results.\nR01:S01:T020 | James | I'm already feeling more positive about it. Thanks again for being such a great friend and motivator.\nR01:S01:T021 | Emily | Anytime. I'm excited to have you on board, James. Let's crush this together!\nR01:S02:T001 | Emily | Hey, James, I actually have a new neighbor named Elena. She's into fitness too, just like you and me.\nR01:S02:T002 | James | That's cool. Do you think she'd be interested in joining our morning jogs? It might be good to have someone else to keep us motivated.\nR01:S02:T003 | Emily | I think she'd love that. I've been talking to her about staying healthy, and she's really into it.\nR01:S02:T004 | James | Great! I'd be happy to meet her. It's always easier to stay consistent when you have a group to push you.\nR01:S02:T005 | Emily | I'll ask her tonight. Maybe we can all meet up tomorrow morning and start our routine together.\nR01:S02:T006 | James | That sounds like a plan. I'm excited to meet her and see what kind of energy she brings to the table.\nR01:S02:T007 | Emily | She's pretty enthusiastic about fitness. I think she'll be a great addition to our group.\nR01:S02:T008 | James | I hope so. I've been feeling a bit stuck lately, and having a new routine with others might help me break out of that.\nR01:S02:T009 | Emily | I think it will. And if you ever need a reminder to stay on track, I'll be there to help you out.\nR01:S02:T010 | James | Thanks, Emily. I know I can rely on you, and I'm glad you trust me to be dependable now.\nR01:S02:T011 | Emily | I do, James. And I think Elena will too. She's been watching me jog sometimes and seems really interested.\nR01:S02:T012 | James | That's awesome. I can't wait to see her tomorrow. Let's make sure we're all on the same page about the time and place.\nR01:S02:T013 | Emily | We'll meet at the park at 6:30 AM. I'll let her know, and I'm sure she'll be there.\nR01:S02:T014 | Elena | Hey, Emily! I heard you're inviting me to join your morning jog. I'd be happy to come along!\nR01:S03:T001 | James | Hey, Emily, I've been thinking about this. I'd like to make jogging a regular part of my life, not just a one-time thing.\nR01:S03:T002 | Emily | That's a great idea, James. It's always better to have a consistent routine than to be sporadic with it.\nR01:S03:T003 | James | Exactly. I was wondering if we could commit to jogging together every morning at the same time. Maybe even set a goal to improve our speed or endurance over time.\nR01:S03:T004 | Emily | I think that's a solid plan. If we do this every morning, it'll become a habit, and we'll both see real results.\nR01:S03:T005 | James | I'm in. Let's make it a weekly routine. I'll even track my progress and share it with you.\nR01:S03:T006 | Emily | That's perfect. I can track mine too, and we can see how far we've come together.\nR01:S03:T007 | James | I'm really looking forward to this. It's been a while since I've had a consistent fitness goal, and I think this will help me stay on track.\nR01:S03:T008 | Emily | I'm glad to hear that. You've always been a good partner in pushing each other to be better, and I know this will be no different.\nR01:S03:T009 | James | Thanks, Emily. I'm going to make sure I show up every day. I owe it to myself and to you for believing in me.\nR01:S03:T010 | Emily | You don't owe me anything, James. I just want to see you succeed, and I know you're capable of it.\nR01:S03:T011 | James | I appreciate that. I'm going to take this seriously and make it a part of my daily life.\nR01:S03:T012 | Emily | That's all I ask. And if you ever need a reminder, I'll be there to help you out.\nR01:S03:T013 | James | I'm ready to commit. Let's make this a weekly thing and see how far we can go.\nR01:S03:T014 | Emily | Deal. I can't wait to see what we accomplish together this week.",
+      "prompt_sha256": "1b0548df39346c9e22e82322ec5b1caf63f17681c02cd7e2fed26af34b158e2e",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels more productive after her jog?",
+          "options": {
+            "A": "She has a new neighbor named Elena who keeps her motivated.",
+            "B": "She started a consistent workout routine that helps her focus better.",
+            "C": "James reminded her about the importance of being reliable.",
+            "D": "She is trying to improve her grades by being more consistent with homework."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P05:T003",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P05:T003"
+            ],
+            "after_state": [
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "health and productivity correlation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as factors that contribute to improved productivity or focus?",
+          "options": {
+            "A": "Regular jogging routine",
+            "B": "Being reliable and dependable",
+            "C": "Having a supportive friend",
+            "D": "Setting weekly fitness goals",
+            "E": "Consistently turning in homework on time"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P05:T003",
+            "R01:S01:T003",
+            "R01:S01:T005",
+            "R01:S03:T003",
+            "R01:S03:T004"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P05:T003",
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S01:T003",
+              "R01:S03:T003",
+              "R01:S03:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "health and productivity correlation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they appear in the dialogue, based on the progression of Emily's focus and productivity.",
+          "options": {},
+          "items": {
+            "I1": "I've been trying to keep up with my routine, and it's made a huge difference in my productivity.",
+            "I2": "I feel so energized after my jog today. It's been helping me stay focused on my studies, which is exactly what I needed.",
+            "I3": "I used to be really bad about turning in homework on time, but now I'm more consistent.",
+            "I4": "I've been neglecting my health for a while, but I think it's time to change that."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003",
+            "R01:S01:T005",
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T005",
+              "R01:S01:T004"
+            ],
+            "after_state": [
+              "R01:S01:T001",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "health and productivity correlation",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a direct result of Emily's improved health?",
+          "options": {
+            "A": "She is able to help her clients find better outfits.",
+            "B": "She is more consistent with her homework and grades have improved.",
+            "C": "She is able to convince James to join her jogging.",
+            "D": "She is more confident in her ability to manage her schedule."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P05:T003",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P05:T003"
+            ],
+            "after_state": [
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "health and productivity correlation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-200821-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-200821:P01:T001 | Emily | Today was hectic! I had a client who wanted to go shopping for an outfit for a special occasion.\ncc-train-episode-200821:P01:T002 | James | That sounds interesting. Where did you take her?\ncc-train-episode-200821:P01:T003 | Emily | We went to a few different stores to find the perfect outfit. We ended up at a boutique that had something perfect for her.\ncc-train-episode-200821:P01:T004 | James | That's great. Did she find everything she was looking for?\ncc-train-episode-200821:P01:T005 | Emily | Yes, she found the perfect dress, shoes, and accessories. She was so happy with the entire outfit.\ncc-train-episode-200821:P01:T006 | James | It's always good to see your clients happy with their purchases.\ncc-train-episode-200821:P01:T007 | Emily | Definitely. It's such a rewarding feeling to help someone find what they're looking for.\ncc-train-episode-200821:P01:T008 | James | I remember when you helped me find my dress for my friend's wedding. You have a great eye for fashion.\ncc-train-episode-200821:P01:T009 | Emily | Thank you! I always try to keep up with the latest trends and styles.\ncc-train-episode-200821:P01:T010 | James | Well, your hard work definitely pays off. Your clients always look amazing.\ncc-train-episode-200821:P02:T001 | Emily | Hey, James. Can I ask you for a favor?\ncc-train-episode-200821:P02:T002 | James | Of course, what do you need?\ncc-train-episode-200821:P02:T003 | Emily | Well, I have a client who needs a last-minute wardrobe change for an event tonight. I was hoping you could come with me to a few stores and help me pick out some items.\ncc-train-episode-200821:P02:T004 | James | Sure, I'd be happy to help. When do you need to go?\ncc-train-episode-200821:P02:T005 | Emily | How about in an hour? And thanks for being willing to help me out. I wasn't sure if I could count on you since I heard you can be a bit of a flake.\ncc-train-episode-200821:P02:T006 | James | Oh, really? I'm sorry to hear that. I try my best to be dependable and reliable.\ncc-train-episode-200821:P02:T007 | Emily | That's good to know. I just need someone who can keep up with me and my client. We have a tight schedule.\ncc-train-episode-200821:P02:T008 | James | No problem. I'll make sure to be on time and ready to go.\ncc-train-episode-200821:P02:T009 | Emily | Great, thanks again. And speaking of being dependable, do you remember when we had to work on that project together last month? You really saved me by picking up my slack.\ncc-train-episode-200821:P02:T010 | James | Yeah, I remember. I'm always happy to help out when I can. Teamwork makes the dream work, right?\ncc-train-episode-200821:P02:T011 | Emily | Definitely. And knowing I can count on you makes me feel a lot better about our upcoming shopping trip. Let's go knock it out of the park!\ncc-train-episode-200821:P03:T001 | Emily | Hey, James, my grades went up this semester!\ncc-train-episode-200821:P03:T002 | James | That's great news, Emily! Congratulations! What's your secret?\ncc-train-episode-200821:P03:T003 | Emily | Well, I've been studying more and making sure to turn in all my homework on time. I realized that being proactive and consistent really pays off.\ncc-train-episode-200821:P03:T004 | James | That's a good mindset to have. Keep it up!\ncc-train-episode-200821:P03:T005 | Emily | Yeah, I really want to keep my grades up. I know I can't slack off now that I've seen the results of my hard work.\ncc-train-episode-200821:P03:T006 | James | I totally understand. It's important to stay focused and motivated. Speaking of which, how's your personal shopping business going?\ncc-train-episode-200821:P03:T007 | Emily | It's actually been really busy! I have a lot of clients lined up and I'm excited to help them find the perfect outfits for their upcoming events.\ncc-train-episode-200821:P03:T008 | James | That's great to hear. You're really good at what you do, Emily. Hey, speaking of trustworthiness, did you ever find out if I'm dependable?\ncc-train-episode-200821:P03:T009 | Emily | Actually, I did. You've been reliable and helpful every time I've needed something. Sorry for doubting you before.\ncc-train-episode-200821:P03:T010 | James | No worries, Emily. It's important to have trust in our coworkers. I'm glad I could prove myself to you.\ncc-train-episode-200821:P04:T001 | Emily | Have you heard about Ariana Grande using her platform to speak out about gun control?\ncc-train-episode-200821:P04:T002 | James | No, I haven't. What's she saying?\ncc-train-episode-200821:P04:T003 | Emily | She's urging her fans to contact their representatives and demand change. It's really important to raise awareness about this issue.\ncc-train-episode-200821:P04:T004 | James | I completely agree. It's a shame that gun violence is so prevalent in our society.\ncc-train-episode-200821:P04:T005 | Emily | Yeah, it's really scary. But it's inspiring to see celebrities like Ariana Grande using their platforms to make a difference.\ncc-train-episode-200821:P04:T006 | James | Definitely. Speaking of making a difference, remember when you helped your client find the perfect outfit as a personal shopper?\ncc-train-episode-200821:P04:T007 | Emily | Yes, that was a fun experience. But why do you bring that up now?\ncc-train-episode-200821:P04:T008 | James | I just wanted to say that you were really dependable and helpful during that shopping trip. It's important to be reliable in any job or situation.\ncc-train-episode-200821:P04:T009 | Emily | I agree. And speaking of being dependable, remember when I asked you to help me with something a while back? I had heard rumors that you were a flake and I wanted to see for myself if you could be relied on.\ncc-train-episode-200821:P04:T010 | James | I remember that. I'm glad I proved myself and was able to help you out.\ncc-train-episode-200821:P04:T011 | Emily | Definitely. And since then, I've been working on improving myself too. My grades went up a while back and I've been trying to keep them up by studying more and turning in my homework on time.\ncc-train-episode-200821:P04:T012 | James | That's great to hear! It's all about making small improvements and working towards goals, no matter how big or small they may be.\ncc-train-episode-200821:P04:T013 | Emily | Exactly. And that's why I admire Ariana Grande for using her platform to make a difference and raise awareness about important issues. It shows that even small actions can have a big impact.\ncc-train-episode-200821:P05:T001 | Emily | I'm feeling so good today! Just finished my morning jog.\ncc-train-episode-200821:P05:T002 | James | That's great, Emily! How far did you run?\ncc-train-episode-200821:P05:T003 | Emily | About 3 miles. I've been trying to keep up with my workout routine lately to stay healthy. Remember how I was talking about wanting to improve my grades a while back? Well, exercise has been helping me focus better on my studies.\ncc-train-episode-200821:P05:T004 | James | Oh yeah, I remember that. Speaking of school, I can't believe it's already been a couple of years since we last talked about Emily Grande. Did you see that she's using her platform to raise awareness about gun control?\ncc-train-episode-200821:P05:T005 | Emily | Yeah, it's really impressive. It just goes to show how much influence celebrities can have on important issues. But let's get back to my morning jog, I feel like it's going to be a productive day now that I've gotten some exercise.\ncc-train-episode-200821:P05:T006 | James | It definitely is! Exercise is so good for our mental and physical health. Maybe I should join you for a jog sometime.\ncc-train-episode-200821:P05:T007 | Emily | Sure, that would be awesome! Let's plan on it. And speaking of planning, I've actually been wondering if I can count on you to help me out with something.\ncc-train-episode-200821:P05:T008 | James | Of course, what do you need help with?\ncc-train-episode-200821:P05:T009 | Emily | Well, I've heard some rumors that you can be a bit of a flake when it comes to dependability. But since we work together, I was hoping to clear the air and make sure I can trust you.\ncc-train-episode-200821:P05:T010 | James | I understand where you're coming from. And I assure you, I take my responsibilities seriously. You can count on me to follow through on anything we agree on.\nR01:S01:T001 | Emily | I feel so energized after my jog today. It's been helping me stay focused on my studies, which is exactly what I needed.\nR01:S01:T002 | James | That's amazing, Emily. I've been thinking about getting back into shape myself. Maybe I can join you sometime?\nR01:S01:T003 | Emily | I'd love that! I've been trying to keep up with my routine, and it's made a huge difference in my productivity.\nR01:S01:T004 | James | I'm glad to hear that. I've been neglecting my health for a while, but I think it's time to change that.\nR01:S01:T005 | Emily | You're not the only one who needs to change things up. I used to be really bad about turning in homework on time, but now I'm more consistent.\nR01:S01:T006 | James | That's great. It's inspiring to see how committed you are to your goals. I'm starting to feel motivated too.\nR01:S01:T007 | Emily | I think it's all about small steps. Like how I started with a 3-mile jog and now it's part of my daily routine.\nR01:S01:T008 | James | I could definitely use a daily routine. Maybe I can start with a 3-mile jog too, just to get my feet wet.\nR01:S01:T009 | Emily | That's a solid plan. I think you'll find it helps with your focus and overall well-being.\nR01:S01:T010 | James | Thanks for the encouragement. I'm going to take it seriously. I've been meaning to get back into shape for a while now.\nR01:S01:T011 | Emily | I'm sure you'll do great. And if you ever need help staying on track, I'm always here to support you.\nR01:S01:T012 | James | That means a lot, Emily. I appreciate you believing in me and pushing me to be better.\nR01:S01:T013 | Emily | You've always been a good friend, James. I know I can count on you to follow through on your goals.\nR01:S01:T014 | James | I'll make sure to show up every morning. Let's make this a habit, and maybe even beat our own personal bests each week.\nR01:S01:T015 | Emily | I'm going to set a time for tomorrow morning, maybe 7 AM? It's early, but I think it'll be worth it.\nR01:S01:T016 | James | 7 AM sounds perfect. I'll be there, no excuses. I'm ready to start this journey with you.\nR01:S01:T017 | Emily | Awesome, James. I'll bring my headphones and maybe some music to keep us motivated.\nR01:S01:T018 | James | I'll bring a water bottle and my running shoes. Let's make this a habit, like you said.\nR01:S01:T019 | Emily | Exactly. And if we stick with it, I'm sure we'll both see some amazing results.\nR01:S01:T020 | James | I'm already feeling more positive about it. Thanks again for being such a great friend and motivator.\nR01:S01:T021 | Emily | Anytime. I'm excited to have you on board, James. Let's crush this together!\nR01:S02:T001 | Emily | Hey, James, I actually have a new neighbor named Elena. She's into fitness too, just like you and me.\nR01:S02:T002 | James | That's cool. Do you think she'd be interested in joining our morning jogs? It might be good to have someone else to keep us motivated.\nR01:S02:T003 | Emily | I think she'd love that. I've been talking to her about staying healthy, and she's really into it.\nR01:S02:T004 | James | Great! I'd be happy to meet her. It's always easier to stay consistent when you have a group to push you.\nR01:S02:T005 | Emily | I'll ask her tonight. Maybe we can all meet up tomorrow morning and start our routine together.\nR01:S02:T006 | James | That sounds like a plan. I'm excited to meet her and see what kind of energy she brings to the table.\nR01:S02:T007 | Emily | She's pretty enthusiastic about fitness. I think she'll be a great addition to our group.\nR01:S02:T008 | James | I hope so. I've been feeling a bit stuck lately, and having a new routine with others might help me break out of that.\nR01:S02:T009 | Emily | I think it will. And if you ever need a reminder to stay on track, I'll be there to help you out.\nR01:S02:T010 | James | Thanks, Emily. I know I can rely on you, and I'm glad you trust me to be dependable now.\nR01:S02:T011 | Emily | I do, James. And I think Elena will too. She's been watching me jog sometimes and seems really interested.\nR01:S02:T012 | James | That's awesome. I can't wait to see her tomorrow. Let's make sure we're all on the same page about the time and place.\nR01:S02:T013 | Emily | We'll meet at the park at 6:30 AM. I'll let her know, and I'm sure she'll be there.\nR01:S02:T014 | Elena | Hey, Emily! I heard you're inviting me to join your morning jog. I'd be happy to come along!\nR01:S03:T001 | James | Hey, Emily, I've been thinking about this. I'd like to make jogging a regular part of my life, not just a one-time thing.\nR01:S03:T002 | Emily | That's a great idea, James. It's always better to have a consistent routine than to be sporadic with it.\nR01:S03:T003 | James | Exactly. I was wondering if we could commit to jogging together every morning at the same time. Maybe even set a goal to improve our speed or endurance over time.\nR01:S03:T004 | Emily | I think that's a solid plan. If we do this every morning, it'll become a habit, and we'll both see real results.\nR01:S03:T005 | James | I'm in. Let's make it a weekly routine. I'll even track my progress and share it with you.\nR01:S03:T006 | Emily | That's perfect. I can track mine too, and we can see how far we've come together.\nR01:S03:T007 | James | I'm really looking forward to this. It's been a while since I've had a consistent fitness goal, and I think this will help me stay on track.\nR01:S03:T008 | Emily | I'm glad to hear that. You've always been a good partner in pushing each other to be better, and I know this will be no different.\nR01:S03:T009 | James | Thanks, Emily. I'm going to make sure I show up every day. I owe it to myself and to you for believing in me.\nR01:S03:T010 | Emily | You don't owe me anything, James. I just want to see you succeed, and I know you're capable of it.\nR01:S03:T011 | James | I appreciate that. I'm going to take this seriously and make it a part of my daily life.\nR01:S03:T012 | Emily | That's all I ask. And if you ever need a reminder, I'll be there to help you out.\nR01:S03:T013 | James | I'm ready to commit. Let's make this a weekly thing and see how far we can go.\nR01:S03:T014 | Emily | Deal. I can't wait to see what we accomplish together this week.",
+      "prompt_sha256": "655d741ce2470ce12894411063bef8eeb82371c92207fa443d10465851ac0002",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily asked James to help her with the shopping trip?",
+          "options": {
+            "A": "Because she needed someone to keep up with her and her client's tight schedule.",
+            "B": "Because she wanted to test James's fashion sense.",
+            "C": "Because she was looking for a new outfit for herself.",
+            "D": "Because she wanted to spend more time with James."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reason for asking for help",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about her grades in the conversation?",
+          "options": {
+            "A": "They went up this semester because she started studying more and turning in homework on time.",
+            "B": "They stayed the same, but she's planning to improve them next semester.",
+            "C": "They went down, and she's worried about her future.",
+            "D": "She hasn't checked them yet."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P03:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's academic progress",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say about his reliability after Emily mentioned the rumors?",
+          "options": {
+            "A": "He said he's always been reliable and would make sure to follow through.",
+            "B": "He said he was unsure about his reliability.",
+            "C": "He said he had been unreliable in the past but was trying to change.",
+            "D": "He said he didn't care about being reliable."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's response to reliability concerns",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about Ariana Grande's actions in the conversation?",
+          "options": {
+            "A": "She said it was inspiring to see Ariana Grande using her platform to make a difference.",
+            "B": "She said Ariana Grande was not involved in important issues.",
+            "C": "She said Ariana Grande was only focused on her music career.",
+            "D": "She said Ariana Grande was not a good role model."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P04:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P04:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's opinion on Ariana Grande's activism",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily mention as factors that helped her improve her grades?",
+          "options": {
+            "A": "She started studying more.",
+            "B": "She began jogging regularly.",
+            "C": "She turned in homework on time.",
+            "D": "She started a new job as a personal shopper.",
+            "E": "She started a fitness group with James and Elena."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P03:T003",
+            "cc-train-episode-200821:P05:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P03:T003",
+              "cc-train-episode-200821:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "factors influencing Emily's academic improvement",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did James mention as reasons for wanting to start jogging regularly?",
+          "options": {
+            "A": "To improve his mental focus.",
+            "B": "To meet new people like Elena.",
+            "C": "To break out of a recent feeling of being stuck.",
+            "D": "To help Emily with her shopping trips.",
+            "E": "To stay consistent with a fitness goal."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S02:T008",
+            "R01:S03:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S02:T008",
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's motivations for jogging",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her grades went up this semester.",
+            "I2": "James agrees to help Emily with a shopping trip.",
+            "I3": "Emily asks James if he's dependable.",
+            "I4": "James mentions he's been neglecting his health."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P03:T001",
+            "cc-train-episode-200821:P02:T001",
+            "cc-train-episode-200821:P05:T009",
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P03:T001",
+              "cc-train-episode-200821:P02:T001",
+              "cc-train-episode-200821:P05:T009",
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's been trying to keep up with her workout routine.",
+            "I2": "James mentions he's been neglecting his health.",
+            "I3": "Emily brings up the topic of Ariana Grande's activism.",
+            "I4": "James asks Emily about the time for their jog."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T004",
+            "cc-train-episode-200821:P04:T001",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T004",
+              "cc-train-episode-200821:P04:T001",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-200821-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"trust and commitment\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-200821:P05:T008\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-200821:P05:T010\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T004\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"trust and commitment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-200821:P01:T001 | Emily | Today was hectic! I had a client who wanted to go shopping for an outfit for a special occasion.\ncc-train-episode-200821:P01:T002 | James | That sounds interesting. Where did you take her?\ncc-train-episode-200821:P01:T003 | Emily | We went to a few different stores to find the perfect outfit. We ended up at a boutique that had something perfect for her.\ncc-train-episode-200821:P01:T004 | James | That's great. Did she find everything she was looking for?\ncc-train-episode-200821:P01:T005 | Emily | Yes, she found the perfect dress, shoes, and accessories. She was so happy with the entire outfit.\ncc-train-episode-200821:P01:T006 | James | It's always good to see your clients happy with their purchases.\ncc-train-episode-200821:P01:T007 | Emily | Definitely. It's such a rewarding feeling to help someone find what they're looking for.\ncc-train-episode-200821:P01:T008 | James | I remember when you helped me find my dress for my friend's wedding. You have a great eye for fashion.\ncc-train-episode-200821:P01:T009 | Emily | Thank you! I always try to keep up with the latest trends and styles.\ncc-train-episode-200821:P01:T010 | James | Well, your hard work definitely pays off. Your clients always look amazing.\ncc-train-episode-200821:P02:T001 | Emily | Hey, James. Can I ask you for a favor?\ncc-train-episode-200821:P02:T002 | James | Of course, what do you need?\ncc-train-episode-200821:P02:T003 | Emily | Well, I have a client who needs a last-minute wardrobe change for an event tonight. I was hoping you could come with me to a few stores and help me pick out some items.\ncc-train-episode-200821:P02:T004 | James | Sure, I'd be happy to help. When do you need to go?\ncc-train-episode-200821:P02:T005 | Emily | How about in an hour? And thanks for being willing to help me out. I wasn't sure if I could count on you since I heard you can be a bit of a flake.\ncc-train-episode-200821:P02:T006 | James | Oh, really? I'm sorry to hear that. I try my best to be dependable and reliable.\ncc-train-episode-200821:P02:T007 | Emily | That's good to know. I just need someone who can keep up with me and my client. We have a tight schedule.\ncc-train-episode-200821:P02:T008 | James | No problem. I'll make sure to be on time and ready to go.\ncc-train-episode-200821:P02:T009 | Emily | Great, thanks again. And speaking of being dependable, do you remember when we had to work on that project together last month? You really saved me by picking up my slack.\ncc-train-episode-200821:P02:T010 | James | Yeah, I remember. I'm always happy to help out when I can. Teamwork makes the dream work, right?\ncc-train-episode-200821:P02:T011 | Emily | Definitely. And knowing I can count on you makes me feel a lot better about our upcoming shopping trip. Let's go knock it out of the park!\ncc-train-episode-200821:P03:T001 | Emily | Hey, James, my grades went up this semester!\ncc-train-episode-200821:P03:T002 | James | That's great news, Emily! Congratulations! What's your secret?\ncc-train-episode-200821:P03:T003 | Emily | Well, I've been studying more and making sure to turn in all my homework on time. I realized that being proactive and consistent really pays off.\ncc-train-episode-200821:P03:T004 | James | That's a good mindset to have. Keep it up!\ncc-train-episode-200821:P03:T005 | Emily | Yeah, I really want to keep my grades up. I know I can't slack off now that I've seen the results of my hard work.\ncc-train-episode-200821:P03:T006 | James | I totally understand. It's important to stay focused and motivated. Speaking of which, how's your personal shopping business going?\ncc-train-episode-200821:P03:T007 | Emily | It's actually been really busy! I have a lot of clients lined up and I'm excited to help them find the perfect outfits for their upcoming events.\ncc-train-episode-200821:P03:T008 | James | That's great to hear. You're really good at what you do, Emily. Hey, speaking of trustworthiness, did you ever find out if I'm dependable?\ncc-train-episode-200821:P03:T009 | Emily | Actually, I did. You've been reliable and helpful every time I've needed something. Sorry for doubting you before.\ncc-train-episode-200821:P03:T010 | James | No worries, Emily. It's important to have trust in our coworkers. I'm glad I could prove myself to you.\ncc-train-episode-200821:P04:T001 | Emily | Have you heard about Ariana Grande using her platform to speak out about gun control?\ncc-train-episode-200821:P04:T002 | James | No, I haven't. What's she saying?\ncc-train-episode-200821:P04:T003 | Emily | She's urging her fans to contact their representatives and demand change. It's really important to raise awareness about this issue.\ncc-train-episode-200821:P04:T004 | James | I completely agree. It's a shame that gun violence is so prevalent in our society.\ncc-train-episode-200821:P04:T005 | Emily | Yeah, it's really scary. But it's inspiring to see celebrities like Ariana Grande using their platforms to make a difference.\ncc-train-episode-200821:P04:T006 | James | Definitely. Speaking of making a difference, remember when you helped your client find the perfect outfit as a personal shopper?\ncc-train-episode-200821:P04:T007 | Emily | Yes, that was a fun experience. But why do you bring that up now?\ncc-train-episode-200821:P04:T008 | James | I just wanted to say that you were really dependable and helpful during that shopping trip. It's important to be reliable in any job or situation.\ncc-train-episode-200821:P04:T009 | Emily | I agree. And speaking of being dependable, remember when I asked you to help me with something a while back? I had heard rumors that you were a flake and I wanted to see for myself if you could be relied on.\ncc-train-episode-200821:P04:T010 | James | I remember that. I'm glad I proved myself and was able to help you out.\ncc-train-episode-200821:P04:T011 | Emily | Definitely. And since then, I've been working on improving myself too. My grades went up a while back and I've been trying to keep them up by studying more and turning in my homework on time.\ncc-train-episode-200821:P04:T012 | James | That's great to hear! It's all about making small improvements and working towards goals, no matter how big or small they may be.\ncc-train-episode-200821:P04:T013 | Emily | Exactly. And that's why I admire Ariana Grande for using her platform to make a difference and raise awareness about important issues. It shows that even small actions can have a big impact.\ncc-train-episode-200821:P05:T001 | Emily | I'm feeling so good today! Just finished my morning jog.\ncc-train-episode-200821:P05:T002 | James | That's great, Emily! How far did you run?\ncc-train-episode-200821:P05:T003 | Emily | About 3 miles. I've been trying to keep up with my workout routine lately to stay healthy. Remember how I was talking about wanting to improve my grades a while back? Well, exercise has been helping me focus better on my studies.\ncc-train-episode-200821:P05:T004 | James | Oh yeah, I remember that. Speaking of school, I can't believe it's already been a couple of years since we last talked about Emily Grande. Did you see that she's using her platform to raise awareness about gun control?\ncc-train-episode-200821:P05:T005 | Emily | Yeah, it's really impressive. It just goes to show how much influence celebrities can have on important issues. But let's get back to my morning jog, I feel like it's going to be a productive day now that I've gotten some exercise.\ncc-train-episode-200821:P05:T006 | James | It definitely is! Exercise is so good for our mental and physical health. Maybe I should join you for a jog sometime.\ncc-train-episode-200821:P05:T007 | Emily | Sure, that would be awesome! Let's plan on it. And speaking of planning, I've actually been wondering if I can count on you to help me out with something.\ncc-train-episode-200821:P05:T008 | James | Of course, what do you need help with?\ncc-train-episode-200821:P05:T009 | Emily | Well, I've heard some rumors that you can be a bit of a flake when it comes to dependability. But since we work together, I was hoping to clear the air and make sure I can trust you.\ncc-train-episode-200821:P05:T010 | James | I understand where you're coming from. And I assure you, I take my responsibilities seriously. You can count on me to follow through on anything we agree on.\nR01:S01:T001 | Emily | I feel so energized after my jog today. It's been helping me stay focused on my studies, which is exactly what I needed.\nR01:S01:T002 | James | That's amazing, Emily. I've been thinking about getting back into shape myself. Maybe I can join you sometime?\nR01:S01:T003 | Emily | I'd love that! I've been trying to keep up with my routine, and it's made a huge difference in my productivity.\nR01:S01:T004 | James | I'm glad to hear that. I've been neglecting my health for a while, but I think it's time to change that.\nR01:S01:T005 | Emily | You're not the only one who needs to change things up. I used to be really bad about turning in homework on time, but now I'm more consistent.\nR01:S01:T006 | James | That's great. It's inspiring to see how committed you are to your goals. I'm starting to feel motivated too.\nR01:S01:T007 | Emily | I think it's all about small steps. Like how I started with a 3-mile jog and now it's part of my daily routine.\nR01:S01:T008 | James | I could definitely use a daily routine. Maybe I can start with a 3-mile jog too, just to get my feet wet.\nR01:S01:T009 | Emily | That's a solid plan. I think you'll find it helps with your focus and overall well-being.\nR01:S01:T010 | James | Thanks for the encouragement. I'm going to take it seriously. I've been meaning to get back into shape for a while now.\nR01:S01:T011 | Emily | I'm sure you'll do great. And if you ever need help staying on track, I'm always here to support you.\nR01:S01:T012 | James | That means a lot, Emily. I appreciate you believing in me and pushing me to be better.\nR01:S01:T013 | Emily | You've always been a good friend, James. I know I can count on you to follow through on your goals.\nR01:S01:T014 | James | I'll make sure to show up every morning. Let's make this a habit, and maybe even beat our own personal bests each week.\nR01:S01:T015 | Emily | I'm going to set a time for tomorrow morning, maybe 7 AM? It's early, but I think it'll be worth it.\nR01:S01:T016 | James | 7 AM sounds perfect. I'll be there, no excuses. I'm ready to start this journey with you.\nR01:S01:T017 | Emily | Awesome, James. I'll bring my headphones and maybe some music to keep us motivated.\nR01:S01:T018 | James | I'll bring a water bottle and my running shoes. Let's make this a habit, like you said.\nR01:S01:T019 | Emily | Exactly. And if we stick with it, I'm sure we'll both see some amazing results.\nR01:S01:T020 | James | I'm already feeling more positive about it. Thanks again for being such a great friend and motivator.\nR01:S01:T021 | Emily | Anytime. I'm excited to have you on board, James. Let's crush this together!\nR01:S02:T001 | Emily | Hey, James, I actually have a new neighbor named Elena. She's into fitness too, just like you and me.\nR01:S02:T002 | James | That's cool. Do you think she'd be interested in joining our morning jogs? It might be good to have someone else to keep us motivated.\nR01:S02:T003 | Emily | I think she'd love that. I've been talking to her about staying healthy, and she's really into it.\nR01:S02:T004 | James | Great! I'd be happy to meet her. It's always easier to stay consistent when you have a group to push you.\nR01:S02:T005 | Emily | I'll ask her tonight. Maybe we can all meet up tomorrow morning and start our routine together.\nR01:S02:T006 | James | That sounds like a plan. I'm excited to meet her and see what kind of energy she brings to the table.\nR01:S02:T007 | Emily | She's pretty enthusiastic about fitness. I think she'll be a great addition to our group.\nR01:S02:T008 | James | I hope so. I've been feeling a bit stuck lately, and having a new routine with others might help me break out of that.\nR01:S02:T009 | Emily | I think it will. And if you ever need a reminder to stay on track, I'll be there to help you out.\nR01:S02:T010 | James | Thanks, Emily. I know I can rely on you, and I'm glad you trust me to be dependable now.\nR01:S02:T011 | Emily | I do, James. And I think Elena will too. She's been watching me jog sometimes and seems really interested.\nR01:S02:T012 | James | That's awesome. I can't wait to see her tomorrow. Let's make sure we're all on the same page about the time and place.\nR01:S02:T013 | Emily | We'll meet at the park at 6:30 AM. I'll let her know, and I'm sure she'll be there.\nR01:S02:T014 | Elena | Hey, Emily! I heard you're inviting me to join your morning jog. I'd be happy to come along!\nR01:S03:T001 | James | Hey, Emily, I've been thinking about this. I'd like to make jogging a regular part of my life, not just a one-time thing.\nR01:S03:T002 | Emily | That's a great idea, James. It's always better to have a consistent routine than to be sporadic with it.\nR01:S03:T003 | James | Exactly. I was wondering if we could commit to jogging together every morning at the same time. Maybe even set a goal to improve our speed or endurance over time.\nR01:S03:T004 | Emily | I think that's a solid plan. If we do this every morning, it'll become a habit, and we'll both see real results.\nR01:S03:T005 | James | I'm in. Let's make it a weekly routine. I'll even track my progress and share it with you.\nR01:S03:T006 | Emily | That's perfect. I can track mine too, and we can see how far we've come together.\nR01:S03:T007 | James | I'm really looking forward to this. It's been a while since I've had a consistent fitness goal, and I think this will help me stay on track.\nR01:S03:T008 | Emily | I'm glad to hear that. You've always been a good partner in pushing each other to be better, and I know this will be no different.\nR01:S03:T009 | James | Thanks, Emily. I'm going to make sure I show up every day. I owe it to myself and to you for believing in me.\nR01:S03:T010 | Emily | You don't owe me anything, James. I just want to see you succeed, and I know you're capable of it.\nR01:S03:T011 | James | I appreciate that. I'm going to take this seriously and make it a part of my daily life.\nR01:S03:T012 | Emily | That's all I ask. And if you ever need a reminder, I'll be there to help you out.\nR01:S03:T013 | James | I'm ready to commit. Let's make this a weekly thing and see how far we can go.\nR01:S03:T014 | Emily | Deal. I can't wait to see what we accomplish together this week.",
+      "prompt_sha256": "42a411a30932d1a7666884591eecca92ec22327f8b45e5c6f04ad28b8306fa0c",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a key factor that influenced Emily's trust in James?",
+          "options": {
+            "A": "James helped her with a project last month.",
+            "B": "James is a celebrity who uses his platform for social causes.",
+            "C": "James is a professional athlete who trains daily.",
+            "D": "James is a teacher who encourages students to study more."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T005",
+            "cc-train-episode-200821:P05:T009",
+            "R01:S01:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P05:T008"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P05:T010"
+            ],
+            "after_state": [
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "trust and commitment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following show evidence of James being committed to helping Emily?",
+          "options": {
+            "A": "James agreed to help with a last-minute shopping trip.",
+            "B": "James mentioned he would track his jogging progress.",
+            "C": "James talked about his friend Ariana Grande's activism.",
+            "D": "James said he would be there for the jog at 7 AM with no excuses.",
+            "E": "James mentioned he would bring a water bottle and running shoes."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T003",
+            "R01:S01:T016",
+            "R01:S03:T005",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P05:T008"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P05:T010"
+            ],
+            "after_state": [
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "trust and commitment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue, based on the development of trust and commitment between Emily and James.",
+          "options": {},
+          "items": {
+            "I1": "Emily doubted James's dependability.",
+            "I2": "James assured Emily he would follow through.",
+            "I3": "Emily expressed trust in James's reliability.",
+            "I4": "James committed to a weekly jogging routine with Emily."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T005",
+            "cc-train-episode-200821:P02:T006",
+            "R01:S01:T010",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P05:T008"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P05:T010"
+            ],
+            "after_state": [
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "trust and commitment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents a shift in Emily's perception of James?",
+          "options": {
+            "A": "She now believes he is a flake.",
+            "B": "She now believes he is unreliable.",
+            "C": "She now believes he is trustworthy and committed.",
+            "D": "She now believes he is not interested in fitness."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T005",
+            "cc-train-episode-200821:P02:T006",
+            "R01:S01:T010",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-200821:P05:T008"
+            ],
+            "trigger": [
+              "cc-train-episode-200821:P05:T010"
+            ],
+            "after_state": [
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "trust and commitment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-200821-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-200821:P01:T001 | Emily | Today was hectic! I had a client who wanted to go shopping for an outfit for a special occasion.\ncc-train-episode-200821:P01:T002 | James | That sounds interesting. Where did you take her?\ncc-train-episode-200821:P01:T003 | Emily | We went to a few different stores to find the perfect outfit. We ended up at a boutique that had something perfect for her.\ncc-train-episode-200821:P01:T004 | James | That's great. Did she find everything she was looking for?\ncc-train-episode-200821:P01:T005 | Emily | Yes, she found the perfect dress, shoes, and accessories. She was so happy with the entire outfit.\ncc-train-episode-200821:P01:T006 | James | It's always good to see your clients happy with their purchases.\ncc-train-episode-200821:P01:T007 | Emily | Definitely. It's such a rewarding feeling to help someone find what they're looking for.\ncc-train-episode-200821:P01:T008 | James | I remember when you helped me find my dress for my friend's wedding. You have a great eye for fashion.\ncc-train-episode-200821:P01:T009 | Emily | Thank you! I always try to keep up with the latest trends and styles.\ncc-train-episode-200821:P01:T010 | James | Well, your hard work definitely pays off. Your clients always look amazing.\ncc-train-episode-200821:P02:T001 | Emily | Hey, James. Can I ask you for a favor?\ncc-train-episode-200821:P02:T002 | James | Of course, what do you need?\ncc-train-episode-200821:P02:T003 | Emily | Well, I have a client who needs a last-minute wardrobe change for an event tonight. I was hoping you could come with me to a few stores and help me pick out some items.\ncc-train-episode-200821:P02:T004 | James | Sure, I'd be happy to help. When do you need to go?\ncc-train-episode-200821:P02:T005 | Emily | How about in an hour? And thanks for being willing to help me out. I wasn't sure if I could count on you since I heard you can be a bit of a flake.\ncc-train-episode-200821:P02:T006 | James | Oh, really? I'm sorry to hear that. I try my best to be dependable and reliable.\ncc-train-episode-200821:P02:T007 | Emily | That's good to know. I just need someone who can keep up with me and my client. We have a tight schedule.\ncc-train-episode-200821:P02:T008 | James | No problem. I'll make sure to be on time and ready to go.\ncc-train-episode-200821:P02:T009 | Emily | Great, thanks again. And speaking of being dependable, do you remember when we had to work on that project together last month? You really saved me by picking up my slack.\ncc-train-episode-200821:P02:T010 | James | Yeah, I remember. I'm always happy to help out when I can. Teamwork makes the dream work, right?\ncc-train-episode-200821:P02:T011 | Emily | Definitely. And knowing I can count on you makes me feel a lot better about our upcoming shopping trip. Let's go knock it out of the park!\ncc-train-episode-200821:P03:T001 | Emily | Hey, James, my grades went up this semester!\ncc-train-episode-200821:P03:T002 | James | That's great news, Emily! Congratulations! What's your secret?\ncc-train-episode-200821:P03:T003 | Emily | Well, I've been studying more and making sure to turn in all my homework on time. I realized that being proactive and consistent really pays off.\ncc-train-episode-200821:P03:T004 | James | That's a good mindset to have. Keep it up!\ncc-train-episode-200821:P03:T005 | Emily | Yeah, I really want to keep my grades up. I know I can't slack off now that I've seen the results of my hard work.\ncc-train-episode-200821:P03:T006 | James | I totally understand. It's important to stay focused and motivated. Speaking of which, how's your personal shopping business going?\ncc-train-episode-200821:P03:T007 | Emily | It's actually been really busy! I have a lot of clients lined up and I'm excited to help them find the perfect outfits for their upcoming events.\ncc-train-episode-200821:P03:T008 | James | That's great to hear. You're really good at what you do, Emily. Hey, speaking of trustworthiness, did you ever find out if I'm dependable?\ncc-train-episode-200821:P03:T009 | Emily | Actually, I did. You've been reliable and helpful every time I've needed something. Sorry for doubting you before.\ncc-train-episode-200821:P03:T010 | James | No worries, Emily. It's important to have trust in our coworkers. I'm glad I could prove myself to you.\ncc-train-episode-200821:P04:T001 | Emily | Have you heard about Ariana Grande using her platform to speak out about gun control?\ncc-train-episode-200821:P04:T002 | James | No, I haven't. What's she saying?\ncc-train-episode-200821:P04:T003 | Emily | She's urging her fans to contact their representatives and demand change. It's really important to raise awareness about this issue.\ncc-train-episode-200821:P04:T004 | James | I completely agree. It's a shame that gun violence is so prevalent in our society.\ncc-train-episode-200821:P04:T005 | Emily | Yeah, it's really scary. But it's inspiring to see celebrities like Ariana Grande using their platforms to make a difference.\ncc-train-episode-200821:P04:T006 | James | Definitely. Speaking of making a difference, remember when you helped your client find the perfect outfit as a personal shopper?\ncc-train-episode-200821:P04:T007 | Emily | Yes, that was a fun experience. But why do you bring that up now?\ncc-train-episode-200821:P04:T008 | James | I just wanted to say that you were really dependable and helpful during that shopping trip. It's important to be reliable in any job or situation.\ncc-train-episode-200821:P04:T009 | Emily | I agree. And speaking of being dependable, remember when I asked you to help me with something a while back? I had heard rumors that you were a flake and I wanted to see for myself if you could be relied on.\ncc-train-episode-200821:P04:T010 | James | I remember that. I'm glad I proved myself and was able to help you out.\ncc-train-episode-200821:P04:T011 | Emily | Definitely. And since then, I've been working on improving myself too. My grades went up a while back and I've been trying to keep them up by studying more and turning in my homework on time.\ncc-train-episode-200821:P04:T012 | James | That's great to hear! It's all about making small improvements and working towards goals, no matter how big or small they may be.\ncc-train-episode-200821:P04:T013 | Emily | Exactly. And that's why I admire Ariana Grande for using her platform to make a difference and raise awareness about important issues. It shows that even small actions can have a big impact.\ncc-train-episode-200821:P05:T001 | Emily | I'm feeling so good today! Just finished my morning jog.\ncc-train-episode-200821:P05:T002 | James | That's great, Emily! How far did you run?\ncc-train-episode-200821:P05:T003 | Emily | About 3 miles. I've been trying to keep up with my workout routine lately to stay healthy. Remember how I was talking about wanting to improve my grades a while back? Well, exercise has been helping me focus better on my studies.\ncc-train-episode-200821:P05:T004 | James | Oh yeah, I remember that. Speaking of school, I can't believe it's already been a couple of years since we last talked about Emily Grande. Did you see that she's using her platform to raise awareness about gun control?\ncc-train-episode-200821:P05:T005 | Emily | Yeah, it's really impressive. It just goes to show how much influence celebrities can have on important issues. But let's get back to my morning jog, I feel like it's going to be a productive day now that I've gotten some exercise.\ncc-train-episode-200821:P05:T006 | James | It definitely is! Exercise is so good for our mental and physical health. Maybe I should join you for a jog sometime.\ncc-train-episode-200821:P05:T007 | Emily | Sure, that would be awesome! Let's plan on it. And speaking of planning, I've actually been wondering if I can count on you to help me out with something.\ncc-train-episode-200821:P05:T008 | James | Of course, what do you need help with?\ncc-train-episode-200821:P05:T009 | Emily | Well, I've heard some rumors that you can be a bit of a flake when it comes to dependability. But since we work together, I was hoping to clear the air and make sure I can trust you.\ncc-train-episode-200821:P05:T010 | James | I understand where you're coming from. And I assure you, I take my responsibilities seriously. You can count on me to follow through on anything we agree on.\nR01:S01:T001 | Emily | I feel so energized after my jog today. It's been helping me stay focused on my studies, which is exactly what I needed.\nR01:S01:T002 | James | That's amazing, Emily. I've been thinking about getting back into shape myself. Maybe I can join you sometime?\nR01:S01:T003 | Emily | I'd love that! I've been trying to keep up with my routine, and it's made a huge difference in my productivity.\nR01:S01:T004 | James | I'm glad to hear that. I've been neglecting my health for a while, but I think it's time to change that.\nR01:S01:T005 | Emily | You're not the only one who needs to change things up. I used to be really bad about turning in homework on time, but now I'm more consistent.\nR01:S01:T006 | James | That's great. It's inspiring to see how committed you are to your goals. I'm starting to feel motivated too.\nR01:S01:T007 | Emily | I think it's all about small steps. Like how I started with a 3-mile jog and now it's part of my daily routine.\nR01:S01:T008 | James | I could definitely use a daily routine. Maybe I can start with a 3-mile jog too, just to get my feet wet.\nR01:S01:T009 | Emily | That's a solid plan. I think you'll find it helps with your focus and overall well-being.\nR01:S01:T010 | James | Thanks for the encouragement. I'm going to take it seriously. I've been meaning to get back into shape for a while now.\nR01:S01:T011 | Emily | I'm sure you'll do great. And if you ever need help staying on track, I'm always here to support you.\nR01:S01:T012 | James | That means a lot, Emily. I appreciate you believing in me and pushing me to be better.\nR01:S01:T013 | Emily | You've always been a good friend, James. I know I can count on you to follow through on your goals.\nR01:S01:T014 | James | I'll make sure to show up every morning. Let's make this a habit, and maybe even beat our own personal bests each week.\nR01:S01:T015 | Emily | I'm going to set a time for tomorrow morning, maybe 7 AM? It's early, but I think it'll be worth it.\nR01:S01:T016 | James | 7 AM sounds perfect. I'll be there, no excuses. I'm ready to start this journey with you.\nR01:S01:T017 | Emily | Awesome, James. I'll bring my headphones and maybe some music to keep us motivated.\nR01:S01:T018 | James | I'll bring a water bottle and my running shoes. Let's make this a habit, like you said.\nR01:S01:T019 | Emily | Exactly. And if we stick with it, I'm sure we'll both see some amazing results.\nR01:S01:T020 | James | I'm already feeling more positive about it. Thanks again for being such a great friend and motivator.\nR01:S01:T021 | Emily | Anytime. I'm excited to have you on board, James. Let's crush this together!\nR01:S02:T001 | Emily | Hey, James, I actually have a new neighbor named Elena. She's into fitness too, just like you and me.\nR01:S02:T002 | James | That's cool. Do you think she'd be interested in joining our morning jogs? It might be good to have someone else to keep us motivated.\nR01:S02:T003 | Emily | I think she'd love that. I've been talking to her about staying healthy, and she's really into it.\nR01:S02:T004 | James | Great! I'd be happy to meet her. It's always easier to stay consistent when you have a group to push you.\nR01:S02:T005 | Emily | I'll ask her tonight. Maybe we can all meet up tomorrow morning and start our routine together.\nR01:S02:T006 | James | That sounds like a plan. I'm excited to meet her and see what kind of energy she brings to the table.\nR01:S02:T007 | Emily | She's pretty enthusiastic about fitness. I think she'll be a great addition to our group.\nR01:S02:T008 | James | I hope so. I've been feeling a bit stuck lately, and having a new routine with others might help me break out of that.\nR01:S02:T009 | Emily | I think it will. And if you ever need a reminder to stay on track, I'll be there to help you out.\nR01:S02:T010 | James | Thanks, Emily. I know I can rely on you, and I'm glad you trust me to be dependable now.\nR01:S02:T011 | Emily | I do, James. And I think Elena will too. She's been watching me jog sometimes and seems really interested.\nR01:S02:T012 | James | That's awesome. I can't wait to see her tomorrow. Let's make sure we're all on the same page about the time and place.\nR01:S02:T013 | Emily | We'll meet at the park at 6:30 AM. I'll let her know, and I'm sure she'll be there.\nR01:S02:T014 | Elena | Hey, Emily! I heard you're inviting me to join your morning jog. I'd be happy to come along!\nR01:S03:T001 | James | Hey, Emily, I've been thinking about this. I'd like to make jogging a regular part of my life, not just a one-time thing.\nR01:S03:T002 | Emily | That's a great idea, James. It's always better to have a consistent routine than to be sporadic with it.\nR01:S03:T003 | James | Exactly. I was wondering if we could commit to jogging together every morning at the same time. Maybe even set a goal to improve our speed or endurance over time.\nR01:S03:T004 | Emily | I think that's a solid plan. If we do this every morning, it'll become a habit, and we'll both see real results.\nR01:S03:T005 | James | I'm in. Let's make it a weekly routine. I'll even track my progress and share it with you.\nR01:S03:T006 | Emily | That's perfect. I can track mine too, and we can see how far we've come together.\nR01:S03:T007 | James | I'm really looking forward to this. It's been a while since I've had a consistent fitness goal, and I think this will help me stay on track.\nR01:S03:T008 | Emily | I'm glad to hear that. You've always been a good partner in pushing each other to be better, and I know this will be no different.\nR01:S03:T009 | James | Thanks, Emily. I'm going to make sure I show up every day. I owe it to myself and to you for believing in me.\nR01:S03:T010 | Emily | You don't owe me anything, James. I just want to see you succeed, and I know you're capable of it.\nR01:S03:T011 | James | I appreciate that. I'm going to take this seriously and make it a part of my daily life.\nR01:S03:T012 | Emily | That's all I ask. And if you ever need a reminder, I'll be there to help you out.\nR01:S03:T013 | James | I'm ready to commit. Let's make this a weekly thing and see how far we can go.\nR01:S03:T014 | Emily | Deal. I can't wait to see what we accomplish together this week.",
+      "prompt_sha256": "4814536ada5e7ede21f57d0325b3cb0a2dc1d2f971824fdc0628010bb059039a",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do to improve her grades?",
+          "options": {
+            "A": "She started jogging every morning.",
+            "B": "She began turning in homework on time and studied more.",
+            "C": "She joined a fitness group with James and Elena.",
+            "D": "She started using her platform to raise awareness about gun control."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P03:T003",
+            "cc-train-episode-200821:P04:T011",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P03:T003",
+              "cc-train-episode-200821:P04:T011",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's actions to improve grades",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Why did Emily ask James to help her with a shopping trip?",
+          "options": {
+            "A": "Because she needed help with her grades.",
+            "B": "Because she heard rumors about his dependability and wanted to verify.",
+            "C": "Because she wanted to meet Elena.",
+            "D": "Because she needed a jog partner."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T005",
+            "cc-train-episode-200821:P04:T009",
+            "R01:S01:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T005",
+              "cc-train-episode-200821:P04:T009",
+              "R01:S01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "counterfactual"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's trust in James",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "counterfactual"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James do to prove his dependability to Emily?",
+          "options": {
+            "A": "He joined her for a jog.",
+            "B": "He helped her with a shopping trip.",
+            "C": "He agreed to meet Elena.",
+            "D": "He spoke out about gun control."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T008",
+            "cc-train-episode-200821:P04:T010",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T008",
+              "cc-train-episode-200821:P04:T010",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "James's actions to prove reliability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about the impact of small actions?",
+          "options": {
+            "A": "They can lead to major changes in fitness.",
+            "B": "They can help improve grades significantly.",
+            "C": "They can have a big impact on important issues.",
+            "D": "They can help with mental health."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P04:T013",
+            "R01:S01:T007",
+            "R01:S03:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P04:T013",
+              "R01:S01:T007",
+              "R01:S03:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's view on small actions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were reasons Emily felt confident about James's dependability?",
+          "options": {
+            "A": "He helped her with a shopping trip.",
+            "B": "He agreed to join her for a jog.",
+            "C": "He spoke out about gun control.",
+            "D": "He committed to a weekly jogging routine.",
+            "E": "He was willing to meet Elena."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T008",
+            "R01:S01:T008",
+            "R01:S03:T005",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T008",
+              "R01:S01:T008",
+              "R01:S03:T005",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's trust in James",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were ways Emily improved her grades?",
+          "options": {
+            "A": "She started jogging every morning.",
+            "B": "She began turning in homework on time.",
+            "C": "She joined a fitness group with James and Elena.",
+            "D": "She studied more consistently.",
+            "E": "She used her platform to raise awareness about gun control."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P03:T003",
+            "R01:S01:T005",
+            "R01:S03:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P03:T003",
+              "R01:S01:T005",
+              "R01:S03:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's methods for improving grades",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events that led to Emily trusting James again.",
+          "options": {},
+          "items": {
+            "I1": "Emily asked James to help with a shopping trip.",
+            "I2": "Emily heard rumors that James was unreliable.",
+            "I3": "James helped Emily with the shopping trip.",
+            "I4": "Emily confirmed that James was reliable."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-200821:P02:T005",
+            "cc-train-episode-200821:P02:T003",
+            "cc-train-episode-200821:P04:T010",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-200821:P02:T005",
+              "cc-train-episode-200821:P02:T003",
+              "cc-train-episode-200821:P04:T010",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Timeline of trust restoration",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events that led to James committing to a jogging routine.",
+          "options": {},
+          "items": {
+            "I1": "James agreed to meet Elena for a jog.",
+            "I2": "Emily mentioned her grades had improved.",
+            "I3": "James was inspired by Emily's consistency.",
+            "I4": "James committed to jogging every morning."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T006",
+            "R01:S02:T006",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S01:T006",
+              "R01:S02:T006",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "James's motivation and commitment timeline",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

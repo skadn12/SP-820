@@ -1,0 +1,2065 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-112812-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-112812:P02:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-112812:P03:T013\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-112812:P05:T001\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-112812:P01:T001 | Emily | Can you believe it? I had to cancel all of my appointments today and reschedule them for next week. It's such a hassle.\ncc-train-episode-112812:P01:T002 | James | What happened? Did something come up?\ncc-train-episode-112812:P01:T003 | Emily | Yeah, I had a family emergency and had to take care of it. But now I have to spend so much time rescheduling everything.\ncc-train-episode-112812:P01:T004 | James | That's frustrating. Is there anything I can do to help?\ncc-train-episode-112812:P01:T005 | Emily | No, it's okay. I just hate when I have to do this. It feels like such a waste of time.\ncc-train-episode-112812:P01:T006 | James | I understand. It's never fun to cancel plans and then have to redo everything. But sometimes unexpected things come up and we just have to roll with it.\ncc-train-episode-112812:P01:T007 | Emily | I know, I just wish it didn't happen so often.\ncc-train-episode-112812:P01:T008 | James | Well, maybe we could come up with a backup plan in case something like this happens again. That way, rescheduling will be much easier and less time-consuming.\ncc-train-episode-112812:P01:T009 | Emily | That's a good point. Maybe we could come up with a system that makes it easier to manage these kinds of situations.\ncc-train-episode-112812:P01:T010 | James | Exactly. Let's work on that and hopefully, things won't be as frustrating in the future.\ncc-train-episode-112812:P02:T001 | Emily | You know what I'm proud of? My driving skills.\ncc-train-episode-112812:P02:T002 | James | Oh really? Why is that?\ncc-train-episode-112812:P02:T003 | Emily | Well, I always follow the speed limit and come to a complete stop at all stop signs. I'm especially careful when driving in bad weather conditions.\ncc-train-episode-112812:P02:T004 | James | That's great. It's important to drive safely.\ncc-train-episode-112812:P02:T005 | Emily | Yes, exactly. I've seen too many accidents caused by reckless driving. It's not worth the risk.\ncc-train-episode-112812:P02:T006 | James | I agree. Safety should always be our top priority when on the road. Speaking of priorities, how are you doing with rescheduling all those cancelled appointments?\ncc-train-episode-112812:P02:T007 | Emily | It's been a bit of a hassle, but I managed to get everything sorted out. I just wish I didn't have to waste so much time doing it.\ncc-train-episode-112812:P02:T008 | James | Yeah, cancelling appointments can really throw off your schedule. But at least it's all taken care of now.\ncc-train-episode-112812:P03:T001 | Emily | I'm really excited to try this new sushi place with you.\ncc-train-episode-112812:P03:T002 | James | Me too! Have you been here before?\ncc-train-episode-112812:P03:T003 | Emily | No, but I've heard great things. I love sushi.\ncc-train-episode-112812:P03:T004 | James | Same here. But sometimes I get overwhelmed with all the different rolls to choose from.\ncc-train-episode-112812:P03:T005 | Emily | Oh, I know what you mean. But I usually stick to the classic rolls like tuna or salmon.\ncc-train-episode-112812:P03:T006 | James | Yeah, those are always good choices. Hey, remember that time we went to that Indian restaurant and you tried something really spicy even though you didn't like spicy food?\ncc-train-episode-112812:P03:T007 | Emily | Oh yeah, I remember that! I don't know what I was thinking. I was sweating and my mouth was on fire.\ncc-train-episode-112812:P03:T008 | James | I thought you were going to die! But seriously, you're such a good sport about trying new things.\ncc-train-episode-112812:P03:T009 | Emily | Haha, thanks. I like to think of myself as adventurous.\ncc-train-episode-112812:P03:T010 | James | Speaking of things we've talked about before, remember when you were cancelling all those appointments a few weeks ago? How are things going now?\ncc-train-episode-112812:P03:T011 | Emily | Oh man, it was a nightmare rescheduling everything. But I learned my lesson and I'm making sure to keep my commitments now.\ncc-train-episode-112812:P03:T012 | James | That's good to hear. And hey, speaking of things people do well, I have to say you're one of the best drivers I know. You're so careful and always follow the rules of the road.\ncc-train-episode-112812:P03:T013 | Emily | Aww, thank you! I always try to be a safe driver, especially in bad weather conditions.\ncc-train-episode-112812:P03:T014 | James | Yeah, that's so important. It's nice to know that when I'm in the car with you, we're in good hands.\ncc-train-episode-112812:P03:T015 | Emily | Definitely. I take driving seriously and want to make sure everyone is safe. But right now, let's focus on this delicious sushi in front of us!\ncc-train-episode-112812:P04:T001 | Emily | I really wish I didn't have these student loans to pay off. It's such a financial burden.\ncc-train-episode-112812:P04:T002 | James | I can imagine how stressful that must be. Have you considered creating a budget to manage your expenses?\ncc-train-episode-112812:P04:T003 | Emily | I have, but it's hard to stick to it. There are always unexpected expenses that come up.\ncc-train-episode-112812:P04:T004 | James | That's true, but having a budget can at least help you prepare for those unexpected expenses. It may also help you find areas where you can cut back on spending.\ncc-train-episode-112812:P04:T005 | Emily | I guess that's a good point. Do you have any tips for sticking to a budget?\ncc-train-episode-112812:P04:T006 | James | One thing that has helped me is setting realistic goals and tracking my progress. It's also important to have a support system to hold you accountable.\ncc-train-episode-112812:P04:T007 | Emily | That's a good idea. I'll try that. Thanks for the advice.\ncc-train-episode-112812:P04:T008 | James | Of course. And remember, it's never too late to start managing your finances better. You got this.\ncc-train-episode-112812:P05:T001 | Emily | I just can't believe they went ahead and painted the office that color without even asking for our input. It's not like it's a small change that no one would notice.\ncc-train-episode-112812:P05:T002 | James | Yeah, I get where you're coming from. But at the end of the day, it's just a paint color. It's not really that big of a deal.\ncc-train-episode-112812:P05:T003 | Emily | It is a big deal to me though. I spend most of my day in this office and it's important that I feel comfortable in my workspace.\ncc-train-episode-112812:P05:T004 | James | That's understandable. But have you tried talking to your boss about it and seeing if there's a way to compromise or find a solution that works for everyone?\ncc-train-episode-112812:P05:T005 | Emily | I did talk to my boss about it, but it doesn't seem like they're willing to change it back. It's just frustrating that they don't seem to care about our opinions.\ncc-train-episode-112812:P05:T006 | James | Yeah, that can be frustrating. But don't let it get to you too much. Remember how you were so calm and patient while driving in bad weather conditions? Maybe try applying that same mindset to this situation and see if it helps.\ncc-train-episode-112812:P05:T007 | Emily | That's a good point. Thanks for reminding me to stay level-headed. And speaking of staying calm, remember when we went out for sushi and it was so relaxing?\ncc-train-episode-112812:P05:T008 | James | Yes, that was a great time. Nothing beats good food and good company.\ncc-train-episode-112812:P05:T009 | Emily | Agreed. And speaking of company, I appreciate you listening to me vent about the office. It's nice to have someone to talk to.\ncc-train-episode-112812:P05:T010 | James | Of course, that's what friends are for. And remember when you talked about your struggles with managing money for college? That takes a lot of courage to share.\ncc-train-episode-112812:P05:T011 | Emily | Yeah, it's something I'm still working on. It's a learning process. But getting back to this office situation, do you think it would be worth it to bring it up again with our boss and try to find a solution?\ncc-train-episode-112812:P05:T012 | James | It wouldn't hurt to try. Just make sure to approach it in a calm and professional manner. And if it doesn't work out, at least you know you did everything you could to voice your opinion.\nR01:S01:T001 | James | Hey, I was thinking about what you said earlier about rescheduling being such a hassle. What if we set up a digital calendar with automated alerts? That way, if something comes up, the system could notify us and suggest alternative dates automatically.\nR01:S01:T002 | Emily | That sounds like it could work. I just hate how much time it takes to manually adjust everything. If the system could handle that, it would save me a lot of stress.\nR01:S01:T003 | James | Exactly. I can set it up with some of the tools I've used before. It would sync with your phone and email, so you'd get reminders and updates in real time.\nR01:S01:T004 | Emily | I'm not sure I'm tech-savvy enough to handle that, but I'm willing to try. It's worth it if it makes things easier.\nR01:S01:T005 | James | No worries, I'll walk you through it. It's pretty straightforward once you get the hang of it.\nR01:S01:T006 | Emily | Thanks, James. I really appreciate you thinking about this. It's one less thing I have to worry about.\nR01:S01:T007 | James | Of course. Let's test it out with your next set of appointments. I can help you set it up before then.\nR01:S01:T008 | Emily | That would be great. I'll let you know when I have my next schedule ready.\nR01:S01:T009 | James | Perfect. I'll make sure the system is ready to go. We can review how it works after two weeks and see if we need to tweak it.\nR01:S01:T010 | Emily | Two weeks sounds good. I'll be able to see if it's making a difference in my routine.\nR01:S01:T011 | James | I'm confident it will. It's all about reducing the friction when life throws a curveball.\nR01:S01:T012 | Emily | Yeah, I just wish life didn't throw so many curveballs. But I guess this is a step in the right direction.\nR01:S01:T013 | James | It definitely is. And if you ever feel overwhelmed, just let me know. I'm here to help.\nR01:S01:T014 | Emily | I know, and I'm glad I have you. Let's make this system work for me.\nR01:S02:T001 | Emily | I've been thinking about what you said about approaching my boss in a calm and professional way. I'm going to talk to Elena, my new neighbor, about how she handled a similar situation at her job.\nR01:S02:T002 | Elena | Oh, I'm glad you're reaching out. I had a boss who once painted the office without consulting the team. It was really frustrating, but I found that bringing it up in a calm, solution-oriented way helped a lot.\nR01:S02:T003 | Emily | That's exactly what I need to hear. How did you manage to get them to listen?\nR01:S02:T004 | Elena | I made sure to focus on how the change affected our productivity and morale, not just my personal feelings. I suggested a compromise, like a trial period or a way to adjust the lighting to make the color more bearable.\nR01:S02:T005 | Emily | That's smart. I didn't think about framing it as a team issue instead of just my own. I'll try that approach.\nR01:S02:T006 | Elena | You should. It's all about how you present the problem. People are more likely to listen if they feel like you're working with them, not against them.\nR01:S02:T007 | Emily | I'll keep that in mind. Thanks for sharing your experience. It's really helpful.\nR01:S02:T008 | Elena | Of course. I'm here if you need more advice. It's good to have a support system, especially when dealing with things like this.\nR01:S02:T009 | Emily | I agree. I'm going to schedule a meeting with my boss and see if I can bring up the topic in a constructive way.\nR01:S02:T010 | Elena | That's a great first step. And if they don't budge, at least you've made your voice heard. You're not alone in this.\nR01:S02:T011 | Emily | I feel better already just talking about it. I'll let you know how it goes.\nR01:S02:T012 | Elena | I look forward to hearing from you. And if you ever need a sounding board, I'm always available.\nR01:S02:T013 | Emily | Thanks, Elena. I really appreciate your help and perspective.\nR01:S02:T014 | Elena | No problem at all. You're a strong and thoughtful person, Emily. I know you'll handle this well.\nR01:S03:T001 | Emily | I was thinking, James, maybe we should stick to the classic rolls at the sushi place. I know you get overwhelmed by the options, and I don't want us to spend the whole time deciding.\nR01:S03:T002 | James | That's a solid idea. I've had some weird combinations before, and honestly, the classics are always the safest bet.\nR01:S03:T003 | Emily | Exactly. I'll go with tuna or salmon, and you can pick one of those too. It'll be a good start.\nR01:S03:T004 | James | I'll do that. But I also want to try something new. Maybe I can ask the waiter for a recommendation and see what they suggest.\nR01:S03:T005 | Emily | That's a good plan. We can split the order—some classics and one or two new things. That way, we get the best of both worlds.\nR01:S03:T006 | James | I like that. It gives us a chance to explore without feeling lost in the menu.\nR01:S03:T007 | Emily | And if we don't like it, we can always go back to the classics. No pressure to try everything.\nR01:S03:T008 | James | Agreed. I'll make sure to ask the waiter about the most popular rolls and maybe a few that are a bit adventurous but not too risky.\nR01:S03:T009 | Emily | That sounds perfect. I'm excited to try this place, and I think we'll both enjoy it more with a plan in place.\nR01:S03:T010 | James | I'm looking forward to it too. It's been a while since we had a meal like this, and it's always nice to have a shared experience.\nR01:S03:T011 | Emily | I know. It's one of the things I love about spending time with you. You always make things fun.\nR01:S03:T012 | James | Well, I'm glad you feel that way. Let's make this a great night out. I'll handle the ordering, and you can just enjoy the food.\nR01:S03:T013 | Emily | Deal. I'll trust your judgment. And if we like it, we can come back again.\nR01:S03:T014 | James | I'd be happy to take you again. This is going to be a good one.",
+      "prompt_sha256": "b213839c0895ab9db9f83587d8096942308b02b8d7b5eaaa7bef3625f3b34a81",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a possible reason Emily finds rescheduling appointments frustrating?",
+          "options": {
+            "A": "It takes too much time and causes stress.",
+            "B": "She prefers driving in bad weather conditions.",
+            "C": "She is not tech-savvy enough to use digital tools.",
+            "D": "She is worried about her financial situation."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T005",
+            "cc-train-episode-112812:P02:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P01:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-112812:P02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is an example of a solution to improve workload sustainability?",
+          "options": {
+            "A": "Painting the office a new color.",
+            "B": "Trying new sushi rolls every time.",
+            "C": "Setting up a digital calendar with automated alerts.",
+            "D": "Ignoring financial planning and just spending as needed."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily's concerns related to workload sustainability?",
+          "options": {
+            "A": "Rescheduling appointments is a hassle.",
+            "B": "She is worried about her boss's decisions.",
+            "C": "She is overwhelmed by sushi menu choices.",
+            "D": "She is stressed about managing student loans.",
+            "E": "She is frustrated with the office paint color."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T005",
+            "cc-train-episode-112812:P04:T001",
+            "cc-train-episode-112812:P05:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P01:T005",
+              "cc-train-episode-112812:P05:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-112812:P04:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on the discussion about workload sustainability.",
+          "options": {},
+          "items": {
+            "I1": "Emily cancels appointments due to a family emergency.",
+            "I2": "James suggests a digital calendar with automated alerts.",
+            "I3": "Emily expresses frustration about rescheduling.",
+            "I4": "Emily talks to her boss about the office paint color."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T001",
+            "cc-train-episode-112812:P01:T005",
+            "R01:S01:T001",
+            "cc-train-episode-112812:P05:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P01:T001",
+              "cc-train-episode-112812:P01:T005"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-112812:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-112812-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-112812:P01:T001 | Emily | Can you believe it? I had to cancel all of my appointments today and reschedule them for next week. It's such a hassle.\ncc-train-episode-112812:P01:T002 | James | What happened? Did something come up?\ncc-train-episode-112812:P01:T003 | Emily | Yeah, I had a family emergency and had to take care of it. But now I have to spend so much time rescheduling everything.\ncc-train-episode-112812:P01:T004 | James | That's frustrating. Is there anything I can do to help?\ncc-train-episode-112812:P01:T005 | Emily | No, it's okay. I just hate when I have to do this. It feels like such a waste of time.\ncc-train-episode-112812:P01:T006 | James | I understand. It's never fun to cancel plans and then have to redo everything. But sometimes unexpected things come up and we just have to roll with it.\ncc-train-episode-112812:P01:T007 | Emily | I know, I just wish it didn't happen so often.\ncc-train-episode-112812:P01:T008 | James | Well, maybe we could come up with a backup plan in case something like this happens again. That way, rescheduling will be much easier and less time-consuming.\ncc-train-episode-112812:P01:T009 | Emily | That's a good point. Maybe we could come up with a system that makes it easier to manage these kinds of situations.\ncc-train-episode-112812:P01:T010 | James | Exactly. Let's work on that and hopefully, things won't be as frustrating in the future.\ncc-train-episode-112812:P02:T001 | Emily | You know what I'm proud of? My driving skills.\ncc-train-episode-112812:P02:T002 | James | Oh really? Why is that?\ncc-train-episode-112812:P02:T003 | Emily | Well, I always follow the speed limit and come to a complete stop at all stop signs. I'm especially careful when driving in bad weather conditions.\ncc-train-episode-112812:P02:T004 | James | That's great. It's important to drive safely.\ncc-train-episode-112812:P02:T005 | Emily | Yes, exactly. I've seen too many accidents caused by reckless driving. It's not worth the risk.\ncc-train-episode-112812:P02:T006 | James | I agree. Safety should always be our top priority when on the road. Speaking of priorities, how are you doing with rescheduling all those cancelled appointments?\ncc-train-episode-112812:P02:T007 | Emily | It's been a bit of a hassle, but I managed to get everything sorted out. I just wish I didn't have to waste so much time doing it.\ncc-train-episode-112812:P02:T008 | James | Yeah, cancelling appointments can really throw off your schedule. But at least it's all taken care of now.\ncc-train-episode-112812:P03:T001 | Emily | I'm really excited to try this new sushi place with you.\ncc-train-episode-112812:P03:T002 | James | Me too! Have you been here before?\ncc-train-episode-112812:P03:T003 | Emily | No, but I've heard great things. I love sushi.\ncc-train-episode-112812:P03:T004 | James | Same here. But sometimes I get overwhelmed with all the different rolls to choose from.\ncc-train-episode-112812:P03:T005 | Emily | Oh, I know what you mean. But I usually stick to the classic rolls like tuna or salmon.\ncc-train-episode-112812:P03:T006 | James | Yeah, those are always good choices. Hey, remember that time we went to that Indian restaurant and you tried something really spicy even though you didn't like spicy food?\ncc-train-episode-112812:P03:T007 | Emily | Oh yeah, I remember that! I don't know what I was thinking. I was sweating and my mouth was on fire.\ncc-train-episode-112812:P03:T008 | James | I thought you were going to die! But seriously, you're such a good sport about trying new things.\ncc-train-episode-112812:P03:T009 | Emily | Haha, thanks. I like to think of myself as adventurous.\ncc-train-episode-112812:P03:T010 | James | Speaking of things we've talked about before, remember when you were cancelling all those appointments a few weeks ago? How are things going now?\ncc-train-episode-112812:P03:T011 | Emily | Oh man, it was a nightmare rescheduling everything. But I learned my lesson and I'm making sure to keep my commitments now.\ncc-train-episode-112812:P03:T012 | James | That's good to hear. And hey, speaking of things people do well, I have to say you're one of the best drivers I know. You're so careful and always follow the rules of the road.\ncc-train-episode-112812:P03:T013 | Emily | Aww, thank you! I always try to be a safe driver, especially in bad weather conditions.\ncc-train-episode-112812:P03:T014 | James | Yeah, that's so important. It's nice to know that when I'm in the car with you, we're in good hands.\ncc-train-episode-112812:P03:T015 | Emily | Definitely. I take driving seriously and want to make sure everyone is safe. But right now, let's focus on this delicious sushi in front of us!\ncc-train-episode-112812:P04:T001 | Emily | I really wish I didn't have these student loans to pay off. It's such a financial burden.\ncc-train-episode-112812:P04:T002 | James | I can imagine how stressful that must be. Have you considered creating a budget to manage your expenses?\ncc-train-episode-112812:P04:T003 | Emily | I have, but it's hard to stick to it. There are always unexpected expenses that come up.\ncc-train-episode-112812:P04:T004 | James | That's true, but having a budget can at least help you prepare for those unexpected expenses. It may also help you find areas where you can cut back on spending.\ncc-train-episode-112812:P04:T005 | Emily | I guess that's a good point. Do you have any tips for sticking to a budget?\ncc-train-episode-112812:P04:T006 | James | One thing that has helped me is setting realistic goals and tracking my progress. It's also important to have a support system to hold you accountable.\ncc-train-episode-112812:P04:T007 | Emily | That's a good idea. I'll try that. Thanks for the advice.\ncc-train-episode-112812:P04:T008 | James | Of course. And remember, it's never too late to start managing your finances better. You got this.\ncc-train-episode-112812:P05:T001 | Emily | I just can't believe they went ahead and painted the office that color without even asking for our input. It's not like it's a small change that no one would notice.\ncc-train-episode-112812:P05:T002 | James | Yeah, I get where you're coming from. But at the end of the day, it's just a paint color. It's not really that big of a deal.\ncc-train-episode-112812:P05:T003 | Emily | It is a big deal to me though. I spend most of my day in this office and it's important that I feel comfortable in my workspace.\ncc-train-episode-112812:P05:T004 | James | That's understandable. But have you tried talking to your boss about it and seeing if there's a way to compromise or find a solution that works for everyone?\ncc-train-episode-112812:P05:T005 | Emily | I did talk to my boss about it, but it doesn't seem like they're willing to change it back. It's just frustrating that they don't seem to care about our opinions.\ncc-train-episode-112812:P05:T006 | James | Yeah, that can be frustrating. But don't let it get to you too much. Remember how you were so calm and patient while driving in bad weather conditions? Maybe try applying that same mindset to this situation and see if it helps.\ncc-train-episode-112812:P05:T007 | Emily | That's a good point. Thanks for reminding me to stay level-headed. And speaking of staying calm, remember when we went out for sushi and it was so relaxing?\ncc-train-episode-112812:P05:T008 | James | Yes, that was a great time. Nothing beats good food and good company.\ncc-train-episode-112812:P05:T009 | Emily | Agreed. And speaking of company, I appreciate you listening to me vent about the office. It's nice to have someone to talk to.\ncc-train-episode-112812:P05:T010 | James | Of course, that's what friends are for. And remember when you talked about your struggles with managing money for college? That takes a lot of courage to share.\ncc-train-episode-112812:P05:T011 | Emily | Yeah, it's something I'm still working on. It's a learning process. But getting back to this office situation, do you think it would be worth it to bring it up again with our boss and try to find a solution?\ncc-train-episode-112812:P05:T012 | James | It wouldn't hurt to try. Just make sure to approach it in a calm and professional manner. And if it doesn't work out, at least you know you did everything you could to voice your opinion.\nR01:S01:T001 | James | Hey, I was thinking about what you said earlier about rescheduling being such a hassle. What if we set up a digital calendar with automated alerts? That way, if something comes up, the system could notify us and suggest alternative dates automatically.\nR01:S01:T002 | Emily | That sounds like it could work. I just hate how much time it takes to manually adjust everything. If the system could handle that, it would save me a lot of stress.\nR01:S01:T003 | James | Exactly. I can set it up with some of the tools I've used before. It would sync with your phone and email, so you'd get reminders and updates in real time.\nR01:S01:T004 | Emily | I'm not sure I'm tech-savvy enough to handle that, but I'm willing to try. It's worth it if it makes things easier.\nR01:S01:T005 | James | No worries, I'll walk you through it. It's pretty straightforward once you get the hang of it.\nR01:S01:T006 | Emily | Thanks, James. I really appreciate you thinking about this. It's one less thing I have to worry about.\nR01:S01:T007 | James | Of course. Let's test it out with your next set of appointments. I can help you set it up before then.\nR01:S01:T008 | Emily | That would be great. I'll let you know when I have my next schedule ready.\nR01:S01:T009 | James | Perfect. I'll make sure the system is ready to go. We can review how it works after two weeks and see if we need to tweak it.\nR01:S01:T010 | Emily | Two weeks sounds good. I'll be able to see if it's making a difference in my routine.\nR01:S01:T011 | James | I'm confident it will. It's all about reducing the friction when life throws a curveball.\nR01:S01:T012 | Emily | Yeah, I just wish life didn't throw so many curveballs. But I guess this is a step in the right direction.\nR01:S01:T013 | James | It definitely is. And if you ever feel overwhelmed, just let me know. I'm here to help.\nR01:S01:T014 | Emily | I know, and I'm glad I have you. Let's make this system work for me.\nR01:S02:T001 | Emily | I've been thinking about what you said about approaching my boss in a calm and professional way. I'm going to talk to Elena, my new neighbor, about how she handled a similar situation at her job.\nR01:S02:T002 | Elena | Oh, I'm glad you're reaching out. I had a boss who once painted the office without consulting the team. It was really frustrating, but I found that bringing it up in a calm, solution-oriented way helped a lot.\nR01:S02:T003 | Emily | That's exactly what I need to hear. How did you manage to get them to listen?\nR01:S02:T004 | Elena | I made sure to focus on how the change affected our productivity and morale, not just my personal feelings. I suggested a compromise, like a trial period or a way to adjust the lighting to make the color more bearable.\nR01:S02:T005 | Emily | That's smart. I didn't think about framing it as a team issue instead of just my own. I'll try that approach.\nR01:S02:T006 | Elena | You should. It's all about how you present the problem. People are more likely to listen if they feel like you're working with them, not against them.\nR01:S02:T007 | Emily | I'll keep that in mind. Thanks for sharing your experience. It's really helpful.\nR01:S02:T008 | Elena | Of course. I'm here if you need more advice. It's good to have a support system, especially when dealing with things like this.\nR01:S02:T009 | Emily | I agree. I'm going to schedule a meeting with my boss and see if I can bring up the topic in a constructive way.\nR01:S02:T010 | Elena | That's a great first step. And if they don't budge, at least you've made your voice heard. You're not alone in this.\nR01:S02:T011 | Emily | I feel better already just talking about it. I'll let you know how it goes.\nR01:S02:T012 | Elena | I look forward to hearing from you. And if you ever need a sounding board, I'm always available.\nR01:S02:T013 | Emily | Thanks, Elena. I really appreciate your help and perspective.\nR01:S02:T014 | Elena | No problem at all. You're a strong and thoughtful person, Emily. I know you'll handle this well.\nR01:S03:T001 | Emily | I was thinking, James, maybe we should stick to the classic rolls at the sushi place. I know you get overwhelmed by the options, and I don't want us to spend the whole time deciding.\nR01:S03:T002 | James | That's a solid idea. I've had some weird combinations before, and honestly, the classics are always the safest bet.\nR01:S03:T003 | Emily | Exactly. I'll go with tuna or salmon, and you can pick one of those too. It'll be a good start.\nR01:S03:T004 | James | I'll do that. But I also want to try something new. Maybe I can ask the waiter for a recommendation and see what they suggest.\nR01:S03:T005 | Emily | That's a good plan. We can split the order—some classics and one or two new things. That way, we get the best of both worlds.\nR01:S03:T006 | James | I like that. It gives us a chance to explore without feeling lost in the menu.\nR01:S03:T007 | Emily | And if we don't like it, we can always go back to the classics. No pressure to try everything.\nR01:S03:T008 | James | Agreed. I'll make sure to ask the waiter about the most popular rolls and maybe a few that are a bit adventurous but not too risky.\nR01:S03:T009 | Emily | That sounds perfect. I'm excited to try this place, and I think we'll both enjoy it more with a plan in place.\nR01:S03:T010 | James | I'm looking forward to it too. It's been a while since we had a meal like this, and it's always nice to have a shared experience.\nR01:S03:T011 | Emily | I know. It's one of the things I love about spending time with you. You always make things fun.\nR01:S03:T012 | James | Well, I'm glad you feel that way. Let's make this a great night out. I'll handle the ordering, and you can just enjoy the food.\nR01:S03:T013 | Emily | Deal. I'll trust your judgment. And if we like it, we can come back again.\nR01:S03:T014 | James | I'd be happy to take you again. This is going to be a good one.",
+      "prompt_sha256": "4d8afb79738c7914b06f978831c23a53def02e12471e488dbda1ebf1ace245f4",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily had to cancel her appointments?",
+          "options": {
+            "A": "A family emergency",
+            "B": "She wanted to try new sushi rolls",
+            "C": "She was overwhelmed by the menu options",
+            "D": "She was struggling with student loans"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason for rescheduling",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James suggest to help Emily manage rescheduling in the future?",
+          "options": {
+            "A": "A backup plan or system",
+            "B": "Trying new sushi rolls",
+            "C": "Framing the office color issue as a team concern",
+            "D": "Creating a budget for student loans"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "solution to rescheduling hassle",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about her driving habits?",
+          "options": {
+            "A": "She always follows the speed limit and stops completely at stop signs",
+            "B": "She prefers to drive in bad weather",
+            "C": "She only drives when she's in a good mood",
+            "D": "She avoids driving altogether"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "driving behavior",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Elena suggest Emily do when talking to her boss about the office color?",
+          "options": {
+            "A": "Focus on how the change affects productivity and morale",
+            "B": "Complain loudly and publicly",
+            "C": "Ignore it and just get used to it",
+            "D": "Resign from her job"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "approach to office color issue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as ways to manage unexpected life events?",
+          "options": {
+            "A": "Setting up a digital calendar with automated alerts",
+            "B": "Trying new sushi rolls",
+            "C": "Creating a backup plan or system",
+            "D": "Framing issues as team concerns rather than personal ones",
+            "E": "Ignoring the problem and hoping it goes away"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T008",
+            "R01:S01:T001",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T008",
+              "R01:S01:T001",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "strategies for managing unexpected events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What were the reasons Emily gave for being frustrated with rescheduling?",
+          "options": {
+            "A": "It's a waste of time",
+            "B": "She prefers to drive in bad weather",
+            "C": "It throws off her schedule",
+            "D": "She had to cancel due to a family emergency",
+            "E": "She doesn't like spicy food"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T005",
+            "cc-train-episode-112812:P02:T008",
+            "cc-train-episode-112812:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T005",
+              "cc-train-episode-112812:P02:T008",
+              "cc-train-episode-112812:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "rescheduling frustrations",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily cancels her appointments due to a family emergency.",
+            "I2": "James suggests a digital calendar with automated alerts.",
+            "I3": "Emily talks to Elena about handling a similar issue with her boss.",
+            "I4": "Emily and James decide to stick to classic sushi rolls."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T003",
+            "R01:S01:T001",
+            "R01:S02:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T003",
+              "R01:S01:T001",
+              "R01:S02:T001",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's proud of her driving skills.",
+            "I2": "James reminds Emily of the time she tried spicy food at an Indian restaurant.",
+            "I3": "Emily mentions her struggles with student loans.",
+            "I4": "James encourages her to talk to her boss about the office color."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P02:T001",
+            "cc-train-episode-112812:P03:T006",
+            "cc-train-episode-112812:P04:T001",
+            "cc-train-episode-112812:P05:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P02:T001",
+              "cc-train-episode-112812:P03:T006",
+              "cc-train-episode-112812:P04:T001",
+              "cc-train-episode-112812:P05:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-112812-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"approach to conflict resolution\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-112812:P02:T007\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-112812:P05:T005\"\n    ],\n    \"after_state\": [\n      \"R01:S02:T003\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"approach to conflict resolution\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-112812:P01:T001 | Emily | Can you believe it? I had to cancel all of my appointments today and reschedule them for next week. It's such a hassle.\ncc-train-episode-112812:P01:T002 | James | What happened? Did something come up?\ncc-train-episode-112812:P01:T003 | Emily | Yeah, I had a family emergency and had to take care of it. But now I have to spend so much time rescheduling everything.\ncc-train-episode-112812:P01:T004 | James | That's frustrating. Is there anything I can do to help?\ncc-train-episode-112812:P01:T005 | Emily | No, it's okay. I just hate when I have to do this. It feels like such a waste of time.\ncc-train-episode-112812:P01:T006 | James | I understand. It's never fun to cancel plans and then have to redo everything. But sometimes unexpected things come up and we just have to roll with it.\ncc-train-episode-112812:P01:T007 | Emily | I know, I just wish it didn't happen so often.\ncc-train-episode-112812:P01:T008 | James | Well, maybe we could come up with a backup plan in case something like this happens again. That way, rescheduling will be much easier and less time-consuming.\ncc-train-episode-112812:P01:T009 | Emily | That's a good point. Maybe we could come up with a system that makes it easier to manage these kinds of situations.\ncc-train-episode-112812:P01:T010 | James | Exactly. Let's work on that and hopefully, things won't be as frustrating in the future.\ncc-train-episode-112812:P02:T001 | Emily | You know what I'm proud of? My driving skills.\ncc-train-episode-112812:P02:T002 | James | Oh really? Why is that?\ncc-train-episode-112812:P02:T003 | Emily | Well, I always follow the speed limit and come to a complete stop at all stop signs. I'm especially careful when driving in bad weather conditions.\ncc-train-episode-112812:P02:T004 | James | That's great. It's important to drive safely.\ncc-train-episode-112812:P02:T005 | Emily | Yes, exactly. I've seen too many accidents caused by reckless driving. It's not worth the risk.\ncc-train-episode-112812:P02:T006 | James | I agree. Safety should always be our top priority when on the road. Speaking of priorities, how are you doing with rescheduling all those cancelled appointments?\ncc-train-episode-112812:P02:T007 | Emily | It's been a bit of a hassle, but I managed to get everything sorted out. I just wish I didn't have to waste so much time doing it.\ncc-train-episode-112812:P02:T008 | James | Yeah, cancelling appointments can really throw off your schedule. But at least it's all taken care of now.\ncc-train-episode-112812:P03:T001 | Emily | I'm really excited to try this new sushi place with you.\ncc-train-episode-112812:P03:T002 | James | Me too! Have you been here before?\ncc-train-episode-112812:P03:T003 | Emily | No, but I've heard great things. I love sushi.\ncc-train-episode-112812:P03:T004 | James | Same here. But sometimes I get overwhelmed with all the different rolls to choose from.\ncc-train-episode-112812:P03:T005 | Emily | Oh, I know what you mean. But I usually stick to the classic rolls like tuna or salmon.\ncc-train-episode-112812:P03:T006 | James | Yeah, those are always good choices. Hey, remember that time we went to that Indian restaurant and you tried something really spicy even though you didn't like spicy food?\ncc-train-episode-112812:P03:T007 | Emily | Oh yeah, I remember that! I don't know what I was thinking. I was sweating and my mouth was on fire.\ncc-train-episode-112812:P03:T008 | James | I thought you were going to die! But seriously, you're such a good sport about trying new things.\ncc-train-episode-112812:P03:T009 | Emily | Haha, thanks. I like to think of myself as adventurous.\ncc-train-episode-112812:P03:T010 | James | Speaking of things we've talked about before, remember when you were cancelling all those appointments a few weeks ago? How are things going now?\ncc-train-episode-112812:P03:T011 | Emily | Oh man, it was a nightmare rescheduling everything. But I learned my lesson and I'm making sure to keep my commitments now.\ncc-train-episode-112812:P03:T012 | James | That's good to hear. And hey, speaking of things people do well, I have to say you're one of the best drivers I know. You're so careful and always follow the rules of the road.\ncc-train-episode-112812:P03:T013 | Emily | Aww, thank you! I always try to be a safe driver, especially in bad weather conditions.\ncc-train-episode-112812:P03:T014 | James | Yeah, that's so important. It's nice to know that when I'm in the car with you, we're in good hands.\ncc-train-episode-112812:P03:T015 | Emily | Definitely. I take driving seriously and want to make sure everyone is safe. But right now, let's focus on this delicious sushi in front of us!\ncc-train-episode-112812:P04:T001 | Emily | I really wish I didn't have these student loans to pay off. It's such a financial burden.\ncc-train-episode-112812:P04:T002 | James | I can imagine how stressful that must be. Have you considered creating a budget to manage your expenses?\ncc-train-episode-112812:P04:T003 | Emily | I have, but it's hard to stick to it. There are always unexpected expenses that come up.\ncc-train-episode-112812:P04:T004 | James | That's true, but having a budget can at least help you prepare for those unexpected expenses. It may also help you find areas where you can cut back on spending.\ncc-train-episode-112812:P04:T005 | Emily | I guess that's a good point. Do you have any tips for sticking to a budget?\ncc-train-episode-112812:P04:T006 | James | One thing that has helped me is setting realistic goals and tracking my progress. It's also important to have a support system to hold you accountable.\ncc-train-episode-112812:P04:T007 | Emily | That's a good idea. I'll try that. Thanks for the advice.\ncc-train-episode-112812:P04:T008 | James | Of course. And remember, it's never too late to start managing your finances better. You got this.\ncc-train-episode-112812:P05:T001 | Emily | I just can't believe they went ahead and painted the office that color without even asking for our input. It's not like it's a small change that no one would notice.\ncc-train-episode-112812:P05:T002 | James | Yeah, I get where you're coming from. But at the end of the day, it's just a paint color. It's not really that big of a deal.\ncc-train-episode-112812:P05:T003 | Emily | It is a big deal to me though. I spend most of my day in this office and it's important that I feel comfortable in my workspace.\ncc-train-episode-112812:P05:T004 | James | That's understandable. But have you tried talking to your boss about it and seeing if there's a way to compromise or find a solution that works for everyone?\ncc-train-episode-112812:P05:T005 | Emily | I did talk to my boss about it, but it doesn't seem like they're willing to change it back. It's just frustrating that they don't seem to care about our opinions.\ncc-train-episode-112812:P05:T006 | James | Yeah, that can be frustrating. But don't let it get to you too much. Remember how you were so calm and patient while driving in bad weather conditions? Maybe try applying that same mindset to this situation and see if it helps.\ncc-train-episode-112812:P05:T007 | Emily | That's a good point. Thanks for reminding me to stay level-headed. And speaking of staying calm, remember when we went out for sushi and it was so relaxing?\ncc-train-episode-112812:P05:T008 | James | Yes, that was a great time. Nothing beats good food and good company.\ncc-train-episode-112812:P05:T009 | Emily | Agreed. And speaking of company, I appreciate you listening to me vent about the office. It's nice to have someone to talk to.\ncc-train-episode-112812:P05:T010 | James | Of course, that's what friends are for. And remember when you talked about your struggles with managing money for college? That takes a lot of courage to share.\ncc-train-episode-112812:P05:T011 | Emily | Yeah, it's something I'm still working on. It's a learning process. But getting back to this office situation, do you think it would be worth it to bring it up again with our boss and try to find a solution?\ncc-train-episode-112812:P05:T012 | James | It wouldn't hurt to try. Just make sure to approach it in a calm and professional manner. And if it doesn't work out, at least you know you did everything you could to voice your opinion.\nR01:S01:T001 | James | Hey, I was thinking about what you said earlier about rescheduling being such a hassle. What if we set up a digital calendar with automated alerts? That way, if something comes up, the system could notify us and suggest alternative dates automatically.\nR01:S01:T002 | Emily | That sounds like it could work. I just hate how much time it takes to manually adjust everything. If the system could handle that, it would save me a lot of stress.\nR01:S01:T003 | James | Exactly. I can set it up with some of the tools I've used before. It would sync with your phone and email, so you'd get reminders and updates in real time.\nR01:S01:T004 | Emily | I'm not sure I'm tech-savvy enough to handle that, but I'm willing to try. It's worth it if it makes things easier.\nR01:S01:T005 | James | No worries, I'll walk you through it. It's pretty straightforward once you get the hang of it.\nR01:S01:T006 | Emily | Thanks, James. I really appreciate you thinking about this. It's one less thing I have to worry about.\nR01:S01:T007 | James | Of course. Let's test it out with your next set of appointments. I can help you set it up before then.\nR01:S01:T008 | Emily | That would be great. I'll let you know when I have my next schedule ready.\nR01:S01:T009 | James | Perfect. I'll make sure the system is ready to go. We can review how it works after two weeks and see if we need to tweak it.\nR01:S01:T010 | Emily | Two weeks sounds good. I'll be able to see if it's making a difference in my routine.\nR01:S01:T011 | James | I'm confident it will. It's all about reducing the friction when life throws a curveball.\nR01:S01:T012 | Emily | Yeah, I just wish life didn't throw so many curveballs. But I guess this is a step in the right direction.\nR01:S01:T013 | James | It definitely is. And if you ever feel overwhelmed, just let me know. I'm here to help.\nR01:S01:T014 | Emily | I know, and I'm glad I have you. Let's make this system work for me.\nR01:S02:T001 | Emily | I've been thinking about what you said about approaching my boss in a calm and professional way. I'm going to talk to Elena, my new neighbor, about how she handled a similar situation at her job.\nR01:S02:T002 | Elena | Oh, I'm glad you're reaching out. I had a boss who once painted the office without consulting the team. It was really frustrating, but I found that bringing it up in a calm, solution-oriented way helped a lot.\nR01:S02:T003 | Emily | That's exactly what I need to hear. How did you manage to get them to listen?\nR01:S02:T004 | Elena | I made sure to focus on how the change affected our productivity and morale, not just my personal feelings. I suggested a compromise, like a trial period or a way to adjust the lighting to make the color more bearable.\nR01:S02:T005 | Emily | That's smart. I didn't think about framing it as a team issue instead of just my own. I'll try that approach.\nR01:S02:T006 | Elena | You should. It's all about how you present the problem. People are more likely to listen if they feel like you're working with them, not against them.\nR01:S02:T007 | Emily | I'll keep that in mind. Thanks for sharing your experience. It's really helpful.\nR01:S02:T008 | Elena | Of course. I'm here if you need more advice. It's good to have a support system, especially when dealing with things like this.\nR01:S02:T009 | Emily | I agree. I'm going to schedule a meeting with my boss and see if I can bring up the topic in a constructive way.\nR01:S02:T010 | Elena | That's a great first step. And if they don't budge, at least you've made your voice heard. You're not alone in this.\nR01:S02:T011 | Emily | I feel better already just talking about it. I'll let you know how it goes.\nR01:S02:T012 | Elena | I look forward to hearing from you. And if you ever need a sounding board, I'm always available.\nR01:S02:T013 | Emily | Thanks, Elena. I really appreciate your help and perspective.\nR01:S02:T014 | Elena | No problem at all. You're a strong and thoughtful person, Emily. I know you'll handle this well.\nR01:S03:T001 | Emily | I was thinking, James, maybe we should stick to the classic rolls at the sushi place. I know you get overwhelmed by the options, and I don't want us to spend the whole time deciding.\nR01:S03:T002 | James | That's a solid idea. I've had some weird combinations before, and honestly, the classics are always the safest bet.\nR01:S03:T003 | Emily | Exactly. I'll go with tuna or salmon, and you can pick one of those too. It'll be a good start.\nR01:S03:T004 | James | I'll do that. But I also want to try something new. Maybe I can ask the waiter for a recommendation and see what they suggest.\nR01:S03:T005 | Emily | That's a good plan. We can split the order—some classics and one or two new things. That way, we get the best of both worlds.\nR01:S03:T006 | James | I like that. It gives us a chance to explore without feeling lost in the menu.\nR01:S03:T007 | Emily | And if we don't like it, we can always go back to the classics. No pressure to try everything.\nR01:S03:T008 | James | Agreed. I'll make sure to ask the waiter about the most popular rolls and maybe a few that are a bit adventurous but not too risky.\nR01:S03:T009 | Emily | That sounds perfect. I'm excited to try this place, and I think we'll both enjoy it more with a plan in place.\nR01:S03:T010 | James | I'm looking forward to it too. It's been a while since we had a meal like this, and it's always nice to have a shared experience.\nR01:S03:T011 | Emily | I know. It's one of the things I love about spending time with you. You always make things fun.\nR01:S03:T012 | James | Well, I'm glad you feel that way. Let's make this a great night out. I'll handle the ordering, and you can just enjoy the food.\nR01:S03:T013 | Emily | Deal. I'll trust your judgment. And if we like it, we can come back again.\nR01:S03:T014 | James | I'd be happy to take you again. This is going to be a good one.",
+      "prompt_sha256": "ee4aa2a547142d189e26ceb32fdf39c147cbf93ac1df7e9e4a921e7160fb5589",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Emily's main concern regarding the office paint color?",
+          "options": {
+            "A": "It's a financial burden to manage her appointments.",
+            "B": "It affects her comfort and productivity in the workspace.",
+            "C": "It's a distraction from her driving skills.",
+            "D": "It's a problem she can't solve without help from Elena."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P05:T003",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P05:T003"
+            ],
+            "trigger": [
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "approach to conflict resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is frustrated with rescheduling her appointments?",
+          "options": {
+            "A": "She doesn't like the sushi place.",
+            "B": "She has to manage her student loans.",
+            "C": "It takes a lot of time and causes stress.",
+            "D": "She is not tech-savvy enough to use digital tools."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T005",
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P01:T005"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "approach to conflict resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily's approach to conflict resolution?",
+          "options": {
+            "A": "She cancels appointments without rescheduling.",
+            "B": "She talks to her boss about the office paint in a calm and professional manner.",
+            "C": "She reschedules everything manually and feels it's a waste of time.",
+            "D": "She seeks advice from Elena on how to handle similar situations.",
+            "E": "She avoids discussing the issue and lets it go."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P05:T005",
+            "R01:S02:T001",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P05:T005"
+            ],
+            "trigger": [
+              "R01:S02:T001",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "approach to conflict resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following steps in the sequence of Emily's approach to conflict resolution when dealing with the office paint issue.",
+          "options": {},
+          "items": {
+            "I1": "She talks to her boss about the issue.",
+            "I2": "She seeks advice from Elena on how to handle it.",
+            "I3": "She decides to frame the issue as a team concern.",
+            "I4": "She considers bringing it up again if the first attempt fails."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P05:T005",
+            "R01:S02:T001",
+            "R01:S02:T004",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P05:T005"
+            ],
+            "trigger": [
+              "R01:S02:T001",
+              "R01:S02:T004",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "approach to conflict resolution",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-112812-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-112812:P01:T001 | Emily | Can you believe it? I had to cancel all of my appointments today and reschedule them for next week. It's such a hassle.\ncc-train-episode-112812:P01:T002 | James | What happened? Did something come up?\ncc-train-episode-112812:P01:T003 | Emily | Yeah, I had a family emergency and had to take care of it. But now I have to spend so much time rescheduling everything.\ncc-train-episode-112812:P01:T004 | James | That's frustrating. Is there anything I can do to help?\ncc-train-episode-112812:P01:T005 | Emily | No, it's okay. I just hate when I have to do this. It feels like such a waste of time.\ncc-train-episode-112812:P01:T006 | James | I understand. It's never fun to cancel plans and then have to redo everything. But sometimes unexpected things come up and we just have to roll with it.\ncc-train-episode-112812:P01:T007 | Emily | I know, I just wish it didn't happen so often.\ncc-train-episode-112812:P01:T008 | James | Well, maybe we could come up with a backup plan in case something like this happens again. That way, rescheduling will be much easier and less time-consuming.\ncc-train-episode-112812:P01:T009 | Emily | That's a good point. Maybe we could come up with a system that makes it easier to manage these kinds of situations.\ncc-train-episode-112812:P01:T010 | James | Exactly. Let's work on that and hopefully, things won't be as frustrating in the future.\ncc-train-episode-112812:P02:T001 | Emily | You know what I'm proud of? My driving skills.\ncc-train-episode-112812:P02:T002 | James | Oh really? Why is that?\ncc-train-episode-112812:P02:T003 | Emily | Well, I always follow the speed limit and come to a complete stop at all stop signs. I'm especially careful when driving in bad weather conditions.\ncc-train-episode-112812:P02:T004 | James | That's great. It's important to drive safely.\ncc-train-episode-112812:P02:T005 | Emily | Yes, exactly. I've seen too many accidents caused by reckless driving. It's not worth the risk.\ncc-train-episode-112812:P02:T006 | James | I agree. Safety should always be our top priority when on the road. Speaking of priorities, how are you doing with rescheduling all those cancelled appointments?\ncc-train-episode-112812:P02:T007 | Emily | It's been a bit of a hassle, but I managed to get everything sorted out. I just wish I didn't have to waste so much time doing it.\ncc-train-episode-112812:P02:T008 | James | Yeah, cancelling appointments can really throw off your schedule. But at least it's all taken care of now.\ncc-train-episode-112812:P03:T001 | Emily | I'm really excited to try this new sushi place with you.\ncc-train-episode-112812:P03:T002 | James | Me too! Have you been here before?\ncc-train-episode-112812:P03:T003 | Emily | No, but I've heard great things. I love sushi.\ncc-train-episode-112812:P03:T004 | James | Same here. But sometimes I get overwhelmed with all the different rolls to choose from.\ncc-train-episode-112812:P03:T005 | Emily | Oh, I know what you mean. But I usually stick to the classic rolls like tuna or salmon.\ncc-train-episode-112812:P03:T006 | James | Yeah, those are always good choices. Hey, remember that time we went to that Indian restaurant and you tried something really spicy even though you didn't like spicy food?\ncc-train-episode-112812:P03:T007 | Emily | Oh yeah, I remember that! I don't know what I was thinking. I was sweating and my mouth was on fire.\ncc-train-episode-112812:P03:T008 | James | I thought you were going to die! But seriously, you're such a good sport about trying new things.\ncc-train-episode-112812:P03:T009 | Emily | Haha, thanks. I like to think of myself as adventurous.\ncc-train-episode-112812:P03:T010 | James | Speaking of things we've talked about before, remember when you were cancelling all those appointments a few weeks ago? How are things going now?\ncc-train-episode-112812:P03:T011 | Emily | Oh man, it was a nightmare rescheduling everything. But I learned my lesson and I'm making sure to keep my commitments now.\ncc-train-episode-112812:P03:T012 | James | That's good to hear. And hey, speaking of things people do well, I have to say you're one of the best drivers I know. You're so careful and always follow the rules of the road.\ncc-train-episode-112812:P03:T013 | Emily | Aww, thank you! I always try to be a safe driver, especially in bad weather conditions.\ncc-train-episode-112812:P03:T014 | James | Yeah, that's so important. It's nice to know that when I'm in the car with you, we're in good hands.\ncc-train-episode-112812:P03:T015 | Emily | Definitely. I take driving seriously and want to make sure everyone is safe. But right now, let's focus on this delicious sushi in front of us!\ncc-train-episode-112812:P04:T001 | Emily | I really wish I didn't have these student loans to pay off. It's such a financial burden.\ncc-train-episode-112812:P04:T002 | James | I can imagine how stressful that must be. Have you considered creating a budget to manage your expenses?\ncc-train-episode-112812:P04:T003 | Emily | I have, but it's hard to stick to it. There are always unexpected expenses that come up.\ncc-train-episode-112812:P04:T004 | James | That's true, but having a budget can at least help you prepare for those unexpected expenses. It may also help you find areas where you can cut back on spending.\ncc-train-episode-112812:P04:T005 | Emily | I guess that's a good point. Do you have any tips for sticking to a budget?\ncc-train-episode-112812:P04:T006 | James | One thing that has helped me is setting realistic goals and tracking my progress. It's also important to have a support system to hold you accountable.\ncc-train-episode-112812:P04:T007 | Emily | That's a good idea. I'll try that. Thanks for the advice.\ncc-train-episode-112812:P04:T008 | James | Of course. And remember, it's never too late to start managing your finances better. You got this.\ncc-train-episode-112812:P05:T001 | Emily | I just can't believe they went ahead and painted the office that color without even asking for our input. It's not like it's a small change that no one would notice.\ncc-train-episode-112812:P05:T002 | James | Yeah, I get where you're coming from. But at the end of the day, it's just a paint color. It's not really that big of a deal.\ncc-train-episode-112812:P05:T003 | Emily | It is a big deal to me though. I spend most of my day in this office and it's important that I feel comfortable in my workspace.\ncc-train-episode-112812:P05:T004 | James | That's understandable. But have you tried talking to your boss about it and seeing if there's a way to compromise or find a solution that works for everyone?\ncc-train-episode-112812:P05:T005 | Emily | I did talk to my boss about it, but it doesn't seem like they're willing to change it back. It's just frustrating that they don't seem to care about our opinions.\ncc-train-episode-112812:P05:T006 | James | Yeah, that can be frustrating. But don't let it get to you too much. Remember how you were so calm and patient while driving in bad weather conditions? Maybe try applying that same mindset to this situation and see if it helps.\ncc-train-episode-112812:P05:T007 | Emily | That's a good point. Thanks for reminding me to stay level-headed. And speaking of staying calm, remember when we went out for sushi and it was so relaxing?\ncc-train-episode-112812:P05:T008 | James | Yes, that was a great time. Nothing beats good food and good company.\ncc-train-episode-112812:P05:T009 | Emily | Agreed. And speaking of company, I appreciate you listening to me vent about the office. It's nice to have someone to talk to.\ncc-train-episode-112812:P05:T010 | James | Of course, that's what friends are for. And remember when you talked about your struggles with managing money for college? That takes a lot of courage to share.\ncc-train-episode-112812:P05:T011 | Emily | Yeah, it's something I'm still working on. It's a learning process. But getting back to this office situation, do you think it would be worth it to bring it up again with our boss and try to find a solution?\ncc-train-episode-112812:P05:T012 | James | It wouldn't hurt to try. Just make sure to approach it in a calm and professional manner. And if it doesn't work out, at least you know you did everything you could to voice your opinion.\nR01:S01:T001 | James | Hey, I was thinking about what you said earlier about rescheduling being such a hassle. What if we set up a digital calendar with automated alerts? That way, if something comes up, the system could notify us and suggest alternative dates automatically.\nR01:S01:T002 | Emily | That sounds like it could work. I just hate how much time it takes to manually adjust everything. If the system could handle that, it would save me a lot of stress.\nR01:S01:T003 | James | Exactly. I can set it up with some of the tools I've used before. It would sync with your phone and email, so you'd get reminders and updates in real time.\nR01:S01:T004 | Emily | I'm not sure I'm tech-savvy enough to handle that, but I'm willing to try. It's worth it if it makes things easier.\nR01:S01:T005 | James | No worries, I'll walk you through it. It's pretty straightforward once you get the hang of it.\nR01:S01:T006 | Emily | Thanks, James. I really appreciate you thinking about this. It's one less thing I have to worry about.\nR01:S01:T007 | James | Of course. Let's test it out with your next set of appointments. I can help you set it up before then.\nR01:S01:T008 | Emily | That would be great. I'll let you know when I have my next schedule ready.\nR01:S01:T009 | James | Perfect. I'll make sure the system is ready to go. We can review how it works after two weeks and see if we need to tweak it.\nR01:S01:T010 | Emily | Two weeks sounds good. I'll be able to see if it's making a difference in my routine.\nR01:S01:T011 | James | I'm confident it will. It's all about reducing the friction when life throws a curveball.\nR01:S01:T012 | Emily | Yeah, I just wish life didn't throw so many curveballs. But I guess this is a step in the right direction.\nR01:S01:T013 | James | It definitely is. And if you ever feel overwhelmed, just let me know. I'm here to help.\nR01:S01:T014 | Emily | I know, and I'm glad I have you. Let's make this system work for me.\nR01:S02:T001 | Emily | I've been thinking about what you said about approaching my boss in a calm and professional way. I'm going to talk to Elena, my new neighbor, about how she handled a similar situation at her job.\nR01:S02:T002 | Elena | Oh, I'm glad you're reaching out. I had a boss who once painted the office without consulting the team. It was really frustrating, but I found that bringing it up in a calm, solution-oriented way helped a lot.\nR01:S02:T003 | Emily | That's exactly what I need to hear. How did you manage to get them to listen?\nR01:S02:T004 | Elena | I made sure to focus on how the change affected our productivity and morale, not just my personal feelings. I suggested a compromise, like a trial period or a way to adjust the lighting to make the color more bearable.\nR01:S02:T005 | Emily | That's smart. I didn't think about framing it as a team issue instead of just my own. I'll try that approach.\nR01:S02:T006 | Elena | You should. It's all about how you present the problem. People are more likely to listen if they feel like you're working with them, not against them.\nR01:S02:T007 | Emily | I'll keep that in mind. Thanks for sharing your experience. It's really helpful.\nR01:S02:T008 | Elena | Of course. I'm here if you need more advice. It's good to have a support system, especially when dealing with things like this.\nR01:S02:T009 | Emily | I agree. I'm going to schedule a meeting with my boss and see if I can bring up the topic in a constructive way.\nR01:S02:T010 | Elena | That's a great first step. And if they don't budge, at least you've made your voice heard. You're not alone in this.\nR01:S02:T011 | Emily | I feel better already just talking about it. I'll let you know how it goes.\nR01:S02:T012 | Elena | I look forward to hearing from you. And if you ever need a sounding board, I'm always available.\nR01:S02:T013 | Emily | Thanks, Elena. I really appreciate your help and perspective.\nR01:S02:T014 | Elena | No problem at all. You're a strong and thoughtful person, Emily. I know you'll handle this well.\nR01:S03:T001 | Emily | I was thinking, James, maybe we should stick to the classic rolls at the sushi place. I know you get overwhelmed by the options, and I don't want us to spend the whole time deciding.\nR01:S03:T002 | James | That's a solid idea. I've had some weird combinations before, and honestly, the classics are always the safest bet.\nR01:S03:T003 | Emily | Exactly. I'll go with tuna or salmon, and you can pick one of those too. It'll be a good start.\nR01:S03:T004 | James | I'll do that. But I also want to try something new. Maybe I can ask the waiter for a recommendation and see what they suggest.\nR01:S03:T005 | Emily | That's a good plan. We can split the order—some classics and one or two new things. That way, we get the best of both worlds.\nR01:S03:T006 | James | I like that. It gives us a chance to explore without feeling lost in the menu.\nR01:S03:T007 | Emily | And if we don't like it, we can always go back to the classics. No pressure to try everything.\nR01:S03:T008 | James | Agreed. I'll make sure to ask the waiter about the most popular rolls and maybe a few that are a bit adventurous but not too risky.\nR01:S03:T009 | Emily | That sounds perfect. I'm excited to try this place, and I think we'll both enjoy it more with a plan in place.\nR01:S03:T010 | James | I'm looking forward to it too. It's been a while since we had a meal like this, and it's always nice to have a shared experience.\nR01:S03:T011 | Emily | I know. It's one of the things I love about spending time with you. You always make things fun.\nR01:S03:T012 | James | Well, I'm glad you feel that way. Let's make this a great night out. I'll handle the ordering, and you can just enjoy the food.\nR01:S03:T013 | Emily | Deal. I'll trust your judgment. And if we like it, we can come back again.\nR01:S03:T014 | James | I'd be happy to take you again. This is going to be a good one.",
+      "prompt_sha256": "4ffde967ec9c91125d8645c61d942a8d02c4a9120aa5831a5af9613610439f70",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily finds rescheduling appointments frustrating?",
+          "options": {
+            "A": "It takes too much time and effort.",
+            "B": "She doesn't like the new sushi place.",
+            "C": "Her boss doesn't listen to her.",
+            "D": "She has a lot of unexpected expenses."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T005",
+            "cc-train-episode-112812:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T005",
+              "cc-train-episode-112812:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "rescheduling hassle",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest to help Emily manage her rescheduling issues?",
+          "options": {
+            "A": "A digital calendar with automated alerts.",
+            "B": "A budgeting plan.",
+            "C": "Trying new sushi rolls.",
+            "D": "Talking to her boss about the office color."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "rescheduling solution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is proud of her driving skills?",
+          "options": {
+            "A": "She always follows the speed limit and stops completely at stop signs.",
+            "B": "She can handle unexpected expenses.",
+            "C": "She is good at rescheduling appointments.",
+            "D": "She is adventurous and likes trying new things."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P02:T003",
+            "cc-train-episode-112812:P03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P02:T003",
+              "cc-train-episode-112812:P03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "driving skills",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Elena suggest Emily do when talking to her boss about the office color?",
+          "options": {
+            "A": "Complain loudly and demand a change.",
+            "B": "Frame the issue as a team concern and suggest compromises.",
+            "C": "Ignore it and focus on her own feelings.",
+            "D": "Reschedule all her meetings."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "office color solution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the reasons Emily finds rescheduling appointments difficult?",
+          "options": {
+            "A": "It takes too much time.",
+            "B": "She has a lot of unexpected expenses.",
+            "C": "She feels it's a waste of time.",
+            "D": "She is not tech-savvy.",
+            "E": "It disrupts her schedule."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T005",
+            "cc-train-episode-112812:P02:T008",
+            "cc-train-episode-112812:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T005",
+              "cc-train-episode-112812:P02:T008",
+              "cc-train-episode-112812:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "rescheduling difficulty",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the ways James suggests to manage unexpected life events?",
+          "options": {
+            "A": "Use a digital calendar with automated alerts.",
+            "B": "Create a budget.",
+            "C": "Stay calm and professional.",
+            "D": "Try new sushi rolls.",
+            "E": "Have a support system."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T006",
+            "R01:S02:T008",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T006",
+              "R01:S02:T008",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "unexpected life events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the sequence of events that led to Emily's frustration with rescheduling.",
+          "options": {},
+          "items": {
+            "I1": "Emily had to cancel all her appointments.",
+            "I2": "She had a family emergency.",
+            "I3": "She had to reschedule everything for next week.",
+            "I4": "James offered to help her set up a digital calendar."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T001",
+            "cc-train-episode-112812:P01:T003",
+            "cc-train-episode-112812:P01:T001",
+            "R01:S01:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T001",
+              "cc-train-episode-112812:P01:T003",
+              "R01:S01:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "rescheduling sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the steps Emily took to address the office color issue.",
+          "options": {},
+          "items": {
+            "I1": "She talked to her boss about the issue.",
+            "I2": "She reached out to Elena for advice.",
+            "I3": "She decided to approach the boss in a calm and professional way.",
+            "I4": "She scheduled a meeting with her boss."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P05:T005",
+            "R01:S02:T001",
+            "R01:S02:T005",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P05:T005",
+              "R01:S02:T001",
+              "R01:S02:T005",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "office color resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 1,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-112812-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"menu choice strategy\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-112812:P03:T004\"\n    ],\n    \"trigger\": [\n      \"R01:S03:T001\"\n    ],\n    \"after_state\": [\n      \"R01:S03:T008\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"menu choice strategy\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-112812:P01:T001 | Emily | Can you believe it? I had to cancel all of my appointments today and reschedule them for next week. It's such a hassle.\ncc-train-episode-112812:P01:T002 | James | What happened? Did something come up?\ncc-train-episode-112812:P01:T003 | Emily | Yeah, I had a family emergency and had to take care of it. But now I have to spend so much time rescheduling everything.\ncc-train-episode-112812:P01:T004 | James | That's frustrating. Is there anything I can do to help?\ncc-train-episode-112812:P01:T005 | Emily | No, it's okay. I just hate when I have to do this. It feels like such a waste of time.\ncc-train-episode-112812:P01:T006 | James | I understand. It's never fun to cancel plans and then have to redo everything. But sometimes unexpected things come up and we just have to roll with it.\ncc-train-episode-112812:P01:T007 | Emily | I know, I just wish it didn't happen so often.\ncc-train-episode-112812:P01:T008 | James | Well, maybe we could come up with a backup plan in case something like this happens again. That way, rescheduling will be much easier and less time-consuming.\ncc-train-episode-112812:P01:T009 | Emily | That's a good point. Maybe we could come up with a system that makes it easier to manage these kinds of situations.\ncc-train-episode-112812:P01:T010 | James | Exactly. Let's work on that and hopefully, things won't be as frustrating in the future.\ncc-train-episode-112812:P02:T001 | Emily | You know what I'm proud of? My driving skills.\ncc-train-episode-112812:P02:T002 | James | Oh really? Why is that?\ncc-train-episode-112812:P02:T003 | Emily | Well, I always follow the speed limit and come to a complete stop at all stop signs. I'm especially careful when driving in bad weather conditions.\ncc-train-episode-112812:P02:T004 | James | That's great. It's important to drive safely.\ncc-train-episode-112812:P02:T005 | Emily | Yes, exactly. I've seen too many accidents caused by reckless driving. It's not worth the risk.\ncc-train-episode-112812:P02:T006 | James | I agree. Safety should always be our top priority when on the road. Speaking of priorities, how are you doing with rescheduling all those cancelled appointments?\ncc-train-episode-112812:P02:T007 | Emily | It's been a bit of a hassle, but I managed to get everything sorted out. I just wish I didn't have to waste so much time doing it.\ncc-train-episode-112812:P02:T008 | James | Yeah, cancelling appointments can really throw off your schedule. But at least it's all taken care of now.\ncc-train-episode-112812:P03:T001 | Emily | I'm really excited to try this new sushi place with you.\ncc-train-episode-112812:P03:T002 | James | Me too! Have you been here before?\ncc-train-episode-112812:P03:T003 | Emily | No, but I've heard great things. I love sushi.\ncc-train-episode-112812:P03:T004 | James | Same here. But sometimes I get overwhelmed with all the different rolls to choose from.\ncc-train-episode-112812:P03:T005 | Emily | Oh, I know what you mean. But I usually stick to the classic rolls like tuna or salmon.\ncc-train-episode-112812:P03:T006 | James | Yeah, those are always good choices. Hey, remember that time we went to that Indian restaurant and you tried something really spicy even though you didn't like spicy food?\ncc-train-episode-112812:P03:T007 | Emily | Oh yeah, I remember that! I don't know what I was thinking. I was sweating and my mouth was on fire.\ncc-train-episode-112812:P03:T008 | James | I thought you were going to die! But seriously, you're such a good sport about trying new things.\ncc-train-episode-112812:P03:T009 | Emily | Haha, thanks. I like to think of myself as adventurous.\ncc-train-episode-112812:P03:T010 | James | Speaking of things we've talked about before, remember when you were cancelling all those appointments a few weeks ago? How are things going now?\ncc-train-episode-112812:P03:T011 | Emily | Oh man, it was a nightmare rescheduling everything. But I learned my lesson and I'm making sure to keep my commitments now.\ncc-train-episode-112812:P03:T012 | James | That's good to hear. And hey, speaking of things people do well, I have to say you're one of the best drivers I know. You're so careful and always follow the rules of the road.\ncc-train-episode-112812:P03:T013 | Emily | Aww, thank you! I always try to be a safe driver, especially in bad weather conditions.\ncc-train-episode-112812:P03:T014 | James | Yeah, that's so important. It's nice to know that when I'm in the car with you, we're in good hands.\ncc-train-episode-112812:P03:T015 | Emily | Definitely. I take driving seriously and want to make sure everyone is safe. But right now, let's focus on this delicious sushi in front of us!\ncc-train-episode-112812:P04:T001 | Emily | I really wish I didn't have these student loans to pay off. It's such a financial burden.\ncc-train-episode-112812:P04:T002 | James | I can imagine how stressful that must be. Have you considered creating a budget to manage your expenses?\ncc-train-episode-112812:P04:T003 | Emily | I have, but it's hard to stick to it. There are always unexpected expenses that come up.\ncc-train-episode-112812:P04:T004 | James | That's true, but having a budget can at least help you prepare for those unexpected expenses. It may also help you find areas where you can cut back on spending.\ncc-train-episode-112812:P04:T005 | Emily | I guess that's a good point. Do you have any tips for sticking to a budget?\ncc-train-episode-112812:P04:T006 | James | One thing that has helped me is setting realistic goals and tracking my progress. It's also important to have a support system to hold you accountable.\ncc-train-episode-112812:P04:T007 | Emily | That's a good idea. I'll try that. Thanks for the advice.\ncc-train-episode-112812:P04:T008 | James | Of course. And remember, it's never too late to start managing your finances better. You got this.\ncc-train-episode-112812:P05:T001 | Emily | I just can't believe they went ahead and painted the office that color without even asking for our input. It's not like it's a small change that no one would notice.\ncc-train-episode-112812:P05:T002 | James | Yeah, I get where you're coming from. But at the end of the day, it's just a paint color. It's not really that big of a deal.\ncc-train-episode-112812:P05:T003 | Emily | It is a big deal to me though. I spend most of my day in this office and it's important that I feel comfortable in my workspace.\ncc-train-episode-112812:P05:T004 | James | That's understandable. But have you tried talking to your boss about it and seeing if there's a way to compromise or find a solution that works for everyone?\ncc-train-episode-112812:P05:T005 | Emily | I did talk to my boss about it, but it doesn't seem like they're willing to change it back. It's just frustrating that they don't seem to care about our opinions.\ncc-train-episode-112812:P05:T006 | James | Yeah, that can be frustrating. But don't let it get to you too much. Remember how you were so calm and patient while driving in bad weather conditions? Maybe try applying that same mindset to this situation and see if it helps.\ncc-train-episode-112812:P05:T007 | Emily | That's a good point. Thanks for reminding me to stay level-headed. And speaking of staying calm, remember when we went out for sushi and it was so relaxing?\ncc-train-episode-112812:P05:T008 | James | Yes, that was a great time. Nothing beats good food and good company.\ncc-train-episode-112812:P05:T009 | Emily | Agreed. And speaking of company, I appreciate you listening to me vent about the office. It's nice to have someone to talk to.\ncc-train-episode-112812:P05:T010 | James | Of course, that's what friends are for. And remember when you talked about your struggles with managing money for college? That takes a lot of courage to share.\ncc-train-episode-112812:P05:T011 | Emily | Yeah, it's something I'm still working on. It's a learning process. But getting back to this office situation, do you think it would be worth it to bring it up again with our boss and try to find a solution?\ncc-train-episode-112812:P05:T012 | James | It wouldn't hurt to try. Just make sure to approach it in a calm and professional manner. And if it doesn't work out, at least you know you did everything you could to voice your opinion.\nR01:S01:T001 | James | Hey, I was thinking about what you said earlier about rescheduling being such a hassle. What if we set up a digital calendar with automated alerts? That way, if something comes up, the system could notify us and suggest alternative dates automatically.\nR01:S01:T002 | Emily | That sounds like it could work. I just hate how much time it takes to manually adjust everything. If the system could handle that, it would save me a lot of stress.\nR01:S01:T003 | James | Exactly. I can set it up with some of the tools I've used before. It would sync with your phone and email, so you'd get reminders and updates in real time.\nR01:S01:T004 | Emily | I'm not sure I'm tech-savvy enough to handle that, but I'm willing to try. It's worth it if it makes things easier.\nR01:S01:T005 | James | No worries, I'll walk you through it. It's pretty straightforward once you get the hang of it.\nR01:S01:T006 | Emily | Thanks, James. I really appreciate you thinking about this. It's one less thing I have to worry about.\nR01:S01:T007 | James | Of course. Let's test it out with your next set of appointments. I can help you set it up before then.\nR01:S01:T008 | Emily | That would be great. I'll let you know when I have my next schedule ready.\nR01:S01:T009 | James | Perfect. I'll make sure the system is ready to go. We can review how it works after two weeks and see if we need to tweak it.\nR01:S01:T010 | Emily | Two weeks sounds good. I'll be able to see if it's making a difference in my routine.\nR01:S01:T011 | James | I'm confident it will. It's all about reducing the friction when life throws a curveball.\nR01:S01:T012 | Emily | Yeah, I just wish life didn't throw so many curveballs. But I guess this is a step in the right direction.\nR01:S01:T013 | James | It definitely is. And if you ever feel overwhelmed, just let me know. I'm here to help.\nR01:S01:T014 | Emily | I know, and I'm glad I have you. Let's make this system work for me.\nR01:S02:T001 | Emily | I've been thinking about what you said about approaching my boss in a calm and professional way. I'm going to talk to Elena, my new neighbor, about how she handled a similar situation at her job.\nR01:S02:T002 | Elena | Oh, I'm glad you're reaching out. I had a boss who once painted the office without consulting the team. It was really frustrating, but I found that bringing it up in a calm, solution-oriented way helped a lot.\nR01:S02:T003 | Emily | That's exactly what I need to hear. How did you manage to get them to listen?\nR01:S02:T004 | Elena | I made sure to focus on how the change affected our productivity and morale, not just my personal feelings. I suggested a compromise, like a trial period or a way to adjust the lighting to make the color more bearable.\nR01:S02:T005 | Emily | That's smart. I didn't think about framing it as a team issue instead of just my own. I'll try that approach.\nR01:S02:T006 | Elena | You should. It's all about how you present the problem. People are more likely to listen if they feel like you're working with them, not against them.\nR01:S02:T007 | Emily | I'll keep that in mind. Thanks for sharing your experience. It's really helpful.\nR01:S02:T008 | Elena | Of course. I'm here if you need more advice. It's good to have a support system, especially when dealing with things like this.\nR01:S02:T009 | Emily | I agree. I'm going to schedule a meeting with my boss and see if I can bring up the topic in a constructive way.\nR01:S02:T010 | Elena | That's a great first step. And if they don't budge, at least you've made your voice heard. You're not alone in this.\nR01:S02:T011 | Emily | I feel better already just talking about it. I'll let you know how it goes.\nR01:S02:T012 | Elena | I look forward to hearing from you. And if you ever need a sounding board, I'm always available.\nR01:S02:T013 | Emily | Thanks, Elena. I really appreciate your help and perspective.\nR01:S02:T014 | Elena | No problem at all. You're a strong and thoughtful person, Emily. I know you'll handle this well.\nR01:S03:T001 | Emily | I was thinking, James, maybe we should stick to the classic rolls at the sushi place. I know you get overwhelmed by the options, and I don't want us to spend the whole time deciding.\nR01:S03:T002 | James | That's a solid idea. I've had some weird combinations before, and honestly, the classics are always the safest bet.\nR01:S03:T003 | Emily | Exactly. I'll go with tuna or salmon, and you can pick one of those too. It'll be a good start.\nR01:S03:T004 | James | I'll do that. But I also want to try something new. Maybe I can ask the waiter for a recommendation and see what they suggest.\nR01:S03:T005 | Emily | That's a good plan. We can split the order—some classics and one or two new things. That way, we get the best of both worlds.\nR01:S03:T006 | James | I like that. It gives us a chance to explore without feeling lost in the menu.\nR01:S03:T007 | Emily | And if we don't like it, we can always go back to the classics. No pressure to try everything.\nR01:S03:T008 | James | Agreed. I'll make sure to ask the waiter about the most popular rolls and maybe a few that are a bit adventurous but not too risky.\nR01:S03:T009 | Emily | That sounds perfect. I'm excited to try this place, and I think we'll both enjoy it more with a plan in place.\nR01:S03:T010 | James | I'm looking forward to it too. It's been a while since we had a meal like this, and it's always nice to have a shared experience.\nR01:S03:T011 | Emily | I know. It's one of the things I love about spending time with you. You always make things fun.\nR01:S03:T012 | James | Well, I'm glad you feel that way. Let's make this a great night out. I'll handle the ordering, and you can just enjoy the food.\nR01:S03:T013 | Emily | Deal. I'll trust your judgment. And if we like it, we can come back again.\nR01:S03:T014 | James | I'd be happy to take you again. This is going to be a good one.",
+      "prompt_sha256": "e7938d1f4144298635843f1bdbc1fe46ccf63392fff9e38229e690ba485711b0",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What strategy did Emily use when choosing sushi rolls?",
+          "options": {
+            "A": "She always picks the most adventurous rolls available.",
+            "B": "She sticks to classic rolls like tuna or salmon.",
+            "C": "She lets James choose all the rolls.",
+            "D": "She randomly selects rolls without any preference."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T005",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P03:T004"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "menu choice strategy",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes Emily's approach to rescheduling appointments?",
+          "options": {
+            "A": "She prefers to handle everything manually without any tools.",
+            "B": "She is open to using a digital calendar with automated alerts.",
+            "C": "She avoids rescheduling altogether to prevent stress.",
+            "D": "She only reschedules when absolutely necessary."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T004",
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "menu choice strategy",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily's menu choice strategy in the dialogue?",
+          "options": {
+            "A": "She prefers classic rolls like tuna or salmon.",
+            "B": "She lets James choose all the rolls.",
+            "C": "She avoids trying new things to prevent disappointment.",
+            "D": "She suggests splitting the order between classic and new rolls.",
+            "E": "She asks the waiter for recommendations on adventurous rolls."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S03:T005",
+            "R01:S03:T009",
+            "R01:S03:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P03:T004"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "menu choice strategy",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the steps Emily took in her approach to making a menu choice at the sushi place.",
+          "options": {},
+          "items": {
+            "I1": "She suggested sticking to classic rolls.",
+            "I2": "She asked James to handle the ordering.",
+            "I3": "She proposed trying a few new rolls as well.",
+            "I4": "She wanted to avoid spending too much time deciding."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "R01:S03:T005",
+            "R01:S03:T006",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-112812:P03:T004"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "menu choice strategy",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-112812-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-112812:P01:T001 | Emily | Can you believe it? I had to cancel all of my appointments today and reschedule them for next week. It's such a hassle.\ncc-train-episode-112812:P01:T002 | James | What happened? Did something come up?\ncc-train-episode-112812:P01:T003 | Emily | Yeah, I had a family emergency and had to take care of it. But now I have to spend so much time rescheduling everything.\ncc-train-episode-112812:P01:T004 | James | That's frustrating. Is there anything I can do to help?\ncc-train-episode-112812:P01:T005 | Emily | No, it's okay. I just hate when I have to do this. It feels like such a waste of time.\ncc-train-episode-112812:P01:T006 | James | I understand. It's never fun to cancel plans and then have to redo everything. But sometimes unexpected things come up and we just have to roll with it.\ncc-train-episode-112812:P01:T007 | Emily | I know, I just wish it didn't happen so often.\ncc-train-episode-112812:P01:T008 | James | Well, maybe we could come up with a backup plan in case something like this happens again. That way, rescheduling will be much easier and less time-consuming.\ncc-train-episode-112812:P01:T009 | Emily | That's a good point. Maybe we could come up with a system that makes it easier to manage these kinds of situations.\ncc-train-episode-112812:P01:T010 | James | Exactly. Let's work on that and hopefully, things won't be as frustrating in the future.\ncc-train-episode-112812:P02:T001 | Emily | You know what I'm proud of? My driving skills.\ncc-train-episode-112812:P02:T002 | James | Oh really? Why is that?\ncc-train-episode-112812:P02:T003 | Emily | Well, I always follow the speed limit and come to a complete stop at all stop signs. I'm especially careful when driving in bad weather conditions.\ncc-train-episode-112812:P02:T004 | James | That's great. It's important to drive safely.\ncc-train-episode-112812:P02:T005 | Emily | Yes, exactly. I've seen too many accidents caused by reckless driving. It's not worth the risk.\ncc-train-episode-112812:P02:T006 | James | I agree. Safety should always be our top priority when on the road. Speaking of priorities, how are you doing with rescheduling all those cancelled appointments?\ncc-train-episode-112812:P02:T007 | Emily | It's been a bit of a hassle, but I managed to get everything sorted out. I just wish I didn't have to waste so much time doing it.\ncc-train-episode-112812:P02:T008 | James | Yeah, cancelling appointments can really throw off your schedule. But at least it's all taken care of now.\ncc-train-episode-112812:P03:T001 | Emily | I'm really excited to try this new sushi place with you.\ncc-train-episode-112812:P03:T002 | James | Me too! Have you been here before?\ncc-train-episode-112812:P03:T003 | Emily | No, but I've heard great things. I love sushi.\ncc-train-episode-112812:P03:T004 | James | Same here. But sometimes I get overwhelmed with all the different rolls to choose from.\ncc-train-episode-112812:P03:T005 | Emily | Oh, I know what you mean. But I usually stick to the classic rolls like tuna or salmon.\ncc-train-episode-112812:P03:T006 | James | Yeah, those are always good choices. Hey, remember that time we went to that Indian restaurant and you tried something really spicy even though you didn't like spicy food?\ncc-train-episode-112812:P03:T007 | Emily | Oh yeah, I remember that! I don't know what I was thinking. I was sweating and my mouth was on fire.\ncc-train-episode-112812:P03:T008 | James | I thought you were going to die! But seriously, you're such a good sport about trying new things.\ncc-train-episode-112812:P03:T009 | Emily | Haha, thanks. I like to think of myself as adventurous.\ncc-train-episode-112812:P03:T010 | James | Speaking of things we've talked about before, remember when you were cancelling all those appointments a few weeks ago? How are things going now?\ncc-train-episode-112812:P03:T011 | Emily | Oh man, it was a nightmare rescheduling everything. But I learned my lesson and I'm making sure to keep my commitments now.\ncc-train-episode-112812:P03:T012 | James | That's good to hear. And hey, speaking of things people do well, I have to say you're one of the best drivers I know. You're so careful and always follow the rules of the road.\ncc-train-episode-112812:P03:T013 | Emily | Aww, thank you! I always try to be a safe driver, especially in bad weather conditions.\ncc-train-episode-112812:P03:T014 | James | Yeah, that's so important. It's nice to know that when I'm in the car with you, we're in good hands.\ncc-train-episode-112812:P03:T015 | Emily | Definitely. I take driving seriously and want to make sure everyone is safe. But right now, let's focus on this delicious sushi in front of us!\ncc-train-episode-112812:P04:T001 | Emily | I really wish I didn't have these student loans to pay off. It's such a financial burden.\ncc-train-episode-112812:P04:T002 | James | I can imagine how stressful that must be. Have you considered creating a budget to manage your expenses?\ncc-train-episode-112812:P04:T003 | Emily | I have, but it's hard to stick to it. There are always unexpected expenses that come up.\ncc-train-episode-112812:P04:T004 | James | That's true, but having a budget can at least help you prepare for those unexpected expenses. It may also help you find areas where you can cut back on spending.\ncc-train-episode-112812:P04:T005 | Emily | I guess that's a good point. Do you have any tips for sticking to a budget?\ncc-train-episode-112812:P04:T006 | James | One thing that has helped me is setting realistic goals and tracking my progress. It's also important to have a support system to hold you accountable.\ncc-train-episode-112812:P04:T007 | Emily | That's a good idea. I'll try that. Thanks for the advice.\ncc-train-episode-112812:P04:T008 | James | Of course. And remember, it's never too late to start managing your finances better. You got this.\ncc-train-episode-112812:P05:T001 | Emily | I just can't believe they went ahead and painted the office that color without even asking for our input. It's not like it's a small change that no one would notice.\ncc-train-episode-112812:P05:T002 | James | Yeah, I get where you're coming from. But at the end of the day, it's just a paint color. It's not really that big of a deal.\ncc-train-episode-112812:P05:T003 | Emily | It is a big deal to me though. I spend most of my day in this office and it's important that I feel comfortable in my workspace.\ncc-train-episode-112812:P05:T004 | James | That's understandable. But have you tried talking to your boss about it and seeing if there's a way to compromise or find a solution that works for everyone?\ncc-train-episode-112812:P05:T005 | Emily | I did talk to my boss about it, but it doesn't seem like they're willing to change it back. It's just frustrating that they don't seem to care about our opinions.\ncc-train-episode-112812:P05:T006 | James | Yeah, that can be frustrating. But don't let it get to you too much. Remember how you were so calm and patient while driving in bad weather conditions? Maybe try applying that same mindset to this situation and see if it helps.\ncc-train-episode-112812:P05:T007 | Emily | That's a good point. Thanks for reminding me to stay level-headed. And speaking of staying calm, remember when we went out for sushi and it was so relaxing?\ncc-train-episode-112812:P05:T008 | James | Yes, that was a great time. Nothing beats good food and good company.\ncc-train-episode-112812:P05:T009 | Emily | Agreed. And speaking of company, I appreciate you listening to me vent about the office. It's nice to have someone to talk to.\ncc-train-episode-112812:P05:T010 | James | Of course, that's what friends are for. And remember when you talked about your struggles with managing money for college? That takes a lot of courage to share.\ncc-train-episode-112812:P05:T011 | Emily | Yeah, it's something I'm still working on. It's a learning process. But getting back to this office situation, do you think it would be worth it to bring it up again with our boss and try to find a solution?\ncc-train-episode-112812:P05:T012 | James | It wouldn't hurt to try. Just make sure to approach it in a calm and professional manner. And if it doesn't work out, at least you know you did everything you could to voice your opinion.\nR01:S01:T001 | James | Hey, I was thinking about what you said earlier about rescheduling being such a hassle. What if we set up a digital calendar with automated alerts? That way, if something comes up, the system could notify us and suggest alternative dates automatically.\nR01:S01:T002 | Emily | That sounds like it could work. I just hate how much time it takes to manually adjust everything. If the system could handle that, it would save me a lot of stress.\nR01:S01:T003 | James | Exactly. I can set it up with some of the tools I've used before. It would sync with your phone and email, so you'd get reminders and updates in real time.\nR01:S01:T004 | Emily | I'm not sure I'm tech-savvy enough to handle that, but I'm willing to try. It's worth it if it makes things easier.\nR01:S01:T005 | James | No worries, I'll walk you through it. It's pretty straightforward once you get the hang of it.\nR01:S01:T006 | Emily | Thanks, James. I really appreciate you thinking about this. It's one less thing I have to worry about.\nR01:S01:T007 | James | Of course. Let's test it out with your next set of appointments. I can help you set it up before then.\nR01:S01:T008 | Emily | That would be great. I'll let you know when I have my next schedule ready.\nR01:S01:T009 | James | Perfect. I'll make sure the system is ready to go. We can review how it works after two weeks and see if we need to tweak it.\nR01:S01:T010 | Emily | Two weeks sounds good. I'll be able to see if it's making a difference in my routine.\nR01:S01:T011 | James | I'm confident it will. It's all about reducing the friction when life throws a curveball.\nR01:S01:T012 | Emily | Yeah, I just wish life didn't throw so many curveballs. But I guess this is a step in the right direction.\nR01:S01:T013 | James | It definitely is. And if you ever feel overwhelmed, just let me know. I'm here to help.\nR01:S01:T014 | Emily | I know, and I'm glad I have you. Let's make this system work for me.\nR01:S02:T001 | Emily | I've been thinking about what you said about approaching my boss in a calm and professional way. I'm going to talk to Elena, my new neighbor, about how she handled a similar situation at her job.\nR01:S02:T002 | Elena | Oh, I'm glad you're reaching out. I had a boss who once painted the office without consulting the team. It was really frustrating, but I found that bringing it up in a calm, solution-oriented way helped a lot.\nR01:S02:T003 | Emily | That's exactly what I need to hear. How did you manage to get them to listen?\nR01:S02:T004 | Elena | I made sure to focus on how the change affected our productivity and morale, not just my personal feelings. I suggested a compromise, like a trial period or a way to adjust the lighting to make the color more bearable.\nR01:S02:T005 | Emily | That's smart. I didn't think about framing it as a team issue instead of just my own. I'll try that approach.\nR01:S02:T006 | Elena | You should. It's all about how you present the problem. People are more likely to listen if they feel like you're working with them, not against them.\nR01:S02:T007 | Emily | I'll keep that in mind. Thanks for sharing your experience. It's really helpful.\nR01:S02:T008 | Elena | Of course. I'm here if you need more advice. It's good to have a support system, especially when dealing with things like this.\nR01:S02:T009 | Emily | I agree. I'm going to schedule a meeting with my boss and see if I can bring up the topic in a constructive way.\nR01:S02:T010 | Elena | That's a great first step. And if they don't budge, at least you've made your voice heard. You're not alone in this.\nR01:S02:T011 | Emily | I feel better already just talking about it. I'll let you know how it goes.\nR01:S02:T012 | Elena | I look forward to hearing from you. And if you ever need a sounding board, I'm always available.\nR01:S02:T013 | Emily | Thanks, Elena. I really appreciate your help and perspective.\nR01:S02:T014 | Elena | No problem at all. You're a strong and thoughtful person, Emily. I know you'll handle this well.\nR01:S03:T001 | Emily | I was thinking, James, maybe we should stick to the classic rolls at the sushi place. I know you get overwhelmed by the options, and I don't want us to spend the whole time deciding.\nR01:S03:T002 | James | That's a solid idea. I've had some weird combinations before, and honestly, the classics are always the safest bet.\nR01:S03:T003 | Emily | Exactly. I'll go with tuna or salmon, and you can pick one of those too. It'll be a good start.\nR01:S03:T004 | James | I'll do that. But I also want to try something new. Maybe I can ask the waiter for a recommendation and see what they suggest.\nR01:S03:T005 | Emily | That's a good plan. We can split the order—some classics and one or two new things. That way, we get the best of both worlds.\nR01:S03:T006 | James | I like that. It gives us a chance to explore without feeling lost in the menu.\nR01:S03:T007 | Emily | And if we don't like it, we can always go back to the classics. No pressure to try everything.\nR01:S03:T008 | James | Agreed. I'll make sure to ask the waiter about the most popular rolls and maybe a few that are a bit adventurous but not too risky.\nR01:S03:T009 | Emily | That sounds perfect. I'm excited to try this place, and I think we'll both enjoy it more with a plan in place.\nR01:S03:T010 | James | I'm looking forward to it too. It's been a while since we had a meal like this, and it's always nice to have a shared experience.\nR01:S03:T011 | Emily | I know. It's one of the things I love about spending time with you. You always make things fun.\nR01:S03:T012 | James | Well, I'm glad you feel that way. Let's make this a great night out. I'll handle the ordering, and you can just enjoy the food.\nR01:S03:T013 | Emily | Deal. I'll trust your judgment. And if we like it, we can come back again.\nR01:S03:T014 | James | I'd be happy to take you again. This is going to be a good one.",
+      "prompt_sha256": "5c7e37ebe7ed9e6ce1446c163939cf7cbcef0284b20094b8830be234a58554e2",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily is frustrated with rescheduling her appointments?",
+          "options": {
+            "A": "It takes too much time and causes stress.",
+            "B": "She doesn't like the new sushi place.",
+            "C": "Her boss painted the office without consulting her.",
+            "D": "She has a lot of unexpected expenses."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T005",
+            "cc-train-episode-112812:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T005",
+              "cc-train-episode-112812:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "rescheduling hassle",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary goal of James when he suggests a digital calendar with automated alerts?",
+          "options": {
+            "A": "To help Emily manage her time better during emergencies.",
+            "B": "To make the sushi menu easier to navigate.",
+            "C": "To help her boss understand her feelings about the office color.",
+            "D": "To help her manage her student loans."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "digital calendar solution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily is proud of her driving skills?",
+          "options": {
+            "A": "She always follows the speed limit and stops completely at stop signs.",
+            "B": "She can reschedule appointments quickly.",
+            "C": "She is good at managing her finances.",
+            "D": "She is able to handle office color changes calmly."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P02:T003",
+            "cc-train-episode-112812:P03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P02:T003",
+              "cc-train-episode-112812:P03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "driving skills",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily is considering talking to her boss about the office color again?",
+          "options": {
+            "A": "She wants to find a compromise to improve the workspace environment.",
+            "B": "She is trying to get better at managing her student loans.",
+            "C": "She is excited to try new sushi rolls.",
+            "D": "She wants to reschedule her appointments more efficiently."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P05:T011",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P05:T011",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "office color issue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the possible ways Emily could reduce the hassle of rescheduling appointments?",
+          "options": {
+            "A": "Use a digital calendar with automated alerts.",
+            "B": "Talk to her boss about the office color in a calm and professional way.",
+            "C": "Stick to classic sushi rolls to avoid decision fatigue.",
+            "D": "Create a budget to manage unexpected expenses.",
+            "E": "Ask the waiter for recommendations at the sushi place."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "cc-train-episode-112812:P04:T002",
+            "cc-train-episode-112812:P04:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "cc-train-episode-112812:P04:T002",
+              "cc-train-episode-112812:P04:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "rescheduling solutions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the key factors that Elena suggests Emily consider when talking to her boss about the office color?",
+          "options": {
+            "A": "Framing the issue as a team concern rather than a personal one.",
+            "B": "Focusing on how the change affects productivity and morale.",
+            "C": "Suggesting a trial period for the new color.",
+            "D": "Trying new sushi rolls to expand her palate.",
+            "E": "Using a digital calendar to manage her schedule."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "office color discussion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily talks to Elena about handling a similar situation with her boss.",
+            "I2": "Emily mentions her frustration with rescheduling appointments.",
+            "I3": "James suggests using a digital calendar with automated alerts.",
+            "I4": "Emily decides to schedule a meeting with her boss to discuss the office color."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P01:T001",
+            "R01:S01:T001",
+            "R01:S02:T001",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P01:T001",
+              "R01:S01:T001",
+              "R01:S02:T001",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she is proud of her driving skills.",
+            "I2": "James mentions that Emily is one of the best drivers he knows.",
+            "I3": "Emily recalls the time she tried something spicy at the Indian restaurant.",
+            "I4": "James reminds her of that incident and praises her for being a good sport."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-112812:P02:T001",
+            "cc-train-episode-112812:P03:T006",
+            "cc-train-episode-112812:P03:T007",
+            "cc-train-episode-112812:P03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-112812:P02:T001",
+              "cc-train-episode-112812:P03:T006",
+              "cc-train-episode-112812:P03:T007",
+              "cc-train-episode-112812:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

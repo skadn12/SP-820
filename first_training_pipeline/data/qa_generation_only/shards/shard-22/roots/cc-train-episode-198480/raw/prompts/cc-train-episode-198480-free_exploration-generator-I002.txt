@@ -1,0 +1,108 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.
+cc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?
+cc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.
+cc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?
+cc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.
+cc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?
+cc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.
+cc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!
+cc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.
+cc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?
+cc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.
+cc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.
+cc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.
+cc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?
+cc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.
+cc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.
+cc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.
+cc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?
+cc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.
+cc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?
+cc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.
+cc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.
+cc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.
+cc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.
+cc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?
+cc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.
+cc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.
+cc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.
+cc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.
+cc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.
+cc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?
+cc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?
+cc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.
+cc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?
+cc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.
+cc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?
+cc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.
+cc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.
+cc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.
+cc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.
+cc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.
+cc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.
+cc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.
+cc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.
+cc-train-episode-198480:P05:T002 | David | That's great! What did you do?
+cc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.
+cc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.
+cc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.
+cc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?
+cc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.
+cc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.
+cc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.
+cc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.
+cc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.
+R01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.
+R01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?
+R01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.
+R01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.
+R01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.
+R01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.
+R01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.
+R01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.
+R01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?
+R01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.
+R01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.
+R01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.
+R01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.
+R01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.
+R01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.
+R01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.
+R01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.
+R01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.
+R01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.
+R01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.
+R01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.
+R01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.
+R01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.
+R01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.
+R01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.
+R01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.
+R01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.
+R01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.
+R01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.
+R01:S03:T002 | David | I see. What did he say specifically?
+R01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.
+R01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.
+R01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.
+R01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.
+R01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.
+R01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.
+R01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.
+R01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.
+R01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.
+R01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.
+R01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.
+R01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?

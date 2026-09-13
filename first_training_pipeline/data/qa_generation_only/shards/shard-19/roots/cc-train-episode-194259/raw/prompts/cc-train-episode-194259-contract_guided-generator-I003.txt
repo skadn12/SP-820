@@ -1,0 +1,119 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "resource allocation strategy",
+  "required_evidence_groups": {
+    "before_state": [
+      "R01:S01:T006"
+    ],
+    "trigger": [
+      "R01:S02:T003"
+    ],
+    "after_state": [
+      "R01:S02:T008"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "resource allocation strategy", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-194259:P01:T001 | Liam | Mentor, I'm being considered for a reward for all the work I've done to help others. I hope I get it.
+cc-train-episode-194259:P01:T002 | Elena | That's great news, Mentee. What kind of reward is it?
+cc-train-episode-194259:P01:T003 | Liam | It's a community service award. I've been volunteering at the local homeless shelter, organizing food drives, and tutoring kids in need.
+cc-train-episode-194259:P01:T004 | Elena | That's truly inspiring, Mentee. You deserve it. Do you know when you'll find out if you've won?
+cc-train-episode-194259:P01:T005 | Liam | They'll be announcing the winner next week. I'm keeping my fingers crossed.
+cc-train-episode-194259:P01:T006 | Elena | I'm sure you'll win, Mentee. You've been doing great work for the community. I remember when you first came to me, you were looking for ways to contribute to society. Now, you're a role model for others.
+cc-train-episode-194259:P01:T007 | Liam | Thank you, Mentor. I've come a long way with your help and guidance. I remember you showed me how to use my skills and passions for the greater good.
+cc-train-episode-194259:P01:T008 | Elena | It's always a pleasure to see my mentees thrive and make a positive impact. Keep up the good work, Mentee, and don't forget to inspire others along the way.
+cc-train-episode-194259:P01:T009 | Liam | I won't, Mentor. I'll continue to pay it forward and give back whenever I can. Thank you again for your support.
+cc-train-episode-194259:P02:T001 | Liam | Hi Mentor, I was wondering if you would like some help carrying your groceries today?
+cc-train-episode-194259:P02:T002 | Elena | Oh, that's very kind of you, Mentee. I would appreciate the help.
+cc-train-episode-194259:P02:T003 | Liam | No problem at all. I'd be happy to help. So, how has your week been so far?
+cc-train-episode-194259:P02:T004 | Elena | It's been busy as usual. I've been meeting with different mentees and answering their questions.
+cc-train-episode-194259:P02:T005 | Liam | That's great. Speaking of mentoring, I think you've been an amazing mentor to me. You've helped me grow and become a better person. Thank you for that.
+cc-train-episode-194259:P02:T006 | Elena | I'm glad to hear that, Mentee. It's always rewarding to see mentees like you succeed and reach their goals.
+cc-train-episode-194259:P02:T007 | Liam | Actually, I was also hoping we could be friends. I admire your kindness and I think we have a lot in common.
+cc-train-episode-194259:P02:T008 | Elena | I appreciate that, Mentee. While I'm flattered, I think it's important to maintain a professional relationship as well. But don't worry, we can still have a positive mentor-mentee dynamic.
+cc-train-episode-194259:P02:T009 | Liam | Of course, I completely understand. Thank you for being such a great mentor. I'll see you next week for our scheduled session.
+cc-train-episode-194259:P02:T010 | Elena | Looking forward to it, Mentee. Have a great day.
+cc-train-episode-194259:P03:T001 | Liam | Hey Mentor, I replaced the engine in my car last weekend.
+cc-train-episode-194259:P03:T002 | Elena | That's impressive, Mentee. What made you decide to replace the engine?
+cc-train-episode-194259:P03:T003 | Liam | I wasn't happy with the current engine performance. It was giving me a lot of trouble, and I had to keep taking it to the mechanic every few months. So I thought it was time for a change.
+cc-train-episode-194259:P03:T004 | Elena | It sounds like you took a proactive approach to fix the problem. Did you manage to get the car running smoothly now?
+cc-train-episode-194259:P03:T005 | Liam | Yes, the new engine is working great, and the car is running more smoothly than ever before. It's amazing how much of a difference a good engine can make.
+cc-train-episode-194259:P03:T006 | Elena | I'm glad to hear that. It's important to keep your car running efficiently to avoid unnecessary expenses down the road.
+cc-train-episode-194259:P03:T007 | Liam | Absolutely. It's also a good feeling to know that I did something beneficial for my car.
+cc-train-episode-194259:P03:T008 | Elena | That's a great attitude, Mentee. Your willingness to take action and fix things is an admirable quality.
+cc-train-episode-194259:P03:T009 | Liam | Thank you, Mentor. I learned a lot by doing it myself. It was a challenging task, but ultimately rewarding.
+cc-train-episode-194259:P03:T010 | Elena | I commend you for your initiative and determination, Mentee. You are setting a great example for others to follow.
+cc-train-episode-194259:P03:T011 | Liam | Thanks again, Mentor. I'm just glad I could do something to improve the state of my car.
+cc-train-episode-194259:P04:T001 | Liam | Hey Mentor, have you ever played tennis?
+cc-train-episode-194259:P04:T002 | Elena | Yes, I have played tennis a few times in the past. Why do you ask?
+cc-train-episode-194259:P04:T003 | Liam | I recently took an interest in tennis and have been watching a lot of matches at Wimbledon. I really enjoy it!
+cc-train-episode-194259:P04:T004 | Elena | That's great to hear, Mentee. Tennis is a wonderful sport and watching matches in person can be quite an experience.
+cc-train-episode-194259:P04:T005 | Liam | I actually went to Wimbledon to watch a few matches last year. It was amazing! I loved the atmosphere and the energy of the crowd.
+cc-train-episode-194259:P04:T006 | Elena | That sounds like a wonderful experience. Did you play tennis when you were there too?
+cc-train-episode-194259:P04:T007 | Liam | No, I just watched the matches. I haven't played tennis yet, but I'm interested in learning. Do you have any tips or suggestions for me?
+cc-train-episode-194259:P04:T008 | Elena | Sure, I can definitely help you out. We can start by finding a local tennis court and practicing your swings and shots. We can also watch some instructional videos and work on your technique.
+cc-train-episode-194259:P04:T009 | Liam | That sounds great, Mentor. I'm really excited to get started and become a better tennis player.
+cc-train-episode-194259:P04:T010 | Elena | I'm excited for you too, Mentee. Learning a new sport can be a great way to stay active and have fun. Let me know when you're ready to get started and we'll make a plan.
+cc-train-episode-194259:P05:T001 | Liam | Mentor, I still can't believe how much my life has changed since finding out I'm pregnant.
+cc-train-episode-194259:P05:T002 | Elena | I know, Mentee, it's a big change. But it can also be a wonderful and exciting opportunity.
+cc-train-episode-194259:P05:T003 | Liam | Yes, I've been trying to stay positive and make plans for the future. I'm just a bit nervous about the whole thing.
+cc-train-episode-194259:P05:T004 | Elena | That's completely understandable. It's a big responsibility, but I know you're going to be a great mom.
+cc-train-episode-194259:P05:T005 | Liam | Thank you, Mentor. It means a lot to hear that. I'm just trying to figure out how to balance everything and make sure I have everything ready for the baby.
+cc-train-episode-194259:P05:T006 | Elena | Have you thought about talking to other moms in your community or joining a support group? It can be really helpful to have a network of people going through the same experience.
+cc-train-episode-194259:P05:T007 | Liam | That's a great idea, Mentor. I'll definitely look into that. It's just hard because I've been struggling to make friends at my new school since my parents' divorce.
+cc-train-episode-194259:P05:T008 | Elena | I understand. It can be tough to make new connections, especially during a difficult time. But don't worry, you'll find your people. And in the meantime, remember that you always have me to talk to.
+cc-train-episode-194259:P05:T009 | Liam | Thank you so much, Mentor. You've been such a great support system for me.
+cc-train-episode-194259:P05:T010 | Elena | Of course, Mentee. Just know that I'm here for you, every step of the way.
+R01:S01:T001 | Liam | Hey Mentor, I just found out I might be getting a community service award for all the work I've done at the shelter and with the kids.
+R01:S01:T002 | Elena | That's incredible, Mentee. You've been making a real difference in people's lives.
+R01:S01:T003 | Liam | I'm really excited, but I'm also a bit nervous about what comes next.
+R01:S01:T004 | Elena | Nervous? Why would you be nervous about something like this?
+R01:S01:T005 | Liam | Well, I don't know if I'll actually win, and I'm not sure how to handle it if I do.
+R01:S01:T006 | Elena | You should be prepared, just in case. Have you thought about what you'd say if you were asked to give a speech?
+R01:S01:T007 | Liam | Not really. I'm not the best at public speaking, to be honest.
+R01:S01:T008 | Elena | That's okay, Mentee. I can help you work on it. It's important to share your story and the impact you've made.
+R01:S01:T009 | Liam | That would be amazing, Mentor. I'd really appreciate your help with that.
+R01:S01:T010 | Elena | Of course. Let's start by talking about what you want to highlight in your speech.
+R01:S01:T011 | Liam | I want to talk about how volunteering changed my perspective and how I hope to keep helping others.
+R01:S01:T012 | Elena | That's a great message. It shows growth and purpose. I can help you structure it and make it more engaging.
+R01:S01:T013 | Liam | Thank you, Mentor. I think having your guidance will make all the difference.
+R01:S01:T014 | Elena | You're very welcome, Mentee. I'm proud of you and excited to see where this award takes you.
+R01:S02:T001 | Elena | I've been thinking about how meaningful this award could be for you, Mentee.
+R01:S02:T002 | Liam | I know, Mentor. It's a big deal, and I want to make the most of it.
+R01:S02:T003 | Elena | What if you used part of the award to support the very projects you've been working on?
+R01:S02:T004 | Liam | You mean like funding more food drives or expanding the tutoring program?
+R01:S02:T005 | Elena | Exactly. It would be a great way to give back and ensure your impact continues even after the award is given.
+R01:S02:T006 | Liam | That sounds like a really good idea. I hadn't considered that yet.
+R01:S02:T007 | Elena | I think it would be a powerful statement. You could talk to the shelter director about how the award could be used to benefit their programs.
+R01:S02:T008 | Liam | I'll definitely reach out to them. I want to make sure I'm using this opportunity to help others.
+R01:S02:T009 | Elena | That's the spirit, Mentee. I'm confident you'll make the right decisions with this chance.
+R01:S02:T010 | Liam | Thank you for helping me see it that way, Mentor. I'm going to take your advice seriously.
+R01:S02:T011 | Elena | You're very welcome. I'm here to help you every step of the way, whether it's with the speech or the award itself.
+R01:S02:T012 | Liam | I'm really grateful, Mentor. I don't know where I'd be without your support.
+R01:S02:T013 | Elena | You've come so far, Mentee. I'm just happy to have been a part of that journey.
+R01:S02:T014 | Liam | I'll make sure to keep you updated on everything, Mentor. Thank you again.
+R01:S03:T001 | Liam | Mentor, I've been thinking about how this experience might shape my future career.
+R01:S03:T002 | Elena | That's a wise thing to consider, Mentee. What are you thinking?
+R01:S03:T003 | Liam | I want to work in social services or education, maybe something that helps people like those I've met at the shelter.
+R01:S03:T004 | Elena | That's a noble path. You should highlight these experiences in your applications and interviews.
+R01:S03:T005 | Liam | I hadn't thought about that yet. I guess I should start writing down all the things I've done and how they've impacted others.
+R01:S03:T006 | Elena | Yes, and when you apply for scholarships or jobs, make sure to include these details in your personal statement.
+R01:S03:T007 | Liam | I'll do that. I think these experiences could really set me apart from other candidates.
+R01:S03:T008 | Elena | They definitely will. People look for passion and purpose in applicants, and you've got both.
+R01:S03:T009 | Liam | I just hope I can do as much good in my career as I have in my volunteer work.
+R01:S03:T010 | Elena | You already have, Mentee. Every hour you've spent helping others has been valuable.
+R01:S03:T011 | Liam | I'm going to start drafting my application materials and include all these details. Thank you for the advice.
+R01:S03:T012 | Elena | You're very welcome. I'm proud of you and your vision for the future.
+R01:S03:T013 | Liam | I'm going to make sure I use this award as a stepping stone toward that future. I owe a lot to you, Mentor.
+R01:S03:T014 | Elena | You're more than welcome, Mentee. Keep up the good work, and I'll be here to support you.

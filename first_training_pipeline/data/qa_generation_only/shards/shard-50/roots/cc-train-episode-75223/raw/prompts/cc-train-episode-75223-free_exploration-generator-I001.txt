@@ -1,0 +1,109 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I001", "intent_type": "state_transition"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I001", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-75223:P01:T001 | Emily | I just can't get over what Tyler did to me. He embarrassed me in front of my friends.
+cc-train-episode-75223:P01:T002 | James | I understand how you feel, but is revenge really the answer?
+cc-train-episode-75223:P01:T003 | Emily | Absolutely, I want to embarrass him in front of his friends too!
+cc-train-episode-75223:P01:T004 | James | But then where does it end? What if he retaliates and makes things worse?
+cc-train-episode-75223:P01:T005 | Emily | I don't care. I just want him to feel as humiliated as I did.
+cc-train-episode-75223:P01:T006 | James | Have you thought about talking to him about how his actions made you feel?
+cc-train-episode-75223:P01:T007 | Emily | No way. That would make me look weak.
+cc-train-episode-75223:P01:T008 | James | Actually, it takes strength to confront someone and address the issue. Maybe it could even lead to a resolution.
+cc-train-episode-75223:P01:T009 | Emily | Hmm, I never thought about it that way. Maybe I should try talking to him before trying to get revenge.
+cc-train-episode-75223:P01:T010 | James | That's a good idea. It's always best to try to solve conflicts in a mature and respectful way.
+cc-train-episode-75223:P02:T001 | Emily | Sorry, I just can't rent to you, James. I know you're looking for a place, but I have my rules and I don't think you'll be able to follow them.
+cc-train-episode-75223:P02:T002 | James | That's disappointing to hear. Can you at least tell me what the rules are?
+cc-train-episode-75223:P02:T003 | Emily | Well, for one, there can't be any loud parties or music after 10 pm. And I know you like to have friends over, so I'm not sure if you'd be able to adhere to that.
+cc-train-episode-75223:P02:T004 | James | I understand your concern, but I promise I can keep the noise down. And I really need a place to live, Emily.
+cc-train-episode-75223:P02:T005 | Emily | I'm sorry, James. I just can't take the risk. But look, I can put in a good word for you with some other apartment complex owners in the area. I know a few who might have openings.
+cc-train-episode-75223:P02:T006 | James | Okay, thanks for the offer. I'll take you up on that. 
+cc-train-episode-75223:P02:T007 | Emily | No problem, James. And by the way, have you heard anything about Tyler lately? 
+cc-train-episode-75223:P02:T008 | James | No, I haven't. Why do you ask?
+cc-train-episode-75223:P02:T009 | Emily | Oh, nothing. It's just that I've been thinking about how he embarrassed me in front of my friends. But I guess it's best to move on, right?
+cc-train-episode-75223:P02:T010 | James | Definitely. Forgiveness is key. Plus, I think we have bigger things to worry about, like finding me a place to live.
+cc-train-episode-75223:P02:T011 | Emily | Haha, you're right. Let's focus on that for now.
+cc-train-episode-75223:P03:T001 | Emily | Hey, did you hear? I told our boss that I'm not quitting. I want to be successful and I'm working hard to achieve my goals.
+cc-train-episode-75223:P03:T002 | James | That's great to hear, Emily. It takes a lot of determination to keep going, especially when things get tough.
+cc-train-episode-75223:P03:T003 | Emily | Yeah, exactly. I've faced a lot of setbacks, but I'm not letting them get me down. I know I can achieve what I want if I just keep pushing forward.
+cc-train-episode-75223:P03:T004 | James | I admire your perseverance, Emily. It's not always easy to stay motivated when things don't go as planned.
+cc-train-episode-75223:P03:T005 | Emily | Thanks, James. Speaking of setbacks, I remember when I wanted to get revenge on Tyler for making fun of me in front of my friends.
+cc-train-episode-75223:P03:T006 | James | Oh yeah, I remember that. Did you end up doing anything?
+cc-train-episode-75223:P03:T007 | Emily | Not yet, but I'm still planning on embarrassing him in front of his friends. It might not be the most mature thing to do, but I just can't let it go.
+cc-train-episode-75223:P03:T008 | James | Well, I hope you're also putting that determination towards your own goals and not just getting revenge on someone else. Remember how you refused to rent to me because you thought I couldn't follow your rules?
+cc-train-episode-75223:P03:T009 | Emily | Oh, right. Sorry about that, James. I guess I shouldn't judge others based on my own standards.
+cc-train-episode-75223:P03:T010 | James | It's ok, Emily. I just hope you're able to see the value in giving people a chance, even if they might not meet all of your expectations at first.
+cc-train-episode-75223:P03:T011 | Emily | You're right, James. I definitely need to work on being more open-minded and giving people a fair chance. Thanks for reminding me of that.
+cc-train-episode-75223:P04:T001 | Emily | I don't need your help. I can do it on my own.
+cc-train-episode-75223:P04:T002 | James | Okay, I understand. But just know that if you change your mind, I'm happy to lend a hand.
+cc-train-episode-75223:P04:T003 | Emily | I appreciate the offer, but I'm determined to prove to myself that I can do this without any assistance.
+cc-train-episode-75223:P04:T004 | James | What is it that you're working on, if you don't mind me asking?
+cc-train-episode-75223:P04:T005 | Emily | I'm working on a project for the boss. It's a big task, but I know I'm capable of getting it done.
+cc-train-episode-75223:P04:T006 | James | That's great. You seem really focused lately, especially after telling the boss that you won't quit.
+cc-train-episode-75223:P04:T007 | Emily | Yeah, I just have this drive to succeed and achieve my goals. Quitting is not an option for me.
+cc-train-episode-75223:P04:T008 | James | I totally understand. Speaking of goals, how's your apartment complex doing? Have you found new tenants yet?
+cc-train-episode-75223:P04:T009 | Emily | Yeah, I have. I had a few open spots, but they were quickly filled. It's going really well.
+cc-train-episode-75223:P04:T010 | James | That's awesome. I was actually looking for a place to rent a few weeks ago, but I remember you saying that you wouldn't rent to me.
+cc-train-episode-75223:P04:T011 | Emily | Yeah, I'm sorry about that. It's just that I have strict rules and I didn't think you'd be able to follow them.
+cc-train-episode-75223:P04:T012 | James | No worries, I understand. Besides, I found another place to rent and it's been great so far.
+cc-train-episode-75223:P04:T013 | Emily | That's great to hear. I'm glad you found something that works for you. And I'm glad we can still work together despite that whole situation.
+cc-train-episode-75223:P05:T001 | Emily | I just can't deal with it anymore. James, you're not pulling your weight around here. You're always taking breaks and leaving early. It's not fair to the rest of us who are working hard.
+cc-train-episode-75223:P05:T002 | James | I don't see what the problem is. We get our work done, don't we?
+cc-train-episode-75223:P05:T003 | Emily | It's not just about getting the work done. It's about equity and fairness. We all have a responsibility to put in our fair share of effort, and you're not doing that. It's frustrating to see someone just coasting by.
+cc-train-episode-75223:P05:T004 | James | Well, sorry if I'm not as motivated as you are. I don't see why you're getting so worked up about this.
+cc-train-episode-75223:P05:T005 | Emily | It's not just about me. It's about the team. We all need to contribute equally. Remember when I owned an apartment complex and I didn't rent to you because I didn't trust you to follow the rules? It's the same concept. We all have to hold ourselves accountable and do our part.
+cc-train-episode-75223:P05:T006 | James | Okay, I understand where you're coming from. I'll make sure to step up my game and contribute more.
+cc-train-episode-75223:P05:T007 | James | Hey, Emily. Can I ask you for some help with this project? I'm not very confident in my abilities to complete it on my own.
+cc-train-episode-75223:P05:T008 | Emily | No, I don't think so. I want to show that I can do this project alone and don't need anyone's help.
+cc-train-episode-75223:P05:T009 | James | But didn't we just talk about how we all need to contribute equally? I'm a part of this team too, and I need your help to make sure the project is completed successfully.
+cc-train-episode-75223:P05:T010 | Emily | You have a point. Okay, I'll help you out. Let's get to work.
+R01:S01:T001 | Emily | James, I think we need to set some clear expectations if we're going to work on this project together. I can't have you slacking off again.
+R01:S01:T002 | James | I get it, Emily. I'm not going to let that happen. I'm ready to step up and be more accountable.
+R01:S01:T003 | Emily | Good. Let's make a plan. I want to make sure we're both on the same page and that we're both doing our part.
+R01:S01:T004 | James | Absolutely. I think a structured approach would help both of us. What do you suggest?
+R01:S01:T005 | Emily | How about we break the project into phases? I can handle the research and data analysis, and you can take charge of the client outreach and presentations.
+R01:S01:T006 | James | That sounds manageable. I can start reaching out to potential clients tomorrow and set up some meetings.
+R01:S01:T007 | Emily | Perfect. And I'll prepare the data reports and compile the findings. We need to make sure we're both meeting deadlines.
+R01:S01:T008 | James | I agree. Let's set a timeline. I think we should meet every Friday to review progress and adjust if needed.
+R01:S01:T009 | Emily | Friday check-ins it is. I'll also send you weekly updates so we can stay aligned.
+R01:S01:T010 | James | That's a solid plan. I'll make sure I'm on top of my tasks and not letting you down again.
+R01:S01:T011 | Emily | I appreciate that. And I'll hold myself to the same standard. We're both in this now, so let's make it work.
+R01:S01:T012 | James | You're right. I think this will help us both grow as professionals and as a team.
+R01:S01:T013 | Emily | Exactly. I'm glad we're on the same page. Let's get started on the first phase tomorrow.
+R01:S01:T014 | James | Deal. I'll come in early and get the outreach started. Thanks for the chance to prove myself, Emily.
+R01:S02:T001 | James | Alright, Emily, let's get this project off the ground. I've mapped out the first phase and need your input on the data analysis part.
+R01:S02:T002 | Emily | I've already started compiling the data. I'll send you the preliminary findings by the end of the day today.
+R01:S02:T003 | James | That's great. I'll start drafting the outreach emails and schedule meetings with the top prospects.
+R01:S02:T004 | Emily | I'll make sure the data is clean and ready for presentation. I don't want to hold you back.
+R01:S02:T005 | James | You're not holding me back, Emily. I'm just trying to make sure we're both doing our part.
+R01:S02:T006 | Emily | I know. I'm just as committed as you are. Let's make this a success.
+R01:S02:T007 | James | Agreed. I think we should set a meeting for tomorrow at 10 AM to go over the data and finalize the outreach strategy.
+R01:S02:T008 | Emily | That works for me. I'll prepare a summary and bring it to the meeting.
+R01:S02:T009 | James | Perfect. I'll send you a calendar invite. Let's make sure we're both on time and prepared.
+R01:S02:T010 | Emily | I'll be there. I want to show that I can lead this part of the project and that I'm reliable.
+R01:S02:T011 | James | You're definitely reliable, Emily. I'm just glad we're working together now. It's a fresh start.
+R01:S02:T012 | Emily | It is. I'm glad we're past that whole thing with the apartment. I was wrong to judge you like that.
+R01:S02:T013 | James | Thanks for saying that. I hope we can build something stronger from this experience.
+R01:S02:T014 | Emily | We will. I'm looking forward to seeing what we can accomplish as a team.
+R01:S03:T001 | Emily | You know, James, I've been thinking a lot about how I used to want revenge on Tyler for embarrassing me. It's not really helping me move forward.
+R01:S03:T002 | James | I noticed that, Emily. It's a lot easier to focus on your own goals than to dwell on past hurts.
+R01:S03:T003 | Emily | You're right. I've been so caught up in wanting to make Tyler feel bad that I almost forgot why I'm working so hard now.
+R01:S03:T004 | James | That's understandable. But I think it's time to let that go and focus on what you're building here.
+R01:S03:T005 | Emily | I agree. I need to channel that same determination into my work instead of into revenge.
+R01:S03:T006 | James | Exactly. You've already shown that by not quitting your job and by working on this project with me. That's real strength.
+R01:S03:T007 | Emily | Thanks, James. I'm starting to see that. I should try talking to Tyler instead of planning something petty.
+R01:S03:T008 | James | That's a good step. It might even help you move past this and build better relationships with your coworkers.
+R01:S03:T009 | Emily | I never thought about it that way. Maybe I can just tell him how I felt and see what happens.
+R01:S03:T010 | James | That's a mature approach. You might be surprised how it turns out. I think you'll feel better about yourself after that.
+R01:S03:T011 | Emily | I hope so. I don't want to be the kind of person who holds grudges or seeks revenge. That's not who I want to be.
+R01:S03:T012 | James | You're already on the right path, Emily. I think this will help you grow in ways you haven't even considered yet.
+R01:S03:T013 | Emily | I'm ready to grow. I'll talk to Tyler this week and see if I can work things out with him.
+R01:S03:T014 | James | That's a great decision. I'm proud of you for taking that step. Let me know how it goes.

@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-57679:P01:T001 | Emily | I really don't mind doing the dishes after dinner every night. It's just become a habit for me now.\n2 | cc-train-episode-57679:P01:T002 | James | I wish I had that kind of motivation to do the dishes every night. I always let them pile up in the sink.\n3 | cc-train-episode-57679:P01:T003 | Emily | It really helps to just do them right away instead of letting them accumulate. Plus, I find it relaxing to scrub the pots and pans.\n4 | cc-train-episode-57679:P01:T004 | James | Maybe I should try washing them right after dinner too. It would be nice to have a clean kitchen every night.\n5 | cc-train-episode-57679:P01:T005 | Emily | It's definitely worth trying out. And once you get into the habit, it doesn't even feel like a chore anymore.\n6 | cc-train-episode-57679:P01:T006 | James | That's true. I remember how hard it was to get into the habit of making my bed every morning, but now it just comes naturally.\n7 | cc-train-episode-57679:P01:T007 | Emily | Exactly! It's all about developing good habits and sticking to them.\n8 | cc-train-episode-57679:P02:T001 | Emily | I just can't take it anymore, James. The world is such a mess and no one seems to care.\n9 | cc-train-episode-57679:P02:T002 | James | I know it can be overwhelming, but maybe there are things we can do to make a difference.\n10 | cc-train-episode-57679:P02:T003 | Emily | I try to do my part, but sometimes it doesn't feel like it's enough.\n11 | cc-train-episode-57679:P02:T004 | James | Every little bit counts. And maybe if more people join in, we can create a bigger impact.\n12 | cc-train-episode-57679:P02:T005 | Emily | Yeah, maybe you're right. I just feel like I'm constantly fighting an uphill battle.\n13 | cc-train-episode-57679:P02:T006 | James | It's understandable to feel that way, but you don't have to fight alone. You have friends and family who support you.\n14 | cc-train-episode-57679:P02:T007 | Emily | That's true. And I'm grateful for you, James.\n15 | cc-train-episode-57679:P02:T008 | James | Aw, thank you. And you know, you always have a calming effect on me. Like how you wash the dishes after dinner every night. It's a small act of kindness, but it makes a big difference.\n16 | cc-train-episode-57679:P02:T009 | Emily | Thanks, I'm happy to help. It's nice to know that something as simple as washing dishes can make someone feel better.\n17 | cc-train-episode-57679:P02:T010 | James | Absolutely. And maybe spreading that same kindness and positivity can help make the world a better place too.\n18 | cc-train-episode-57679:P03:T001 | Emily | I'm really excited to talk about UFOs today! Have you ever seen one?\n19 | cc-train-episode-57679:P03:T002 | James | No, I haven't. But I've heard stories from people who claim they have.\n20 | cc-train-episode-57679:P03:T003 | Emily | I've read a lot about them and some of the stories are really fascinating. Do you believe they could be real?\n21 | cc-train-episode-57679:P03:T004 | James | I don't know. It's hard to say. There's not enough concrete evidence to prove their existence or non-existence.\n22 | cc-train-episode-57679:P03:T005 | Emily | I think it's important to keep an open mind and explore all the possibilities. Maybe someday we will have concrete proof.\n23 | cc-train-episode-57679:P03:T006 | James | You're right. It's always good to keep an open mind and not dismiss anything without reason.\n24 | cc-train-episode-57679:P03:T007 | Emily | Speaking of exploring possibilities, it reminds me of when we talked about the state of the world a few months ago. It's important to keep working at it even if it seems like an uphill battle.\n25 | cc-train-episode-57679:P03:T008 | James | I couldn't agree more. It's easy to get discouraged, but we have to keep trying to make a difference. And who knows, maybe someday the truth about UFOs will be revealed too.\n26 | cc-train-episode-57679:P04:T001 | Emily | Hi there, how are you feeling?\n27 | cc-train-episode-57679:P04:T002 | James | Not great, to be honest. I just found out I have cancer.\n28 | cc-train-episode-57679:P04:T003 | Emily | I'm so sorry to hear that. Is there anything I can do to help?\n29 | cc-train-episode-57679:P04:T004 | James | Actually, I was hoping you could help me with some of the daily tasks that I might struggle with while I'm going through treatment.\n30 | cc-train-episode-57679:P04:T005 | Emily | Of course, I'm happy to help in any way I can. Just let me know what you need.\n31 | cc-train-episode-57679:P04:T006 | James | Thank you, it means a lot. I feel a bit overwhelmed with everything right now.\n32 | cc-train-episode-57679:P04:T007 | Emily | I can imagine. But please know that I'm here for you, no matter what. We'll get through this together.\n33 | cc-train-episode-57679:P04:T008 | James | Thank you, that really means a lot to me.\n34 | cc-train-episode-57679:P04:T009 | Emily | Of course. And please let me know if there's anything else you need. I'll do whatever I can to make this easier for you.\n35 | cc-train-episode-57679:P04:T010 | James | I really appreciate that. You've always been such a good friend.\n36 | cc-train-episode-57679:P04:T011 | Emily | And you've been a great neighbor. We'll get through this together, I promise. Remember when I helped you wash the dishes when you were feeling under the weather? I'll be here for you again.\n37 | cc-train-episode-57679:P04:T012 | James | Yes, that was a big help. And when you talked to me about UFOs, it really sparked my interest. Maybe we can find some interesting documentaries or books to read together during my treatments.\n38 | cc-train-episode-57679:P04:T013 | Emily | Absolutely! I'll bring some over next time I visit. And please don't hesitate to call me if you need anything.\n39 | cc-train-episode-57679:P05:T001 | Emily | So, I was thinking we should plan a neighborhood block party. We haven't had one in a while and it could be a lot of fun!\n40 | cc-train-episode-57679:P05:T002 | James | That's a great idea! I remember the last one we had, it was such a blast.\n41 | cc-train-episode-57679:P05:T003 | Emily | Exactly! And I'm happy to plan it all out. I just want to make sure everyone is happy and has a good time.\n42 | cc-train-episode-57679:P05:T004 | James | I know you always do a great job of planning events. You're so dedicated and hardworking.\n43 | cc-train-episode-57679:P05:T005 | Emily | Thank you for saying that. It means a lot. I just feel like it's important to bring our community together and have a good time.\n44 | cc-train-episode-57679:P05:T006 | James | Especially nowadays, with everything going on in the world. It's nice to have a moment of joy and celebration.\n45 | cc-train-episode-57679:P05:T007 | Emily | I completely agree. Speaking of which, have you been keeping up with the UFO news lately? It's been so fascinating.\n46 | cc-train-episode-57679:P05:T008 | James | I haven't, but I'd love to hear about it. And it's a nice distraction from everything else.\n47 | cc-train-episode-57679:P05:T009 | Emily | Definitely. And on a more serious note, have you been feeling any better since your cancer diagnosis?\n48 | cc-train-episode-57679:P05:T010 | James | I'm doing alright, thank you for asking. It's been tough, but I have a good support system and I'm staying positive.\n49 | cc-train-episode-57679:P05:T011 | Emily | I'm glad to hear that. If you ever need anything, just let me know.\n50 | cc-train-episode-57679:P05:T012 | James | Thank you, I really appreciate it. And I hope the block party planning goes smoothly. I'm sure it will be amazing with you at the helm.\n51 | cc-train-episode-57679:P05:T013 | Emily | Thanks, I'm excited to get started!\n52 | R01:S01:T001 | Emily | I found a few UFO documentaries that I think you'd really enjoy. They're pretty well-made and cover some interesting theories.\n53 | R01:S01:T002 | James | That sounds great. I've heard of a couple of books from the doctor's office that might be worth reading too.\n54 | R01:S01:T003 | Emily | What are the titles of the books? I can add them to the list.\n55 | R01:S01:T004 | James | One is called *The UFO Phenomenon* by Dr. Whitley Strieber, and another is *Close Encounters of the Fourth Kind* by Whitley Strieber again. He's a bit of a UFO enthusiast, I guess.\n56 | R01:S01:T005 | Emily | I've heard of those. I'll make sure to include them. What about the documentaries?\n57 | R01:S01:T006 | James | There's one called *UFOs: The Evidence* on Netflix, and another called *The Day the Earth Stood Still* that's more of a classic.\n58 | R01:S01:T007 | Emily | I'll check those out. I think I've seen the classic one, but I'll bring it up anyway. What else would you like to add?\n59 | R01:S01:T008 | James | Maybe a few more recent ones? I remember seeing a documentary about the Roswell incident that was pretty detailed.\n60 | R01:S01:T009 | Emily | I can look up a few more options. I want to make sure we have a good mix of old and new material.\n61 | R01:S01:T010 | James | That would be perfect. I think it's important to explore all angles, even the ones that seem outlandish.\n62 | R01:S01:T011 | Emily | Absolutely. I'll compile the list and send it to you by tomorrow. We can start reading together during your next treatment session.\n63 | R01:S01:T012 | James | That would be amazing. I'm really looking forward to it. Thank you for making this happen, Emily.\n64 | R01:S01:T013 | Emily | You're very welcome. I think it's a great way to stay positive and keep our minds engaged. I'll make sure to include some lighter reads too.\n65 | R01:S01:T014 | James | I appreciate that. It's a nice distraction, and I know you'll make it fun. Let's do this.\n66 | R01:S02:T001 | Emily | I've started putting together the list of things we need for the block party. I was wondering if you'd be up for helping out with the supplies.\n67 | R01:S02:T002 | James | Of course, I'd be happy to help. What kind of supplies are we looking at?\n68 | R01:S02:T003 | Emily | We need decorations, snacks, drinks, and maybe some games for the kids. I thought you could reach out to the local vendors and see if they'd be willing to donate or offer discounts.\n69 | R01:S02:T004 | James | That makes sense. I know a few places that might be willing to help. I can call them this weekend.\n70 | R01:S02:T005 | Emily | That's fantastic. I'll let you know if I need anything else, but this is a great start.\n71 | R01:S02:T006 | James | I'm glad I can help. It's a good way to take my mind off things and stay connected with the community.\n72 | R01:S02:T007 | Emily | Exactly. I know it's been tough with everything going on, but this is a chance to bring some joy and positivity into your life.\n73 | R01:S02:T008 | James | Thank you for thinking of me. I really need that right now. I'll get right on it with the vendors.\n74 | R01:S02:T009 | Emily | I'm counting on you, James. If you need any help with the calls or the logistics, just let me know.\n75 | R01:S02:T010 | James | I'll keep you posted. I think I can handle it, but it's good to know I can ask for help if needed.\n76 | R01:S02:T011 | Emily | You're not alone in this, James. We're all here to support you, and this block party is going to be a great way to show that.\n77 | R01:S02:T012 | James | I feel lucky to have someone like you in my life. I'll make sure to get the vendors on board and let you know how it goes.\n78 | R01:S02:T013 | Emily | I can't wait to hear from you. This is going to be a fun event, and I know you'll be a big part of it.\n79 | R01:S02:T014 | James | I'm in. Let's make this the best block party yet.\n80 | R01:S03:T001 | James | I remember one night during my treatment, I was sitting on the balcony of my hospital room, just trying to clear my head, when I saw this strange light hovering above the trees.\n81 | R01:S03:T002 | Emily | Wait, really? What did it look like?\n82 | R01:S03:T003 | James | It wasn’t a plane or a satellite. It was bright, pulsating, and kind of... silent. Like it wasn’t making any noise at all.\n83 | R01:S03:T004 | Emily | That sounds unusual. Did you get a good look at it?\n84 | R01:S03:T005 | James | Yeah, for maybe ten minutes. It just stayed there, then vanished suddenly. I didn’t tell anyone about it at the time—it felt too weird to bring up.\n85 | R01:S03:T006 | Emily | I can imagine. Did you ever figure out what it was?\n86 | R01:S03:T007 | James | No idea. But it was one of those moments that stuck with me. It was like the universe was reminding me I wasn’t alone in this strange place.\n87 | R01:S03:T008 | Emily | That’s pretty intense. I’d love to hear more about that night if you’re up for it.\n88 | R01:S03:T009 | James | Sure, I’d be happy to talk about it. It’s actually kind of comforting to share it now.\nReturn JSON only.",
+    "prompt_sha256": "1b41ecdf902b08a947d97eda26c886d8cce03ec29399e43cddb75623a444f992",
+    "dialogue_turn_count": 88,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-57679:P02:T005"
+          ],
+          "trigger": [
+            "cc-train-episode-57679:P04:T006"
+          ],
+          "after_state": [
+            "cc-train-episode-57679:P05:T004"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-57679:P03:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-57679:P03:T007"
+          ],
+          "after_state": [
+            "R01:S01:T001"
+          ]
+        },
+        "discriminative_variable": "interest in UFOs",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          18,
+          24,
+          52
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-57679:P04:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-57679:P04:T011"
+          ],
+          "after_state": [
+            "R01:S02:T008"
+          ]
+        },
+        "discriminative_variable": "emotional support effectiveness",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          27,
+          36,
+          73
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

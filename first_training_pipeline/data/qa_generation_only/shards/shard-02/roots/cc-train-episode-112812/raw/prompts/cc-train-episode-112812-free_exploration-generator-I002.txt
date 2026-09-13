@@ -1,0 +1,107 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-112812:P01:T001 | Emily | Can you believe it? I had to cancel all of my appointments today and reschedule them for next week. It's such a hassle.
+cc-train-episode-112812:P01:T002 | James | What happened? Did something come up?
+cc-train-episode-112812:P01:T003 | Emily | Yeah, I had a family emergency and had to take care of it. But now I have to spend so much time rescheduling everything.
+cc-train-episode-112812:P01:T004 | James | That's frustrating. Is there anything I can do to help?
+cc-train-episode-112812:P01:T005 | Emily | No, it's okay. I just hate when I have to do this. It feels like such a waste of time.
+cc-train-episode-112812:P01:T006 | James | I understand. It's never fun to cancel plans and then have to redo everything. But sometimes unexpected things come up and we just have to roll with it.
+cc-train-episode-112812:P01:T007 | Emily | I know, I just wish it didn't happen so often.
+cc-train-episode-112812:P01:T008 | James | Well, maybe we could come up with a backup plan in case something like this happens again. That way, rescheduling will be much easier and less time-consuming.
+cc-train-episode-112812:P01:T009 | Emily | That's a good point. Maybe we could come up with a system that makes it easier to manage these kinds of situations.
+cc-train-episode-112812:P01:T010 | James | Exactly. Let's work on that and hopefully, things won't be as frustrating in the future.
+cc-train-episode-112812:P02:T001 | Emily | You know what I'm proud of? My driving skills.
+cc-train-episode-112812:P02:T002 | James | Oh really? Why is that?
+cc-train-episode-112812:P02:T003 | Emily | Well, I always follow the speed limit and come to a complete stop at all stop signs. I'm especially careful when driving in bad weather conditions.
+cc-train-episode-112812:P02:T004 | James | That's great. It's important to drive safely.
+cc-train-episode-112812:P02:T005 | Emily | Yes, exactly. I've seen too many accidents caused by reckless driving. It's not worth the risk.
+cc-train-episode-112812:P02:T006 | James | I agree. Safety should always be our top priority when on the road. Speaking of priorities, how are you doing with rescheduling all those cancelled appointments?
+cc-train-episode-112812:P02:T007 | Emily | It's been a bit of a hassle, but I managed to get everything sorted out. I just wish I didn't have to waste so much time doing it.
+cc-train-episode-112812:P02:T008 | James | Yeah, cancelling appointments can really throw off your schedule. But at least it's all taken care of now.
+cc-train-episode-112812:P03:T001 | Emily | I'm really excited to try this new sushi place with you.
+cc-train-episode-112812:P03:T002 | James | Me too! Have you been here before?
+cc-train-episode-112812:P03:T003 | Emily | No, but I've heard great things. I love sushi.
+cc-train-episode-112812:P03:T004 | James | Same here. But sometimes I get overwhelmed with all the different rolls to choose from.
+cc-train-episode-112812:P03:T005 | Emily | Oh, I know what you mean. But I usually stick to the classic rolls like tuna or salmon.
+cc-train-episode-112812:P03:T006 | James | Yeah, those are always good choices. Hey, remember that time we went to that Indian restaurant and you tried something really spicy even though you didn't like spicy food?
+cc-train-episode-112812:P03:T007 | Emily | Oh yeah, I remember that! I don't know what I was thinking. I was sweating and my mouth was on fire.
+cc-train-episode-112812:P03:T008 | James | I thought you were going to die! But seriously, you're such a good sport about trying new things.
+cc-train-episode-112812:P03:T009 | Emily | Haha, thanks. I like to think of myself as adventurous.
+cc-train-episode-112812:P03:T010 | James | Speaking of things we've talked about before, remember when you were cancelling all those appointments a few weeks ago? How are things going now?
+cc-train-episode-112812:P03:T011 | Emily | Oh man, it was a nightmare rescheduling everything. But I learned my lesson and I'm making sure to keep my commitments now.
+cc-train-episode-112812:P03:T012 | James | That's good to hear. And hey, speaking of things people do well, I have to say you're one of the best drivers I know. You're so careful and always follow the rules of the road.
+cc-train-episode-112812:P03:T013 | Emily | Aww, thank you! I always try to be a safe driver, especially in bad weather conditions.
+cc-train-episode-112812:P03:T014 | James | Yeah, that's so important. It's nice to know that when I'm in the car with you, we're in good hands.
+cc-train-episode-112812:P03:T015 | Emily | Definitely. I take driving seriously and want to make sure everyone is safe. But right now, let's focus on this delicious sushi in front of us!
+cc-train-episode-112812:P04:T001 | Emily | I really wish I didn't have these student loans to pay off. It's such a financial burden.
+cc-train-episode-112812:P04:T002 | James | I can imagine how stressful that must be. Have you considered creating a budget to manage your expenses?
+cc-train-episode-112812:P04:T003 | Emily | I have, but it's hard to stick to it. There are always unexpected expenses that come up.
+cc-train-episode-112812:P04:T004 | James | That's true, but having a budget can at least help you prepare for those unexpected expenses. It may also help you find areas where you can cut back on spending.
+cc-train-episode-112812:P04:T005 | Emily | I guess that's a good point. Do you have any tips for sticking to a budget?
+cc-train-episode-112812:P04:T006 | James | One thing that has helped me is setting realistic goals and tracking my progress. It's also important to have a support system to hold you accountable.
+cc-train-episode-112812:P04:T007 | Emily | That's a good idea. I'll try that. Thanks for the advice.
+cc-train-episode-112812:P04:T008 | James | Of course. And remember, it's never too late to start managing your finances better. You got this.
+cc-train-episode-112812:P05:T001 | Emily | I just can't believe they went ahead and painted the office that color without even asking for our input. It's not like it's a small change that no one would notice.
+cc-train-episode-112812:P05:T002 | James | Yeah, I get where you're coming from. But at the end of the day, it's just a paint color. It's not really that big of a deal.
+cc-train-episode-112812:P05:T003 | Emily | It is a big deal to me though. I spend most of my day in this office and it's important that I feel comfortable in my workspace.
+cc-train-episode-112812:P05:T004 | James | That's understandable. But have you tried talking to your boss about it and seeing if there's a way to compromise or find a solution that works for everyone?
+cc-train-episode-112812:P05:T005 | Emily | I did talk to my boss about it, but it doesn't seem like they're willing to change it back. It's just frustrating that they don't seem to care about our opinions.
+cc-train-episode-112812:P05:T006 | James | Yeah, that can be frustrating. But don't let it get to you too much. Remember how you were so calm and patient while driving in bad weather conditions? Maybe try applying that same mindset to this situation and see if it helps.
+cc-train-episode-112812:P05:T007 | Emily | That's a good point. Thanks for reminding me to stay level-headed. And speaking of staying calm, remember when we went out for sushi and it was so relaxing?
+cc-train-episode-112812:P05:T008 | James | Yes, that was a great time. Nothing beats good food and good company.
+cc-train-episode-112812:P05:T009 | Emily | Agreed. And speaking of company, I appreciate you listening to me vent about the office. It's nice to have someone to talk to.
+cc-train-episode-112812:P05:T010 | James | Of course, that's what friends are for. And remember when you talked about your struggles with managing money for college? That takes a lot of courage to share.
+cc-train-episode-112812:P05:T011 | Emily | Yeah, it's something I'm still working on. It's a learning process. But getting back to this office situation, do you think it would be worth it to bring it up again with our boss and try to find a solution?
+cc-train-episode-112812:P05:T012 | James | It wouldn't hurt to try. Just make sure to approach it in a calm and professional manner. And if it doesn't work out, at least you know you did everything you could to voice your opinion.
+R01:S01:T001 | James | Hey, I was thinking about what you said earlier about rescheduling being such a hassle. What if we set up a digital calendar with automated alerts? That way, if something comes up, the system could notify us and suggest alternative dates automatically.
+R01:S01:T002 | Emily | That sounds like it could work. I just hate how much time it takes to manually adjust everything. If the system could handle that, it would save me a lot of stress.
+R01:S01:T003 | James | Exactly. I can set it up with some of the tools I've used before. It would sync with your phone and email, so you'd get reminders and updates in real time.
+R01:S01:T004 | Emily | I'm not sure I'm tech-savvy enough to handle that, but I'm willing to try. It's worth it if it makes things easier.
+R01:S01:T005 | James | No worries, I'll walk you through it. It's pretty straightforward once you get the hang of it.
+R01:S01:T006 | Emily | Thanks, James. I really appreciate you thinking about this. It's one less thing I have to worry about.
+R01:S01:T007 | James | Of course. Let's test it out with your next set of appointments. I can help you set it up before then.
+R01:S01:T008 | Emily | That would be great. I'll let you know when I have my next schedule ready.
+R01:S01:T009 | James | Perfect. I'll make sure the system is ready to go. We can review how it works after two weeks and see if we need to tweak it.
+R01:S01:T010 | Emily | Two weeks sounds good. I'll be able to see if it's making a difference in my routine.
+R01:S01:T011 | James | I'm confident it will. It's all about reducing the friction when life throws a curveball.
+R01:S01:T012 | Emily | Yeah, I just wish life didn't throw so many curveballs. But I guess this is a step in the right direction.
+R01:S01:T013 | James | It definitely is. And if you ever feel overwhelmed, just let me know. I'm here to help.
+R01:S01:T014 | Emily | I know, and I'm glad I have you. Let's make this system work for me.
+R01:S02:T001 | Emily | I've been thinking about what you said about approaching my boss in a calm and professional way. I'm going to talk to Elena, my new neighbor, about how she handled a similar situation at her job.
+R01:S02:T002 | Elena | Oh, I'm glad you're reaching out. I had a boss who once painted the office without consulting the team. It was really frustrating, but I found that bringing it up in a calm, solution-oriented way helped a lot.
+R01:S02:T003 | Emily | That's exactly what I need to hear. How did you manage to get them to listen?
+R01:S02:T004 | Elena | I made sure to focus on how the change affected our productivity and morale, not just my personal feelings. I suggested a compromise, like a trial period or a way to adjust the lighting to make the color more bearable.
+R01:S02:T005 | Emily | That's smart. I didn't think about framing it as a team issue instead of just my own. I'll try that approach.
+R01:S02:T006 | Elena | You should. It's all about how you present the problem. People are more likely to listen if they feel like you're working with them, not against them.
+R01:S02:T007 | Emily | I'll keep that in mind. Thanks for sharing your experience. It's really helpful.
+R01:S02:T008 | Elena | Of course. I'm here if you need more advice. It's good to have a support system, especially when dealing with things like this.
+R01:S02:T009 | Emily | I agree. I'm going to schedule a meeting with my boss and see if I can bring up the topic in a constructive way.
+R01:S02:T010 | Elena | That's a great first step. And if they don't budge, at least you've made your voice heard. You're not alone in this.
+R01:S02:T011 | Emily | I feel better already just talking about it. I'll let you know how it goes.
+R01:S02:T012 | Elena | I look forward to hearing from you. And if you ever need a sounding board, I'm always available.
+R01:S02:T013 | Emily | Thanks, Elena. I really appreciate your help and perspective.
+R01:S02:T014 | Elena | No problem at all. You're a strong and thoughtful person, Emily. I know you'll handle this well.
+R01:S03:T001 | Emily | I was thinking, James, maybe we should stick to the classic rolls at the sushi place. I know you get overwhelmed by the options, and I don't want us to spend the whole time deciding.
+R01:S03:T002 | James | That's a solid idea. I've had some weird combinations before, and honestly, the classics are always the safest bet.
+R01:S03:T003 | Emily | Exactly. I'll go with tuna or salmon, and you can pick one of those too. It'll be a good start.
+R01:S03:T004 | James | I'll do that. But I also want to try something new. Maybe I can ask the waiter for a recommendation and see what they suggest.
+R01:S03:T005 | Emily | That's a good plan. We can split the order—some classics and one or two new things. That way, we get the best of both worlds.
+R01:S03:T006 | James | I like that. It gives us a chance to explore without feeling lost in the menu.
+R01:S03:T007 | Emily | And if we don't like it, we can always go back to the classics. No pressure to try everything.
+R01:S03:T008 | James | Agreed. I'll make sure to ask the waiter about the most popular rolls and maybe a few that are a bit adventurous but not too risky.
+R01:S03:T009 | Emily | That sounds perfect. I'm excited to try this place, and I think we'll both enjoy it more with a plan in place.
+R01:S03:T010 | James | I'm looking forward to it too. It's been a while since we had a meal like this, and it's always nice to have a shared experience.
+R01:S03:T011 | Emily | I know. It's one of the things I love about spending time with you. You always make things fun.
+R01:S03:T012 | James | Well, I'm glad you feel that way. Let's make this a great night out. I'll handle the ordering, and you can just enjoy the food.
+R01:S03:T013 | Emily | Deal. I'll trust your judgment. And if we like it, we can come back again.
+R01:S03:T014 | James | I'd be happy to take you again. This is going to be a good one.

@@ -1,0 +1,114 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?
+cc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.
+cc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.
+cc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.
+cc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.
+cc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.
+cc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.
+cc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.
+cc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?
+cc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.
+cc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.
+cc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.
+cc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.
+cc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.
+cc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.
+cc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.
+cc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.
+cc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.
+cc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.
+cc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.
+cc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.
+cc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?
+cc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.
+cc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.
+cc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.
+cc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.
+cc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.
+cc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.
+cc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.
+cc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.
+cc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.
+cc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?
+cc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.
+cc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.
+cc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.
+cc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!
+cc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.
+cc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.
+cc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.
+cc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.
+cc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.
+cc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.
+cc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?
+cc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.
+cc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.
+cc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.
+cc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.
+cc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?
+cc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.
+cc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.
+cc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.
+cc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.
+cc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.
+cc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.
+cc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.
+cc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.
+cc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.
+cc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.
+cc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.
+cc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.
+R01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.
+R01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.
+R01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.
+R01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.
+R01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.
+R01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.
+R01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.
+R01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.
+R01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.
+R01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.
+R01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.
+R01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.
+R01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.
+R01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.
+R01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.
+R01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.
+R01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.
+R01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.
+R01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?
+R01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.
+R01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.
+R01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.
+R01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.
+R01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.
+R01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.
+R01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.
+R01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.
+R01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!
+R01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?
+R01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.
+R01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.
+R01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.
+R01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.
+R01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.
+R01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.
+R01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.
+R01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.
+R01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.
+R01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.
+R01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.
+R01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.
+R01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.

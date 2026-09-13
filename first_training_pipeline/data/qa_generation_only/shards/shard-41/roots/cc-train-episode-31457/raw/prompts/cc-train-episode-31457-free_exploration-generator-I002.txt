@@ -1,0 +1,110 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-31457:P01:T001 | Emily | I can't seem to fix this mistake I made and it's frustrating me. I feel like I'm wasting valuable time.
+cc-train-episode-31457:P01:T002 | James | What happened? Maybe I can help you fix it.
+cc-train-episode-31457:P01:T003 | Emily | I fell into a trap and now I can't seem to get out of it. It's affecting my work and productivity.
+cc-train-episode-31457:P01:T004 | James | Is there anything I can do to help? Have you tried asking for advice from someone else on the team?
+cc-train-episode-31457:P01:T005 | Emily | I haven't yet. I feel embarrassed to admit my mistake and I don't want to bother anyone with it.
+cc-train-episode-31457:P01:T006 | James | Don't be embarrassed, mistakes happen to everyone. And it's better to seek help than to keep struggling and wasting time. Plus, it's not a bother, we're a team and we're all here to support each other.
+cc-train-episode-31457:P01:T007 | Emily | That's true. Thank you for reminding me of that. I'll reach out to the team and see if someone can help me fix the mistake.
+cc-train-episode-31457:P01:T008 | James | No problem, that's what I'm here for. And don't forget, we all make mistakes, it's how we handle them that makes a difference.
+cc-train-episode-31457:P02:T001 | Emily | Hey, do you remember when I first started working here and I made that huge mistake that I couldn't fix?
+cc-train-episode-31457:P02:T002 | James | Yeah, I remember. It was tough to watch you go through that, but I'm glad you were able to learn from it and move on.
+cc-train-episode-31457:P02:T003 | Emily | It definitely taught me to be more careful and thorough in my work. But speaking of mistakes, I have to admit something to you.
+cc-train-episode-31457:P02:T004 | James | What is it?
+cc-train-episode-31457:P02:T005 | Emily | I was so grateful to have you in my old job that I convinced management to let me bring you with me when I took this new position. I know it may have seemed selfish, but I just felt more secure with you there.
+cc-train-episode-31457:P02:T006 | James | I had no idea, but I'm actually really happy you did that. I enjoy working with you and it's been great to have a familiar face in this new environment.
+cc-train-episode-31457:P02:T007 | Emily | I'm glad to hear that. I just hope it wasn't unfair to you in any way.
+cc-train-episode-31457:P02:T008 | James | Not at all. I was grateful for the opportunity and I'm still grateful to be working with you now.
+cc-train-episode-31457:P02:T009 | Emily | Well, I'm happy to hear that. It's nice to know we can rely on each other in both our personal and professional lives.
+cc-train-episode-31457:P03:T001 | Emily | I just can't believe I made such a huge mistake. I've been trying to fix it for hours and I'm not making any progress.
+cc-train-episode-31457:P03:T002 | James | What happened? Maybe I can help you figure it out.
+cc-train-episode-31457:P03:T003 | Emily | I accidentally deleted some important files and now I can't seem to recover them.
+cc-train-episode-31457:P03:T004 | James | That does sound frustrating. Have you tried reaching out to IT support?
+cc-train-episode-31457:P03:T005 | Emily | Yeah, I did but they said it might take some time to recover the files. I just feel like I let everyone down.
+cc-train-episode-31457:P03:T006 | James | Don't be too hard on yourself. Mistakes happen. I remember when I first started here, I made plenty of mistakes too.
+cc-train-episode-31457:P03:T007 | Emily | I just wish I could undo it all and start over.
+cc-train-episode-31457:P03:T008 | James | I understand how you feel, but unfortunately, we can't go back in time. The best thing you can do now is learn from the mistake and try to prevent it from happening again in the future.
+cc-train-episode-31457:P03:T009 | Emily | You're right. Thanks for being so understanding. Speaking of past mistakes, do you remember when I convinced you to stay in our old job?
+cc-train-episode-31457:P03:T010 | James | Yeah, I remember. To be honest, I was a bit hesitant at first, but I'm glad I stayed. Working with you has been great.
+cc-train-episode-31457:P03:T011 | Emily | Same here. I'm really grateful we get to work together.
+cc-train-episode-31457:P04:T001 | Emily | I can't believe what happened last night. It's been on my mind all day.
+cc-train-episode-31457:P04:T002 | James | What happened?
+cc-train-episode-31457:P04:T003 | Emily | I was the first one to arrive at our client's site and found James's body. I had to cover her with a blanket until the authorities arrived.
+cc-train-episode-31457:P04:T004 | James | Oh my god, that's terrible. Are you okay?
+cc-train-episode-31457:P04:T005 | Emily | I don't know. I'm still in shock. It's hard to process what happened.
+cc-train-episode-31457:P04:T006 | James | I can only imagine. If you need someone to talk to, I'm here for you.
+cc-train-episode-31457:P04:T007 | Emily | Thank you, I appreciate it. This just brings me back to the last time we talked about a mistake I made. It's hard not to blame myself for what happened.
+cc-train-episode-31457:P04:T008 | James | You can't blame yourself for something like this. It's not your fault.
+cc-train-episode-31457:P04:T009 | Emily | I know, but it's hard not to feel that way. I just keep thinking about what I could've done differently.
+cc-train-episode-31457:P04:T010 | James | It's natural to feel that way, but it's important to remember that it's not your fault. You did everything you could in that situation.
+cc-train-episode-31457:P04:T011 | Emily | Thanks, I needed to hear that. I just can't believe how quickly everything changed. One minute we were working together, and the next...
+cc-train-episode-31457:P04:T012 | James | I know. It's hard to come to terms with things like this. But we'll get through it together.
+cc-train-episode-31457:P05:T001 | Emily | Hey, how's it going?
+cc-train-episode-31457:P05:T002 | James | Good, thanks. How about you?
+cc-train-episode-31457:P05:T003 | Emily | Not bad, just trying to stay busy. Speaking of which, do you remember that time when I fell into that trap and couldn't fix my mistake?
+cc-train-episode-31457:P05:T004 | James | Yeah, I remember. It was frustrating for you.
+cc-train-episode-31457:P05:T005 | Emily | Definitely. But you know what really helped me through that time? Having you here in this job.
+cc-train-episode-31457:P05:T006 | James | Me? How so?
+cc-train-episode-31457:P05:T007 | Emily | Well, knowing I could count on you made me feel more secure and less stressed. I'm glad we're still working together.
+cc-train-episode-31457:P05:T008 | James | Me too. And speaking of mistakes, do you remember when you made that other error a few days ago?
+cc-train-episode-31457:P05:T009 | Emily | Ugh, don't remind me. It was another frustrating day.
+cc-train-episode-31457:P05:T010 | James | Well, at least you know you're not alone. We all make mistakes sometimes.
+cc-train-episode-31457:P05:T011 | Emily | That's true. And speaking of tough situations, do you remember when we had to cover up that one body?
+cc-train-episode-31457:P05:T012 | James | Yeah, it was a really sad and difficult experience.
+cc-train-episode-31457:P05:T013 | Emily | It definitely was. But I'm grateful we were able to support each other through it.
+cc-train-episode-31457:P05:T014 | James | Same here. And hey, it seems like we're doing pretty well now, right?
+cc-train-episode-31457:P05:T015 | Emily | Yeah, we are. It's nice to be able to wave to you from across the room and know we can have a good chat.
+cc-train-episode-31457:P05:T016 | James | Agreed. Here's to many more good days together.
+R01:S01:T001 | Emily | I've been trying to fix this mistake for hours, but I just can't seem to recover those files. I feel like I'm stuck in a loop.
+R01:S01:T002 | James | I know it's frustrating, but maybe it's time to take a step back and ask for help. You're not alone in this.
+R01:S01:T003 | Emily | I know, but I feel so embarrassed. I don't want to be seen as someone who can't handle basic tasks.
+R01:S01:T004 | James | You're not the first person to make a mistake like this, and you won't be the last. It's how we respond that matters.
+R01:S01:T005 | Emily | I guess you're right. I just don't want to let the team down. What if they think I'm not reliable anymore?
+R01:S01:T006 | James | They won't think that. Mistakes happen, and we all have them. The important thing is that you're taking the right step now.
+R01:S01:T007 | Emily | Okay, I'll try. I just need to figure out how to phrase the message so it doesn't sound like I'm asking for pity.
+R01:S01:T008 | James | Let me help. Just tell me what you want to say, and I'll make sure it's clear and shows you're proactive.
+R01:S01:T009 | Emily | I want to say I accidentally deleted some important files and I need help recovering them. I also want to apologize for not reaching out sooner.
+R01:S01:T010 | James | That's a good start. Let me help you put it together in a way that shows you're taking responsibility and seeking support.
+R01:S01:T011 | Emily | Thanks, James. I really appreciate you being here for me. I don't know what I'd do without you.
+R01:S01:T012 | James | You wouldn't be in this situation alone. I'm here to help, and so is the rest of the team. Just send the message and let them know you need help.
+R01:S01:T013 | Emily | Alright, I'll draft it now. I just hope someone can help me recover those files before it's too late.
+R01:S01:T014 | James | I'm sure they will. You've got this, Emily. Just take a deep breath and send it.
+R01:S02:T001 | James | Hey, Emily. You look like you're carrying a heavy weight. How are you holding up?
+R01:S02:T002 | Emily | I don't know. I keep thinking about what I could've done differently. It feels like I've failed everyone.
+R01:S02:T003 | James | You haven't failed anyone. You're doing the right thing by reaching out and trying to fix it.
+R01:S02:T004 | Emily | I just feel like I should've been more careful. This mistake is going to haunt me for a while.
+R01:S02:T005 | James | It's natural to feel that way, but this isn't the end of the world. It's a learning moment, not a failure.
+R01:S02:T006 | Emily | I know, but it's hard not to feel like I'm letting the team down. I don't want to be seen as careless.
+R01:S02:T007 | James | You're not careless. You're human. And humans make mistakes. What matters is how you handle them.
+R01:S02:T008 | Emily | I guess I just need to remind myself that I'm not alone in this. I can't fix everything on my own.
+R01:S02:T009 | James | Exactly. And that's why we're a team. You're not alone, and we're here to help you move forward.
+R01:S02:T010 | Emily | You're right. I just need to take a deep breath and trust that someone can help me recover those files.
+R01:S02:T011 | James | That's the first step. Now, let's make sure you're not stuck in this mindset for too long. You're stronger than you think.
+R01:S02:T012 | Emily | I'll try to keep that in mind. It's just hard to shake the feeling of self-blame.
+R01:S02:T013 | James | I understand. But remember, this is a chance to grow. You're not defined by this mistake.
+R01:S02:T014 | Emily | Thanks, James. I needed to hear that. I'll take it one step at a time.
+R01:S03:T001 | Emily | I think we should talk about how to prevent this from happening again. It's not just about recovering the files now, but avoiding the same issue in the future.
+R01:S03:T002 | James | That's a smart move. Let's bring the team together and make sure we all understand the best practices for file management.
+R01:S03:T003 | Emily | I agree. Maybe we can set up a system or a checklist to help everyone avoid this kind of mistake.
+R01:S03:T004 | James | That sounds like a solid plan. I can suggest a time for a meeting and we can get the team on board.
+R01:S03:T005 | Emily | Let's do that. I don't want this to happen again, and I think it's something we can all benefit from learning.
+R01:S03:T006 | James | I'll check the team's schedule and find a time that works for everyone. Let's make this a priority.
+R01:S03:T007 | Emily | Thanks, James. I know we've been through a lot together, and I'm glad we're working on this as a team.
+R01:S03:T008 | James | Me too. This is a chance for us to strengthen our processes and support each other better.
+R01:S03:T009 | Emily | I think it's also a chance for us to talk about how we can be more open about mistakes without fear of judgment.
+R01:S03:T010 | James | Absolutely. We've already shown that we can handle tough situations together. This will just make us even more resilient.
+R01:S03:T011 | Emily | I hope so. I just want to make sure we're all on the same page moving forward.
+R01:S03:T012 | James | We will be. I'll set up the meeting and send out a reminder to everyone. Let's make it a productive one.
+R01:S03:T013 | Emily | That would be great. I'm ready to move forward and learn from this experience.
+R01:S03:T014 | James | Then let's make sure we're all learning. I'll take care of the logistics, and you focus on getting the files back.

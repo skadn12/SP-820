@@ -1,0 +1,163 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-39120:P01:T001 | Emily | Did you know that I learned how to run when I was five years old?
+2 | cc-train-episode-39120:P01:T002 | Liam | Really? That's cool!
+3 | cc-train-episode-39120:P01:T003 | Emily | Yes, and now I just love to run. It makes me feel so good.
+4 | cc-train-episode-39120:P01:T004 | Liam | Can I learn how to run too?
+5 | cc-train-episode-39120:P01:T005 | Emily | Of course you can! We can start by going for a run together and I can show you some tips.
+6 | cc-train-episode-39120:P01:T006 | Liam | Yay, that sounds like fun!
+7 | cc-train-episode-39120:P01:T007 | Emily | It's important to start slowly though, so we don't get too tired or hurt ourselves.
+8 | cc-train-episode-39120:P01:T008 | Liam | I'll make sure to listen to my body and not push myself too hard.
+9 | cc-train-episode-39120:P01:T009 | Emily | That's exactly right. And remember, practice makes perfect. We can run together regularly to get better and better.
+10 | cc-train-episode-39120:P01:T010 | Liam | I can't wait to go for our first run together!
+11 | cc-train-episode-39120:P02:T001 | Emily | Today, I was supposed to deliver a package to Mrs. Saunders, but she wasn't home. I left it on her porch, but now I'm worried my boss will be mad at me.
+12 | cc-train-episode-39120:P02:T002 | Liam | Why would your boss be mad at you?
+13 | cc-train-episode-39120:P02:T003 | Emily | Because I was supposed to make sure the package was delivered directly to her and not just left on her porch.
+14 | cc-train-episode-39120:P02:T004 | Liam | Did you try calling her?
+15 | cc-train-episode-39120:P02:T005 | Emily | Yes, but she didn't answer her phone.
+16 | cc-train-episode-39120:P02:T006 | Liam | Maybe she was just out running errands like Mom sometimes does.
+17 | cc-train-episode-39120:P02:T007 | Emily | That's possible. I just hope she gets the package soon and my boss doesn't get too upset.
+18 | cc-train-episode-39120:P02:T008 | Liam | I'm sure everything will be okay. Do you remember when you learned how to run?
+19 | cc-train-episode-39120:P02:T009 | Emily | Yes, I was five years old and I loved it. It made me feel so good to run around and feel the wind in my hair.
+20 | cc-train-episode-39120:P02:T010 | Liam | I like to run too! Maybe we can go for a run together sometime.
+21 | cc-train-episode-39120:P02:T011 | Emily | That sounds like a great idea! Maybe we can even participate in a family fun run together.
+22 | cc-train-episode-39120:P02:T012 | Liam | That would be so much fun! I can't wait!
+23 | cc-train-episode-39120:P03:T001 | Emily | I hate deadlines. I always feel so rushed to finish my work.
+24 | cc-train-episode-39120:P03:T002 | Liam | Well, why don't you try to get ahead of your assignments?
+25 | cc-train-episode-39120:P03:T003 | Emily | I try, but there's always something else to do. And then I end up procrastinating until the last minute.
+26 | cc-train-episode-39120:P03:T004 | Liam | Maybe you could break up your work into smaller tasks. That way it doesn't feel as overwhelming.
+27 | cc-train-episode-39120:P03:T005 | Emily | That's a good idea. It might help me to stay on track.
+28 | cc-train-episode-39120:P03:T006 | Liam | When I have a big project to do, I like to make a checklist of all the things I need to get done. It helps me to stay organized.
+29 | cc-train-episode-39120:P03:T007 | Emily | I used to do that when I was in school. I guess I should start doing it again.
+30 | cc-train-episode-39120:P03:T008 | Liam | And remember how you told me about how you learned to run when you were five? Maybe you could apply that same determination to your work.
+31 | cc-train-episode-39120:P03:T009 | Emily | You're right. I need to push myself to stay focused and keep going, just like I did when I first learned to run. Thanks for the advice, kiddo.
+32 | cc-train-episode-39120:P04:T001 | Emily | I don't understand why my brother always gets to choose the movie we watch. It's my turn now.
+33 | cc-train-episode-39120:P04:T002 | Liam | Maybe you can ask him nicely if you can choose the movie this time. 
+34 | cc-train-episode-39120:P04:T003 | Emily | I've tried that before, but he always says no. 
+35 | cc-train-episode-39120:P04:T004 | Liam | Well, maybe you can offer to let him choose the next time. 
+36 | cc-train-episode-39120:P04:T005 | Emily | That's a good idea. Maybe if I compromise with him, he'll be more willing to let me choose the movie.
+37 | cc-train-episode-39120:P04:T006 | Liam | Yeah, compromise is always a good solution. 
+38 | cc-train-episode-39120:P04:T007 | Emily | You know, it reminds me of when I was supposed to deliver a package to Mrs. Saunders, but she wasn't home. I left it on her porch and was so worried my boss would be mad at me for not giving it to her directly. 
+39 | cc-train-episode-39120:P04:T008 | Liam | What did your boss say when he found out? 
+40 | cc-train-episode-39120:P04:T009 | Emily | Actually, he didn't say anything. I realized that I was worrying for nothing. 
+41 | cc-train-episode-39120:P04:T010 | Liam | That's good. I know how you feel though, I hate deadlines too. 
+42 | cc-train-episode-39120:P04:T011 | Emily | I just wish I could be done with school already. 
+43 | cc-train-episode-39120:P04:T012 | Liam | But remember how you said you learned to love running when you were five? Maybe there's something in school that you can learn to love too. 
+44 | cc-train-episode-39120:P04:T013 | Emily | You're right. Maybe I just need to find my niche. 
+45 | cc-train-episode-39120:P04:T014 | Liam | That's the spirit! Maybe tonight, you and your brother can find a movie that you both like. 
+46 | cc-train-episode-39120:P04:T015 | Emily | I like the way you think. Let's do it.
+47 | cc-train-episode-39120:P05:T001 | Emily |  I am determined to be successful. I have a plan and I am going to stick to it. No matter what obstacles get in my way, I am going to find a way to overcome them and achieve my goals.
+48 | cc-train-episode-39120:P05:T002 | Liam | That's great, Mom/Dad! What's your plan?
+49 | cc-train-episode-39120:P05:T003 | Emily | Well, I have set some specific goals for myself and I am going to work hard each day to achieve them.
+50 | cc-train-episode-39120:P05:T004 | Liam | What kind of goals?
+51 | cc-train-episode-39120:P05:T005 | Emily | I want to start my own business someday. I have always wanted to work for myself and be my own boss.
+52 | cc-train-episode-39120:P05:T006 | Liam | Wow, that's really cool! When did you start planning for this?
+53 | cc-train-episode-39120:P05:T007 | Emily | I have been working on this plan for a while now. I have been doing research and trying to learn everything I can about starting a business.
+54 | cc-train-episode-39120:P05:T008 | Liam | That sounds like a lot of work.
+55 | cc-train-episode-39120:P05:T009 | Emily | It is, but it's worth it if it helps me achieve my goals.
+56 | cc-train-episode-39120:P05:T010 | Liam | That makes sense. You know, when I was younger, I learned how to run and now I love it.
+57 | cc-train-episode-39120:P05:T011 | Emily | That's great, sweetie. What do you love about it?
+58 | cc-train-episode-39120:P05:T012 | Liam | I love how it feels when I run. It makes me feel strong and healthy.
+59 | cc-train-episode-39120:P05:T013 | Emily | That's awesome. I remember when I learned how to run when I was about your age. I loved it right away too.
+60 | cc-train-episode-39120:P05:T014 | Liam | Really? Did you run races or anything like that?
+61 | cc-train-episode-39120:P05:T015 | Emily | Yes, I ran in a few races and it was so much fun. It's amazing how your body can do so much when you train it properly.
+62 | cc-train-episode-39120:P05:T016 | Liam | I bet it is. Hey, speaking of delivering things, didn't you have to deliver a package to Mrs. Saunders last week?
+63 | cc-train-episode-39120:P05:T017 | Emily | Yes, I did. But when I got to her house, she wasn't home. I left the package on her porch, but now I'm worried my boss will be mad at me.
+64 | cc-train-episode-39120:P05:T018 | Liam | Don't worry, Mom/Dad. You did the best you could. If she wasn't home, it's not your fault.
+65 | cc-train-episode-39120:P05:T019 | Emily | Thank you, sweetie. I needed to hear that. And, you know, speaking of work, I've been complaining about deadlines lately.
+66 | cc-train-episode-39120:P05:T020 | Liam | Why's that?
+67 | cc-train-episode-39120:P05:T021 | Emily | I just hate that I always have to rush to finish my assignments. I wish I could just be done with school.
+68 | cc-train-episode-39120:P05:T022 | Liam | I know how you feel. Sometimes I feel the same way about my homework.
+69 | cc-train-episode-39120:P05:T023 | Emily | It's tough, isn't it? But we need to remember that deadlines help us stay on track and get our work done.
+70 | cc-train-episode-39120:P05:T024 | Liam | Yeah, that's true. Hey, remember when you and Uncle used to argue about choosing a movie?
+71 | cc-train-episode-39120:P05:T025 | Emily | Yes, I do. It was always so frustrating because he always got to pick.
+72 | cc-train-episode-39120:P05:T026 | Liam | Well, maybe you can try compromising with him next time. Let him pick the movie this time, but then you get to pick next time.
+73 | cc-train-episode-39120:P05:T027 | Emily | That's a good idea! Compromise is always a good solution to disagreements. And it's funny how our conversation led back to handling conflicts.
+74 | cc-train-episode-39120:P05:T028 | Liam | Yeah, it's important to approach conflicts calmly and find a solution that works for everyone.
+75 | cc-train-episode-39120:P05:T029 | Emily | Absolutely! And that's what I am going to do with my plan for success, too. I will handle any obstacles calmly and find the best solution to achieve my goals.
+76 | R01:S01:T001 | Emily | I've been thinking a lot about that package delivery to Mrs. Saunders. I really hope my boss doesn't take it the wrong way.
+77 | R01:S01:T002 | Liam | You did the right thing, Emily. Leaving it on the porch was the best option when she wasn't home.
+78 | R01:S01:T003 | Emily | I know, but I still feel like I let her down. I mean, I was supposed to make sure she got it directly.
+79 | R01:S01:T004 | Liam | Everyone makes mistakes sometimes. I think your boss would understand if he knows you tried your best.
+80 | R01:S01:T005 | Emily | You're probably right. I just don't want to be seen as someone who can't handle responsibility.
+81 | R01:S01:T006 | Liam | You're handling it just fine. You're even thinking about how to improve, which is what responsible people do.
+82 | R01:S01:T007 | Emily | I guess I can take a lesson from this. Maybe I should focus more on my work habits instead of worrying about one small incident.
+83 | R01:S01:T008 | Liam | Exactly. If you keep doing the things you're good at, like being organized and reliable, this won't matter much.
+84 | R01:S01:T009 | Emily | You're right. I should stop overthinking and start doing what I can to be better at my job.
+85 | R01:S01:T010 | Liam | And if your boss does say something, you can just explain what happened. You're not the first person to leave a package on a porch.
+86 | R01:S01:T011 | Emily | That's true. I think I've been making this bigger than it is. I should just keep moving forward.
+87 | R01:S01:T012 | Liam | You're learning to handle challenges like a pro. I'm proud of you.
+88 | R01:S01:T013 | Emily | Thanks, Liam. I'm glad you see it that way. I think I'll be okay.
+89 | R01:S01:T014 | Liam | You will. And if you ever need help with your work, I'm here to support you.
+90 | R01:S02:T001 | Emily | I was thinking, Liam, that we should start our runs tomorrow morning. How does 7 AM sound to you?
+91 | R01:S02:T002 | Liam | 7 AM? That's early, but I can do it. I'll make sure to bring a water bottle and wear my old running shoes.
+92 | R01:S02:T003 | Emily | Great! I brought my running watch too. It'll help us keep track of our pace and distance.
+93 | R01:S02:T004 | Liam | I like that idea. I think I'll be able to keep up with you, even if I start slow.
+94 | R01:S02:T005 | Emily | Starting slow is the key. We can take it easy at first and build up over time.
+95 | R01:S02:T006 | Liam | I'll remember to listen to my body. If I feel tired, I'll slow down or take a break.
+96 | R01:S02:T007 | Emily | That's the way to go. And if you ever feel like you're not ready, we can adjust the plan.
+97 | R01:S02:T008 | Liam | Thanks, Emily. I'm really looking forward to this. It'll be fun to run together.
+98 | R01:S02:T009 | Emily | I'm excited too. Maybe we can even make it a weekly thing. Practice makes perfect, right?
+99 | R01:S02:T010 | Liam | Definitely. I think I'll be a better runner after a few sessions with you.
+100 | R01:S02:T011 | Emily | I think you'll surprise yourself. And I'll be there to help every step of the way.
+101 | R01:S02:T012 | Liam | I can't wait. I'll be up early and ready to go.
+102 | R01:S02:T013 | Emily | That's the spirit. Let's make it a great run, and maybe even a great memory.
+103 | R01:S02:T014 | Liam | Deal! Tomorrow morning, we run.
+104 | R01:S03:T001 | Emily | I've been working on this business plan for a while now, and I think it's finally ready to share with someone.
+105 | R01:S03:T002 | Liam | That's awesome! I'd love to see it. What's it about?
+106 | R01:S03:T003 | Emily | It's about starting my own business. I want to be my own boss and work on something I'm passionate about.
+107 | R01:S03:T004 | Liam | That sounds really cool. What kind of business are you thinking about?
+108 | R01:S03:T005 | Emily | I'm not sure yet, but I have a few ideas. I've been researching different options and thinking about what I could offer.
+109 | R01:S03:T006 | Liam | I'm sure it's going to be great. You've always been really driven and focused.
+110 | R01:S03:T007 | Emily | Thanks, Liam. I think I need someone to look at it and give me their thoughts. Maybe you can help me see things I haven't considered.
+111 | R01:S03:T008 | Liam | Of course! I'll read through it and ask you questions if I don't understand something.
+112 | R01:S03:T009 | Emily | That's exactly what I need. I want to make sure it's solid before I take the next step.
+113 | R01:S03:T010 | Liam | I can't wait to see it. I think you're going to do something amazing with it.
+114 | R01:S03:T011 | Emily | I hope so. I've put a lot of time and effort into it, and I want it to be worth it.
+115 | R01:S03:T012 | Liam | You're going to make it work. I believe in you, Emily.
+116 | R01:S03:T013 | Emily | I believe in myself too. I just need to take it one step at a time, like I did when I first learned to run.
+117 | R01:S03:T014 | Liam | That's the attitude to have. I'll be here to support you, just like you supported me with running.
+118 | R01:S03:T015 | Emily | Here you go, Liam. I've printed out the initial version of the plan. I know it's not perfect, but I'd really appreciate your honest feedback.
+119 | R01:S03:T016 | Liam | Thanks, Emily. I'll take a look at it right away. Let me read through it and then we can discuss it.
+120 | R01:S03:T017 | Emily | Great, I'll wait for you. If you have any questions while you're reading, feel free to ask me.
+121 | R01:S03:T018 | Liam | I'll do that. I'm excited to see what you've come up with.
+122 | R01:S03:T019 | Emily | I'm glad you're excited. I think this is the first step toward making my dream a reality.
+123 | R01:S03:T020 | Liam | It definitely is. I'm here to help, and I know you'll do great with this.
+124 | R01:S03:T021 | Emily | Thanks, Liam. I couldn't have done it without your support.
+125 | R01:S03:T022 | Liam | You're welcome. Let's get started on this journey together.
+Return JSON only.

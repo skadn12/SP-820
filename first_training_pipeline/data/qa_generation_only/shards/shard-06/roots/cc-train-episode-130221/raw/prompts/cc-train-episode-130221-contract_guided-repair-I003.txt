@@ -1,0 +1,120 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "time management and commitment balance",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-130221:P04:T001"
+    ],
+    "trigger": [
+      "R01:S01:T006"
+    ],
+    "after_state": [
+      "R01:S01:T009"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "time management and commitment balance", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-130221:P01:T001 | Ethan | Coach, I realized that I have been very independent and I don't like to ask for help. But sometimes it becomes too difficult for me to handle everything alone.
+cc-train-episode-130221:P01:T002 | Lena | Yes, I have noticed that about you. It's good to be independent, but sometimes asking for help can make things easier for you.
+cc-train-episode-130221:P01:T003 | Ethan | I know, but I just don't want to burden anyone.
+cc-train-episode-130221:P01:T004 | Lena | I understand, but think of it this way – when you ask for help, it shows that you trust and value the other person's skills and abilities.
+cc-train-episode-130221:P01:T005 | Ethan | Hmm, that's true. I never thought about it that way.
+cc-train-episode-130221:P01:T006 | Lena | Plus, when you work with someone else, you can learn from them and improve your own skills.
+cc-train-episode-130221:P01:T007 | Ethan | That's a good point. I'll try to be more open to help from now on.
+cc-train-episode-130221:P01:T008 | Lena | Great, I'm glad to hear that. Remember, you don't have to do everything on your own to be successful. Collaboration and teamwork can be very powerful too.
+cc-train-episode-130221:P01:T009 | Ethan | Yes, I'll keep that in mind. Thanks, Coach.
+cc-train-episode-130221:P02:T001 | Ethan | Coach, I have something exciting to tell you. I felt so inspired after I sang my song again. I feel like I can conquer anything now.
+cc-train-episode-130221:P02:T002 | Lena | That's great, Athlete! I'm so happy to hear that. What do you want to do now?
+cc-train-episode-130221:P02:T003 | Ethan | I want to pursue my dreams of becoming a singer. I used to be so scared, but now I feel like I can do it.
+cc-train-episode-130221:P02:T004 | Lena | That's amazing, Athlete. I have no doubt that you'll succeed. Just remember, it's okay to ask for help sometimes and to have a support system.
+cc-train-episode-130221:P02:T005 | Ethan | I know, Coach. I've been thinking about that too. Maybe I could take some singing lessons or join a choir to improve my skills.
+cc-train-episode-130221:P02:T006 | Lena | That's a great idea. And don't forget to practice consistently. It takes hard work and dedication to achieve your dreams, but I believe in you.
+cc-train-episode-130221:P02:T007 | Ethan | I will, Coach. Thank you for always believing in me and supporting me. I couldn't have done it without you.
+cc-train-episode-130221:P02:T008 | Lena | It's my pleasure, Athlete. I'm proud of you and can't wait to see where your passion for singing takes you.
+cc-train-episode-130221:P03:T001 | Ethan | Whew, that was tough! But I think we've got the moves down now.
+cc-train-episode-130221:P03:T002 | Lena | You did great, Athlete. You're really improving.
+cc-train-episode-130221:P03:T003 | Ethan | Thanks, Coach. But I still have a long way to go before I can perform these moves on stage.
+cc-train-episode-130221:P03:T004 | Lena | I have faith in you. Just keep practicing and you'll get there.
+cc-train-episode-130221:P03:T005 | Ethan | Yeah, you're right. I just have to remind myself that it's okay to ask for help sometimes, even if I am independent.
+cc-train-episode-130221:P03:T006 | Lena | That's a really good attitude, Athlete. Remember, everyone needs help sometimes. And if you're going to pursue your dreams of becoming a singer, you'll definitely need a team to support you.
+cc-train-episode-130221:P03:T007 | Ethan | Speaking of singing, I feel so inspired after singing my song the other day. I think I'm ready to take the next step and start recording.
+cc-train-episode-130221:P03:T008 | Lena | Wow, that's great news! I can help you find a studio and a producer to work with.
+cc-train-episode-130221:P03:T009 | Ethan | Thanks, Coach. It feels good to have someone in my corner. I don't know if I could do all this on my own.
+cc-train-episode-130221:P03:T010 | Lena | Of course! That's what I'm here for. Just keep working hard and I know you'll achieve your goals.
+cc-train-episode-130221:P04:T001 | Ethan | Coach, I joined an action committee to fight for better working conditions for single mothers.
+cc-train-episode-130221:P04:T002 | Lena | That's great to hear, Athlete. I didn't know you were interested in that cause.
+cc-train-episode-130221:P04:T003 | Ethan | Yeah, well, I feel like I can make a difference and help those who are struggling. I know how hard it can be to raise a child on your own.
+cc-train-episode-130221:P04:T004 | Lena | I'm proud of you for taking action. It's important to use your platform and voice to make a positive impact.
+cc-train-episode-130221:P04:T005 | Ethan | Thanks, Coach. I just want to do my part and help those who need it.
+cc-train-episode-130221:P04:T006 | Lena | Do you think this new commitment will affect your training and performance as an athlete?
+cc-train-episode-130221:P04:T007 | Ethan | I don't think so. I've always been able to balance multiple responsibilities and I'm determined to make it work. Plus, I think this new activism will motivate me to push even harder in my training.
+cc-train-episode-130221:P04:T008 | Lena | That's a great attitude to have. Keep up the good work, and let me know if you need any support.
+cc-train-episode-130221:P04:T009 | Ethan | Thanks, Coach. I appreciate it.
+cc-train-episode-130221:P05:T001 | Ethan | Coach, I just had the most amazing experience. I went diving and it was absolutely stunning! The colorful fish and the coral reefs were so beautiful.
+cc-train-episode-130221:P05:T002 | Lena | That sounds amazing, Athlete. It's great that you found a way to relax and escape from the everyday stresses of life. 
+cc-train-episode-130221:P05:T003 | Ethan | Yes, it really was. I felt so calm and at peace underwater. It was like a whole new world down there. 
+cc-train-episode-130221:P05:T004 | Lena | It's great that you found a new hobby that brings you so much joy. Do you think you'll continue diving in the future?
+cc-train-episode-130221:P05:T005 | Ethan | Definitely! I can't wait to explore more and see what else is down there. And who knows, maybe I can use my platform as an athlete to raise awareness about the importance of preserving our oceans and their ecosystems.
+cc-train-episode-130221:P05:T006 | Lena | That's a great idea, Athlete. It's important to use your voice and influence to bring attention to important issues. It's just like when you joined the action committee to fight for better working conditions for single mothers. 
+cc-train-episode-130221:P05:T007 | Ethan | Exactly, Coach. I always want to use my platform for good and make a positive impact on the world.
+R01:S01:T001 | Ethan | Coach, I just got the go-ahead to organize our first community forum for the action committee. It's going to be about job security and affordable childcare for single mothers.
+R01:S01:T002 | Lena | That's a solid first step, Ethan. How do you plan to reach out to the community and get people involved?
+R01:S01:T003 | Ethan | I'm going to start by contacting local community centers and schools. I think they can help spread the word and bring in people who need this support the most.
+R01:S01:T004 | Lena | That makes sense. You're using your connections wisely. How will you handle the logistics of the event?
+R01:S01:T005 | Ethan | I've already reached out to a few volunteers, and I'm going to coordinate with them to set up a venue and handle registration. I'm also planning to use social media to promote it.
+R01:S01:T006 | Lena | You're really taking this seriously. I'm impressed. How do you think this will fit into your training schedule?
+R01:S01:T007 | Ethan | I've been adjusting my training times to make sure I can attend meetings and prepare for the forum. I'm also planning to do some of the groundwork during downtime or early mornings.
+R01:S01:T008 | Lena | That's a great approach. It shows you're committed to both your athletic goals and your activism. I'm here if you need help with anything.
+R01:S01:T009 | Ethan | Thanks, Coach. I know I can count on you. I just need to make sure I don't overcommit myself.
+R01:S01:T010 | Lena | Balance is key, Ethan. You're already doing the right thing by planning ahead. I have no doubt you'll manage it well.
+R01:S01:T011 | Ethan | I'm going to start by setting up a meeting with the volunteers this weekend. I'll let you know how it goes.
+R01:S01:T012 | Lena | Sounds good. And if you need anything else, just ask. This is a meaningful step, and I'm proud of you for taking it.
+R01:S01:T013 | Ethan | I appreciate that, Coach. I feel like this is something I can really make a difference with.
+R01:S01:T014 | Lena | You're already making a difference, Ethan. Keep going, and don't hesitate to reach out when you need support.
+R01:S02:T001 | Ethan | Coach, I found a local singing instructor named Marcus who specializes in vocal training for aspiring artists. I want to schedule my first lesson this week.
+R01:S02:T002 | Lena | That's fantastic, Ethan. I'm glad you're taking the initiative. What time are you thinking of booking?
+R01:S02:T003 | Ethan | I was thinking Thursday at 4 PM. It's after practice, but I can manage it if I stay on track with my routine.
+R01:S02:T004 | Lena | Thursday at 4 PM works for me too. I can meet you there and maybe even bring a few other instructors I know who might be interested in helping you.
+R01:S02:T005 | Ethan | That would be amazing. I was a little nervous about starting, but knowing you're behind me makes it easier.
+R01:S02:T006 | Lena | You should be. You've got talent and drive, Ethan. Just keep showing up and working hard, and I know you'll get there.
+R01:S02:T007 | Ethan | I'm going to call Marcus today and confirm the time. I'll let you know once I have it set.
+R01:S02:T008 | Lena | Do that. And if you need more help, just say so. I can help you find more resources or even connect you with a choir director.
+R01:S02:T009 | Ethan | Thanks, Coach. I think I'll take you up on that. I want to build a support system around my singing journey.
+R01:S02:T010 | Lena | That's the right mindset. You're not just chasing a dream – you're building a foundation for it. I'm here to help every step of the way.
+R01:S02:T011 | Ethan | I'm really excited about this. I've been practicing a few songs at home, and I can feel myself improving already.
+R01:S02:T012 | Lena | That's the power of consistent effort. Keep it up, and don't forget to record your progress so we can track your growth.
+R01:S02:T013 | Ethan | I'll start recording right away. I can't wait to see how far I can go with this.
+R01:S02:T014 | Lena | I can't wait to hear your voice grow stronger, Ethan. You're on the right path.
+R01:S02:T015 | Ethan | Okay, I just called Marcus, and he confirmed the Thursday at 4 PM slot. I'm all set for my first lesson!
+R01:S02:T016 | Lena | That's great news, Ethan! I'm proud of you for taking this step. Let me know how it goes, and I'll be there to support you every time.
+R01:S02:T017 | Ethan | I will, Coach. I'm going to record my practice sessions and bring them to the lesson so Marcus can give me specific feedback.
+R01:S02:T018 | Lena | That's a smart move. You're thinking ahead, and that's exactly what it takes to grow as an artist.
+R01:S02:T019 | Ethan | Thanks for believing in me. I'm going to make the most of this opportunity.
+R01:S02:T020 | Lena | You already are, Ethan. Keep that fire burning, and don't hesitate to reach out if you need anything else.
+R01:S03:T001 | Ethan | Coach, I went diving again last weekend, and it was even more incredible than the first time. The coral was so vibrant, and I saw a sea turtle swimming right by me.
+R01:S03:T002 | Lena | That sounds absolutely beautiful. I'm glad you're finding peace in it. What made you think of using your platform for ocean conservation?
+R01:S03:T003 | Ethan | It's just so amazing, but I also saw some damage from plastic and fishing nets. I realized how fragile it all is, and I felt like I needed to do something about it.
+R01:S03:T004 | Lena | That's a powerful realization, Ethan. You have a unique voice as an athlete, and it can really help bring attention to this cause.
+R01:S03:T005 | Ethan | I agree. I was thinking we could start a campaign that highlights the beauty of the ocean and the need to protect it. Maybe a video series or something.
+R01:S03:T006 | Lena | That's a great idea. We could partner with environmental organizations and use your social media to spread the message. I can help you draft a proposal for that.
+R01:S03:T007 | Ethan | I'd really appreciate that. I want to make sure the campaign is well-structured and has a clear message. I don't want to just jump in without a plan.
+R01:S03:T008 | Lena | Exactly. A thoughtful approach will make it more impactful. Let's start by outlining the goals and target audience for the campaign.
+R01:S03:T009 | Ethan | I'll start working on that tonight. I think the main goal should be to raise awareness about ocean pollution and encourage people to reduce their plastic use.
+R01:S03:T010 | Lena | That's a strong focus. And the target audience could be young people, especially athletes and influencers like you. They have the power to make a change.
+R01:S03:T011 | Ethan | I like that. I can use my training videos to include messages about ocean conservation. It might help people see it as something they can be part of.
+R01:S03:T012 | Lena | That's a smart way to integrate your passion with your purpose. I'll help you put it all together and find partners who can support the campaign.
+R01:S03:T013 | Ethan | Thanks, Coach. I feel like this is the kind of thing that can really make a difference. I'm ready to get started.
+R01:S03:T014 | Lena | You're already making waves, Ethan. I can't wait to see what we create together.
+REPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.
+{"candidates": [{"question_type": "single_choice", "question": "What is Ethan's main concern regarding his new commitment to the action committee?", "options": {"A": "He is worried about not having enough time for his training.", "B": "He is concerned about the financial cost of organizing the forum.", "C": "He is unsure if he can make a difference in the cause.", "D": "He is afraid of being judged by others for his activism."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["R01:S01:T006", "R01:S01:T007"], "evidence_groups": {"before_state": ["R01:S01:T006"], "trigger": ["R01:S01:T007"]}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "time management and commitment balance", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "single_choice", "question": "Which of the following best reflects Ethan's attitude toward balancing his commitments?", "options": {"A": "He believes he can manage everything on his own without any help.", "B": "He is open to seeking help and support from others.", "C": "He is unsure if he can handle the pressure of multiple responsibilities.", "D": "He feels overwhelmed and wants to quit all his commitments."}, "correct_option": "B", "gold": ["B"], "evidence_refs": ["R01:S01:T008", "R01:S02:T009", "R01:S03:T011"], "evidence_groups": {"after_state": ["R01:S01:T008", "R01:S02:T009", "R01:S03:T011"]}, "reasoning_groups_used": ["after_state"], "intent_reference": "I003", "discriminative_variable": "time management and commitment balance", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "multi_select", "question": "What are the ways Ethan is managing his time and commitments?", "options": {"A": "He is adjusting his training schedule to accommodate meetings.", "B": "He is relying solely on his own efforts without any support.", "C": "He is using early mornings for groundwork related to the forum.", "D": "He is planning to use social media for promotion.", "E": "He is avoiding any new commitments to focus on his athletic goals."}, "correct_option": "A", "gold": ["A", "C", "D"], "evidence_refs": ["R01:S01:T007", "R01:S01:T005", "R01:S01:T003"], "evidence_groups": {"after_state": ["R01:S01:T007", "R01:S01:T005", "R01:S01:T003"]}, "reasoning_groups_used": ["after_state"], "intent_reference": "I003", "discriminative_variable": "time management and commitment balance", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "ordering", "question": "Order the following statements in the sequence Ethan used to manage his new commitments and training.", "options": {"I1": "I've been adjusting my training times to make sure I can attend meetings and prepare for the forum.", "I2": "I want to build a support system around my singing journey.", "I3": "I can manage it if I stay on track with my routine.", "I4": "I think this new activism will motivate me to push even harder in my training."}, "correct_option": "I1-I3-I4-I2", "gold": ["I1", "I3", "I4", "I2"], "evidence_refs": ["R01:S01:T007", "R01:S02:T009", "R01:S04:T007", "R01:S02:T019"], "evidence_groups": {"after_state": ["R01:S01:T007", "R01:S02:T009", "R01:S04:T007", "R01:S02:T019"]}, "reasoning_groups_used": ["after_state"], "intent_reference": "I003", "discriminative_variable": "time management and commitment balance", "hypothesized_reasoning_type": "causal"}]}

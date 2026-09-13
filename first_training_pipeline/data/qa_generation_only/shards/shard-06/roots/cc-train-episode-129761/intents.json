@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-129761:P01:T001 | Emily | Hey, do you remember the time we went to the beach together?\n2 | cc-train-episode-129761:P01:T002 | James | Of course! That was so much fun.\n3 | cc-train-episode-129761:P01:T003 | Emily | I know, right? I loved playing in the sand and swimming in the ocean.\n4 | cc-train-episode-129761:P01:T004 | James | Me too. I think my favorite part was building sandcastles with you.\n5 | cc-train-episode-129761:P01:T005 | Emily | Oh yeah, I remember we spent hours building that giant castle. It was so cool.\n6 | cc-train-episode-129761:P01:T006 | James | Definitely. And do you remember when we went surfing?\n7 | cc-train-episode-129761:P01:T007 | Emily | Oh yeah! I couldn't believe we actually caught a wave together.\n8 | cc-train-episode-129761:P01:T008 | James | That was a little scary at first, but so exhilarating. I can't wait to do it again.\n9 | cc-train-episode-129761:P01:T009 | Emily | Maybe we should plan another trip to the beach soon.\n10 | cc-train-episode-129761:P01:T010 | James | Definitely. And this time, we should bring some snacks and have a picnic on the sand.\n11 | cc-train-episode-129761:P02:T001 | Emily | Whew, that was intense! I can't believe we just nailed that move.\n12 | cc-train-episode-129761:P02:T002 | James | Same here. I'm already feeling sore, but it's worth it. We're getting better every time we practice.\n13 | cc-train-episode-129761:P02:T003 | Emily | Definitely. I'm so glad we decided to take up dancing together.\n14 | cc-train-episode-129761:P02:T004 | James | Me too. It's a fun way to stay active and learn something new.\n15 | cc-train-episode-129761:P02:T005 | Emily | Speaking of learning new things, remember when we learned how to surf on our beach trip?\n16 | cc-train-episode-129761:P02:T006 | James | Oh yeah! That was so much fun. It was scary at first, but we both caught some waves eventually.\n17 | cc-train-episode-129761:P02:T007 | Emily | I still have sand in my hair from that trip.\n18 | cc-train-episode-129761:P02:T008 | James | Haha, yeah, me too. But it was worth it for the memories.\n19 | cc-train-episode-129761:P02:T009 | Emily | Absolutely. And now we have another shared memory of practicing dance moves until we were exhausted.\n20 | cc-train-episode-129761:P02:T010 | James | And we'll have plenty more memories to come. Who knows what new skills we'll learn next?\n21 | cc-train-episode-129761:P02:T011 | Emily | That's the exciting part. We'll have to brainstorm some new activities to try soon.\n22 | cc-train-episode-129761:P03:T001 | Emily | I was so fed up with my old TV that I just had to smash it with a hammer.\n23 | cc-train-episode-129761:P03:T002 | James | Whoa, that sounds extreme. What was so bad about it?\n24 | cc-train-episode-129761:P03:T003 | Emily | It was ancient and the picture quality was terrible. Plus, it kept randomly shutting off in the middle of my favorite shows.\n25 | cc-train-episode-129761:P03:T004 | James | I can understand why you were getting frustrated with it. So, did you end up getting a new one?\n26 | cc-train-episode-129761:P03:T005 | Emily | Yeah! I went to the store and bought a brand new TV. It's so much better than my old one. The picture quality is amazing and it has all these cool features.\n27 | cc-train-episode-129761:P03:T006 | James | That's awesome! What kind of features does it have?\n28 | cc-train-episode-129761:P03:T007 | Emily | It can connect to the internet so I can stream all kinds of shows and movies. And it has all these different picture modes to choose from so I can customize it to my liking.\n29 | cc-train-episode-129761:P03:T008 | James | That's really cool. It sounds like you're happy with your purchase.\n30 | cc-train-episode-129761:P03:T009 | Emily | Definitely. It's so much better than my old TV. It's like I'm watching everything in high definition now.\n31 | cc-train-episode-129761:P03:T010 | James | Speaking of upgrades, remember when we were practicing those new dance moves a few weeks ago?\n32 | cc-train-episode-129761:P03:T011 | Emily | Yeah, that was so much fun. I'm glad we kept at it until we got it right.\n33 | cc-train-episode-129761:P03:T012 | James | Me too. It's such a great feeling when you finally nail a new move.\n34 | cc-train-episode-129761:P03:T013 | Emily | Agreed. It's one of the best parts about dancing.\n35 | cc-train-episode-129761:P04:T001 | Emily | , I'm really excited about my new invention. I think it's going to be a game-changer.\n36 | cc-train-episode-129761:P04:T002 | James | That's awesome,. What kind of gadget did you come up with?\n37 | cc-train-episode-129761:P04:T003 | Emily | It's a multi-functional tool that can be used for a variety of different tasks. I've been working on it for weeks and I finally got it to work just the way I imagined.\n38 | cc-train-episode-129761:P04:T004 | James | That sounds really innovative. I'm happy for you,.\n39 | cc-train-episode-129761:P04:T005 | Emily | Thanks,. I'm hoping to test it out more and get some feedback from others. Maybe even try to market it if it works as well as I think it will.\n40 | cc-train-episode-129761:P04:T006 | James | That's a great idea. Just make sure to protect your invention with a patent or something like that.\n41 | cc-train-episode-129761:P04:T007 | Emily | Good advice,. I haven't thought that far ahead yet, but I'll definitely keep that in mind.\n42 | cc-train-episode-129761:P04:T008 | James | Yeah, it's always better to be safe than sorry. Speaking of inventions, remember when we were trying to perfect the dance moves we learned at the studio?\n43 | cc-train-episode-129761:P04:T009 | Emily | Yeah, that was a lot of work. But we got it down eventually.\n44 | cc-train-episode-129761:P04:T010 | James | Definitely. And hey, at least it was a fun workout. Unlike when you smashed your old TV and had to haul it to the trash.\n45 | cc-train-episode-129761:P04:T011 | Emily | Haha, yeah. That was definitely not a fun workout. But it was worth it to have a new and better TV.\n46 | cc-train-episode-129761:P04:T012 | James | For sure. Well, good luck with your new invention,. I'm excited to hear more about it in the future.\n47 | cc-train-episode-129761:P04:T013 | Emily | Thanks,. I'll keep you updated.\n48 | cc-train-episode-129761:P05:T001 | Emily | I'm always on the lookout for new opportunities to get ahead. It's just in my nature to want to be the best.\n49 | cc-train-episode-129761:P05:T002 | James | I get that, but sometimes taking shortcuts isn't the best way to achieve success. Hard work and dedication pays off in the end.\n50 | cc-train-episode-129761:P05:T003 | Emily | Yeah, but why work harder when you can work smarter? Finding a way to do things quicker and more efficiently is the way to succeed.\n51 | cc-train-episode-129761:P05:T004 | James | I agree with that, but there's also value in putting in the effort and taking the time to do things right. It shows that you care and are committed to doing a good job.\n52 | cc-train-episode-129761:P05:T005 | Emily | I suppose you're right. Maybe I need to find a balance between working smarter and working harder.\n53 | cc-train-episode-129761:P05:T006 | James | Exactly. And remember, success isn't just about winning or being better than others. It's about achieving your own personal goals and being proud of your own accomplishments.\n54 | cc-train-episode-129761:P05:T007 | Emily | That's a good point. I'll try to keep that in mind moving forward.\n55 | cc-train-episode-129761:P05:T008 | Emily | Speaking of goals, remember when we were practicing those new dance moves a few weeks ago?\n56 | cc-train-episode-129761:P05:T009 | James | Yeah, that was a lot of fun. We worked hard, but it was great to see the end result.\n57 | cc-train-episode-129761:P05:T010 | Emily | Definitely. And then we smashed that old TV and got a new one.\n58 | cc-train-episode-129761:P05:T011 | James | Haha, yeah that was pretty satisfying.\n59 | cc-train-episode-129761:P05:T012 | Emily | And then I remember inventing that new gadget. It was a lot of hard work, but seeing it come to life made it all worth it.\n60 | cc-train-episode-129761:P05:T013 | James | Absolutely. It's always worth putting in the effort to see something through to the end.\n61 | cc-train-episode-129761:P05:T014 | Emily | Thanks for the reminder, James. I appreciate your advice and support.\n62 | cc-train-episode-129761:P05:T015 | James | Anytime, Emily. That's what friends are for.\n63 | R01:S01:T001 | Emily | Hey James, I was thinking about that beach trip we had last summer. I've been craving some sand between my toes again.\n64 | R01:S01:T002 | James | That was a blast! I still laugh about the way you tried to build that castle with a moat and everything.\n65 | R01:S01:T003 | Emily | Right? I was so proud of that moat. I think we should go back soon. I have a weekend free next week.\n66 | R01:S01:T004 | James | That sounds perfect. I’ve been wanting to try that new surf spot near the cliffs. You up for that?\n67 | R01:S01:T005 | Emily | Absolutely! I’d love to catch some waves again. What about Saturday? I can pick up the car and we can head out early.\n68 | R01:S01:T006 | James | Saturday works for me. Let me check my schedule and confirm the time.\n69 | R01:S01:T007 | Emily | I’ll be ready by 8 a.m. We can grab breakfast on the way and then hit the beach.\n70 | R01:S01:T008 | James | That’s a great plan. I’ll bring the cooler with drinks and snacks. What about a picnic blanket?\n71 | R01:S01:T009 | Emily | Oh, I’ve got one already. It’s the same one we used last time, but I washed it and it looks brand new.\n72 | R01:S01:T010 | James | Nice! I’ll bring some chips, fruit, and that chocolate cake you love. We can have a proper picnic this time.\n73 | R01:S01:T011 | Emily | That’s so thoughtful of you. I’ll bring some lemonade and a couple of sandwiches for us to enjoy.\n74 | R01:S01:T012 | James | Perfect. I can’t wait. It’s going to be like reliving that summer all over again.\n75 | R01:S01:T013 | Emily | Me too. I just hope the weather cooperates. I don’t want to be stuck in a tent again like last time.\n76 | R01:S01:T014 | James | We’ll check the forecast before we leave. If it’s not good, we’ll just reschedule. But I think it’ll be sunny. Let’s make it happen.\n77 | R01:S02:T001 | Emily | Okay, I’ve got the list of snacks and drinks ready. Let me know when you’re free to help me pick them up.\n78 | R01:S02:T002 | James | I’ll be there in 20 minutes. I need to grab my keys and make sure the cooler is packed.\n79 | R01:S02:T003 | Emily | Cool. I’ll meet you at the store. I’ve got a few specific things in mind, like the ones we used last time.\n80 | R01:S02:T004 | James | I remember. We had that blue blanket, the red cooler, and the chocolate cake. I’ll bring the same stuff unless you want something new.\n81 | R01:S02:T005 | Emily | No, that’s perfect. I like the consistency. It makes me feel like we’re really going back to that same place.\n82 | R01:S02:T006 | James | Same here. It’s like a ritual now. I think we should stick with it for the picnic.\n83 | R01:S02:T007 | Emily | Agreed. I’ll pick up the lemonade and sandwiches. Oh, and I found a new beach towel that’s super soft.\n84 | R01:S02:T008 | James | That’s a nice touch. I’ll bring the blanket and the cooler. Let’s make sure we don’t forget the sunscreen this time.\n85 | R01:S02:T009 | Emily | Sunscreen is a must. I’m not risking a sunburn again. I’ll bring the bottles and some hats too.\n86 | R01:S02:T010 | James | Great. I’ll also bring a couple of frisbees. We can play after the picnic if the wind is right.\n87 | R01:S02:T011 | Emily | That’s a fantastic idea. I’ve been thinking about that too. It’ll be like a full day of nostalgia.\n88 | R01:S02:T012 | James | Nostalgia and fun. I can’t wait. We’ll make this the best trip yet.\n89 | R01:S02:T013 | Emily | I hope so. I’ve been looking forward to it all week. Let’s make it count.\n90 | R01:S02:T014 | James | We will. See you in 20 minutes, and let’s get this trip ready!\n91 | R01:S03:T001 | Emily | Hey James, I just finished setting up the new TV. Want to come over and see it? I think you’ll be impressed.\n92 | R01:S03:T002 | James | Sure! I’ve been curious about it since you mentioned it. I’ll be there in 10 minutes.\n93 | R01:S03:T003 | Emily | Awesome. I’ve been streaming a few shows on it, and the picture is so much clearer than my old one. It’s like watching a movie in a theater.\n94 | R01:S03:T004 | James | That’s amazing. I can’t wait to see it in action. I’ve been meaning to upgrade my setup too.\n95 | R01:S03:T005 | Emily | You should! This one has all these smart features. I can even control it with my phone now.\n96 | R01:S03:T006 | James | That’s pretty cool. I’ll bring some popcorn and a drink. Let’s make it a movie night.\n97 | R01:S03:T007 | Emily | Perfect. I’ve got a few new shows I’ve been wanting to try. We can start with one of them.\n98 | R01:S03:T008 | James | I’m in. I’ve been meaning to catch up on some of those. Let’s get comfortable and enjoy it.\n99 | R01:S03:T009 | Emily | I’ve got the couch all set. I even bought some new blankets to make it cozy.\n100 | R01:S03:T010 | James | You’re really thinking ahead. I like that. It’s like you’re preparing for the future.\n101 | R01:S03:T011 | Emily | I guess I am. It’s just a way to make things better, you know? Like how we upgraded our beach trip with snacks and a picnic.\n102 | R01:S03:T012 | James | Exactly. And now we’re upgrading our movie nights with better tech and comfort. You’re always one step ahead.\n103 | R01:S03:T013 | Emily | I just like to make sure everything is perfect. I can’t wait to see what else we can upgrade next.\n104 | R01:S03:T014 | James | I’m excited to see what you come up with. You’re always full of ideas. Let’s enjoy this one first, though.\nReturn JSON only.",
+    "prompt_sha256": "581c94483e1697da94a6c9ecf3017c4024d8ec7c8749dd1596c80a6edbc19a3f",
+    "dialogue_turn_count": 104,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-129761:P02:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-129761:P03:T010"
+          ],
+          "after_state": [
+            "cc-train-episode-129761:P04:T008"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-129761:P03:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-129761:P03:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-129761:P03:T005"
+          ]
+        },
+        "discriminative_variable": "upgrade motivation",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          22,
+          25,
+          26
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S01:T001"
+          ],
+          "trigger": [
+            "R01:S01:T013"
+          ],
+          "after_state": [
+            "R01:S02:T012"
+          ]
+        },
+        "discriminative_variable": "planning consistency",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          63,
+          75,
+          88
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

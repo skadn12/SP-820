@@ -1,0 +1,104 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-29753:P01:T001 | James | I still can't believe I saved you from that burning building.
+cc-train-episode-29753:P01:T002 | Linda | I'm so grateful to you, dear. If it weren't for you, I don't know what would have happened.
+cc-train-episode-29753:P01:T003 | James | It was just instinct, you know. Seeing you in there, I had to act fast.
+cc-train-episode-29753:P01:T004 | Linda | Well, you definitely acted fast. And now we're both safe and sound.
+cc-train-episode-29753:P01:T005 | James | It just reminds me of how much I love you and how much you mean to me.
+cc-train-episode-29753:P01:T006 | Linda | Aww, that's so sweet of you to say. I love you too.
+cc-train-episode-29753:P01:T007 | James | Remember that time we had a fire in the kitchen and I panicked?
+cc-train-episode-29753:P01:T008 | Linda | Yes! You were freaking out and I had to calm you down.
+cc-train-episode-29753:P01:T009 | James | I'm glad I was able to keep my cool this time around. I think I've learned from past experiences.
+cc-train-episode-29753:P01:T010 | Linda | You definitely have. I was impressed with how quickly and efficiently you got us out of there.
+cc-train-episode-29753:P01:T011 | James | I just hope we never have to go through something like that again.
+cc-train-episode-29753:P01:T012 | Linda | Me too, dear. Me too. But I know that if we do, we'll get through it together.
+cc-train-episode-29753:P02:T001 | James | I just finished mowing the lawn. It looks great, doesn't it?
+cc-train-episode-29753:P02:T002 | Linda | Yes, it does! I always love the way it looks when it's freshly cut.
+cc-train-episode-29753:P02:T003 | James | I know, that's why I make a point to do it every Saturday morning.
+cc-train-episode-29753:P02:T004 | Linda | It's also a good way to get some exercise.
+cc-train-episode-29753:P02:T005 | James | Exactly! Plus, it's nice to have some time outside and enjoy the fresh air.
+cc-train-episode-29753:P02:T006 | Linda | Speaking of fresh air, I'm so grateful you were able to save me from the burning building. I don't think I could have made it out on my own.
+cc-train-episode-29753:P02:T007 | James | I knew I had to do something, even though it was dangerous. I couldn't bear the thought of losing you.
+cc-train-episode-29753:P02:T008 | Linda | I'm just glad we made it out alive and that you were there to save me.
+cc-train-episode-29753:P02:T009 | James | Me too. It's moments like that when we realize how much we mean to each other.
+cc-train-episode-29753:P03:T001 | James | Wow, I saw your latest painting today and it's amazing! The colors are so vibrant and it makes me feel so happy.
+cc-train-episode-29753:P03:T002 | Linda | Thank you so much! I love how it turned out too. It was inspired by our trip to Hawaii last year.
+cc-train-episode-29753:P03:T003 | James | You know what? I think I want to buy it. I can't stop thinking about how much it would brighten up our living room.
+cc-train-episode-29753:P03:T004 | Linda | Really? That would be amazing! I would love to see it hanging up in our home every day.
+cc-train-episode-29753:P03:T005 | James | It makes me feel good to support your passion for painting. Just like how you love the way I mow the lawn every Saturday morning.
+cc-train-episode-29753:P03:T006 | Linda | Yes, I really appreciate that you take the time to make our yard look nice. It's such a great way to get some exercise too.
+cc-train-episode-29753:P03:T007 | James | Exactly! And just like how you were coughing from smoke when I carried you out of the burning building, but I did it to keep you safe.
+cc-train-episode-29753:P03:T008 | Linda | Oh my gosh, I'll never forget that moment. Thank you for being my hero and risking your own safety to save me.
+cc-train-episode-29753:P03:T009 | James | Of course, my love. It's just another example of how much I care about you. And buying your paintings is just another way for me to show it.
+cc-train-episode-29753:P04:T001 | James | You won't believe what happened, dear. I've started my own company that produces eco-friendly plastic.
+cc-train-episode-29753:P04:T002 | Linda | Wow, that's amazing! Congratulations! How did you come up with the idea?
+cc-train-episode-29753:P04:T003 | James | Well, I noticed how much damage plastic does to the environment and I wanted to do something about it. So, I researched and developed this new type of plastic that's completely biodegradable and doesn't harm the environment.
+cc-train-episode-29753:P04:T004 | Linda | That's really impressive, dear. I'm so proud of you! And it's great that your efforts are benefiting the planet.
+cc-train-episode-29753:P04:T005 | James | Yes, it's really rewarding to know that I'm contributing towards making the world a better place. And it's great that major corporations are buying our plastic. It means that it's making a big impact.
+cc-train-episode-29753:P04:T006 | Linda | Absolutely, it's wonderful to see your hard work pay off like this. It reminds me of the time when you saved me from the burning building. I knew you were brave, but that incident made me realize just how much you're willing to risk for those you love.
+cc-train-episode-29753:P04:T007 | James | Oh yes, that was a scary experience. But I couldn't let anything happen to you, my love. And it's nice that we're able to talk about those memories and still get a warm feeling inside.
+cc-train-episode-29753:P04:T008 | Linda | Definitely. And going back to your business, I'm glad that you're able to balance your professional and personal life. Like how you make time to mow the lawn every Saturday morning for me. It's those little things that show your love and care.
+cc-train-episode-29753:P04:T009 | James | You're right, dear. It's important to prioritize both aspects of our lives. And speaking of your artwork, I still love to see your paintings around the house. They make everything so colorful and bright.
+cc-train-episode-29753:P04:T010 | Linda | Thank you, dear. I'm glad you appreciate them. And it's amazing how our conversations flow from one topic to another, while still being relevant to each other. I'm grateful for the bond we share.
+cc-train-episode-29753:P05:T001 | James | I can't believe our child is going to be born soon. I don't want to miss a moment of it.
+cc-train-episode-29753:P05:T002 | Linda | I know, it's so exciting. I'm grateful that you're here for me.
+cc-train-episode-29753:P05:T003 | James | Of course, I wouldn't miss it for the world. Remember when I saved you from the burning building? That was scary, but it made me realize how much you mean to me.
+cc-train-episode-29753:P05:T004 | Linda | Yes, I remember that day. It was such a relief when you carried me out to safety. I'm glad we have each other.
+cc-train-episode-29753:P05:T005 | James | Me too. And I'm glad I can make the lawn look nice every Saturday morning. It's good exercise for me too.
+cc-train-episode-29753:P05:T006 | Linda | That's very thoughtful of you. And speaking of thoughtful, I appreciate how you support my art. Your encouragement means a lot to me.
+cc-train-episode-29753:P05:T007 | James | I believe in you and your talent. It's no wonder your paintings are so popular. Hey, speaking of success, remember when I started my own company? It's amazing to see how much it's grown.
+cc-train-episode-29753:P05:T008 | Linda | Yes, I'm so proud of you. You've worked hard to make it happen. And now, we're about to start a new chapter with our child.
+cc-train-episode-29753:P05:T009 | James | That's right. I'm actually on my way to the clinic now. I want to be there for you for every moment of the birth.
+cc-train-episode-29753:P05:T010 | Linda | Thank you so much, I couldn't do this without you. Let's meet our child together.
+R01:S01:T001 | James | I just finished mowing the lawn again. It feels good to have it all trimmed and neat.
+R01:S01:T002 | Linda | It always looks so fresh after you're done. I can't believe how consistent you are with this routine.
+R01:S01:T003 | James | Well, it's one of the few things I can do to keep myself grounded and balanced.
+R01:S01:T004 | Linda | I know, and I love that you make time for it. It's one of the ways you show me you care.
+R01:S01:T005 | James | I was thinking about how much I love your art, and I wanted to do something special to honor it.
+R01:S01:T006 | Linda | Oh, you're not going to tell me you're buying another one of my paintings, are you?
+R01:S01:T007 | James | Actually, I was going to do something a little different. I found a plaque with a quote from your latest painting.
+R01:S01:T008 | Linda | A quote? Which one? I'd love to hear it.
+R01:S01:T009 | James | It says, 'In every color, there's a story.' I thought it would be a nice way to keep your art close to me every day.
+R01:S01:T010 | Linda | That's beautiful. I'm touched that you took the time to find something like that.
+R01:S01:T011 | James | I wanted to place it right here, near the garden. It feels like the perfect spot for it.
+R01:S01:T012 | Linda | Yes, that's a lovely place. It's going to be a nice reminder of your support for my work.
+R01:S01:T013 | James | I just wanted to make sure you knew how much your art means to me, just like how I enjoy mowing the lawn for you.
+R01:S01:T014 | Linda | You always know how to make me feel appreciated. Thank you, James.
+R01:S02:T001 | Linda | James, I just called you while you're on your way to the clinic. I hope you're not too far away.
+R01:S02:T002 | James | I'm just a few minutes out, dear. I can't wait to be there with you.
+R01:S02:T003 | Linda | I know you'll be there. I just wanted to tell you how much I value our bond, how much I need you.
+R01:S02:T004 | James | You're my everything, Linda. I wouldn't be anywhere else right now if I could help it.
+R01:S02:T005 | Linda | That means the world to me. Remember when you saved me from that fire? It changed how I see our relationship.
+R01:S02:T006 | James | I remember. That moment made me realize how much I'm willing to do for you, no matter what.
+R01:S02:T007 | Linda | And I remember how you were so calm when you carried me out, even though you were coughing from the smoke.
+R01:S02:T008 | James | I was scared, but I knew I had to be strong for you. That's what love does, right?
+R01:S02:T009 | Linda | It does. And it's also what makes you mow the lawn every Saturday, even when it's not easy.
+R01:S02:T010 | James | I do it because I want to make our home a place that feels safe and beautiful for us, and for our child.
+R01:S02:T011 | Linda | That's so thoughtful. I know we're going to be okay, no matter what happens next.
+R01:S02:T012 | James | I know we are. I'm not just there for the birth, I'm there for every moment of our lives together.
+R01:S02:T013 | Linda | I'm so grateful for that. I can't wait to meet our child with you by my side.
+R01:S02:T014 | James | Me too, my love. I'll be there for every laugh, every tear, and every new beginning.
+R01:S03:T001 | Linda | James, I'm so proud of you for starting that eco-friendly plastic company. It's such a meaningful achievement.
+R01:S03:T002 | James | Thank you, Linda. I didn't think it would take off so quickly, but it's been a real success.
+R01:S03:T003 | Linda | I knew you had the drive and the heart to make a difference. It's amazing how you balance that with everything else in our lives.
+R01:S03:T004 | James | I wouldn't have been able to do it without your support. You always remind me what matters most.
+R01:S03:T005 | Linda | And I'm so glad you're making time for me, like mowing the lawn every Saturday. It shows how much you care.
+R01:S03:T006 | James | I think it's important to keep our lives in balance. Work and home, just like how we balance our love and our responsibilities.
+R01:S03:T007 | Linda | That's true. You're not just a hero in the fire, but in every part of our lives. I feel so lucky to have you.
+R01:S03:T008 | James | I feel lucky to have you too. You inspire me in so many ways, like with your art and your strength.
+R01:S03:T009 | Linda | I'm just glad we can support each other through all of this. I know we're going to be great parents.
+R01:S03:T010 | James | We will be. I'm already imagining how our child will grow up surrounded by your paintings and eco-friendly products.
+R01:S03:T011 | Linda | That's a beautiful thought. I can't wait to see what kind of person they become with both of us guiding them.
+R01:S03:T012 | James | I'm going to be there for every moment of their life, just like I was for yours.
+R01:S03:T013 | Linda | And I'm going to be there for you, always. I'm proud of you, James.
+R01:S03:T014 | James | I'm proud of us. Our journey has been full of love, growth, and the kind of strength that only comes from being together.

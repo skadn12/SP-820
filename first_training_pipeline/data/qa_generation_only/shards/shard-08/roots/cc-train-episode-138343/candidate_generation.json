@@ -1,0 +1,2639 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-138343-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-138343:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-138343:P03:T008\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-138343:P04:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-138343:P01:T001 | Emily | I really enjoyed watching the play yesterday.\ncc-train-episode-138343:P01:T002 | James | Me too! It was so funny.\ncc-train-episode-138343:P01:T003 | Emily | Yes, I laughed so much during the play. It made me feel really happy.\ncc-train-episode-138343:P01:T004 | James | Same here. I think watching comedies is the best way to relieve stress.\ncc-train-episode-138343:P01:T005 | Emily | I agree. Have you watched any other comedies recently?\ncc-train-episode-138343:P01:T006 | James | Actually, I went to see a stand-up comedy show last week.\ncc-train-episode-138343:P01:T007 | Emily | How was it?\ncc-train-episode-138343:P01:T008 | James | It was hilarious! The comedian had everyone in fits of laughter.\ncc-train-episode-138343:P01:T009 | Emily | Sounds like a great time. I haven't been to a stand-up comedy show in ages.\ncc-train-episode-138343:P01:T010 | James | You should definitely go to one soon. It's such a great way to de-stress and have fun.\ncc-train-episode-138343:P01:T011 | Emily | I will definitely keep that in mind. Thanks for the suggestion!\ncc-train-episode-138343:P01:T012 | James | No problem. Let me know if you need any recommendations.\ncc-train-episode-138343:P02:T001 | Emily | Sometimes I feel like I'm losing my mind. I forget things so easily.\ncc-train-episode-138343:P02:T002 | James | Don't worry, everyone forgets things sometimes. What do you usually forget?\ncc-train-episode-138343:P02:T003 | Emily | Mostly where I put things. Like yesterday, I spent an hour looking for my phone before realizing it was in my pocket the whole time.\ncc-train-episode-138343:P02:T004 | James | Oh no! That must have been frustrating. Do you have any tricks to help you remember where you put things?\ncc-train-episode-138343:P02:T005 | Emily | I try to put things in the same place every time, but sometimes I forget. It's definitely something I need to work on.\ncc-train-episode-138343:P02:T006 | James | I think we all have our strengths and weaknesses when it comes to memory. For me, I can remember things that happened years ago, but I forget names all the time.\ncc-train-episode-138343:P02:T007 | Emily | Yeah, I'm the same way. I can remember random facts or details, but I forget important things like appointments or deadlines.\ncc-train-episode-138343:P02:T008 | James | It sounds like we both need to work on our memory skills. Maybe we can find some tips online or talk to a professional about it.\ncc-train-episode-138343:P02:T009 | Emily | That's a good idea. Maybe we can also practice memory games or exercises to help improve our memory.\ncc-train-episode-138343:P02:T010 | James | And who knows, maybe watching more plays like the one we saw last week can help too. Laughter is always good for the brain.\ncc-train-episode-138343:P02:T011 | Emily | That's true! The play was so funny, it definitely made me feel better about my forgetfulness.\ncc-train-episode-138343:P03:T001 | Emily | This painting is amazing. The artist must have put so much time and effort into it.\ncc-train-episode-138343:P03:T002 | James | Yeah, I can see why you like it so much. The colors are so vibrant and the details are really intricate.\ncc-train-episode-138343:P03:T003 | Emily | I could honestly stare at it for hours and still find something new to appreciate.\ncc-train-episode-138343:P03:T004 | James | It's really interesting how everyone has different tastes in art. This one isn't really my style, but I can appreciate the talent that went into it.\ncc-train-episode-138343:P03:T005 | Emily | That's true. It's nice to be able to appreciate different types of art.\ncc-train-episode-138343:P03:T006 | James | Speaking of different tastes, remember when we talked about the play we watched? I really enjoyed the comedy, but you said you liked it even more.\ncc-train-episode-138343:P03:T007 | Emily | Oh yeah, I still think about some of the funny parts and laugh. It's always good to have a good laugh.\ncc-train-episode-138343:P03:T008 | James | Definitely. And to change the subject a bit, I heard you sometimes struggle with forgetfulness. That must be tough.\ncc-train-episode-138343:P03:T009 | Emily | It can be frustrating at times. I hate it when I forget where I put things and have to search for them.\ncc-train-episode-138343:P03:T010 | James | I can imagine. But hey, at least you can appreciate beautiful art like this painting. That's definitely something to be proud of.\ncc-train-episode-138343:P04:T001 | Emily |  I'm so bothered by this false rumor that's been going around.\ncc-train-episode-138343:P04:T002 | James | What rumor? I haven't heard anything.\ncc-train-episode-138343:P04:T003 | Emily | Apparently, people are saying that I cheated on my girlfriend at the party last weekend.\ncc-train-episode-138343:P04:T004 | James | What?! That's not true at all!\ncc-train-episode-138343:P04:T005 | Emily | I know, but some people are actually believing it. I've been trying to clear my name, but it's tough.\ncc-train-episode-138343:P04:T006 | James | Have you talked to your girlfriend about it?\ncc-train-episode-138343:P04:T007 | Emily | Yeah, I did. She trusts me, but it still sucks that people are trying to ruin my reputation.\ncc-train-episode-138343:P04:T008 | James | That's terrible. Do you know who started the rumor?\ncc-train-episode-138343:P04:T009 | Emily | Not sure, but it probably started because some people saw me talking to another girl at the party. But it was innocent conversation, nothing more.\ncc-train-episode-138343:P04:T010 | James | Ugh, that's so frustrating. Have you tried talking to the people spreading the rumor?\ncc-train-episode-138343:P04:T011 | Emily | I did, but some of them refuse to believe me. I guess I'll just have to wait for it to blow over.\ncc-train-episode-138343:P04:T012 | Emily | Sorry to change the subject, but do you remember that time I told you I'm always forgetful?\ncc-train-episode-138343:P04:T013 | James | Oh yeah, I remember. Is it still a problem for you?\ncc-train-episode-138343:P04:T014 | Emily | Yeah, I've been trying to work on it, but it hasn't gotten much better.\ncc-train-episode-138343:P04:T015 | James | Have you tried using reminders or writing things down?\ncc-train-episode-138343:P04:T016 | Emily | Yeah, but sometimes I forget to even write things down. It's a struggle.\ncc-train-episode-138343:P04:T017 | James | Well, just keep working on it. I believe in you.\ncc-train-episode-138343:P04:T018 | Emily | On a lighter note, remember that time we went to that play and we both laughed so hard?\ncc-train-episode-138343:P04:T019 | James | Yes! That was such a fun night.\ncc-train-episode-138343:P04:T020 | Emily | That was one of my favorite plays. I still laugh thinking about some of the scenes.\ncc-train-episode-138343:P04:T021 | James | Me too! We should definitely go to another comedy play soon.\ncc-train-episode-138343:P04:T022 | Emily | That's a great idea. We should plan it sometime.\ncc-train-episode-138343:P05:T001 | Emily |  I can't believe my best friend moved away. We were inseparable.\ncc-train-episode-138343:P05:T002 | James |  I'm sorry to hear that. Where did they move to?\ncc-train-episode-138343:P05:T003 | Emily |  They moved across the country. I don't know how I'm going to cope without them.\ncc-train-episode-138343:P05:T004 | James |  It's going to be tough, but you'll find a way. Have you tried talking to them on the phone or video chatting?\ncc-train-episode-138343:P05:T005 | Emily |  Yeah, we've been keeping in touch, but it's just not the same. I miss having them around in person.\ncc-train-episode-138343:P05:T006 | James |  I know what you mean. It's hard when someone you're really close to moves away. But maybe you can make plans to visit them or they can come back to visit you.\ncc-train-episode-138343:P05:T007 | Emily |  That's a good idea. I never thought of that. Maybe I'll suggest it to them.\ncc-train-episode-138343:P05:T008 | James |  Yeah, and until then, you can still keep in touch and talk about what's going on in your lives. I'm here for you too, if you need someone to talk to.\ncc-train-episode-138343:P05:T009 | Emily |  Thanks. I appreciate that. It helps to have friends who care.\nR01:S01:T001 | Emily | I've been thinking about what you said about visiting each other. It really hit me, and I'd love to see you in person again.\nR01:S01:T002 | James | That's awesome to hear! How about this weekend? I'm free, and there's a city about two hours away that has a great little theater.\nR01:S01:T003 | Emily | Two hours? That seems doable. I can take the train and be there by Saturday morning.\nR01:S01:T004 | James | Perfect. I'll book a room at a nearby hotel so we can stay overnight if you want.\nR01:S01:T005 | Emily | That would be amazing. I'd love to spend the weekend with you, just like old times.\nR01:S01:T006 | James | I'm glad you're excited. I'll send you the details by tomorrow morning.\nR01:S01:T007 | Emily | Thanks, James. I can't wait. It's been too long since we had that kind of time together.\nR01:S01:T008 | James | You're not the only one. I've missed our conversations and the way we can just laugh about everything.\nR01:S01:T009 | Emily | I know. It's not the same without my best friend here, but I'm hopeful this will help.\nR01:S01:T010 | James | It will. And if you ever need a break from the stress of the rumor or anything else, I'm here for you.\nR01:S01:T011 | Emily | That means a lot. I've been feeling like I'm carrying this alone, but I'm not.\nR01:S01:T012 | James | You never are. I'm just a call away, and now I'm also a train ride away if you need me.\nR01:S01:T013 | Emily | I can't wait to see you again. Maybe we can even go to that comedy play you mentioned earlier.\nR01:S01:T014 | James | That's a plan. Let's make this weekend one to remember.\nR01:S02:T001 | Emily | I've been trying to figure out how to clear up this rumor, but it's not getting anywhere.\nR01:S02:T002 | Emily | I think I need to confront the girl who started it. I can't let it keep spreading like this.\nR01:S02:T003 | James | You're right. If she's the one who started it, she might be the only one who can stop it.\nR01:S02:T004 | Emily | I've been avoiding her, but I can't keep doing that. I need to face her and explain what really happened.\nR01:S02:T005 | James | I'll support you if you want. Just let me know when you're ready.\nR01:S02:T006 | Emily | Thanks, James. I'm going to message her today and ask for a meeting.\nR01:S02:T007 | Emily | She responded almost immediately. She said she'd meet me at the café near the park this afternoon.\nR01:S02:T008 | James | That's good. At least she's willing to talk. I hope it goes well.\nR01:S02:T009 | Emily | I hope so too. I just want to set the record straight and get this out of the way.\nR01:S02:T010 | Emily | We met, and I told her the whole story. I explained that we were just talking and nothing more happened.\nR01:S02:T011 | Emily | She listened, and then she said she felt bad for spreading the rumor. She didn't mean to hurt me.\nR01:S02:T012 | James | That's a relief. I'm glad you got that out of the way. It's important to clear things up.\nR01:S02:T013 | Emily | Yeah, I feel a little lighter now. She even said she'd tell others the truth if I wanted her to.\nR01:S02:T014 | James | That's great. I'm proud of you for taking that step, Emily.\nR01:S03:T001 | Emily | I've been thinking about the play we saw last week. It was such a good way to relax and laugh.\nR01:S03:T002 | James | I know. I've been meaning to suggest we go to another one soon. Maybe this weekend?\nR01:S03:T003 | Emily | That sounds perfect. I'd love to see another comedy together. What's playing near you?\nR01:S03:T004 | James | There's a new show at the theater in the city we were just talking about. It's a local comedy group, and the reviews are really good.\nR01:S03:T005 | Emily | I'm in. Let's go. I need that kind of fun in my life right now.\nR01:S03:T006 | James | I'm glad to hear that. I'll check the showtimes and let you know when we can go.\nR01:S03:T007 | Emily | Thanks, James. I'll be free all weekend, so whenever you're ready, I'm ready.\nR01:S03:T008 | James | I'll let you know by tomorrow. I think it's going to be a great time for both of us.\nR01:S03:T009 | Emily | I can't wait. It's been too long since we had a night like that.\nR01:S03:T010 | James | I agree. It's not just about the comedy—it's about being with someone who gets you.\nR01:S03:T011 | Emily | Exactly. I'm grateful for friends like you who make life better.\nR01:S03:T012 | James | You're one of my favorite people to hang out with, Emily. I'm looking forward to it.\nR01:S03:T013 | Emily | Me too. I'll see you soon, and we'll laugh until our sides hurt again.\nR01:S03:T014 | James | Deal. Let's make it happen.",
+      "prompt_sha256": "73b7dbfb39479899367f1b1eea1a1ee932a1780762ff490a5a49c5e2e8b3e90f",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily feels a bit lighter after the conversation with the girl who started the rumor?",
+          "options": {
+            "A": "She was able to confront the person who started the rumor and clear up the misunderstanding.",
+            "B": "She found a new way to improve her memory skills.",
+            "C": "She decided to visit James in person.",
+            "D": "She received a recommendation for a new comedy play."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T011",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T009"
+            ],
+            "trigger": [
+              "R01:S02:T007"
+            ],
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a possible way Emily is trying to improve her memory?",
+          "options": {
+            "A": "Using reminders and writing things down.",
+            "B": "Going to a comedy play.",
+            "C": "Visiting James in person.",
+            "D": "Confronting the girl who started the rumor."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P04:T015",
+            "cc-train-episode-138343:P04:T016"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T009"
+            ],
+            "trigger": [
+              "R01:S02:T007"
+            ],
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Emily and James plan to improve their well-being and manage stress?",
+          "options": {
+            "A": "Going to a comedy play",
+            "B": "Practicing memory exercises",
+            "C": "Confronting the person who started the rumor",
+            "D": "Visiting each other in person",
+            "E": "Staying in touch through phone calls"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P01:T004",
+            "cc-train-episode-138343:P02:T010",
+            "R01:S02:T007",
+            "R01:S01:T003",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T009"
+            ],
+            "trigger": [
+              "R01:S02:T007"
+            ],
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S02:T013",
+              "R01:S03:T005",
+              "R01:S01:T003",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the conversation, based on the timeline of Emily's experiences.",
+          "options": {},
+          "items": {
+            "I1": "Emily discusses her forgetfulness with James.",
+            "I2": "Emily confronts the girl who started the rumor.",
+            "I3": "Emily and James plan to visit each other and attend a comedy play.",
+            "I4": "Emily mentions the painting and her appreciation for art."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P01:T001",
+            "cc-train-episode-138343:P03:T001",
+            "R01:S02:T007",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T009"
+            ],
+            "trigger": [
+              "R01:S02:T007"
+            ],
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S02:T013",
+              "R01:S01:T003",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-138343-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-138343:P01:T001 | Emily | I really enjoyed watching the play yesterday.\ncc-train-episode-138343:P01:T002 | James | Me too! It was so funny.\ncc-train-episode-138343:P01:T003 | Emily | Yes, I laughed so much during the play. It made me feel really happy.\ncc-train-episode-138343:P01:T004 | James | Same here. I think watching comedies is the best way to relieve stress.\ncc-train-episode-138343:P01:T005 | Emily | I agree. Have you watched any other comedies recently?\ncc-train-episode-138343:P01:T006 | James | Actually, I went to see a stand-up comedy show last week.\ncc-train-episode-138343:P01:T007 | Emily | How was it?\ncc-train-episode-138343:P01:T008 | James | It was hilarious! The comedian had everyone in fits of laughter.\ncc-train-episode-138343:P01:T009 | Emily | Sounds like a great time. I haven't been to a stand-up comedy show in ages.\ncc-train-episode-138343:P01:T010 | James | You should definitely go to one soon. It's such a great way to de-stress and have fun.\ncc-train-episode-138343:P01:T011 | Emily | I will definitely keep that in mind. Thanks for the suggestion!\ncc-train-episode-138343:P01:T012 | James | No problem. Let me know if you need any recommendations.\ncc-train-episode-138343:P02:T001 | Emily | Sometimes I feel like I'm losing my mind. I forget things so easily.\ncc-train-episode-138343:P02:T002 | James | Don't worry, everyone forgets things sometimes. What do you usually forget?\ncc-train-episode-138343:P02:T003 | Emily | Mostly where I put things. Like yesterday, I spent an hour looking for my phone before realizing it was in my pocket the whole time.\ncc-train-episode-138343:P02:T004 | James | Oh no! That must have been frustrating. Do you have any tricks to help you remember where you put things?\ncc-train-episode-138343:P02:T005 | Emily | I try to put things in the same place every time, but sometimes I forget. It's definitely something I need to work on.\ncc-train-episode-138343:P02:T006 | James | I think we all have our strengths and weaknesses when it comes to memory. For me, I can remember things that happened years ago, but I forget names all the time.\ncc-train-episode-138343:P02:T007 | Emily | Yeah, I'm the same way. I can remember random facts or details, but I forget important things like appointments or deadlines.\ncc-train-episode-138343:P02:T008 | James | It sounds like we both need to work on our memory skills. Maybe we can find some tips online or talk to a professional about it.\ncc-train-episode-138343:P02:T009 | Emily | That's a good idea. Maybe we can also practice memory games or exercises to help improve our memory.\ncc-train-episode-138343:P02:T010 | James | And who knows, maybe watching more plays like the one we saw last week can help too. Laughter is always good for the brain.\ncc-train-episode-138343:P02:T011 | Emily | That's true! The play was so funny, it definitely made me feel better about my forgetfulness.\ncc-train-episode-138343:P03:T001 | Emily | This painting is amazing. The artist must have put so much time and effort into it.\ncc-train-episode-138343:P03:T002 | James | Yeah, I can see why you like it so much. The colors are so vibrant and the details are really intricate.\ncc-train-episode-138343:P03:T003 | Emily | I could honestly stare at it for hours and still find something new to appreciate.\ncc-train-episode-138343:P03:T004 | James | It's really interesting how everyone has different tastes in art. This one isn't really my style, but I can appreciate the talent that went into it.\ncc-train-episode-138343:P03:T005 | Emily | That's true. It's nice to be able to appreciate different types of art.\ncc-train-episode-138343:P03:T006 | James | Speaking of different tastes, remember when we talked about the play we watched? I really enjoyed the comedy, but you said you liked it even more.\ncc-train-episode-138343:P03:T007 | Emily | Oh yeah, I still think about some of the funny parts and laugh. It's always good to have a good laugh.\ncc-train-episode-138343:P03:T008 | James | Definitely. And to change the subject a bit, I heard you sometimes struggle with forgetfulness. That must be tough.\ncc-train-episode-138343:P03:T009 | Emily | It can be frustrating at times. I hate it when I forget where I put things and have to search for them.\ncc-train-episode-138343:P03:T010 | James | I can imagine. But hey, at least you can appreciate beautiful art like this painting. That's definitely something to be proud of.\ncc-train-episode-138343:P04:T001 | Emily |  I'm so bothered by this false rumor that's been going around.\ncc-train-episode-138343:P04:T002 | James | What rumor? I haven't heard anything.\ncc-train-episode-138343:P04:T003 | Emily | Apparently, people are saying that I cheated on my girlfriend at the party last weekend.\ncc-train-episode-138343:P04:T004 | James | What?! That's not true at all!\ncc-train-episode-138343:P04:T005 | Emily | I know, but some people are actually believing it. I've been trying to clear my name, but it's tough.\ncc-train-episode-138343:P04:T006 | James | Have you talked to your girlfriend about it?\ncc-train-episode-138343:P04:T007 | Emily | Yeah, I did. She trusts me, but it still sucks that people are trying to ruin my reputation.\ncc-train-episode-138343:P04:T008 | James | That's terrible. Do you know who started the rumor?\ncc-train-episode-138343:P04:T009 | Emily | Not sure, but it probably started because some people saw me talking to another girl at the party. But it was innocent conversation, nothing more.\ncc-train-episode-138343:P04:T010 | James | Ugh, that's so frustrating. Have you tried talking to the people spreading the rumor?\ncc-train-episode-138343:P04:T011 | Emily | I did, but some of them refuse to believe me. I guess I'll just have to wait for it to blow over.\ncc-train-episode-138343:P04:T012 | Emily | Sorry to change the subject, but do you remember that time I told you I'm always forgetful?\ncc-train-episode-138343:P04:T013 | James | Oh yeah, I remember. Is it still a problem for you?\ncc-train-episode-138343:P04:T014 | Emily | Yeah, I've been trying to work on it, but it hasn't gotten much better.\ncc-train-episode-138343:P04:T015 | James | Have you tried using reminders or writing things down?\ncc-train-episode-138343:P04:T016 | Emily | Yeah, but sometimes I forget to even write things down. It's a struggle.\ncc-train-episode-138343:P04:T017 | James | Well, just keep working on it. I believe in you.\ncc-train-episode-138343:P04:T018 | Emily | On a lighter note, remember that time we went to that play and we both laughed so hard?\ncc-train-episode-138343:P04:T019 | James | Yes! That was such a fun night.\ncc-train-episode-138343:P04:T020 | Emily | That was one of my favorite plays. I still laugh thinking about some of the scenes.\ncc-train-episode-138343:P04:T021 | James | Me too! We should definitely go to another comedy play soon.\ncc-train-episode-138343:P04:T022 | Emily | That's a great idea. We should plan it sometime.\ncc-train-episode-138343:P05:T001 | Emily |  I can't believe my best friend moved away. We were inseparable.\ncc-train-episode-138343:P05:T002 | James |  I'm sorry to hear that. Where did they move to?\ncc-train-episode-138343:P05:T003 | Emily |  They moved across the country. I don't know how I'm going to cope without them.\ncc-train-episode-138343:P05:T004 | James |  It's going to be tough, but you'll find a way. Have you tried talking to them on the phone or video chatting?\ncc-train-episode-138343:P05:T005 | Emily |  Yeah, we've been keeping in touch, but it's just not the same. I miss having them around in person.\ncc-train-episode-138343:P05:T006 | James |  I know what you mean. It's hard when someone you're really close to moves away. But maybe you can make plans to visit them or they can come back to visit you.\ncc-train-episode-138343:P05:T007 | Emily |  That's a good idea. I never thought of that. Maybe I'll suggest it to them.\ncc-train-episode-138343:P05:T008 | James |  Yeah, and until then, you can still keep in touch and talk about what's going on in your lives. I'm here for you too, if you need someone to talk to.\ncc-train-episode-138343:P05:T009 | Emily |  Thanks. I appreciate that. It helps to have friends who care.\nR01:S01:T001 | Emily | I've been thinking about what you said about visiting each other. It really hit me, and I'd love to see you in person again.\nR01:S01:T002 | James | That's awesome to hear! How about this weekend? I'm free, and there's a city about two hours away that has a great little theater.\nR01:S01:T003 | Emily | Two hours? That seems doable. I can take the train and be there by Saturday morning.\nR01:S01:T004 | James | Perfect. I'll book a room at a nearby hotel so we can stay overnight if you want.\nR01:S01:T005 | Emily | That would be amazing. I'd love to spend the weekend with you, just like old times.\nR01:S01:T006 | James | I'm glad you're excited. I'll send you the details by tomorrow morning.\nR01:S01:T007 | Emily | Thanks, James. I can't wait. It's been too long since we had that kind of time together.\nR01:S01:T008 | James | You're not the only one. I've missed our conversations and the way we can just laugh about everything.\nR01:S01:T009 | Emily | I know. It's not the same without my best friend here, but I'm hopeful this will help.\nR01:S01:T010 | James | It will. And if you ever need a break from the stress of the rumor or anything else, I'm here for you.\nR01:S01:T011 | Emily | That means a lot. I've been feeling like I'm carrying this alone, but I'm not.\nR01:S01:T012 | James | You never are. I'm just a call away, and now I'm also a train ride away if you need me.\nR01:S01:T013 | Emily | I can't wait to see you again. Maybe we can even go to that comedy play you mentioned earlier.\nR01:S01:T014 | James | That's a plan. Let's make this weekend one to remember.\nR01:S02:T001 | Emily | I've been trying to figure out how to clear up this rumor, but it's not getting anywhere.\nR01:S02:T002 | Emily | I think I need to confront the girl who started it. I can't let it keep spreading like this.\nR01:S02:T003 | James | You're right. If she's the one who started it, she might be the only one who can stop it.\nR01:S02:T004 | Emily | I've been avoiding her, but I can't keep doing that. I need to face her and explain what really happened.\nR01:S02:T005 | James | I'll support you if you want. Just let me know when you're ready.\nR01:S02:T006 | Emily | Thanks, James. I'm going to message her today and ask for a meeting.\nR01:S02:T007 | Emily | She responded almost immediately. She said she'd meet me at the café near the park this afternoon.\nR01:S02:T008 | James | That's good. At least she's willing to talk. I hope it goes well.\nR01:S02:T009 | Emily | I hope so too. I just want to set the record straight and get this out of the way.\nR01:S02:T010 | Emily | We met, and I told her the whole story. I explained that we were just talking and nothing more happened.\nR01:S02:T011 | Emily | She listened, and then she said she felt bad for spreading the rumor. She didn't mean to hurt me.\nR01:S02:T012 | James | That's a relief. I'm glad you got that out of the way. It's important to clear things up.\nR01:S02:T013 | Emily | Yeah, I feel a little lighter now. She even said she'd tell others the truth if I wanted her to.\nR01:S02:T014 | James | That's great. I'm proud of you for taking that step, Emily.\nR01:S03:T001 | Emily | I've been thinking about the play we saw last week. It was such a good way to relax and laugh.\nR01:S03:T002 | James | I know. I've been meaning to suggest we go to another one soon. Maybe this weekend?\nR01:S03:T003 | Emily | That sounds perfect. I'd love to see another comedy together. What's playing near you?\nR01:S03:T004 | James | There's a new show at the theater in the city we were just talking about. It's a local comedy group, and the reviews are really good.\nR01:S03:T005 | Emily | I'm in. Let's go. I need that kind of fun in my life right now.\nR01:S03:T006 | James | I'm glad to hear that. I'll check the showtimes and let you know when we can go.\nR01:S03:T007 | Emily | Thanks, James. I'll be free all weekend, so whenever you're ready, I'm ready.\nR01:S03:T008 | James | I'll let you know by tomorrow. I think it's going to be a great time for both of us.\nR01:S03:T009 | Emily | I can't wait. It's been too long since we had a night like that.\nR01:S03:T010 | James | I agree. It's not just about the comedy—it's about being with someone who gets you.\nR01:S03:T011 | Emily | Exactly. I'm grateful for friends like you who make life better.\nR01:S03:T012 | James | You're one of my favorite people to hang out with, Emily. I'm looking forward to it.\nR01:S03:T013 | Emily | Me too. I'll see you soon, and we'll laugh until our sides hurt again.\nR01:S03:T014 | James | Deal. Let's make it happen.",
+      "prompt_sha256": "ac0d031322c01f182e30e71f6a13ed499c48e3b347b86833cb0bbc311654c322",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say was the reason she felt better about her forgetfulness?",
+          "options": {
+            "A": "Watching plays and comedies",
+            "B": "Talking to her girlfriend",
+            "C": "Practicing memory games",
+            "D": "Getting recommendations from James"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P03:T010",
+            "cc-train-episode-138343:P04:T020"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P03:T010",
+              "cc-train-episode-138343:P04:T020"
+            ]
+          },
+          "reasoning_groups_used": [
+            "play_experience"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "forgetfulness relief",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "play_experience"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James suggest to help Emily with her forgetfulness?",
+          "options": {
+            "A": "Go to a comedy play",
+            "B": "Talk to the people spreading the rumor",
+            "C": "Visit her best friend",
+            "D": "Use reminders or write things down"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P04:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P04:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "forgetfulness_conversation"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "forgetfulness solution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "forgetfulness_conversation"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say she would do if she needed a break from the stress of the rumor?",
+          "options": {
+            "A": "Go to a comedy play",
+            "B": "Talk to her best friend",
+            "C": "Visit James",
+            "D": "Take a train ride"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P04:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P04:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "rumor_stress"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "stress relief",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "rumor_stress"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say was the best way to relieve stress?",
+          "options": {
+            "A": "Go to a comedy play",
+            "B": "Talk to a professional",
+            "C": "Visit a friend",
+            "D": "Practice memory games"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "stress_relief"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "stress relief method",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "stress_relief"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily mention as things she forgets?",
+          "options": {
+            "A": "Where she put things",
+            "B": "Names of people",
+            "C": "Appointments and deadlines",
+            "D": "The details of the play",
+            "E": "The names of comedians"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P02:T003",
+            "cc-train-episode-138343:P02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P02:T003",
+              "cc-train-episode-138343:P02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "forgetfulness_conversation"
+          ],
+          "hypothesized_reasoning_type": "unknown",
+          "intent_reference": "I001",
+          "discriminative_variable": "forgetfulness examples",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "forgetfulness_conversation"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did James suggest to help with forgetfulness?",
+          "options": {
+            "A": "Use reminders",
+            "B": "Watch more plays",
+            "C": "Talk to a professional",
+            "D": "Practice memory games",
+            "E": "Visit a city with a theater"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P02:T008",
+            "cc-train-episode-138343:P04:T015",
+            "cc-train-episode-138343:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P02:T008",
+              "cc-train-episode-138343:P04:T015",
+              "cc-train-episode-138343:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "forgetfulness_conversation"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "forgetfulness solutions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "forgetfulness_conversation"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she's been trying to clear up a rumor.",
+            "I2": "James suggests watching more plays to help with stress.",
+            "I3": "Emily says she's going to message the girl who started the rumor.",
+            "I4": "Emily and James plan to go to a comedy play this weekend."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T006",
+            "cc-train-episode-138343:P04:T010",
+            "R01:S03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T001",
+              "R01:S02:T006",
+              "cc-train-episode-138343:P04:T010",
+              "R01:S03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "rumor_stress",
+            "play_experience"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "rumor_stress",
+            "play_experience"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's been avoiding the girl who started the rumor.",
+            "I2": "James says he'll support Emily if she wants.",
+            "I3": "Emily says she'll message the girl today.",
+            "I4": "James says he's proud of Emily for taking that step."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004",
+            "R01:S02:T005",
+            "R01:S02:T006",
+            "R01:S02:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004",
+              "R01:S02:T005",
+              "R01:S02:T006",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "rumor_confrontation"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "dialogue sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "rumor_confrontation"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-138343-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"reputation management effectiveness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-138343:P02:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-138343:P04:T005\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-138343:P04:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"reputation management effectiveness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-138343:P01:T001 | Emily | I really enjoyed watching the play yesterday.\ncc-train-episode-138343:P01:T002 | James | Me too! It was so funny.\ncc-train-episode-138343:P01:T003 | Emily | Yes, I laughed so much during the play. It made me feel really happy.\ncc-train-episode-138343:P01:T004 | James | Same here. I think watching comedies is the best way to relieve stress.\ncc-train-episode-138343:P01:T005 | Emily | I agree. Have you watched any other comedies recently?\ncc-train-episode-138343:P01:T006 | James | Actually, I went to see a stand-up comedy show last week.\ncc-train-episode-138343:P01:T007 | Emily | How was it?\ncc-train-episode-138343:P01:T008 | James | It was hilarious! The comedian had everyone in fits of laughter.\ncc-train-episode-138343:P01:T009 | Emily | Sounds like a great time. I haven't been to a stand-up comedy show in ages.\ncc-train-episode-138343:P01:T010 | James | You should definitely go to one soon. It's such a great way to de-stress and have fun.\ncc-train-episode-138343:P01:T011 | Emily | I will definitely keep that in mind. Thanks for the suggestion!\ncc-train-episode-138343:P01:T012 | James | No problem. Let me know if you need any recommendations.\ncc-train-episode-138343:P02:T001 | Emily | Sometimes I feel like I'm losing my mind. I forget things so easily.\ncc-train-episode-138343:P02:T002 | James | Don't worry, everyone forgets things sometimes. What do you usually forget?\ncc-train-episode-138343:P02:T003 | Emily | Mostly where I put things. Like yesterday, I spent an hour looking for my phone before realizing it was in my pocket the whole time.\ncc-train-episode-138343:P02:T004 | James | Oh no! That must have been frustrating. Do you have any tricks to help you remember where you put things?\ncc-train-episode-138343:P02:T005 | Emily | I try to put things in the same place every time, but sometimes I forget. It's definitely something I need to work on.\ncc-train-episode-138343:P02:T006 | James | I think we all have our strengths and weaknesses when it comes to memory. For me, I can remember things that happened years ago, but I forget names all the time.\ncc-train-episode-138343:P02:T007 | Emily | Yeah, I'm the same way. I can remember random facts or details, but I forget important things like appointments or deadlines.\ncc-train-episode-138343:P02:T008 | James | It sounds like we both need to work on our memory skills. Maybe we can find some tips online or talk to a professional about it.\ncc-train-episode-138343:P02:T009 | Emily | That's a good idea. Maybe we can also practice memory games or exercises to help improve our memory.\ncc-train-episode-138343:P02:T010 | James | And who knows, maybe watching more plays like the one we saw last week can help too. Laughter is always good for the brain.\ncc-train-episode-138343:P02:T011 | Emily | That's true! The play was so funny, it definitely made me feel better about my forgetfulness.\ncc-train-episode-138343:P03:T001 | Emily | This painting is amazing. The artist must have put so much time and effort into it.\ncc-train-episode-138343:P03:T002 | James | Yeah, I can see why you like it so much. The colors are so vibrant and the details are really intricate.\ncc-train-episode-138343:P03:T003 | Emily | I could honestly stare at it for hours and still find something new to appreciate.\ncc-train-episode-138343:P03:T004 | James | It's really interesting how everyone has different tastes in art. This one isn't really my style, but I can appreciate the talent that went into it.\ncc-train-episode-138343:P03:T005 | Emily | That's true. It's nice to be able to appreciate different types of art.\ncc-train-episode-138343:P03:T006 | James | Speaking of different tastes, remember when we talked about the play we watched? I really enjoyed the comedy, but you said you liked it even more.\ncc-train-episode-138343:P03:T007 | Emily | Oh yeah, I still think about some of the funny parts and laugh. It's always good to have a good laugh.\ncc-train-episode-138343:P03:T008 | James | Definitely. And to change the subject a bit, I heard you sometimes struggle with forgetfulness. That must be tough.\ncc-train-episode-138343:P03:T009 | Emily | It can be frustrating at times. I hate it when I forget where I put things and have to search for them.\ncc-train-episode-138343:P03:T010 | James | I can imagine. But hey, at least you can appreciate beautiful art like this painting. That's definitely something to be proud of.\ncc-train-episode-138343:P04:T001 | Emily |  I'm so bothered by this false rumor that's been going around.\ncc-train-episode-138343:P04:T002 | James | What rumor? I haven't heard anything.\ncc-train-episode-138343:P04:T003 | Emily | Apparently, people are saying that I cheated on my girlfriend at the party last weekend.\ncc-train-episode-138343:P04:T004 | James | What?! That's not true at all!\ncc-train-episode-138343:P04:T005 | Emily | I know, but some people are actually believing it. I've been trying to clear my name, but it's tough.\ncc-train-episode-138343:P04:T006 | James | Have you talked to your girlfriend about it?\ncc-train-episode-138343:P04:T007 | Emily | Yeah, I did. She trusts me, but it still sucks that people are trying to ruin my reputation.\ncc-train-episode-138343:P04:T008 | James | That's terrible. Do you know who started the rumor?\ncc-train-episode-138343:P04:T009 | Emily | Not sure, but it probably started because some people saw me talking to another girl at the party. But it was innocent conversation, nothing more.\ncc-train-episode-138343:P04:T010 | James | Ugh, that's so frustrating. Have you tried talking to the people spreading the rumor?\ncc-train-episode-138343:P04:T011 | Emily | I did, but some of them refuse to believe me. I guess I'll just have to wait for it to blow over.\ncc-train-episode-138343:P04:T012 | Emily | Sorry to change the subject, but do you remember that time I told you I'm always forgetful?\ncc-train-episode-138343:P04:T013 | James | Oh yeah, I remember. Is it still a problem for you?\ncc-train-episode-138343:P04:T014 | Emily | Yeah, I've been trying to work on it, but it hasn't gotten much better.\ncc-train-episode-138343:P04:T015 | James | Have you tried using reminders or writing things down?\ncc-train-episode-138343:P04:T016 | Emily | Yeah, but sometimes I forget to even write things down. It's a struggle.\ncc-train-episode-138343:P04:T017 | James | Well, just keep working on it. I believe in you.\ncc-train-episode-138343:P04:T018 | Emily | On a lighter note, remember that time we went to that play and we both laughed so hard?\ncc-train-episode-138343:P04:T019 | James | Yes! That was such a fun night.\ncc-train-episode-138343:P04:T020 | Emily | That was one of my favorite plays. I still laugh thinking about some of the scenes.\ncc-train-episode-138343:P04:T021 | James | Me too! We should definitely go to another comedy play soon.\ncc-train-episode-138343:P04:T022 | Emily | That's a great idea. We should plan it sometime.\ncc-train-episode-138343:P05:T001 | Emily |  I can't believe my best friend moved away. We were inseparable.\ncc-train-episode-138343:P05:T002 | James |  I'm sorry to hear that. Where did they move to?\ncc-train-episode-138343:P05:T003 | Emily |  They moved across the country. I don't know how I'm going to cope without them.\ncc-train-episode-138343:P05:T004 | James |  It's going to be tough, but you'll find a way. Have you tried talking to them on the phone or video chatting?\ncc-train-episode-138343:P05:T005 | Emily |  Yeah, we've been keeping in touch, but it's just not the same. I miss having them around in person.\ncc-train-episode-138343:P05:T006 | James |  I know what you mean. It's hard when someone you're really close to moves away. But maybe you can make plans to visit them or they can come back to visit you.\ncc-train-episode-138343:P05:T007 | Emily |  That's a good idea. I never thought of that. Maybe I'll suggest it to them.\ncc-train-episode-138343:P05:T008 | James |  Yeah, and until then, you can still keep in touch and talk about what's going on in your lives. I'm here for you too, if you need someone to talk to.\ncc-train-episode-138343:P05:T009 | Emily |  Thanks. I appreciate that. It helps to have friends who care.\nR01:S01:T001 | Emily | I've been thinking about what you said about visiting each other. It really hit me, and I'd love to see you in person again.\nR01:S01:T002 | James | That's awesome to hear! How about this weekend? I'm free, and there's a city about two hours away that has a great little theater.\nR01:S01:T003 | Emily | Two hours? That seems doable. I can take the train and be there by Saturday morning.\nR01:S01:T004 | James | Perfect. I'll book a room at a nearby hotel so we can stay overnight if you want.\nR01:S01:T005 | Emily | That would be amazing. I'd love to spend the weekend with you, just like old times.\nR01:S01:T006 | James | I'm glad you're excited. I'll send you the details by tomorrow morning.\nR01:S01:T007 | Emily | Thanks, James. I can't wait. It's been too long since we had that kind of time together.\nR01:S01:T008 | James | You're not the only one. I've missed our conversations and the way we can just laugh about everything.\nR01:S01:T009 | Emily | I know. It's not the same without my best friend here, but I'm hopeful this will help.\nR01:S01:T010 | James | It will. And if you ever need a break from the stress of the rumor or anything else, I'm here for you.\nR01:S01:T011 | Emily | That means a lot. I've been feeling like I'm carrying this alone, but I'm not.\nR01:S01:T012 | James | You never are. I'm just a call away, and now I'm also a train ride away if you need me.\nR01:S01:T013 | Emily | I can't wait to see you again. Maybe we can even go to that comedy play you mentioned earlier.\nR01:S01:T014 | James | That's a plan. Let's make this weekend one to remember.\nR01:S02:T001 | Emily | I've been trying to figure out how to clear up this rumor, but it's not getting anywhere.\nR01:S02:T002 | Emily | I think I need to confront the girl who started it. I can't let it keep spreading like this.\nR01:S02:T003 | James | You're right. If she's the one who started it, she might be the only one who can stop it.\nR01:S02:T004 | Emily | I've been avoiding her, but I can't keep doing that. I need to face her and explain what really happened.\nR01:S02:T005 | James | I'll support you if you want. Just let me know when you're ready.\nR01:S02:T006 | Emily | Thanks, James. I'm going to message her today and ask for a meeting.\nR01:S02:T007 | Emily | She responded almost immediately. She said she'd meet me at the café near the park this afternoon.\nR01:S02:T008 | James | That's good. At least she's willing to talk. I hope it goes well.\nR01:S02:T009 | Emily | I hope so too. I just want to set the record straight and get this out of the way.\nR01:S02:T010 | Emily | We met, and I told her the whole story. I explained that we were just talking and nothing more happened.\nR01:S02:T011 | Emily | She listened, and then she said she felt bad for spreading the rumor. She didn't mean to hurt me.\nR01:S02:T012 | James | That's a relief. I'm glad you got that out of the way. It's important to clear things up.\nR01:S02:T013 | Emily | Yeah, I feel a little lighter now. She even said she'd tell others the truth if I wanted her to.\nR01:S02:T014 | James | That's great. I'm proud of you for taking that step, Emily.\nR01:S03:T001 | Emily | I've been thinking about the play we saw last week. It was such a good way to relax and laugh.\nR01:S03:T002 | James | I know. I've been meaning to suggest we go to another one soon. Maybe this weekend?\nR01:S03:T003 | Emily | That sounds perfect. I'd love to see another comedy together. What's playing near you?\nR01:S03:T004 | James | There's a new show at the theater in the city we were just talking about. It's a local comedy group, and the reviews are really good.\nR01:S03:T005 | Emily | I'm in. Let's go. I need that kind of fun in my life right now.\nR01:S03:T006 | James | I'm glad to hear that. I'll check the showtimes and let you know when we can go.\nR01:S03:T007 | Emily | Thanks, James. I'll be free all weekend, so whenever you're ready, I'm ready.\nR01:S03:T008 | James | I'll let you know by tomorrow. I think it's going to be a great time for both of us.\nR01:S03:T009 | Emily | I can't wait. It's been too long since we had a night like that.\nR01:S03:T010 | James | I agree. It's not just about the comedy—it's about being with someone who gets you.\nR01:S03:T011 | Emily | Exactly. I'm grateful for friends like you who make life better.\nR01:S03:T012 | James | You're one of my favorite people to hang out with, Emily. I'm looking forward to it.\nR01:S03:T013 | Emily | Me too. I'll see you soon, and we'll laugh until our sides hurt again.\nR01:S03:T014 | James | Deal. Let's make it happen.",
+      "prompt_sha256": "02c6acbf4d0fe0289a9e1126e631de68aa4a88317587e9823a28ac86cf436a89",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is feeling lighter after the conversation with the girl who started the rumor?",
+          "options": {
+            "A": "She was able to clear up the misunderstanding and gain support from the person who spread the rumor.",
+            "B": "She decided to move away from the situation and avoid the person entirely.",
+            "C": "She started a new comedy play that helped her forget the issue.",
+            "D": "She realized that her forgetfulness was the main cause of the rumor."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P04:T011",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T001",
+              "cc-train-episode-138343:P04:T005",
+              "cc-train-episode-138343:P04:T007",
+              "cc-train-episode-138343:P04:T009",
+              "cc-train-episode-138343:P04:T011"
+            ],
+            "trigger": [
+              "R01:S02:T010"
+            ],
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S02:T013",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "reputation management effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a direct consequence of the false rumor being spread about Emily?",
+          "options": {
+            "A": "She started to forget important things more often.",
+            "B": "She felt more stressed and isolated.",
+            "C": "She decided to move to a different city.",
+            "D": "She began to appreciate art more."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P04:T007",
+            "cc-train-episode-138343:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T001",
+              "cc-train-episode-138343:P04:T005",
+              "cc-train-episode-138343:P04:T007",
+              "cc-train-episode-138343:P04:T009",
+              "cc-train-episode-138343:P04:T011"
+            ],
+            "trigger": [
+              "cc-train-episode-138343:P04:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-138343:P04:T011",
+              "R01:S02:T011",
+              "R01:S02:T013",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "reputation management effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following actions did Emily take to manage the false rumor?",
+          "options": {
+            "A": "She confronted the person who started the rumor.",
+            "B": "She avoided talking to anyone about it.",
+            "C": "She asked the person to tell others the truth.",
+            "D": "She tried to forget about the issue.",
+            "E": "She sought support from James."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T006",
+            "R01:S02:T013",
+            "R01:S02:T011",
+            "R01:S02:T005",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T001",
+              "cc-train-episode-138343:P04:T005",
+              "cc-train-episode-138343:P04:T007",
+              "cc-train-episode-138343:P04:T009",
+              "cc-train-episode-138343:P04:T011"
+            ],
+            "trigger": [
+              "R01:S02:T006"
+            ],
+            "after_state": [
+              "R01:S02:T010",
+              "R01:S02:T011",
+              "R01:S02:T013",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "reputation management effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Emily's attempt to manage the false rumor.",
+          "options": {},
+          "items": {
+            "I1": "She decided to confront the person who started the rumor.",
+            "I2": "She felt frustrated and isolated due to the rumor.",
+            "I3": "She asked the person to tell others the truth.",
+            "I4": "She felt a little lighter after the conversation."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P04:T005",
+            "R01:S02:T006",
+            "R01:S02:T013",
+            "R01:S02:T011",
+            "R01:S02:T014"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P04:T001",
+              "cc-train-episode-138343:P04:T005",
+              "cc-train-episode-138343:P04:T007",
+              "cc-train-episode-138343:P04:T009",
+              "cc-train-episode-138343:P04:T011"
+            ],
+            "trigger": [
+              "R01:S02:T006"
+            ],
+            "after_state": [
+              "R01:S02:T010",
+              "R01:S02:T011",
+              "R01:S02:T013",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "reputation management effectiveness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-138343-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-138343:P01:T001 | Emily | I really enjoyed watching the play yesterday.\ncc-train-episode-138343:P01:T002 | James | Me too! It was so funny.\ncc-train-episode-138343:P01:T003 | Emily | Yes, I laughed so much during the play. It made me feel really happy.\ncc-train-episode-138343:P01:T004 | James | Same here. I think watching comedies is the best way to relieve stress.\ncc-train-episode-138343:P01:T005 | Emily | I agree. Have you watched any other comedies recently?\ncc-train-episode-138343:P01:T006 | James | Actually, I went to see a stand-up comedy show last week.\ncc-train-episode-138343:P01:T007 | Emily | How was it?\ncc-train-episode-138343:P01:T008 | James | It was hilarious! The comedian had everyone in fits of laughter.\ncc-train-episode-138343:P01:T009 | Emily | Sounds like a great time. I haven't been to a stand-up comedy show in ages.\ncc-train-episode-138343:P01:T010 | James | You should definitely go to one soon. It's such a great way to de-stress and have fun.\ncc-train-episode-138343:P01:T011 | Emily | I will definitely keep that in mind. Thanks for the suggestion!\ncc-train-episode-138343:P01:T012 | James | No problem. Let me know if you need any recommendations.\ncc-train-episode-138343:P02:T001 | Emily | Sometimes I feel like I'm losing my mind. I forget things so easily.\ncc-train-episode-138343:P02:T002 | James | Don't worry, everyone forgets things sometimes. What do you usually forget?\ncc-train-episode-138343:P02:T003 | Emily | Mostly where I put things. Like yesterday, I spent an hour looking for my phone before realizing it was in my pocket the whole time.\ncc-train-episode-138343:P02:T004 | James | Oh no! That must have been frustrating. Do you have any tricks to help you remember where you put things?\ncc-train-episode-138343:P02:T005 | Emily | I try to put things in the same place every time, but sometimes I forget. It's definitely something I need to work on.\ncc-train-episode-138343:P02:T006 | James | I think we all have our strengths and weaknesses when it comes to memory. For me, I can remember things that happened years ago, but I forget names all the time.\ncc-train-episode-138343:P02:T007 | Emily | Yeah, I'm the same way. I can remember random facts or details, but I forget important things like appointments or deadlines.\ncc-train-episode-138343:P02:T008 | James | It sounds like we both need to work on our memory skills. Maybe we can find some tips online or talk to a professional about it.\ncc-train-episode-138343:P02:T009 | Emily | That's a good idea. Maybe we can also practice memory games or exercises to help improve our memory.\ncc-train-episode-138343:P02:T010 | James | And who knows, maybe watching more plays like the one we saw last week can help too. Laughter is always good for the brain.\ncc-train-episode-138343:P02:T011 | Emily | That's true! The play was so funny, it definitely made me feel better about my forgetfulness.\ncc-train-episode-138343:P03:T001 | Emily | This painting is amazing. The artist must have put so much time and effort into it.\ncc-train-episode-138343:P03:T002 | James | Yeah, I can see why you like it so much. The colors are so vibrant and the details are really intricate.\ncc-train-episode-138343:P03:T003 | Emily | I could honestly stare at it for hours and still find something new to appreciate.\ncc-train-episode-138343:P03:T004 | James | It's really interesting how everyone has different tastes in art. This one isn't really my style, but I can appreciate the talent that went into it.\ncc-train-episode-138343:P03:T005 | Emily | That's true. It's nice to be able to appreciate different types of art.\ncc-train-episode-138343:P03:T006 | James | Speaking of different tastes, remember when we talked about the play we watched? I really enjoyed the comedy, but you said you liked it even more.\ncc-train-episode-138343:P03:T007 | Emily | Oh yeah, I still think about some of the funny parts and laugh. It's always good to have a good laugh.\ncc-train-episode-138343:P03:T008 | James | Definitely. And to change the subject a bit, I heard you sometimes struggle with forgetfulness. That must be tough.\ncc-train-episode-138343:P03:T009 | Emily | It can be frustrating at times. I hate it when I forget where I put things and have to search for them.\ncc-train-episode-138343:P03:T010 | James | I can imagine. But hey, at least you can appreciate beautiful art like this painting. That's definitely something to be proud of.\ncc-train-episode-138343:P04:T001 | Emily |  I'm so bothered by this false rumor that's been going around.\ncc-train-episode-138343:P04:T002 | James | What rumor? I haven't heard anything.\ncc-train-episode-138343:P04:T003 | Emily | Apparently, people are saying that I cheated on my girlfriend at the party last weekend.\ncc-train-episode-138343:P04:T004 | James | What?! That's not true at all!\ncc-train-episode-138343:P04:T005 | Emily | I know, but some people are actually believing it. I've been trying to clear my name, but it's tough.\ncc-train-episode-138343:P04:T006 | James | Have you talked to your girlfriend about it?\ncc-train-episode-138343:P04:T007 | Emily | Yeah, I did. She trusts me, but it still sucks that people are trying to ruin my reputation.\ncc-train-episode-138343:P04:T008 | James | That's terrible. Do you know who started the rumor?\ncc-train-episode-138343:P04:T009 | Emily | Not sure, but it probably started because some people saw me talking to another girl at the party. But it was innocent conversation, nothing more.\ncc-train-episode-138343:P04:T010 | James | Ugh, that's so frustrating. Have you tried talking to the people spreading the rumor?\ncc-train-episode-138343:P04:T011 | Emily | I did, but some of them refuse to believe me. I guess I'll just have to wait for it to blow over.\ncc-train-episode-138343:P04:T012 | Emily | Sorry to change the subject, but do you remember that time I told you I'm always forgetful?\ncc-train-episode-138343:P04:T013 | James | Oh yeah, I remember. Is it still a problem for you?\ncc-train-episode-138343:P04:T014 | Emily | Yeah, I've been trying to work on it, but it hasn't gotten much better.\ncc-train-episode-138343:P04:T015 | James | Have you tried using reminders or writing things down?\ncc-train-episode-138343:P04:T016 | Emily | Yeah, but sometimes I forget to even write things down. It's a struggle.\ncc-train-episode-138343:P04:T017 | James | Well, just keep working on it. I believe in you.\ncc-train-episode-138343:P04:T018 | Emily | On a lighter note, remember that time we went to that play and we both laughed so hard?\ncc-train-episode-138343:P04:T019 | James | Yes! That was such a fun night.\ncc-train-episode-138343:P04:T020 | Emily | That was one of my favorite plays. I still laugh thinking about some of the scenes.\ncc-train-episode-138343:P04:T021 | James | Me too! We should definitely go to another comedy play soon.\ncc-train-episode-138343:P04:T022 | Emily | That's a great idea. We should plan it sometime.\ncc-train-episode-138343:P05:T001 | Emily |  I can't believe my best friend moved away. We were inseparable.\ncc-train-episode-138343:P05:T002 | James |  I'm sorry to hear that. Where did they move to?\ncc-train-episode-138343:P05:T003 | Emily |  They moved across the country. I don't know how I'm going to cope without them.\ncc-train-episode-138343:P05:T004 | James |  It's going to be tough, but you'll find a way. Have you tried talking to them on the phone or video chatting?\ncc-train-episode-138343:P05:T005 | Emily |  Yeah, we've been keeping in touch, but it's just not the same. I miss having them around in person.\ncc-train-episode-138343:P05:T006 | James |  I know what you mean. It's hard when someone you're really close to moves away. But maybe you can make plans to visit them or they can come back to visit you.\ncc-train-episode-138343:P05:T007 | Emily |  That's a good idea. I never thought of that. Maybe I'll suggest it to them.\ncc-train-episode-138343:P05:T008 | James |  Yeah, and until then, you can still keep in touch and talk about what's going on in your lives. I'm here for you too, if you need someone to talk to.\ncc-train-episode-138343:P05:T009 | Emily |  Thanks. I appreciate that. It helps to have friends who care.\nR01:S01:T001 | Emily | I've been thinking about what you said about visiting each other. It really hit me, and I'd love to see you in person again.\nR01:S01:T002 | James | That's awesome to hear! How about this weekend? I'm free, and there's a city about two hours away that has a great little theater.\nR01:S01:T003 | Emily | Two hours? That seems doable. I can take the train and be there by Saturday morning.\nR01:S01:T004 | James | Perfect. I'll book a room at a nearby hotel so we can stay overnight if you want.\nR01:S01:T005 | Emily | That would be amazing. I'd love to spend the weekend with you, just like old times.\nR01:S01:T006 | James | I'm glad you're excited. I'll send you the details by tomorrow morning.\nR01:S01:T007 | Emily | Thanks, James. I can't wait. It's been too long since we had that kind of time together.\nR01:S01:T008 | James | You're not the only one. I've missed our conversations and the way we can just laugh about everything.\nR01:S01:T009 | Emily | I know. It's not the same without my best friend here, but I'm hopeful this will help.\nR01:S01:T010 | James | It will. And if you ever need a break from the stress of the rumor or anything else, I'm here for you.\nR01:S01:T011 | Emily | That means a lot. I've been feeling like I'm carrying this alone, but I'm not.\nR01:S01:T012 | James | You never are. I'm just a call away, and now I'm also a train ride away if you need me.\nR01:S01:T013 | Emily | I can't wait to see you again. Maybe we can even go to that comedy play you mentioned earlier.\nR01:S01:T014 | James | That's a plan. Let's make this weekend one to remember.\nR01:S02:T001 | Emily | I've been trying to figure out how to clear up this rumor, but it's not getting anywhere.\nR01:S02:T002 | Emily | I think I need to confront the girl who started it. I can't let it keep spreading like this.\nR01:S02:T003 | James | You're right. If she's the one who started it, she might be the only one who can stop it.\nR01:S02:T004 | Emily | I've been avoiding her, but I can't keep doing that. I need to face her and explain what really happened.\nR01:S02:T005 | James | I'll support you if you want. Just let me know when you're ready.\nR01:S02:T006 | Emily | Thanks, James. I'm going to message her today and ask for a meeting.\nR01:S02:T007 | Emily | She responded almost immediately. She said she'd meet me at the café near the park this afternoon.\nR01:S02:T008 | James | That's good. At least she's willing to talk. I hope it goes well.\nR01:S02:T009 | Emily | I hope so too. I just want to set the record straight and get this out of the way.\nR01:S02:T010 | Emily | We met, and I told her the whole story. I explained that we were just talking and nothing more happened.\nR01:S02:T011 | Emily | She listened, and then she said she felt bad for spreading the rumor. She didn't mean to hurt me.\nR01:S02:T012 | James | That's a relief. I'm glad you got that out of the way. It's important to clear things up.\nR01:S02:T013 | Emily | Yeah, I feel a little lighter now. She even said she'd tell others the truth if I wanted her to.\nR01:S02:T014 | James | That's great. I'm proud of you for taking that step, Emily.\nR01:S03:T001 | Emily | I've been thinking about the play we saw last week. It was such a good way to relax and laugh.\nR01:S03:T002 | James | I know. I've been meaning to suggest we go to another one soon. Maybe this weekend?\nR01:S03:T003 | Emily | That sounds perfect. I'd love to see another comedy together. What's playing near you?\nR01:S03:T004 | James | There's a new show at the theater in the city we were just talking about. It's a local comedy group, and the reviews are really good.\nR01:S03:T005 | Emily | I'm in. Let's go. I need that kind of fun in my life right now.\nR01:S03:T006 | James | I'm glad to hear that. I'll check the showtimes and let you know when we can go.\nR01:S03:T007 | Emily | Thanks, James. I'll be free all weekend, so whenever you're ready, I'm ready.\nR01:S03:T008 | James | I'll let you know by tomorrow. I think it's going to be a great time for both of us.\nR01:S03:T009 | Emily | I can't wait. It's been too long since we had a night like that.\nR01:S03:T010 | James | I agree. It's not just about the comedy—it's about being with someone who gets you.\nR01:S03:T011 | Emily | Exactly. I'm grateful for friends like you who make life better.\nR01:S03:T012 | James | You're one of my favorite people to hang out with, Emily. I'm looking forward to it.\nR01:S03:T013 | Emily | Me too. I'll see you soon, and we'll laugh until our sides hurt again.\nR01:S03:T014 | James | Deal. Let's make it happen.",
+      "prompt_sha256": "170917d2cf2753698a348962a7204861b422ac667c359ab678fe874740671d24",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily wants to go to the comedy play with James?",
+          "options": {
+            "A": "To de-stress and have fun",
+            "B": "To improve her memory skills",
+            "C": "To confront the girl who started the rumor",
+            "D": "To visit the city where James lives"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T001",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reason for attending the play",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Emily has tried to deal with her forgetfulness?",
+          "options": {
+            "A": "Writing things down",
+            "B": "Using reminders",
+            "C": "Practicing memory games",
+            "D": "Avoiding social situations"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "P02:T005",
+            "P04:T015",
+            "P04:T016"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P02:T005",
+              "P04:T015",
+              "P04:T016"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "methods to deal with forgetfulness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some of the ways James suggests Emily can improve her memory?",
+          "options": {
+            "A": "Use reminders",
+            "B": "Talk to a professional",
+            "C": "Watch more plays",
+            "D": "Practice memory games",
+            "E": "Avoid talking to people"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "P02:T008",
+            "P02:T009",
+            "P04:T010",
+            "P04:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P02:T008",
+              "P02:T009",
+              "P04:T010",
+              "P04:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "suggested memory improvement methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily mentions for feeling stressed?",
+          "options": {
+            "A": "Her best friend moved away",
+            "B": "She is forgetful",
+            "C": "She is dealing with a false rumor",
+            "D": "She is working on a painting",
+            "E": "She is planning a trip to the theater"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "P05:T001",
+            "P02:T001",
+            "P04:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P05:T001",
+              "P02:T001",
+              "P04:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sources of stress",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions a false rumor about her.",
+            "I2": "Emily and James plan to go to a comedy play.",
+            "I3": "Emily talks about her best friend moving away.",
+            "I4": "Emily and James meet at the café to clear up the rumor."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "P05:T001",
+            "P04:T001",
+            "R01:S02:T010",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P05:T001",
+              "P04:T001",
+              "R01:S02:T010",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she can remember random facts but forgets appointments.",
+            "I2": "James says he forgets names but remembers events from years ago.",
+            "I3": "Emily says she needs to work on her memory.",
+            "I4": "James suggests they go to another comedy play soon."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "P02:T007",
+            "P02:T006",
+            "P02:T005",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P02:T007",
+              "P02:T006",
+              "P02:T005",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of Emily's conversation with the girl who started the rumor?",
+          "options": {
+            "A": "To get revenge on her",
+            "B": "To clear up the misunderstanding",
+            "C": "To spread more rumors about her",
+            "D": "To avoid her in the future"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T009",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T009",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "purpose of the meeting",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason James gives for why Emily should go to a comedy play?",
+          "options": {
+            "A": "It helps relieve stress",
+            "B": "It helps improve memory",
+            "C": "It's a great way to have fun",
+            "D": "It helps with socializing"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "P01:T004",
+            "R01:S03:T010",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P01:T004",
+              "R01:S03:T010",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reasons for attending a comedy play",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "single_choice": 2
+        },
+        "valid_candidate_count": 2,
+        "invalid_candidate_count": 6,
+        "missing_minimums": {
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-138343-free_exploration-repair-I002",
+    "repair_of": "cc-train-episode-138343-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-138343:P01:T001 | Emily | I really enjoyed watching the play yesterday.\ncc-train-episode-138343:P01:T002 | James | Me too! It was so funny.\ncc-train-episode-138343:P01:T003 | Emily | Yes, I laughed so much during the play. It made me feel really happy.\ncc-train-episode-138343:P01:T004 | James | Same here. I think watching comedies is the best way to relieve stress.\ncc-train-episode-138343:P01:T005 | Emily | I agree. Have you watched any other comedies recently?\ncc-train-episode-138343:P01:T006 | James | Actually, I went to see a stand-up comedy show last week.\ncc-train-episode-138343:P01:T007 | Emily | How was it?\ncc-train-episode-138343:P01:T008 | James | It was hilarious! The comedian had everyone in fits of laughter.\ncc-train-episode-138343:P01:T009 | Emily | Sounds like a great time. I haven't been to a stand-up comedy show in ages.\ncc-train-episode-138343:P01:T010 | James | You should definitely go to one soon. It's such a great way to de-stress and have fun.\ncc-train-episode-138343:P01:T011 | Emily | I will definitely keep that in mind. Thanks for the suggestion!\ncc-train-episode-138343:P01:T012 | James | No problem. Let me know if you need any recommendations.\ncc-train-episode-138343:P02:T001 | Emily | Sometimes I feel like I'm losing my mind. I forget things so easily.\ncc-train-episode-138343:P02:T002 | James | Don't worry, everyone forgets things sometimes. What do you usually forget?\ncc-train-episode-138343:P02:T003 | Emily | Mostly where I put things. Like yesterday, I spent an hour looking for my phone before realizing it was in my pocket the whole time.\ncc-train-episode-138343:P02:T004 | James | Oh no! That must have been frustrating. Do you have any tricks to help you remember where you put things?\ncc-train-episode-138343:P02:T005 | Emily | I try to put things in the same place every time, but sometimes I forget. It's definitely something I need to work on.\ncc-train-episode-138343:P02:T006 | James | I think we all have our strengths and weaknesses when it comes to memory. For me, I can remember things that happened years ago, but I forget names all the time.\ncc-train-episode-138343:P02:T007 | Emily | Yeah, I'm the same way. I can remember random facts or details, but I forget important things like appointments or deadlines.\ncc-train-episode-138343:P02:T008 | James | It sounds like we both need to work on our memory skills. Maybe we can find some tips online or talk to a professional about it.\ncc-train-episode-138343:P02:T009 | Emily | That's a good idea. Maybe we can also practice memory games or exercises to help improve our memory.\ncc-train-episode-138343:P02:T010 | James | And who knows, maybe watching more plays like the one we saw last week can help too. Laughter is always good for the brain.\ncc-train-episode-138343:P02:T011 | Emily | That's true! The play was so funny, it definitely made me feel better about my forgetfulness.\ncc-train-episode-138343:P03:T001 | Emily | This painting is amazing. The artist must have put so much time and effort into it.\ncc-train-episode-138343:P03:T002 | James | Yeah, I can see why you like it so much. The colors are so vibrant and the details are really intricate.\ncc-train-episode-138343:P03:T003 | Emily | I could honestly stare at it for hours and still find something new to appreciate.\ncc-train-episode-138343:P03:T004 | James | It's really interesting how everyone has different tastes in art. This one isn't really my style, but I can appreciate the talent that went into it.\ncc-train-episode-138343:P03:T005 | Emily | That's true. It's nice to be able to appreciate different types of art.\ncc-train-episode-138343:P03:T006 | James | Speaking of different tastes, remember when we talked about the play we watched? I really enjoyed the comedy, but you said you liked it even more.\ncc-train-episode-138343:P03:T007 | Emily | Oh yeah, I still think about some of the funny parts and laugh. It's always good to have a good laugh.\ncc-train-episode-138343:P03:T008 | James | Definitely. And to change the subject a bit, I heard you sometimes struggle with forgetfulness. That must be tough.\ncc-train-episode-138343:P03:T009 | Emily | It can be frustrating at times. I hate it when I forget where I put things and have to search for them.\ncc-train-episode-138343:P03:T010 | James | I can imagine. But hey, at least you can appreciate beautiful art like this painting. That's definitely something to be proud of.\ncc-train-episode-138343:P04:T001 | Emily |  I'm so bothered by this false rumor that's been going around.\ncc-train-episode-138343:P04:T002 | James | What rumor? I haven't heard anything.\ncc-train-episode-138343:P04:T003 | Emily | Apparently, people are saying that I cheated on my girlfriend at the party last weekend.\ncc-train-episode-138343:P04:T004 | James | What?! That's not true at all!\ncc-train-episode-138343:P04:T005 | Emily | I know, but some people are actually believing it. I've been trying to clear my name, but it's tough.\ncc-train-episode-138343:P04:T006 | James | Have you talked to your girlfriend about it?\ncc-train-episode-138343:P04:T007 | Emily | Yeah, I did. She trusts me, but it still sucks that people are trying to ruin my reputation.\ncc-train-episode-138343:P04:T008 | James | That's terrible. Do you know who started the rumor?\ncc-train-episode-138343:P04:T009 | Emily | Not sure, but it probably started because some people saw me talking to another girl at the party. But it was innocent conversation, nothing more.\ncc-train-episode-138343:P04:T010 | James | Ugh, that's so frustrating. Have you tried talking to the people spreading the rumor?\ncc-train-episode-138343:P04:T011 | Emily | I did, but some of them refuse to believe me. I guess I'll just have to wait for it to blow over.\ncc-train-episode-138343:P04:T012 | Emily | Sorry to change the subject, but do you remember that time I told you I'm always forgetful?\ncc-train-episode-138343:P04:T013 | James | Oh yeah, I remember. Is it still a problem for you?\ncc-train-episode-138343:P04:T014 | Emily | Yeah, I've been trying to work on it, but it hasn't gotten much better.\ncc-train-episode-138343:P04:T015 | James | Have you tried using reminders or writing things down?\ncc-train-episode-138343:P04:T016 | Emily | Yeah, but sometimes I forget to even write things down. It's a struggle.\ncc-train-episode-138343:P04:T017 | James | Well, just keep working on it. I believe in you.\ncc-train-episode-138343:P04:T018 | Emily | On a lighter note, remember that time we went to that play and we both laughed so hard?\ncc-train-episode-138343:P04:T019 | James | Yes! That was such a fun night.\ncc-train-episode-138343:P04:T020 | Emily | That was one of my favorite plays. I still laugh thinking about some of the scenes.\ncc-train-episode-138343:P04:T021 | James | Me too! We should definitely go to another comedy play soon.\ncc-train-episode-138343:P04:T022 | Emily | That's a great idea. We should plan it sometime.\ncc-train-episode-138343:P05:T001 | Emily |  I can't believe my best friend moved away. We were inseparable.\ncc-train-episode-138343:P05:T002 | James |  I'm sorry to hear that. Where did they move to?\ncc-train-episode-138343:P05:T003 | Emily |  They moved across the country. I don't know how I'm going to cope without them.\ncc-train-episode-138343:P05:T004 | James |  It's going to be tough, but you'll find a way. Have you tried talking to them on the phone or video chatting?\ncc-train-episode-138343:P05:T005 | Emily |  Yeah, we've been keeping in touch, but it's just not the same. I miss having them around in person.\ncc-train-episode-138343:P05:T006 | James |  I know what you mean. It's hard when someone you're really close to moves away. But maybe you can make plans to visit them or they can come back to visit you.\ncc-train-episode-138343:P05:T007 | Emily |  That's a good idea. I never thought of that. Maybe I'll suggest it to them.\ncc-train-episode-138343:P05:T008 | James |  Yeah, and until then, you can still keep in touch and talk about what's going on in your lives. I'm here for you too, if you need someone to talk to.\ncc-train-episode-138343:P05:T009 | Emily |  Thanks. I appreciate that. It helps to have friends who care.\nR01:S01:T001 | Emily | I've been thinking about what you said about visiting each other. It really hit me, and I'd love to see you in person again.\nR01:S01:T002 | James | That's awesome to hear! How about this weekend? I'm free, and there's a city about two hours away that has a great little theater.\nR01:S01:T003 | Emily | Two hours? That seems doable. I can take the train and be there by Saturday morning.\nR01:S01:T004 | James | Perfect. I'll book a room at a nearby hotel so we can stay overnight if you want.\nR01:S01:T005 | Emily | That would be amazing. I'd love to spend the weekend with you, just like old times.\nR01:S01:T006 | James | I'm glad you're excited. I'll send you the details by tomorrow morning.\nR01:S01:T007 | Emily | Thanks, James. I can't wait. It's been too long since we had that kind of time together.\nR01:S01:T008 | James | You're not the only one. I've missed our conversations and the way we can just laugh about everything.\nR01:S01:T009 | Emily | I know. It's not the same without my best friend here, but I'm hopeful this will help.\nR01:S01:T010 | James | It will. And if you ever need a break from the stress of the rumor or anything else, I'm here for you.\nR01:S01:T011 | Emily | That means a lot. I've been feeling like I'm carrying this alone, but I'm not.\nR01:S01:T012 | James | You never are. I'm just a call away, and now I'm also a train ride away if you need me.\nR01:S01:T013 | Emily | I can't wait to see you again. Maybe we can even go to that comedy play you mentioned earlier.\nR01:S01:T014 | James | That's a plan. Let's make this weekend one to remember.\nR01:S02:T001 | Emily | I've been trying to figure out how to clear up this rumor, but it's not getting anywhere.\nR01:S02:T002 | Emily | I think I need to confront the girl who started it. I can't let it keep spreading like this.\nR01:S02:T003 | James | You're right. If she's the one who started it, she might be the only one who can stop it.\nR01:S02:T004 | Emily | I've been avoiding her, but I can't keep doing that. I need to face her and explain what really happened.\nR01:S02:T005 | James | I'll support you if you want. Just let me know when you're ready.\nR01:S02:T006 | Emily | Thanks, James. I'm going to message her today and ask for a meeting.\nR01:S02:T007 | Emily | She responded almost immediately. She said she'd meet me at the café near the park this afternoon.\nR01:S02:T008 | James | That's good. At least she's willing to talk. I hope it goes well.\nR01:S02:T009 | Emily | I hope so too. I just want to set the record straight and get this out of the way.\nR01:S02:T010 | Emily | We met, and I told her the whole story. I explained that we were just talking and nothing more happened.\nR01:S02:T011 | Emily | She listened, and then she said she felt bad for spreading the rumor. She didn't mean to hurt me.\nR01:S02:T012 | James | That's a relief. I'm glad you got that out of the way. It's important to clear things up.\nR01:S02:T013 | Emily | Yeah, I feel a little lighter now. She even said she'd tell others the truth if I wanted her to.\nR01:S02:T014 | James | That's great. I'm proud of you for taking that step, Emily.\nR01:S03:T001 | Emily | I've been thinking about the play we saw last week. It was such a good way to relax and laugh.\nR01:S03:T002 | James | I know. I've been meaning to suggest we go to another one soon. Maybe this weekend?\nR01:S03:T003 | Emily | That sounds perfect. I'd love to see another comedy together. What's playing near you?\nR01:S03:T004 | James | There's a new show at the theater in the city we were just talking about. It's a local comedy group, and the reviews are really good.\nR01:S03:T005 | Emily | I'm in. Let's go. I need that kind of fun in my life right now.\nR01:S03:T006 | James | I'm glad to hear that. I'll check the showtimes and let you know when we can go.\nR01:S03:T007 | Emily | Thanks, James. I'll be free all weekend, so whenever you're ready, I'm ready.\nR01:S03:T008 | James | I'll let you know by tomorrow. I think it's going to be a great time for both of us.\nR01:S03:T009 | Emily | I can't wait. It's been too long since we had a night like that.\nR01:S03:T010 | James | I agree. It's not just about the comedy—it's about being with someone who gets you.\nR01:S03:T011 | Emily | Exactly. I'm grateful for friends like you who make life better.\nR01:S03:T012 | James | You're one of my favorite people to hang out with, Emily. I'm looking forward to it.\nR01:S03:T013 | Emily | Me too. I'll see you soon, and we'll laugh until our sides hurt again.\nR01:S03:T014 | James | Deal. Let's make it happen.\nREPAIR THIS FREE-EXPLORATION BATCH TO EXACT COUNTS AND STRUCTURAL SCHEMA. Do not add semantic contract requirements.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"What is the primary reason Emily wants to go to the comedy play with James?\", \"options\": {\"A\": \"To de-stress and have fun\", \"B\": \"To improve her memory skills\", \"C\": \"To confront the girl who started the rumor\", \"D\": \"To visit the city where James lives\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"R01:S03:T001\", \"R01:S03:T010\"], \"evidence_groups\": {\"evidence\": [\"R01:S03:T001\", \"R01:S03:T010\"]}, \"reasoning_groups_used\": [\"causal_chain\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"reason for attending the play\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"single_choice\", \"question\": \"Which of the following is NOT a way Emily has tried to deal with her forgetfulness?\", \"options\": {\"A\": \"Writing things down\", \"B\": \"Using reminders\", \"C\": \"Practicing memory games\", \"D\": \"Avoiding social situations\"}, \"correct_option\": \"D\", \"gold\": [\"D\"], \"evidence_refs\": [\"P02:T005\", \"P04:T015\", \"P04:T016\"], \"evidence_groups\": {\"evidence\": [\"P02:T005\", \"P04:T015\", \"P04:T016\"]}, \"reasoning_groups_used\": [\"causal_chain\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"methods to deal with forgetfulness\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"What are some of the ways James suggests Emily can improve her memory?\", \"options\": {\"A\": \"Use reminders\", \"B\": \"Talk to a professional\", \"C\": \"Watch more plays\", \"D\": \"Practice memory games\", \"E\": \"Avoid talking to people\"}, \"correct_option\": \"A,B,C,D\", \"gold\": [\"A\", \"B\", \"C\", \"D\"], \"evidence_refs\": [\"P02:T008\", \"P02:T009\", \"P04:T010\", \"P04:T015\"], \"evidence_groups\": {\"evidence\": [\"P02:T008\", \"P02:T009\", \"P04:T010\", \"P04:T015\"]}, \"reasoning_groups_used\": [\"causal_chain\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"suggested memory improvement methods\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"Which of the following are reasons Emily mentions for feeling stressed?\", \"options\": {\"A\": \"Her best friend moved away\", \"B\": \"She is forgetful\", \"C\": \"She is dealing with a false rumor\", \"D\": \"She is working on a painting\", \"E\": \"She is planning a trip to the theater\"}, \"correct_option\": \"A,B,C\", \"gold\": [\"A\", \"B\", \"C\"], \"evidence_refs\": [\"P05:T001\", \"P02:T001\", \"P04:T001\"], \"evidence_groups\": {\"evidence\": [\"P05:T001\", \"P02:T001\", \"P04:T001\"]}, \"reasoning_groups_used\": [\"causal_chain\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"sources of stress\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Arrange the following events in the order they occurred in the dialogue.\", \"options\": {\"I1\": \"Emily mentions a false rumor about her.\", \"I2\": \"Emily and James plan to go to a comedy play.\", \"I3\": \"Emily talks about her best friend moving away.\", \"I4\": \"Emily and James meet at the café to clear up the rumor.\"}, \"correct_order\": [\"I3\", \"I1\", \"I4\", \"I2\"], \"gold\": [\"I3\", \"I1\", \"I4\", \"I2\"], \"evidence_refs\": [\"P05:T001\", \"P04:T001\", \"R01:S02:T010\", \"R01:S03:T002\"], \"evidence_groups\": {\"evidence\": [\"P05:T001\", \"P04:T001\", \"R01:S02:T010\", \"R01:S03:T002\"]}, \"reasoning_groups_used\": [\"temporal\"], \"hypothesized_reasoning_type\": \"temporal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"sequence of events\", \"distractor_strategy\": \"same_topic_wrong_order\"}, {\"question_type\": \"ordering\", \"question\": \"Arrange the following statements in the order they were made in the dialogue.\", \"options\": {\"I1\": \"Emily says she can remember random facts but forgets appointments.\", \"I2\": \"James says he forgets names but remembers events from years ago.\", \"I3\": \"Emily says she needs to work on her memory.\", \"I4\": \"James suggests they go to another comedy play soon.\"}, \"correct_order\": [\"I1\", \"I2\", \"I3\", \"I4\"], \"gold\": [\"I1\", \"I2\", \"I3\", \"I4\"], \"evidence_refs\": [\"P02:T007\", \"P02:T006\", \"P02:T005\", \"R01:S03:T002\"], \"evidence_groups\": {\"evidence\": [\"P02:T007\", \"P02:T006\", \"P02:T005\", \"R01:S03:T002\"]}, \"reasoning_groups_used\": [\"temporal\"], \"hypothesized_reasoning_type\": \"temporal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"sequence of statements\", \"distractor_strategy\": \"same_topic_wrong_order\"}, {\"question_type\": \"single_choice\", \"question\": \"What is the main purpose of Emily's conversation with the girl who started the rumor?\", \"options\": {\"A\": \"To get revenge on her\", \"B\": \"To clear up the misunderstanding\", \"C\": \"To spread more rumors about her\", \"D\": \"To avoid her in the future\"}, \"correct_option\": \"B\", \"gold\": [\"B\"], \"evidence_refs\": [\"R01:S02:T009\", \"R01:S02:T011\"], \"evidence_groups\": {\"evidence\": [\"R01:S02:T009\", \"R01:S02:T011\"]}, \"reasoning_groups_used\": [\"causal_chain\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"purpose of the meeting\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"single_choice\", \"question\": \"Which of the following is NOT a reason James gives for why Emily should go to a comedy play?\", \"options\": {\"A\": \"It helps relieve stress\", \"B\": \"It helps improve memory\", \"C\": \"It's a great way to have fun\", \"D\": \"It helps with socializing\"}, \"correct_option\": \"B\", \"gold\": [\"B\"], \"evidence_refs\": [\"P01:T004\", \"R01:S03:T010\", \"R01:S03:T001\"], \"evidence_groups\": {\"evidence\": [\"P01:T004\", \"R01:S03:T010\", \"R01:S03:T001\"]}, \"reasoning_groups_used\": [\"causal_chain\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"reasons for attending a comedy play\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "2fe82171bcb3aebd59c17638152c1b3a7abcb09d3287fb18f33e5d1094bc5cfc",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily wants to go to the comedy play with James?",
+          "options": {
+            "A": "To de-stress and have fun",
+            "B": "To improve her memory skills",
+            "C": "To confront the girl who started the rumor",
+            "D": "To visit the city where James lives"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T001",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reason for attending the play",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Emily has tried to deal with her forgetfulness?",
+          "options": {
+            "A": "Writing things down",
+            "B": "Using reminders",
+            "C": "Practicing memory games",
+            "D": "Avoiding social situations"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "P02:T005",
+            "P04:T015",
+            "P04:T016"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P02:T005",
+              "P04:T015",
+              "P04:T016"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "methods to deal with forgetfulness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some of the ways James suggests Emily can improve her memory?",
+          "options": {
+            "A": "Use reminders",
+            "B": "Talk to a professional",
+            "C": "Watch more plays",
+            "D": "Practice memory games",
+            "E": "Avoid talking to people"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "P02:T008",
+            "P02:T009",
+            "P04:T010",
+            "P04:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P02:T008",
+              "P02:T009",
+              "P04:T010",
+              "P04:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "suggested memory improvement methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily mentions for feeling stressed?",
+          "options": {
+            "A": "Her best friend moved away",
+            "B": "She is forgetful",
+            "C": "She is dealing with a false rumor",
+            "D": "She is working on a painting",
+            "E": "She is planning a trip to the theater"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "P05:T001",
+            "P02:T001",
+            "P04:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P05:T001",
+              "P02:T001",
+              "P04:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sources of stress",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions a false rumor about her.",
+            "I2": "Emily and James plan to go to a comedy play.",
+            "I3": "Emily talks about her best friend moving away.",
+            "I4": "Emily and James meet at the café to clear up the rumor."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "P05:T001",
+            "P04:T001",
+            "R01:S02:T010",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P05:T001",
+              "P04:T001",
+              "R01:S02:T010",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she can remember random facts but forgets appointments.",
+            "I2": "James says he forgets names but remembers events from years ago.",
+            "I3": "Emily says she needs to work on her memory.",
+            "I4": "James suggests they go to another comedy play soon."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "P02:T007",
+            "P02:T006",
+            "P02:T005",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P02:T007",
+              "P02:T006",
+              "P02:T005",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of Emily's conversation with the girl who started the rumor?",
+          "options": {
+            "A": "To get revenge on her",
+            "B": "To clear up the misunderstanding",
+            "C": "To spread more rumors about her",
+            "D": "To avoid her in the future"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T009",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T009",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "purpose of the meeting",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason James gives for why Emily should go to a comedy play?",
+          "options": {
+            "A": "It helps relieve stress",
+            "B": "It helps improve memory",
+            "C": "It's a great way to have fun",
+            "D": "It helps with socializing"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "P01:T004",
+            "R01:S03:T010",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "P01:T004",
+              "R01:S03:T010",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reasons for attending a comedy play",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "single_choice": 2
+        },
+        "valid_candidate_count": 2,
+        "invalid_candidate_count": 6,
+        "missing_minimums": {
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "0f7c5b4a942091637e1c5b9e34fe5219a92bd8d03bc1ab26dfb807b42425733d"
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-138343-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"friendship maintenance strategies\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-138343:P05:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T001\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T014\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship maintenance strategies\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-138343:P01:T001 | Emily | I really enjoyed watching the play yesterday.\ncc-train-episode-138343:P01:T002 | James | Me too! It was so funny.\ncc-train-episode-138343:P01:T003 | Emily | Yes, I laughed so much during the play. It made me feel really happy.\ncc-train-episode-138343:P01:T004 | James | Same here. I think watching comedies is the best way to relieve stress.\ncc-train-episode-138343:P01:T005 | Emily | I agree. Have you watched any other comedies recently?\ncc-train-episode-138343:P01:T006 | James | Actually, I went to see a stand-up comedy show last week.\ncc-train-episode-138343:P01:T007 | Emily | How was it?\ncc-train-episode-138343:P01:T008 | James | It was hilarious! The comedian had everyone in fits of laughter.\ncc-train-episode-138343:P01:T009 | Emily | Sounds like a great time. I haven't been to a stand-up comedy show in ages.\ncc-train-episode-138343:P01:T010 | James | You should definitely go to one soon. It's such a great way to de-stress and have fun.\ncc-train-episode-138343:P01:T011 | Emily | I will definitely keep that in mind. Thanks for the suggestion!\ncc-train-episode-138343:P01:T012 | James | No problem. Let me know if you need any recommendations.\ncc-train-episode-138343:P02:T001 | Emily | Sometimes I feel like I'm losing my mind. I forget things so easily.\ncc-train-episode-138343:P02:T002 | James | Don't worry, everyone forgets things sometimes. What do you usually forget?\ncc-train-episode-138343:P02:T003 | Emily | Mostly where I put things. Like yesterday, I spent an hour looking for my phone before realizing it was in my pocket the whole time.\ncc-train-episode-138343:P02:T004 | James | Oh no! That must have been frustrating. Do you have any tricks to help you remember where you put things?\ncc-train-episode-138343:P02:T005 | Emily | I try to put things in the same place every time, but sometimes I forget. It's definitely something I need to work on.\ncc-train-episode-138343:P02:T006 | James | I think we all have our strengths and weaknesses when it comes to memory. For me, I can remember things that happened years ago, but I forget names all the time.\ncc-train-episode-138343:P02:T007 | Emily | Yeah, I'm the same way. I can remember random facts or details, but I forget important things like appointments or deadlines.\ncc-train-episode-138343:P02:T008 | James | It sounds like we both need to work on our memory skills. Maybe we can find some tips online or talk to a professional about it.\ncc-train-episode-138343:P02:T009 | Emily | That's a good idea. Maybe we can also practice memory games or exercises to help improve our memory.\ncc-train-episode-138343:P02:T010 | James | And who knows, maybe watching more plays like the one we saw last week can help too. Laughter is always good for the brain.\ncc-train-episode-138343:P02:T011 | Emily | That's true! The play was so funny, it definitely made me feel better about my forgetfulness.\ncc-train-episode-138343:P03:T001 | Emily | This painting is amazing. The artist must have put so much time and effort into it.\ncc-train-episode-138343:P03:T002 | James | Yeah, I can see why you like it so much. The colors are so vibrant and the details are really intricate.\ncc-train-episode-138343:P03:T003 | Emily | I could honestly stare at it for hours and still find something new to appreciate.\ncc-train-episode-138343:P03:T004 | James | It's really interesting how everyone has different tastes in art. This one isn't really my style, but I can appreciate the talent that went into it.\ncc-train-episode-138343:P03:T005 | Emily | That's true. It's nice to be able to appreciate different types of art.\ncc-train-episode-138343:P03:T006 | James | Speaking of different tastes, remember when we talked about the play we watched? I really enjoyed the comedy, but you said you liked it even more.\ncc-train-episode-138343:P03:T007 | Emily | Oh yeah, I still think about some of the funny parts and laugh. It's always good to have a good laugh.\ncc-train-episode-138343:P03:T008 | James | Definitely. And to change the subject a bit, I heard you sometimes struggle with forgetfulness. That must be tough.\ncc-train-episode-138343:P03:T009 | Emily | It can be frustrating at times. I hate it when I forget where I put things and have to search for them.\ncc-train-episode-138343:P03:T010 | James | I can imagine. But hey, at least you can appreciate beautiful art like this painting. That's definitely something to be proud of.\ncc-train-episode-138343:P04:T001 | Emily |  I'm so bothered by this false rumor that's been going around.\ncc-train-episode-138343:P04:T002 | James | What rumor? I haven't heard anything.\ncc-train-episode-138343:P04:T003 | Emily | Apparently, people are saying that I cheated on my girlfriend at the party last weekend.\ncc-train-episode-138343:P04:T004 | James | What?! That's not true at all!\ncc-train-episode-138343:P04:T005 | Emily | I know, but some people are actually believing it. I've been trying to clear my name, but it's tough.\ncc-train-episode-138343:P04:T006 | James | Have you talked to your girlfriend about it?\ncc-train-episode-138343:P04:T007 | Emily | Yeah, I did. She trusts me, but it still sucks that people are trying to ruin my reputation.\ncc-train-episode-138343:P04:T008 | James | That's terrible. Do you know who started the rumor?\ncc-train-episode-138343:P04:T009 | Emily | Not sure, but it probably started because some people saw me talking to another girl at the party. But it was innocent conversation, nothing more.\ncc-train-episode-138343:P04:T010 | James | Ugh, that's so frustrating. Have you tried talking to the people spreading the rumor?\ncc-train-episode-138343:P04:T011 | Emily | I did, but some of them refuse to believe me. I guess I'll just have to wait for it to blow over.\ncc-train-episode-138343:P04:T012 | Emily | Sorry to change the subject, but do you remember that time I told you I'm always forgetful?\ncc-train-episode-138343:P04:T013 | James | Oh yeah, I remember. Is it still a problem for you?\ncc-train-episode-138343:P04:T014 | Emily | Yeah, I've been trying to work on it, but it hasn't gotten much better.\ncc-train-episode-138343:P04:T015 | James | Have you tried using reminders or writing things down?\ncc-train-episode-138343:P04:T016 | Emily | Yeah, but sometimes I forget to even write things down. It's a struggle.\ncc-train-episode-138343:P04:T017 | James | Well, just keep working on it. I believe in you.\ncc-train-episode-138343:P04:T018 | Emily | On a lighter note, remember that time we went to that play and we both laughed so hard?\ncc-train-episode-138343:P04:T019 | James | Yes! That was such a fun night.\ncc-train-episode-138343:P04:T020 | Emily | That was one of my favorite plays. I still laugh thinking about some of the scenes.\ncc-train-episode-138343:P04:T021 | James | Me too! We should definitely go to another comedy play soon.\ncc-train-episode-138343:P04:T022 | Emily | That's a great idea. We should plan it sometime.\ncc-train-episode-138343:P05:T001 | Emily |  I can't believe my best friend moved away. We were inseparable.\ncc-train-episode-138343:P05:T002 | James |  I'm sorry to hear that. Where did they move to?\ncc-train-episode-138343:P05:T003 | Emily |  They moved across the country. I don't know how I'm going to cope without them.\ncc-train-episode-138343:P05:T004 | James |  It's going to be tough, but you'll find a way. Have you tried talking to them on the phone or video chatting?\ncc-train-episode-138343:P05:T005 | Emily |  Yeah, we've been keeping in touch, but it's just not the same. I miss having them around in person.\ncc-train-episode-138343:P05:T006 | James |  I know what you mean. It's hard when someone you're really close to moves away. But maybe you can make plans to visit them or they can come back to visit you.\ncc-train-episode-138343:P05:T007 | Emily |  That's a good idea. I never thought of that. Maybe I'll suggest it to them.\ncc-train-episode-138343:P05:T008 | James |  Yeah, and until then, you can still keep in touch and talk about what's going on in your lives. I'm here for you too, if you need someone to talk to.\ncc-train-episode-138343:P05:T009 | Emily |  Thanks. I appreciate that. It helps to have friends who care.\nR01:S01:T001 | Emily | I've been thinking about what you said about visiting each other. It really hit me, and I'd love to see you in person again.\nR01:S01:T002 | James | That's awesome to hear! How about this weekend? I'm free, and there's a city about two hours away that has a great little theater.\nR01:S01:T003 | Emily | Two hours? That seems doable. I can take the train and be there by Saturday morning.\nR01:S01:T004 | James | Perfect. I'll book a room at a nearby hotel so we can stay overnight if you want.\nR01:S01:T005 | Emily | That would be amazing. I'd love to spend the weekend with you, just like old times.\nR01:S01:T006 | James | I'm glad you're excited. I'll send you the details by tomorrow morning.\nR01:S01:T007 | Emily | Thanks, James. I can't wait. It's been too long since we had that kind of time together.\nR01:S01:T008 | James | You're not the only one. I've missed our conversations and the way we can just laugh about everything.\nR01:S01:T009 | Emily | I know. It's not the same without my best friend here, but I'm hopeful this will help.\nR01:S01:T010 | James | It will. And if you ever need a break from the stress of the rumor or anything else, I'm here for you.\nR01:S01:T011 | Emily | That means a lot. I've been feeling like I'm carrying this alone, but I'm not.\nR01:S01:T012 | James | You never are. I'm just a call away, and now I'm also a train ride away if you need me.\nR01:S01:T013 | Emily | I can't wait to see you again. Maybe we can even go to that comedy play you mentioned earlier.\nR01:S01:T014 | James | That's a plan. Let's make this weekend one to remember.\nR01:S02:T001 | Emily | I've been trying to figure out how to clear up this rumor, but it's not getting anywhere.\nR01:S02:T002 | Emily | I think I need to confront the girl who started it. I can't let it keep spreading like this.\nR01:S02:T003 | James | You're right. If she's the one who started it, she might be the only one who can stop it.\nR01:S02:T004 | Emily | I've been avoiding her, but I can't keep doing that. I need to face her and explain what really happened.\nR01:S02:T005 | James | I'll support you if you want. Just let me know when you're ready.\nR01:S02:T006 | Emily | Thanks, James. I'm going to message her today and ask for a meeting.\nR01:S02:T007 | Emily | She responded almost immediately. She said she'd meet me at the café near the park this afternoon.\nR01:S02:T008 | James | That's good. At least she's willing to talk. I hope it goes well.\nR01:S02:T009 | Emily | I hope so too. I just want to set the record straight and get this out of the way.\nR01:S02:T010 | Emily | We met, and I told her the whole story. I explained that we were just talking and nothing more happened.\nR01:S02:T011 | Emily | She listened, and then she said she felt bad for spreading the rumor. She didn't mean to hurt me.\nR01:S02:T012 | James | That's a relief. I'm glad you got that out of the way. It's important to clear things up.\nR01:S02:T013 | Emily | Yeah, I feel a little lighter now. She even said she'd tell others the truth if I wanted her to.\nR01:S02:T014 | James | That's great. I'm proud of you for taking that step, Emily.\nR01:S03:T001 | Emily | I've been thinking about the play we saw last week. It was such a good way to relax and laugh.\nR01:S03:T002 | James | I know. I've been meaning to suggest we go to another one soon. Maybe this weekend?\nR01:S03:T003 | Emily | That sounds perfect. I'd love to see another comedy together. What's playing near you?\nR01:S03:T004 | James | There's a new show at the theater in the city we were just talking about. It's a local comedy group, and the reviews are really good.\nR01:S03:T005 | Emily | I'm in. Let's go. I need that kind of fun in my life right now.\nR01:S03:T006 | James | I'm glad to hear that. I'll check the showtimes and let you know when we can go.\nR01:S03:T007 | Emily | Thanks, James. I'll be free all weekend, so whenever you're ready, I'm ready.\nR01:S03:T008 | James | I'll let you know by tomorrow. I think it's going to be a great time for both of us.\nR01:S03:T009 | Emily | I can't wait. It's been too long since we had a night like that.\nR01:S03:T010 | James | I agree. It's not just about the comedy—it's about being with someone who gets you.\nR01:S03:T011 | Emily | Exactly. I'm grateful for friends like you who make life better.\nR01:S03:T012 | James | You're one of my favorite people to hang out with, Emily. I'm looking forward to it.\nR01:S03:T013 | Emily | Me too. I'll see you soon, and we'll laugh until our sides hurt again.\nR01:S03:T014 | James | Deal. Let's make it happen.",
+      "prompt_sha256": "f76a648223b3b052ad6d020a12ac0889f2bd507a2cf831af4b87670b4862a391",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a strategy Emily and James discussed for maintaining their friendship?",
+          "options": {
+            "A": "Going to comedy plays and laughing together",
+            "B": "Writing down reminders for daily tasks",
+            "C": "Changing the subject when something is frustrating",
+            "D": "Avoiding people who spread rumors"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T014",
+            "R01:S03:T001",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P05:T001"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a friendship maintenance strategy mentioned in the dialogue?",
+          "options": {
+            "A": "Going to comedy plays and laughing together",
+            "B": "Supporting each other through personal issues",
+            "C": "Avoiding people who spread rumors",
+            "D": "Making plans to meet in person"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T014",
+            "R01:S02:T001",
+            "R01:S02:T014",
+            "R01:S03:T001",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P05:T001"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are friendship maintenance strategies that Emily and James discussed?",
+          "options": {
+            "A": "Going to comedy plays and laughing together",
+            "B": "Writing down reminders for daily tasks",
+            "C": "Supporting each other through personal issues",
+            "D": "Making plans to meet in person",
+            "E": "Avoiding people who spread rumors"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T014",
+            "R01:S02:T012",
+            "R01:S03:T001",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P05:T001"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue related to friendship maintenance strategies.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions missing her best friend and suggests visiting each other.",
+            "I2": "James suggests going to a comedy play to spend time together.",
+            "I3": "Emily and James plan to meet in person for the weekend.",
+            "I4": "They agree to go to a comedy play together."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T002",
+            "R01:S01:T005",
+            "R01:S03:T001",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-138343:P05:T001"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship maintenance strategies",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-138343-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-138343:P01:T001 | Emily | I really enjoyed watching the play yesterday.\ncc-train-episode-138343:P01:T002 | James | Me too! It was so funny.\ncc-train-episode-138343:P01:T003 | Emily | Yes, I laughed so much during the play. It made me feel really happy.\ncc-train-episode-138343:P01:T004 | James | Same here. I think watching comedies is the best way to relieve stress.\ncc-train-episode-138343:P01:T005 | Emily | I agree. Have you watched any other comedies recently?\ncc-train-episode-138343:P01:T006 | James | Actually, I went to see a stand-up comedy show last week.\ncc-train-episode-138343:P01:T007 | Emily | How was it?\ncc-train-episode-138343:P01:T008 | James | It was hilarious! The comedian had everyone in fits of laughter.\ncc-train-episode-138343:P01:T009 | Emily | Sounds like a great time. I haven't been to a stand-up comedy show in ages.\ncc-train-episode-138343:P01:T010 | James | You should definitely go to one soon. It's such a great way to de-stress and have fun.\ncc-train-episode-138343:P01:T011 | Emily | I will definitely keep that in mind. Thanks for the suggestion!\ncc-train-episode-138343:P01:T012 | James | No problem. Let me know if you need any recommendations.\ncc-train-episode-138343:P02:T001 | Emily | Sometimes I feel like I'm losing my mind. I forget things so easily.\ncc-train-episode-138343:P02:T002 | James | Don't worry, everyone forgets things sometimes. What do you usually forget?\ncc-train-episode-138343:P02:T003 | Emily | Mostly where I put things. Like yesterday, I spent an hour looking for my phone before realizing it was in my pocket the whole time.\ncc-train-episode-138343:P02:T004 | James | Oh no! That must have been frustrating. Do you have any tricks to help you remember where you put things?\ncc-train-episode-138343:P02:T005 | Emily | I try to put things in the same place every time, but sometimes I forget. It's definitely something I need to work on.\ncc-train-episode-138343:P02:T006 | James | I think we all have our strengths and weaknesses when it comes to memory. For me, I can remember things that happened years ago, but I forget names all the time.\ncc-train-episode-138343:P02:T007 | Emily | Yeah, I'm the same way. I can remember random facts or details, but I forget important things like appointments or deadlines.\ncc-train-episode-138343:P02:T008 | James | It sounds like we both need to work on our memory skills. Maybe we can find some tips online or talk to a professional about it.\ncc-train-episode-138343:P02:T009 | Emily | That's a good idea. Maybe we can also practice memory games or exercises to help improve our memory.\ncc-train-episode-138343:P02:T010 | James | And who knows, maybe watching more plays like the one we saw last week can help too. Laughter is always good for the brain.\ncc-train-episode-138343:P02:T011 | Emily | That's true! The play was so funny, it definitely made me feel better about my forgetfulness.\ncc-train-episode-138343:P03:T001 | Emily | This painting is amazing. The artist must have put so much time and effort into it.\ncc-train-episode-138343:P03:T002 | James | Yeah, I can see why you like it so much. The colors are so vibrant and the details are really intricate.\ncc-train-episode-138343:P03:T003 | Emily | I could honestly stare at it for hours and still find something new to appreciate.\ncc-train-episode-138343:P03:T004 | James | It's really interesting how everyone has different tastes in art. This one isn't really my style, but I can appreciate the talent that went into it.\ncc-train-episode-138343:P03:T005 | Emily | That's true. It's nice to be able to appreciate different types of art.\ncc-train-episode-138343:P03:T006 | James | Speaking of different tastes, remember when we talked about the play we watched? I really enjoyed the comedy, but you said you liked it even more.\ncc-train-episode-138343:P03:T007 | Emily | Oh yeah, I still think about some of the funny parts and laugh. It's always good to have a good laugh.\ncc-train-episode-138343:P03:T008 | James | Definitely. And to change the subject a bit, I heard you sometimes struggle with forgetfulness. That must be tough.\ncc-train-episode-138343:P03:T009 | Emily | It can be frustrating at times. I hate it when I forget where I put things and have to search for them.\ncc-train-episode-138343:P03:T010 | James | I can imagine. But hey, at least you can appreciate beautiful art like this painting. That's definitely something to be proud of.\ncc-train-episode-138343:P04:T001 | Emily |  I'm so bothered by this false rumor that's been going around.\ncc-train-episode-138343:P04:T002 | James | What rumor? I haven't heard anything.\ncc-train-episode-138343:P04:T003 | Emily | Apparently, people are saying that I cheated on my girlfriend at the party last weekend.\ncc-train-episode-138343:P04:T004 | James | What?! That's not true at all!\ncc-train-episode-138343:P04:T005 | Emily | I know, but some people are actually believing it. I've been trying to clear my name, but it's tough.\ncc-train-episode-138343:P04:T006 | James | Have you talked to your girlfriend about it?\ncc-train-episode-138343:P04:T007 | Emily | Yeah, I did. She trusts me, but it still sucks that people are trying to ruin my reputation.\ncc-train-episode-138343:P04:T008 | James | That's terrible. Do you know who started the rumor?\ncc-train-episode-138343:P04:T009 | Emily | Not sure, but it probably started because some people saw me talking to another girl at the party. But it was innocent conversation, nothing more.\ncc-train-episode-138343:P04:T010 | James | Ugh, that's so frustrating. Have you tried talking to the people spreading the rumor?\ncc-train-episode-138343:P04:T011 | Emily | I did, but some of them refuse to believe me. I guess I'll just have to wait for it to blow over.\ncc-train-episode-138343:P04:T012 | Emily | Sorry to change the subject, but do you remember that time I told you I'm always forgetful?\ncc-train-episode-138343:P04:T013 | James | Oh yeah, I remember. Is it still a problem for you?\ncc-train-episode-138343:P04:T014 | Emily | Yeah, I've been trying to work on it, but it hasn't gotten much better.\ncc-train-episode-138343:P04:T015 | James | Have you tried using reminders or writing things down?\ncc-train-episode-138343:P04:T016 | Emily | Yeah, but sometimes I forget to even write things down. It's a struggle.\ncc-train-episode-138343:P04:T017 | James | Well, just keep working on it. I believe in you.\ncc-train-episode-138343:P04:T018 | Emily | On a lighter note, remember that time we went to that play and we both laughed so hard?\ncc-train-episode-138343:P04:T019 | James | Yes! That was such a fun night.\ncc-train-episode-138343:P04:T020 | Emily | That was one of my favorite plays. I still laugh thinking about some of the scenes.\ncc-train-episode-138343:P04:T021 | James | Me too! We should definitely go to another comedy play soon.\ncc-train-episode-138343:P04:T022 | Emily | That's a great idea. We should plan it sometime.\ncc-train-episode-138343:P05:T001 | Emily |  I can't believe my best friend moved away. We were inseparable.\ncc-train-episode-138343:P05:T002 | James |  I'm sorry to hear that. Where did they move to?\ncc-train-episode-138343:P05:T003 | Emily |  They moved across the country. I don't know how I'm going to cope without them.\ncc-train-episode-138343:P05:T004 | James |  It's going to be tough, but you'll find a way. Have you tried talking to them on the phone or video chatting?\ncc-train-episode-138343:P05:T005 | Emily |  Yeah, we've been keeping in touch, but it's just not the same. I miss having them around in person.\ncc-train-episode-138343:P05:T006 | James |  I know what you mean. It's hard when someone you're really close to moves away. But maybe you can make plans to visit them or they can come back to visit you.\ncc-train-episode-138343:P05:T007 | Emily |  That's a good idea. I never thought of that. Maybe I'll suggest it to them.\ncc-train-episode-138343:P05:T008 | James |  Yeah, and until then, you can still keep in touch and talk about what's going on in your lives. I'm here for you too, if you need someone to talk to.\ncc-train-episode-138343:P05:T009 | Emily |  Thanks. I appreciate that. It helps to have friends who care.\nR01:S01:T001 | Emily | I've been thinking about what you said about visiting each other. It really hit me, and I'd love to see you in person again.\nR01:S01:T002 | James | That's awesome to hear! How about this weekend? I'm free, and there's a city about two hours away that has a great little theater.\nR01:S01:T003 | Emily | Two hours? That seems doable. I can take the train and be there by Saturday morning.\nR01:S01:T004 | James | Perfect. I'll book a room at a nearby hotel so we can stay overnight if you want.\nR01:S01:T005 | Emily | That would be amazing. I'd love to spend the weekend with you, just like old times.\nR01:S01:T006 | James | I'm glad you're excited. I'll send you the details by tomorrow morning.\nR01:S01:T007 | Emily | Thanks, James. I can't wait. It's been too long since we had that kind of time together.\nR01:S01:T008 | James | You're not the only one. I've missed our conversations and the way we can just laugh about everything.\nR01:S01:T009 | Emily | I know. It's not the same without my best friend here, but I'm hopeful this will help.\nR01:S01:T010 | James | It will. And if you ever need a break from the stress of the rumor or anything else, I'm here for you.\nR01:S01:T011 | Emily | That means a lot. I've been feeling like I'm carrying this alone, but I'm not.\nR01:S01:T012 | James | You never are. I'm just a call away, and now I'm also a train ride away if you need me.\nR01:S01:T013 | Emily | I can't wait to see you again. Maybe we can even go to that comedy play you mentioned earlier.\nR01:S01:T014 | James | That's a plan. Let's make this weekend one to remember.\nR01:S02:T001 | Emily | I've been trying to figure out how to clear up this rumor, but it's not getting anywhere.\nR01:S02:T002 | Emily | I think I need to confront the girl who started it. I can't let it keep spreading like this.\nR01:S02:T003 | James | You're right. If she's the one who started it, she might be the only one who can stop it.\nR01:S02:T004 | Emily | I've been avoiding her, but I can't keep doing that. I need to face her and explain what really happened.\nR01:S02:T005 | James | I'll support you if you want. Just let me know when you're ready.\nR01:S02:T006 | Emily | Thanks, James. I'm going to message her today and ask for a meeting.\nR01:S02:T007 | Emily | She responded almost immediately. She said she'd meet me at the café near the park this afternoon.\nR01:S02:T008 | James | That's good. At least she's willing to talk. I hope it goes well.\nR01:S02:T009 | Emily | I hope so too. I just want to set the record straight and get this out of the way.\nR01:S02:T010 | Emily | We met, and I told her the whole story. I explained that we were just talking and nothing more happened.\nR01:S02:T011 | Emily | She listened, and then she said she felt bad for spreading the rumor. She didn't mean to hurt me.\nR01:S02:T012 | James | That's a relief. I'm glad you got that out of the way. It's important to clear things up.\nR01:S02:T013 | Emily | Yeah, I feel a little lighter now. She even said she'd tell others the truth if I wanted her to.\nR01:S02:T014 | James | That's great. I'm proud of you for taking that step, Emily.\nR01:S03:T001 | Emily | I've been thinking about the play we saw last week. It was such a good way to relax and laugh.\nR01:S03:T002 | James | I know. I've been meaning to suggest we go to another one soon. Maybe this weekend?\nR01:S03:T003 | Emily | That sounds perfect. I'd love to see another comedy together. What's playing near you?\nR01:S03:T004 | James | There's a new show at the theater in the city we were just talking about. It's a local comedy group, and the reviews are really good.\nR01:S03:T005 | Emily | I'm in. Let's go. I need that kind of fun in my life right now.\nR01:S03:T006 | James | I'm glad to hear that. I'll check the showtimes and let you know when we can go.\nR01:S03:T007 | Emily | Thanks, James. I'll be free all weekend, so whenever you're ready, I'm ready.\nR01:S03:T008 | James | I'll let you know by tomorrow. I think it's going to be a great time for both of us.\nR01:S03:T009 | Emily | I can't wait. It's been too long since we had a night like that.\nR01:S03:T010 | James | I agree. It's not just about the comedy—it's about being with someone who gets you.\nR01:S03:T011 | Emily | Exactly. I'm grateful for friends like you who make life better.\nR01:S03:T012 | James | You're one of my favorite people to hang out with, Emily. I'm looking forward to it.\nR01:S03:T013 | Emily | Me too. I'll see you soon, and we'll laugh until our sides hurt again.\nR01:S03:T014 | James | Deal. Let's make it happen.",
+      "prompt_sha256": "a54f10689cd799a7fffbf69623b30d0610ab63073500be1ec7cfc1af46207b34",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say was the reason she felt better about her forgetfulness?",
+          "options": {
+            "A": "Watching plays and laughing",
+            "B": "Talking to her girlfriend",
+            "C": "Practicing memory games",
+            "D": "Getting recommendations from James"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "play",
+            "laughter",
+            "reputation"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "forgetfulness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "play",
+            "laughter",
+            "reputation"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James suggest to help Emily with her forgetfulness?",
+          "options": {
+            "A": "Using reminders or writing things down",
+            "B": "Going to a comedy play",
+            "C": "Talking to the people spreading the rumor",
+            "D": "Visiting her best friend"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P04:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P04:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "forgetfulness",
+            "rumor"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "forgetfulness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "forgetfulness",
+            "rumor"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say she would do if she needed a break from the stress of the rumor?",
+          "options": {
+            "A": "Go to a comedy play",
+            "B": "Talk to her best friend",
+            "C": "Visit James",
+            "D": "Write down her thoughts"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "rumor",
+            "comedy"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "stress relief",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "rumor",
+            "comedy"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say was the benefit of being with someone who gets you?",
+          "options": {
+            "A": "It helps with forgetfulness",
+            "B": "It helps with stress",
+            "C": "It helps with memory skills",
+            "D": "It helps with laughter and relaxation"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "comedy",
+            "laughter"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "comedy",
+            "laughter"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily and James agree would help with stress relief?",
+          "options": {
+            "A": "Going to a comedy play",
+            "B": "Writing down reminders",
+            "C": "Talking to the person who started the rumor",
+            "D": "Visiting each other in person",
+            "E": "Practicing memory games"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T013",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T013",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "comedy",
+            "friendship"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "stress relief",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "comedy",
+            "friendship"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily mention as things she forgets?",
+          "options": {
+            "A": "Where she put things",
+            "B": "Names of people",
+            "C": "Appointments or deadlines",
+            "D": "The details of the play",
+            "E": "The names of comedians"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P02:T003",
+            "cc-train-episode-138343:P02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P02:T003",
+              "cc-train-episode-138343:P02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "forgetfulness",
+            "comedy"
+          ],
+          "hypothesized_reasoning_type": "unknown",
+          "intent_reference": "I003",
+          "discriminative_variable": "forgetfulness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "forgetfulness",
+            "comedy"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions a false rumor about her.",
+            "I2": "James suggests going to a comedy play.",
+            "I3": "Emily and James plan to meet in person.",
+            "I4": "Emily confronts the girl who started the rumor."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S01:T001",
+            "R01:S03:T002",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T001",
+              "R01:S01:T001",
+              "R01:S03:T002",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "rumor",
+            "comedy",
+            "friendship"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "rumor",
+            "comedy",
+            "friendship"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she can remember random facts but forgets appointments.",
+            "I2": "James says he forgets names but remembers events from years ago.",
+            "I3": "Emily says she needs to work on her memory.",
+            "I4": "James suggests they go to a comedy play soon."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-138343:P02:T007",
+            "cc-train-episode-138343:P02:T006",
+            "cc-train-episode-138343:P02:T008",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-138343:P02:T007",
+              "cc-train-episode-138343:P02:T006",
+              "cc-train-episode-138343:P02:T008",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "forgetfulness",
+            "comedy"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "memory and stress",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "forgetfulness",
+            "comedy"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

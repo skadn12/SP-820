@@ -1,0 +1,138 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-198141:P01:T012"
+    ],
+    "trigger": [
+      "cc-train-episode-198141:P03:T010"
+    ],
+    "after_state": [
+      "cc-train-episode-198141:P04:T009"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-198141:P01:T001 | Emerson | Hey, did you hear the news? I got a part in the school play!
+cc-train-episode-198141:P01:T002 | Blake | Really? That's amazing! Which play is it?
+cc-train-episode-198141:P01:T003 | Emerson | It's a Christmas play called "A Christmas Carol.
+cc-train-episode-198141:P01:T004 | Blake | That's great! What character did you get?
+cc-train-episode-198141:P01:T005 | Emerson | I got the role of Tiny Tim.
+cc-train-episode-198141:P01:T006 | Blake | Wow, that's fantastic. You must be really excited.
+cc-train-episode-198141:P01:T007 | Emerson | I am! I've always loved acting, and being on stage is something I've always dreamed of.
+cc-train-episode-198141:P01:T008 | Blake | Well, congratulations! When is the play going to be?
+cc-train-episode-198141:P01:T009 | Emerson | It's going to be in December, right before the winter break.
+cc-train-episode-198141:P01:T010 | Blake | Awesome, I can't wait to come and watch you perform. I remember when we were in elementary school, you always had a lead role in the school plays.
+cc-train-episode-198141:P01:T011 | Emerson | Yeah, those were some great memories. I'm so glad I can continue to pursue my passion for acting in high school.
+cc-train-episode-198141:P01:T012 | Blake | Absolutely. Keep up the good work, and I'm sure you'll do great in the play.
+cc-train-episode-198141:P02:T001 | Emerson | Hey, have I told you the news?
+cc-train-episode-198141:P02:T002 | Blake | No, what's up?
+cc-train-episode-198141:P02:T003 | Emerson | My partner and I decided to get married!
+cc-train-episode-198141:P02:T004 | Blake | That's amazing, congratulations! When did you make that decision?
+cc-train-episode-198141:P02:T005 | Emerson | We've been talking about it since we started dating six years ago. But recently we decided that we wanted to start a family, and getting married felt like the next step.
+cc-train-episode-198141:P02:T006 | Blake | That's so sweet. I think it's great that you both come from close-knit families and want to create that same kind of bond with your own children.
+cc-train-episode-198141:P02:T007 | Emerson | Exactly, we both have amazing families and we want to pass that on to our children. Plus, we're both really excited to have a big wedding celebration with all our loved ones.
+cc-train-episode-198141:P02:T008 | Blake | Speaking of celebrations, I remember how excited you were when you got a part in the school play. Do you think you'll continue pursuing acting after you start your family?
+cc-train-episode-198141:P02:T009 | Emerson | That's a good question. I think I'll always have a love for acting, but starting a family will definitely be my main focus for a while. Who knows, maybe I'll get involved in community theater or something when my kids are a bit older.
+cc-train-episode-198141:P03:T001 | Emerson | I went to church last Sunday and it was such a great experience!
+cc-train-episode-198141:P03:T002 | Blake | Really? I've never been to church before.
+cc-train-episode-198141:P03:T003 | Emerson | Yeah, it was nice to be surrounded by people who share the same beliefs and values as me.
+cc-train-episode-198141:P03:T004 | Blake | So, did anything specific happen at church that made it such a great experience for you?
+cc-train-episode-198141:P03:T005 | Emerson | Well, I felt a sense of peace after praying and singing along with the congregation.
+cc-train-episode-198141:P03:T006 | Blake | That's really cool. I'm glad you were able to find comfort in your spiritual beliefs.
+cc-train-episode-198141:P03:T007 | Emerson | Yeah, it's something that has always been important to me.
+cc-train-episode-198141:P03:T008 | Blake | I can understand that. Hey, speaking of things that are important, how's your partner doing? You mentioned wanting to start a family with them last time we talked.
+cc-train-episode-198141:P03:T009 | Emerson | Oh, he's doing great. We're actually in the planning stages of our wedding now.
+cc-train-episode-198141:P03:T010 | Blake | That's so exciting! When is the big day?
+cc-train-episode-198141:P03:T011 | Emerson | We're thinking next summer. We both come from close-knit families, and we want to start our own with the same type of bond.
+cc-train-episode-198141:P03:T012 | Blake | I think that's a beautiful reason to get married. Congrats again!
+cc-train-episode-198141:P04:T001 | Emerson | , I have to tell you something. I asked Aisha out on a date and she actually said yes!
+cc-train-episode-198141:P04:T002 | Blake | That's great news,! I'm happy for you. How was the date?
+cc-train-episode-198141:P04:T003 | Emerson | It was amazing. We went to see a movie and then got some ice cream afterwards. We had so much to talk about and it felt like we had known each other for a long time.
+cc-train-episode-198141:P04:T004 | Blake | That sounds like a really fun time. So, what are your thoughts on Aisha?
+cc-train-episode-198141:P04:T005 | Emerson | I really like her. She's kind, funny, and we have a lot in common. I'm excited to see where this goes.
+cc-train-episode-198141:P04:T006 | Blake | Well, I hope everything works out for you two. It's great that you took that step and actually asked her out.
+cc-train-episode-198141:P04:T007 | Emerson | Yeah, it was nerve-wracking but worth it in the end. It's funny how things work out sometimes, you know?
+cc-train-episode-198141:P04:T008 | Blake | I definitely know what you mean. Hey, speaking of taking steps, how's married life treating you?
+cc-train-episode-198141:P04:T009 | Emerson | Oh, it's going well. My partner and I are really happy. We're excited to start a family sometime soon.
+cc-train-episode-198141:P04:T010 | Blake | That's exciting news. And how about your spiritual journey? Have you been going to church regularly?
+cc-train-episode-198141:P04:T011 | Emerson | Yes, I have. It's been really fulfilling for me. I feel like I'm getting closer to God and learning more about my faith.
+cc-train-episode-198141:P04:T012 | Blake | That's great to hear. It's important to take time for yourself and your spiritual wellbeing. And I have a feeling that your positive energy and outlook will make your date with Aisha even better.
+cc-train-episode-198141:P04:T013 | Emerson | Thanks,. I appreciate your support. I'm looking forward to seeing where things go with Aisha.
+cc-train-episode-198141:P05:T001 | Emerson | I'm so excited for the Super Bowl party tonight!
+cc-train-episode-198141:P05:T002 | Blake | Oh yeah? Who are you rooting for?
+cc-train-episode-198141:P05:T003 | Emerson | My favorite team, the New England Patriots.
+cc-train-episode-198141:P05:T004 | Blake | Ah, I see. Are you planning on eating a lot of snacks tonight?
+cc-train-episode-198141:P05:T005 | Emerson | Definitely! I already bought a bunch of chips and dip, and I'm thinking of making some buffalo wings too.
+cc-train-episode-198141:P05:T006 | Blake | Sounds like quite the feast. So, have you been to any other parties lately?
+cc-train-episode-198141:P05:T007 | Emerson | Well, I went to my friend's wedding last month. It was such a great time and I got to catch up with a lot of classmates I hadn't seen in years.
+cc-train-episode-198141:P05:T008 | Blake | That's lovely. Speaking of weddings, have you and your partner set a date yet?
+cc-train-episode-198141:P05:T009 | Emerson | Yes, we actually just got married last weekend! We're so excited to start our family and have that bond with our children like we both had with our families growing up.
+cc-train-episode-198141:P05:T010 | Blake | Congrats! That's such exciting news. Have you been doing anything else lately to feel closer to your spirituality?
+cc-train-episode-198141:P05:T011 | Emerson | Actually, I went to church for the first time in a while a few weeks ago. I really wanted to have a spiritual experience and feel closer to God. It was such a peaceful and uplifting experience.
+cc-train-episode-198141:P05:T012 | Blake | That's great to hear! And I'm glad you're able to find that peace through your own spiritual journey. Now, back to the Super Bowl - do you have any predictions for the game tonight?
+cc-train-episode-198141:P05:T013 | Emerson | Well, I'm hoping the Patriots win of course. But it'll definitely be a close game. I'm just excited to watch and cheer on my team.
+R01:S01:T001 | Emerson | Alright, I need to make sure the buffalo wings are ready for the Super Bowl party. Let me check the oven temperature first.
+R01:S01:T002 | Blake | You're on it, right? I remember you said you were going to make them. Hope they turn out as good as your last batch.
+R01:S01:T003 | Emerson | Thanks, I'm trying my best. I even got some extra sauce just in case. It's going to be a real feast tonight.
+R01:S01:T004 | Blake | That sounds delicious. I can't wait to taste them. Are you going to serve them with the chips and dip you mentioned earlier?
+R01:S01:T005 | Emerson | Yep, I've got everything laid out. The dip is in the fridge, and the chips are on the table. Just need to get the wings done.
+R01:S01:T006 | Blake | You're really making this party special. I bet the Patriots will be proud of you too.
+R01:S01:T007 | Emerson | Haha, I don't know about the Patriots, but I'm definitely going to be proud of myself if these wings are any good.
+R01:S01:T008 | Blake | You've got this. I've seen you cook before, and you're always great at it.
+R01:S01:T009 | Emerson | Thanks, I appreciate the support. I just hope the game is as exciting as the food will be.
+R01:S01:T010 | Blake | It's going to be a night to remember, no doubt about it. Let me know if you need help with anything.
+R01:S01:T011 | Emerson | I'll let you know, but for now, I think I've got it under control. The wings are in the oven, and the timer is set.
+R01:S01:T012 | Blake | Perfect. I'll be right here, cheering for you and the Patriots. Enjoy the game and the food.
+R01:S01:T013 | Emerson | Thanks, Blake. I can't wait to see the game and share this meal with everyone. It's going to be a blast.
+R01:S01:T014 | Emerson | Alright, the wings are done! Let me grab them and serve them up. Time to enjoy the game!
+R01:S01:T015 | Emerson | The wings are perfectly crispy and coated in sauce. I just served them, and everyone is already digging in. This is going to be the best Super Bowl party yet!
+R01:S01:T016 | Blake | I told you, Emerson. You're a pro at this. Enjoy every bite and every moment of the game!
+R01:S01:T017 | Emerson | Thanks, Blake. I'm really enjoying it. The food is amazing, and the game is getting exciting too.
+R01:S01:T018 | Blake | You're making the night special, as always. Let me know if you need anything else!
+R01:S01:T019 | Emerson | I've got everything covered. Just sit back, relax, and enjoy the feast!
+R01:S02:T001 | Emerson | Hey, Blake, do you see that woman in the kitchen? She's helping out with the snacks.
+R01:S02:T002 | Blake | Who's that? I don't recognize her. Is she one of the guests?
+R01:S02:T003 | Emerson | I think she's a new neighbor. I haven't met her yet, but she seems really friendly.
+R01:S02:T004 | Blake | Oh, that's Lila. She moved in a few weeks ago. I didn't know she was coming tonight.
+R01:S02:T005 | Emerson | Cool, I should introduce myself. She seems to know her way around the kitchen, and I love cooking.
+R01:S02:T006 | Blake | That's a good idea. You two might have a lot in common.
+R01:S02:T007 | Emerson | I just asked her if she likes cooking, and she said she does. We even talked about how we both enjoy baking and experimenting with recipes.
+R01:S02:T008 | Lila | Hey, Emerson, I heard you're into acting. I used to perform in community theater when I was younger.
+R01:S02:T009 | Emerson | Oh, that's awesome! I'm in the school play as Tiny Tim. Maybe you could come and watch me perform sometime?
+R01:S02:T010 | Lila | I'd love to. I think it's great that you're pursuing your passion. I used to do plays too, but I haven't performed in a while.
+R01:S02:T011 | Blake | That's really cool, Lila. Maybe you can help Emerson with some stage directions or something?
+R01:S02:T012 | Lila | I'd be happy to. It's been a while since I've been involved in something like that, but I'd love to get back into it.
+R01:S02:T013 | Emerson | That would be amazing. We could even plan a little holiday event where we cook and perform together. Maybe a dinner theater night or something?
+R01:S02:T014 | Lila | That sounds like a lot of fun. I'm in! Let's make it happen around the holidays.
+R01:S03:T001 | Emerson | Hey, Blake, I had a great time with Aisha last night. We went to a little café and talked for hours.
+R01:S03:T002 | Blake | That's great to hear. How did it go? Did you two have a good connection?
+R01:S03:T003 | Emerson | Yeah, it was really good. We just clicked. She's so kind and funny, and we have a lot in common.
+R01:S03:T004 | Blake | That's perfect. I'm glad you found someone who makes you feel comfortable and happy.
+R01:S03:T005 | Emerson | Thanks. I was thinking about something else, though. I want to invite her to the school play. I'm playing Tiny Tim, and I'd love to have her there.
+R01:S03:T006 | Blake | That's a great idea. She'd probably enjoy it, and it would be nice to see you shine on stage.
+R01:S03:T007 | Emerson | I hope so. I told her about the play, and she seemed really interested. I think she might even come.
+R01:S03:T008 | Blake | That's exciting. I'm sure she'll be proud of you. You've always been passionate about acting, and it's great to see you still pursuing it.
+R01:S03:T009 | Emerson | I know. I just want to make sure she feels comfortable coming. I don't want to pressure her, but I'd really like her to be there.
+R01:S03:T010 | Blake | You're not pressuring her, Emerson. You're just being honest about how much you enjoy it and how much you want to share it with someone special.
+R01:S03:T011 | Emerson | Yeah, I guess that's true. I think she's going to be there. She said she'd make sure to clear her schedule for the performance.
+R01:S03:T012 | Blake | That's great news. I can't wait to see you perform again. It's been a while since you were on stage.
+R01:S03:T013 | Emerson | Thanks, Blake. I'm really looking forward to it too. I think this is going to be a memorable performance for me.
+R01:S03:T014 | Blake | I'm sure it will. Just keep doing what you love, and the rest will follow.
+R01:S03:T015 | Emerson | Aisha just texted me. She said she'll be at the school play tonight. I can't wait to see her there!
+R01:S03:T016 | Blake | That's fantastic, Emerson! I knew she'd come. You're lucky to have someone who supports you like that.
+R01:S03:T017 | Emerson | I know. It means a lot to me. I'm going to do my best out there, and I hope she enjoys it.
+R01:S03:T018 | Blake | She will. You're going to shine, just like you always do.
+R01:S03:T019 | Emerson | Thanks, Blake. I'm really looking forward to this.

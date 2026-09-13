@@ -1,0 +1,120 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "decision_boundary"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-74644:P01:T001 | Emily | Did you know that following traffic laws and speed limits can actually save you money on gas?
+cc-train-episode-74644:P01:T002 | James | Really? How so?
+cc-train-episode-74644:P01:T003 | Emily | Well, if you're not constantly speeding and slamming on your brakes, you'll use less gas and save money in the long run.
+cc-train-episode-74644:P01:T004 | James | Huh, that makes sense. I usually try to drive efficiently but I never thought about it in terms of following traffic laws.
+cc-train-episode-74644:P01:T005 | Emily | Yeah, it's all about being mindful and aware while driving. Plus, following traffic laws can also prevent accidents and keep everyone on the road safe.
+cc-train-episode-74644:P01:T006 | James | Absolutely agree. Remember that time we had a fender bender when we were running late for a meeting?
+cc-train-episode-74644:P01:T007 | Emily | Ugh, yes. I learned my lesson about rushing and not being attentive. It's always better to be safe than sorry when it comes to driving.
+cc-train-episode-74644:P01:T008 | James | Definitely. And following traffic laws isn't just about saving money or preventing accidents, it's also about respecting other drivers and being considerate on the road.
+cc-train-episode-74644:P01:T009 | Emily | Exactly. We should all strive to be responsible, courteous drivers.
+cc-train-episode-74644:P02:T001 | Emily | Did I say something funny? I don't remember making a joke.
+cc-train-episode-74644:P02:T002 | James | Yeah, you did. You were talking about driving and how you follow all the rules of the road. It was just funny to hear someone so serious about it.
+cc-train-episode-74644:P02:T003 | Emily | Well, safety is no joke. Plus, I want to make sure I don't get any tickets or cause any accidents.
+cc-train-episode-74644:P02:T004 | James | I know, I know. But you just made it sound like you were a driving instructor or something.
+cc-train-episode-74644:P02:T005 | Emily | Haha, I guess I can see why you found it funny. But I take my driving seriously. I don't want to be reckless and endanger anyone on the road.
+cc-train-episode-74644:P02:T006 | James | Of course, I understand. But have you ever had any close calls or accidents despite being such a cautious driver?
+cc-train-episode-74644:P02:T007 | Emily | Actually, yes. A few years ago, someone ran a red light and hit the side of my car. But thankfully, I was following the rules and wasn't going too fast, so no one was hurt.
+cc-train-episode-74644:P02:T008 | James | Wow, that's scary. I'm glad you're okay. It just goes to show that even if you're a good driver, accidents can still happen.
+cc-train-episode-74644:P02:T009 | Emily | Exactly. It's important to be aware of your surroundings and always be prepared for unexpected situations on the road.
+cc-train-episode-74644:P03:T001 | Emily | I can't believe you did that to me! You knew how much those socks meant to me.
+cc-train-episode-74644:P03:T002 | James | I didn't think it would upset you that much. I just thought it was a harmless prank.
+cc-train-episode-74644:P03:T003 | Emily | Burning my socks in the oven is not a harmless prank! You ruined them!
+cc-train-episode-74644:P03:T004 | James | I'm sorry, I didn't realize how important they were to you. Can't you forgive me?
+cc-train-episode-74644:P03:T005 | Emily | I don't know if I can forgive you for this one. It was really mean.
+cc-train-episode-74644:P03:T006 | James | I promise I won't do anything like that again. Please forgive me.
+cc-train-episode-74644:P03:T007 | Emily | I guess I can forgive you, but you owe me a new pair of socks. And no more pranks, okay?
+cc-train-episode-74644:P03:T008 | James | Deal. Hey, remember that time you were talking about how you always follow all the traffic rules when you're driving?
+cc-train-episode-74644:P03:T009 | Emily | Haha yeah, what about it?
+cc-train-episode-74644:P03:T010 | James | I still can't believe how serious you were about it. You act like you're driving a race car or something.
+cc-train-episode-74644:P03:T011 | Emily | Hey, safety first. You never know what could happen on the road.
+cc-train-episode-74644:P03:T012 | James | True, but you don't have to drive like a grandma either.
+cc-train-episode-74644:P03:T013 | Emily | Hey, I'll have you know that I've never been in an accident and I plan on keeping it that way.
+cc-train-episode-74644:P03:T014 | James | Okay, okay, I get it. You're a responsible driver.
+cc-train-episode-74644:P03:T015 | Emily | Damn right I am. And don't forget, no more pranks.
+cc-train-episode-74644:P04:T001 | Emily | Hey, how are you doing today?
+cc-train-episode-74644:P04:T002 | James | I'm doing alright, how about you?
+cc-train-episode-74644:P04:T003 | Emily | I'm actually feeling really good! I went to my best friend's wedding over the weekend and it was such a beautiful ceremony.
+cc-train-episode-74644:P04:T004 | James | Oh wow, that sounds amazing! Did you have a good time?
+cc-train-episode-74644:P04:T005 | Emily | I had a blast! The bride looked stunning in her dress and the whole atmosphere was just so full of love and happiness.
+cc-train-episode-74644:P04:T006 | James | That's great to hear! I remember when my brother got married a few years ago, it was definitely a day to remember.
+cc-train-episode-74644:P04:T007 | Emily | Yeah, weddings are really special occasions. It made me think back to when I was planning my own wedding a few years ago. It was such a crazy time, but it was totally worth it.
+cc-train-episode-74644:P04:T008 | James | I bet it was a lot of work, but I'm sure it was a beautiful day. Did everything go smoothly?
+cc-train-episode-74644:P04:T009 | Emily | For the most part, yeah. We had a few small hiccups, but they were nothing major. In the end, it was just really nice to have all of our friends and family there to support us.
+cc-train-episode-74644:P04:T010 | James | That's really sweet. I know weddings can be stressful, but it's all worth it in the end. I'm glad your friend had a great day and that you were able to celebrate with her.
+cc-train-episode-74644:P04:T011 | Emily | Definitely! It was such a great way to kick off the summer.
+cc-train-episode-74644:P05:T001 | Emily | Hey, can you come to my office for a minute?
+cc-train-episode-74644:P05:T002 | James | Sure, what's up?
+cc-train-episode-74644:P05:T003 | Emily | I just received the notice, and I have to inform you that you're being transferred to another school.
+cc-train-episode-74644:P05:T004 | James | What?! Why?
+cc-train-episode-74644:P05:T005 | Emily | You know why. Your behavior has been unacceptable lately, and the higher-ups have decided that it's best if you are transferred to a new location.
+cc-train-episode-74644:P05:T006 | James | Please, I beg you. Can't we talk to them and clear everything up?
+cc-train-episode-74644:P05:T007 | Emily | I'm sorry, but it's out of my hands. You will have to leave the school immediately, and I suggest you start packing your things.
+cc-train-episode-74644:P05:T008 | James | This can't be happening. I can't believe this is happening.
+cc-train-episode-74644:P05:T009 | Emily | I'm sorry, but it's for the best. The school cannot tolerate this kind of behavior, and you need to learn from your mistakes.
+cc-train-episode-74644:P05:T010 | James | I understand, but it's just hard to accept right now.
+cc-train-episode-74644:P05:T011 | Emily | I know it's hard, but you have to face the consequences of your actions. Maybe this can be a fresh start for you at the new school.
+cc-train-episode-74644:P05:T012 | James | I guess you're right. This is just a wake-up call for me to change my ways.
+cc-train-episode-74644:P05:T013 | Emily | That's the spirit. We all make mistakes, but it's important to learn from them. Do you remember that time I burned your socks as revenge?
+cc-train-episode-74644:P05:T014 | James | Haha, yes, I do. That was a funny one.
+cc-train-episode-74644:P05:T015 | Emily | I'm glad we can laugh about it now. Speaking of laughs, do you remember that time I said something funny, and you laughed so hard?
+cc-train-episode-74644:P05:T016 | James | Oh, yeah, that was a good one. You sure know how to make people laugh.
+cc-train-episode-74644:P05:T017 | Emily | Thanks, I try my best. On a happier note, did I tell you I attended my best friend's wedding a few months ago? It was such a beautiful ceremony.
+cc-train-episode-74644:P05:T018 | James | No, you didn't mention it. I bet it was a blast.
+cc-train-episode-74644:P05:T019 | Emily | It was amazing. Weddings always make me feel emotional, and it's a reminder of how beautiful love can be.
+cc-train-episode-74644:P05:T020 | James | I couldn't agree more. Love is something that should be celebrated and cherished.
+cc-train-episode-74644:P05:T021 | Emily | Absolutely. Well, I have some work to do, and I'm sure you have to get started on packing. Good luck with everything.
+cc-train-episode-74644:P05:T022 | James | Thanks, and thanks for understanding. I'll make sure to be better in the future.
+R01:S01:T001 | Emily | I heard a knock at the door. It was probably the new neighbor, Lila, since she just moved in next door.
+R01:S01:T002 | Lila | Hi, I'm Lila. I just moved in and wanted to introduce myself. I hope I'm not interrupting anything.
+R01:S01:T003 | Emily | No, not at all. I was just thinking about my best friend's wedding. It was such a beautiful day, and I'm still smiling about it.
+R01:S01:T004 | Lila | Oh, that sounds amazing. I'm curious, what made it so special?
+R01:S01:T005 | Emily | Well, the ceremony was held in a garden, and the sun was just right. It felt like everything was in perfect harmony.
+R01:S01:T006 | Lila | That does sound like a magical experience. I can only imagine how emotional that must have been for you.
+R01:S01:T007 | Emily | It was. I remember thinking back to when I planned my own wedding. It was such a whirlwind, but I wouldn't change a thing.
+R01:S01:T008 | Lila | I bet it was overwhelming, but also incredibly rewarding. I'm getting married next year, so I can relate.
+R01:S01:T009 | Emily | Oh, that's exciting! I hope your day is just as beautiful as mine was. What kind of venue are you thinking of?
+R01:S01:T010 | Lila | I'm considering a beach wedding. It's something I've always dreamed of, even if it's a bit more challenging to plan.
+R01:S01:T011 | Emily | A beach wedding sounds incredible. I remember my own had some last-minute changes, but it all worked out in the end.
+R01:S01:T012 | Lila | I hope I can be as calm and collected as you were. I'm already nervous about the logistics.
+R01:S01:T013 | Emily | You'll do great. It's all about preparation and having a good team. I'm happy to help if you need it.
+R01:S01:T014 | Lila | That would be so kind of you. I'm glad I met you. You seem like someone who knows how to make the most of life's big moments.
+R01:S02:T001 | James | Hey, Emily. It's me. I just wanted to say thank you again for understanding and giving me a chance.
+R01:S02:T002 | Emily | You're welcome, James. I know it's not easy, but I believe in your ability to change for the better.
+R01:S02:T003 | James | I really appreciate that. I've been thinking a lot about what we talked about. I want to make this new school work.
+R01:S02:T004 | Emily | That's the attitude you need. Focus on the positive and take it one step at a time.
+R01:S02:T005 | James | I know, but it's still hard to wrap my head around it. I just feel like I've messed up so much lately.
+R01:S02:T006 | Emily | We all make mistakes, James. What matters is how you respond to them. You've already taken a big step by acknowledging it.
+R01:S02:T007 | James | I guess I just need to find my way again. I'm trying to be more responsible and less impulsive.
+R01:S02:T008 | Emily | That's a good start. You might want to take some time to reflect on your actions and set some clear goals for yourself.
+R01:S02:T009 | James | I will. I'm going to start by organizing my schedule and staying on top of my responsibilities.
+R01:S02:T010 | Emily | That's a solid plan. And don't forget to reach out if you ever need support or just someone to talk to.
+R01:S02:T011 | James | I won't. I owe you a lot, Emily. I hope I can prove that I'm ready for this fresh start.
+R01:S02:T012 | Emily | I believe you can. Just keep your head up and stay focused. You've got this.
+R01:S02:T013 | James | Thanks, Emily. I'll make sure to take your advice to heart. I really do want to change.
+R01:S02:T014 | Emily | I know you do. And I'm here if you need anything. Good luck, James.
+R01:S03:T001 | Emily | I remember when I was planning my wedding, it was a complete mess. I had to juggle work, family, and my own nerves all at once.
+R01:S03:T002 | James | I can't imagine that. It must have been so stressful, but I guess it all worked out in the end.
+R01:S03:T003 | Emily | It was. I had to learn to prioritize and not let small things derail me. It taught me a lot about patience and perseverance.
+R01:S03:T004 | James | That's actually pretty inspiring. I've been struggling with how to handle my mistakes and move forward.
+R01:S03:T005 | Emily | Exactly. Life throws you curveballs, but it's how you respond that defines you. I had to make some tough decisions during my planning, but I wouldn't have it any other way.
+R01:S03:T006 | James | I guess I need to take that same approach. Instead of running from my problems, I should face them head-on.
+R01:S03:T007 | Emily | That's the right mindset. You can't change the past, but you can shape the future. I hope you find your way again, James.
+R01:S03:T008 | James | I hope so too. I've been thinking about how I could have handled things better. I'm not proud of my behavior, but I'm ready to change.
+R01:S03:T009 | Emily | That's all that matters. You've already taken the first step by being honest and willing to grow.
+R01:S03:T010 | James | I just wish I could go back and do things differently. But I can't. I can only move forward now.
+R01:S03:T011 | Emily | And that's exactly what you're doing. You're not stuck in the past. You're looking to the future and trying to make it better.
+R01:S03:T012 | James | I guess I just needed to hear that. I'm going to take your advice seriously and try to be the best version of myself.
+R01:S03:T013 | Emily | I know you will. And if you ever need a reminder of why you're doing this, just think about the people who care about you, like me.
+R01:S03:T014 | James | I will. Thanks for sharing your story, Emily. It really helped me see things in a new light.

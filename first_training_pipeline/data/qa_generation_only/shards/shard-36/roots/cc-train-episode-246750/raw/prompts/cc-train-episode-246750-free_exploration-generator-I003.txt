@@ -1,0 +1,116 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-246750:P01:T001 | Emily | Thank you, neighbor. I really appreciate it.
+cc-train-episode-246750:P01:T002 | David | No problem at all. I would hope someone would do the same for me if I dropped something.
+cc-train-episode-246750:P01:T003 | Emily | That's what being a good neighbor is all about. Speaking of which, did you hear that the community center is starting a neighborhood watch program?
+cc-train-episode-246750:P01:T004 | David | No, I haven't. That's great news though. It's always good to have extra eyes keeping an eye out for any potential trouble.
+cc-train-episode-246750:P01:T005 | Emily | Yes, and it's a good opportunity for neighbors to get to know each other while keeping our community safe.
+cc-train-episode-246750:P01:T006 | David | I think I might have some free time to volunteer for the program. What about you?
+cc-train-episode-246750:P01:T007 | Emily | I'm definitely interested. I think it's important to contribute to our community and to be proactive when it comes to safety.
+cc-train-episode-246750:P01:T008 | David | That's great to hear. I'll look into the program and see when their next meeting is. We can go together.
+cc-train-episode-246750:P01:T009 | Emily | Sounds like a plan. Thanks again for returning my newspaper and for being a good neighbor in general.
+cc-train-episode-246750:P01:T010 | David | Of course, happy to help. And thanks for always being friendly too. It takes both of us to make a great neighborhood.
+cc-train-episode-246750:P02:T001 | David | Hi, how are you doing today, Emily?
+cc-train-episode-246750:P02:T002 | Emily | I'm doing fine, thanks. How about you?
+cc-train-episode-246750:P02:T003 | David | I'm doing well. Listen, I wanted to talk to you about something. I know it's been a while since we last spoke about it, but I wanted to ask if you could reconsider our situation. I'm willing to do anything to make things work between us.
+cc-train-episode-246750:P02:T004 | Emily | I appreciate your offer, David, but I've already moved on. We're better off as just neighbors.
+cc-train-episode-246750:P02:T005 | David | But I miss you, Emily. Can't you give me another chance?
+cc-train-episode-246750:P02:T006 | Emily | I'm sorry, David, but I can't. I made my decision and I don't want to revisit it.
+cc-train-episode-246750:P02:T007 | David | I understand. Well, if you ever change your mind, know that I'm willing to work things out. Do you remember when I picked up your newspaper for you a while back? It was a simple act of kindness, but it was something that I felt was important for our neighborly relationship. Maybe we can build off of that and start fresh?
+cc-train-episode-246750:P02:T008 | Emily | Yes, I remember that. And I do appreciate your gesture. But as I said, I'm content with where we stand right now. Let's just focus on being good neighbors to each other.
+cc-train-episode-246750:P02:T009 | David | Okay, I understand. Well, if you ever need anything, don't hesitate to ask. I'm here for you.
+cc-train-episode-246750:P02:T010 | Emily | Thank you, David. Same goes for you.
+cc-train-episode-246750:P03:T001 | David | Hey there, how's it going?
+cc-train-episode-246750:P03:T002 | Emily | Not too bad, thanks for asking. What's up?
+cc-train-episode-246750:P03:T003 | David | I've been trying to get a raise from my boss for months now, but he always says no. I don't want to give up though, because I know I deserve it. 
+cc-train-episode-246750:P03:T004 | Emily | That's tough. What reasons have you given your boss for why you deserve a raise?
+cc-train-episode-246750:P03:T005 | David | Well, I've brought up the fact that I consistently meet my targets and exceed expectations, I've taken on extra responsibilities without complaint, and I've even brought in some new clients to the company.
+cc-train-episode-246750:P03:T006 | Emily | Wow, it sounds like you definitely deserve a raise if you're going above and beyond like that. Have you tried asking for a specific amount?
+cc-train-episode-246750:P03:T007 | David | Yes, I've given my boss a range of what I think would be fair based on my contributions and the market value for my job. But he still keeps saying no.
+cc-train-episode-246750:P03:T008 | Emily | Have you thought about bringing up the fact that you've been with the company for a while now and that you've gained more experience and skills that have added value to the company?
+cc-train-episode-246750:P03:T009 | David | That's a good point, I hadn't thought of that. I'll definitely bring that up the next time I talk to my boss.
+cc-train-episode-246750:P03:T010 | Emily | Yeah, it's always helpful to remind your boss of your loyalty to the company and how you've grown and developed as an employee. Keep pushing for that raise, you deserve it.
+cc-train-episode-246750:P03:T011 | David | Thanks for the encouragement, I really appreciate it. 
+cc-train-episode-246750:P03:T012 | Emily | No problem, and remember, don't give up like you did when you dropped your newspaper and gave up on finding it. You're persistence paid off back then too. 
+cc-train-episode-246750:P03:T013 | David | Haha, yeah, you're right. Persistence can pay off in many different ways.
+cc-train-episode-246750:P04:T001 | David | Hi, how are you doing today?
+cc-train-episode-246750:P04:T002 | Emily | I'm doing well, thanks for asking. How about you?
+cc-train-episode-246750:P04:T003 | David | I'm doing great! I've been working hard to achieve my goals and I finally reached the top of the ladder.
+cc-train-episode-246750:P04:T004 | Emily | Congratulations! That's amazing. What ladder are you talking about?
+cc-train-episode-246750:P04:T005 | David | I mean, figuratively speaking, the ladder of success and achievement. I've been climbing up one rung at a time, and I finally achieved my goal.
+cc-train-episode-246750:P04:T006 | Emily | That's really impressive. What was your goal?
+cc-train-episode-246750:P04:T007 | David | It was a career goal. I wanted to advance to a higher position in my company and I worked hard to achieve it. It wasn't easy, but with perseverance and dedication, I finally reached the top.
+cc-train-episode-246750:P04:T008 | Emily | That's really admirable. You're an inspiration to me. I've been thinking about making some changes too, and your success story has encouraged me to keep going.
+cc-train-episode-246750:P04:T009 | David | That's great to hear. Remember, anything is possible if you set your mind to it and work hard. It may take time, but keep pushing yourself and you'll achieve your dreams.
+cc-train-episode-246750:P04:T010 | Emily | Thanks for the pep talk. You're right, I shouldn't give up. I'll keep striving for success, just like you did with your career.
+cc-train-episode-246750:P04:T011 | David | Absolutely. And remember, if you ever need any advice or support, I'm here for you. We're neighbors, after all.
+cc-train-episode-246750:P05:T001 | David | I'm not sure if I should go on this date.
+cc-train-episode-246750:P05:T002 | Emily | Why's that?
+cc-train-episode-246750:P05:T003 | David | I just don't think the person is my type.
+cc-train-episode-246750:P05:T004 | Emily | How do you know that?
+cc-train-episode-246750:P05:T005 | David | Well, we've been talking for a while now and I just don't feel a connection.
+cc-train-episode-246750:P05:T006 | Emily | Have you talked to them about it?
+cc-train-episode-246750:P05:T007 | David | No, I haven't.
+cc-train-episode-246750:P05:T008 | Emily | Maybe you should. They might feel the same way, or maybe there's a misunderstanding.
+cc-train-episode-246750:P05:T009 | David | You're right, I should talk to them before making any decisions.
+cc-train-episode-246750:P05:T010 | Emily | Good luck with that. And remember, communication is key in any relationship.
+cc-train-episode-246750:P05:T011 | David | Thanks, I'll keep that in mind. Speaking of communication, remember when I was trying to get that raise from my boss?
+cc-train-episode-246750:P05:T012 | Emily | Yes, how did that turn out?
+cc-train-episode-246750:P05:T013 | David | I kept at it and eventually he gave me the raise I deserved.
+cc-train-episode-246750:P05:T014 | Emily | Glad to hear it paid off!
+cc-train-episode-246750:P05:T015 | David | It's all about being persistent, just like climbing up the career ladder as you did.
+cc-train-episode-246750:P05:T016 | Emily | That's true. It takes hard work and determination to reach the top.
+cc-train-episode-246750:P05:T017 | David | Absolutely. Well, thanks for the advice. I'll let you know how the conversation with my date goes.
+cc-train-episode-246750:P05:T018 | Emily | Definitely, keep me updated.
+R01:S01:T001 | Emily | Hey David, I was just thinking about the neighborhood watch program. I wanted to check the details for the next meeting, and I thought you might be interested in joining too.
+R01:S01:T002 | David | Oh, right! I remember we talked about it. I'm definitely up for it. I've been looking into it a bit, actually.
+R01:S01:T003 | Emily | That's great to hear. I just got the schedule from the community center. The next meeting is on Wednesday at 3 PM. Would you like to come with me?
+R01:S01:T004 | David | Wednesday at 3? That works for me. I'll make sure to be there. Thanks for checking that out for us.
+R01:S01:T005 | Emily | No problem. It's always good to have someone to bounce ideas off of, especially when it comes to community stuff.
+R01:S01:T006 | David | I agree. I think it's a great way to get to know more people and help keep things safe around here.
+R01:S01:T007 | Emily | Exactly. I was also thinking, maybe we could take turns checking in on each other's homes when we're out of town? Just a friendly gesture.
+R01:S01:T008 | David | That sounds like a solid plan. I'd be happy to help out whenever I can. It's what good neighbors do.
+R01:S01:T009 | Emily | I'm glad you feel that way. I've been meaning to ask—have you had a chance to talk to the community center about signing up yet?
+R01:S01:T010 | David | Not yet, but I'll get on that today. I want to make sure I don't miss the meeting.
+R01:S01:T011 | Emily | Perfect. I'll bring some snacks to share, just to make it more of a friendly event. You know, to build some camaraderie.
+R01:S01:T012 | David | That's a nice touch. I think we'll have a good group there. I'm looking forward to it.
+R01:S01:T013 | Emily | Me too. And if you ever need help with anything else, just let me know. We're in this together.
+R01:S01:T014 | David | Thanks, Emily. I really appreciate your support. Let's make this neighborhood watch thing a success.
+R01:S02:T001 | David | Hey, Emily. I was just thinking about how you always seem to find the right way to get things done. Like with that newspaper I dropped, you were there to help.
+R01:S02:T002 | Emily | That was just a small thing, but I'm glad I could help. It's the least I could do as a neighbor.
+R01:S02:T003 | David | You're right. And I was thinking about how you used that same kind of persistence when you encouraged me to keep pushing for the raise. It really worked out.
+R01:S02:T004 | Emily | I'm happy for you, David. That kind of determination is what gets you places. It's also what helps in other areas of life, like relationships.
+R01:S02:T005 | David | You're not wrong. I've been thinking about that. I had a situation where I was hesitant to take a step forward, but I realized I needed to be more direct.
+R01:S02:T006 | Emily | That's a good realization. Sometimes the hardest part is just starting the conversation. You never know what might come from it.
+R01:S02:T007 | David | I know. It's like climbing that career ladder—each rung requires a bit of effort, but it's all worth it in the end.
+R01:S02:T008 | Emily | Exactly. And just like with your raise, sometimes you have to be clear and confident in what you want. That's how you get results.
+R01:S02:T009 | David | I'm going to take that advice. I've been holding back a bit, but I think it's time to be more proactive.
+R01:S02:T010 | Emily | That's the spirit. I hope it works out for you. If you ever need someone to talk to, I'm always here.
+R01:S02:T011 | David | Thanks, Emily. I really do appreciate your support. You've always been a good influence on me.
+R01:S02:T012 | Emily | I'm just glad I could help. It's amazing how one small conversation can lead to bigger changes in your life.
+R01:S02:T013 | David | You're right. I think I'm ready to take that step now. I owe it to myself to be more like you—confident and clear.
+R01:S02:T014 | Emily | I'm proud of you, David. Whatever you decide, I know you'll handle it with the same determination you've shown before.
+R01:S03:T001 | David | Hey Sarah, I wanted to talk to you about something. I've been thinking a lot about our conversations lately.
+R01:S03:T002 | Sarah | Oh, really? What's on your mind, David?
+R01:S03:T003 | David | I wanted to ask if you'd be open to something more than just work. I've really enjoyed getting to know you.
+R01:S03:T004 | Sarah | I appreciate that, David. You've been persistent in showing interest, and that's actually pretty refreshing.
+R01:S03:T005 | David | I'm glad you see it that way. I just want to make sure I'm not coming on too strong or making you uncomfortable.
+R01:S03:T006 | Sarah | You're not. I think it's great that you're being honest. But I should be clear—I'm not looking for anything beyond our professional relationship right now.
+R01:S03:T007 | David | I understand completely. I just wanted to hear your thoughts and make sure I wasn't missing something.
+R01:S03:T008 | Sarah | You're not missing anything. I think we're both better off keeping it as it is for now. But I do respect your courage to ask.
+R01:S03:T009 | David | Thanks for being honest. I respect that too. I'll take your words to heart and not push further unless you're ready.
+R01:S03:T010 | Sarah | That's a mature approach. I hope you find someone who feels the same way about you as you do about them.
+R01:S03:T011 | David | I hope so too. I've learned a lot from our talks, and I'm grateful for that.
+R01:S03:T012 | Sarah | You're welcome. It's been a pleasure working with you, and I hope we can keep that positive dynamic going.
+R01:S03:T013 | David | Absolutely. I'll keep that in mind. And if you ever decide you're ready for something more, I'll be here.
+R01:S03:T014 | Sarah | I'll remember that. Thanks for being so thoughtful, David.

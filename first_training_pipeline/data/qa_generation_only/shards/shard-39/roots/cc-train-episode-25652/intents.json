@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-25652:P01:T001 | Milan | Hey, Noel, have you heard about the new project our department is getting?\n2 | cc-train-episode-25652:P01:T002 | Noel | Yeah, I heard about it. What about it?\n3 | cc-train-episode-25652:P01:T003 | Milan | I think it's finally my chance to take the reins and lead the project.\n4 | cc-train-episode-25652:P01:T004 | Noel | Really? Why do you think that?\n5 | cc-train-episode-25652:P01:T005 | Milan | I feel like I've been working hard for so long and I'm ready for a new challenge.\n6 | cc-train-episode-25652:P01:T006 | Noel | That's great, but have you talked to our boss about it yet?\n7 | cc-train-episode-25652:P01:T007 | Milan | Not yet, but I plan to set up a meeting with her soon to discuss it.\n8 | cc-train-episode-25652:P01:T008 | Noel | That's a good idea. I think you're the right person for the job.\n9 | cc-train-episode-25652:P01:T009 | Milan | Thanks, Noel. I've been waiting for this opportunity for a long time and I'm not going to let it slip away.\n10 | cc-train-episode-25652:P01:T010 | Noel | I know you'll do a great job. Remember when you took on that difficult project last year and completed it on time?\n11 | cc-train-episode-25652:P01:T011 | Milan | Yes, it was a bit challenging but I learned a lot from it.\n12 | cc-train-episode-25652:P01:T012 | Noel | Exactly. Your experience will definitely come in handy for this new project. I'm excited to see how it turns out.\n13 | cc-train-episode-25652:P02:T001 | Milan |  I feel more at ease now.\n14 | cc-train-episode-25652:P02:T002 | Noel | What happened? Did something stress you out earlier?\n15 | cc-train-episode-25652:P02:T003 | Milan | Not really. I just needed a moment to clear my head and calm my nerves.\n16 | cc-train-episode-25652:P02:T004 | Noel | Ah, I see. Do you want to talk about it?\n17 | cc-train-episode-25652:P02:T005 | Milan | Not really, it's just been a bit hectic lately. But I think I'm starting to get a handle on things.\n18 | cc-train-episode-25652:P02:T006 | Noel | That's good to hear. It's important to take breaks and prioritize self-care.\n19 | cc-train-episode-25652:P02:T007 | Milan | Yeah, I totally agree. It's amazing how much just a few deep breaths can do for your mental state.\n20 | cc-train-episode-25652:P02:T008 | Noel | Definitely. You seem to be handling things well though, despite the stress.\n21 | cc-train-episode-25652:P02:T009 | Milan | Thanks, I'm trying my best. I just keep reminding myself that everything will work out in the end.\n22 | cc-train-episode-25652:P02:T010 | Noel | It definitely will. You've proven yourself to be a capable and competent worker.\n23 | cc-train-episode-25652:P02:T011 | Milan |  Thank you, that means a lot coming from you.\n24 | cc-train-episode-25652:P02:T012 | Noel | Of course. Hey, remember when we talked about how you wanted to take the reins a couple years ago?\n25 | cc-train-episode-25652:P02:T013 | Milan |  Yeah, I remember. It's funny how things change, isn't it?\n26 | cc-train-episode-25652:P02:T014 | Noel | It is. But now you're feeling more at ease with everything, which is a great sign.\n27 | cc-train-episode-25652:P02:T015 | Milan | Absolutely. I'm ready to take on whatever comes my way.\n28 | cc-train-episode-25652:P03:T001 | Milan | I can't imagine a more perfect day than lying down in a field of tall grass and daisies with the sun shining and the breeze blowing.\n29 | cc-train-episode-25652:P03:T002 | Noel | That sounds like the perfect way to relax and unwind. Do you often find yourself in situations like that?\n30 | cc-train-episode-25652:P03:T003 | Milan | No, not really. But lately, I've been focusing more on self-care and taking time for myself. It's been really helpful in reducing my stress levels.\n31 | cc-train-episode-25652:P03:T004 | Noel | That's great to hear! I remember a few months ago you were talking about feeling more at ease and relaxed. Do you think that your recent focus on self-care has contributed to that?\n32 | cc-train-episode-25652:P03:T005 | Milan | Definitely. It's amazing how much of a difference taking care of yourself can make. I feel like I'm in a better place mentally and physically.\n33 | cc-train-episode-25652:P03:T006 | Noel | It's so important to prioritize self-care, especially in today's fast-paced world. What are some other things you've been doing to take care of yourself besides lying in fields of daisies?\n34 | cc-train-episode-25652:P03:T007 | Milan | I've been making sure to practice mindfulness, taking walks outside, and indulging in my favorite hobbies. It's been a great way to recharge and reduce my stress levels.\n35 | cc-train-episode-25652:P03:T008 | Noel | That's great! I might have to take a page out of your book and focus more on self-care myself. It sounds like it has made a huge difference for you.\n36 | cc-train-episode-25652:P04:T001 | Milan | Hey, did you find your passport yet?\n37 | cc-train-episode-25652:P04:T002 | Noel | No, not yet. I've been looking everywhere for it. \n38 | cc-train-episode-25652:P04:T003 | Milan | Let me take a look. I have a knack for finding things quickly. \n39 | cc-train-episode-25652:P04:T004 | Noel | Okay, thank you. \n40 | cc-train-episode-25652:P04:T005 | Milan | (after a few seconds of searching) Found it! \n41 | cc-train-episode-25652:P04:T006 | Noel | Wow, you really are a genius. Thank you so much! \n42 | cc-train-episode-25652:P04:T007 | Milan | No problem, happy to help. \n43 | cc-train-episode-25652:P04:T008 | Noel | You know, I'm so grateful to have you as my coworker. You always seem to know what to do and how to handle situations. \n44 | cc-train-episode-25652:P04:T009 | Milan | Thanks, that means a lot. I've been working hard to get to where I am now and it's nice to know it's noticed. \n45 | cc-train-episode-25652:P04:T010 | Noel | Speaking of working hard, I remember you mentioning a while ago that you wanted to take charge. How's that going? \n46 | cc-train-episode-25652:P04:T011 | Milan | It's actually going really well. I feel like I'm finally in a position to make a difference and lead the team towards success. \n47 | cc-train-episode-25652:P04:T012 | Noel | That's great to hear. And how about your relaxation techniques? Have you been keeping up with them? \n48 | cc-train-episode-25652:P04:T013 | Milan | Yeah, I have. In fact, just the other day I was lying in a field of grass and daisies, feeling completely at ease. It's amazing how much better I feel after taking a few deep breaths and letting go of tension. \n49 | cc-train-episode-25652:P04:T014 | Noel | I'm glad to hear you're taking care of yourself. I feel like we all get so caught up in work sometimes that we forget to prioritize our own well-being. \n50 | cc-train-episode-25652:P04:T015 | Milan | Exactly. We need to remember that taking care of ourselves is just as important as taking care of our work.\n51 | cc-train-episode-25652:P05:T001 | Milan | I feel like I'm not meeting your expectations, Noel. You seem disappointed in me.\n52 | cc-train-episode-25652:P05:T002 | Noel | I wouldn't say I'm disappointed, Milan. It's just that I thought you would be more outgoing and talkative.\n53 | cc-train-episode-25652:P05:T003 | Milan | I understand. But I want to meet your expectations. I'll start making more of an effort to talk to you and attend social events with you.\n54 | cc-train-episode-25652:P05:T004 | Noel | That's great, Milan. I appreciate that. But don't feel like you have to change who you are completely just to please me.\n55 | cc-train-episode-25652:P05:T005 | Milan | Thanks for understanding, Noel. I just want to make sure our working relationship is strong.\n56 | cc-train-episode-25652:P05:T006 | Milan | Remember when we talked about meeting your expectations, Noel? I've been trying my best to be more outgoing.\n57 | cc-train-episode-25652:P05:T007 | Noel | Yes, I've noticed, Milan. I appreciate your effort. But please don't feel like you have to change everything about yourself. You have great qualities just the way you are.\n58 | cc-train-episode-25652:P05:T008 | Milan | Thank you, Noel. It means a lot coming from you. And speaking of effort, remember when I found your passport so quickly? I felt like a genius!\n59 | cc-train-episode-25652:P05:T009 | Noel | Haha, yes! I'm still amazed at how quickly you found it. You definitely have a talent for finding things.\n60 | cc-train-episode-25652:P05:T010 | Milan | Thanks, Noel. And you know what? I've been feeling more at ease lately. I've been taking deep breaths and relaxing my muscles when I feel stressed.\n61 | cc-train-episode-25652:P05:T011 | Noel | That's wonderful, Milan. I'm glad you've found something that helps you relax. It's important to take care of yourself.\n62 | cc-train-episode-25652:P05:T012 | Milan | Absolutely. And I have to say, I'm looking forward to lying down in a field of tall grass and daisies again once the weather warms up.\n63 | cc-train-episode-25652:P05:T013 | Noel | That does sound lovely, Milan. I hope we can both find time to relax and enjoy the outdoors soon.\n64 | R01:S01:T001 | Milan | Noel, I've been thinking about what we discussed earlier. I want to make sure I'm fully prepared for the meeting with the boss.\n65 | R01:S01:T002 | Noel | That's smart, Milan. Preparation is key. What do you need from me to help with that?\n66 | R01:S01:T003 | Milan | Well, I was wondering if you'd be willing to help me draft a project proposal. Your insights would be really valuable.\n67 | R01:S01:T004 | Noel | Absolutely, I'd be happy to. Let's start by outlining the main goals and structure of the project.\n68 | R01:S01:T005 | Milan | Great. I think the proposal should highlight my experience with the last project and how it prepares me for this one.\n69 | R01:S01:T006 | Noel | That's a solid approach. I can help you refine the language and ensure it's persuasive.\n70 | R01:S01:T007 | Milan | Thanks, Noel. I really appreciate your support. This means a lot to me.\n71 | R01:S01:T008 | Noel | Of course, Milan. I've always believed in your abilities. Let's get started on this proposal.\n72 | R01:S01:T009 | Milan | I'm going to gather some data and examples from the last project to include in the proposal.\n73 | R01:S01:T010 | Noel | That's a good start. I'll review the company's goals for the new project and align it with your experience.\n74 | R01:S01:T011 | Milan | I think we should also mention the team's strengths and how I can lead them effectively.\n75 | R01:S01:T012 | Noel | Yes, that's important. Leadership isn't just about your skills, but also about how you bring out the best in others.\n76 | R01:S01:T013 | Milan | I agree. I want to show that I can not only manage the project but also inspire the team to do their best.\n77 | R01:S01:T014 | Noel | Then we're on the same page. Let's meet tomorrow and start putting this together.\n78 | R01:S03:T001 | Milan | Hey, I noticed you at the community picnic today. You looked like you were enjoying yourself.\n79 | R01:S03:T002 | Elena | Yes, it was a nice event. I'm still getting used to the neighborhood, but it's a great start.\n80 | R01:S03:T003 | Milan | I'm glad to hear that. I thought I'd come over and introduce myself properly. I'm Milan, by the way.\n81 | R01:S03:T004 | Elena | Nice to meet you, Milan. I'm Elena. I just moved in a few days ago.\n82 | R01:S03:T005 | Milan | Welcome to the neighborhood, Elena. I hope you're settling in well. If you need anything, feel free to ask.\n83 | R01:S03:T006 | Elena | Thank you, Milan. That's very kind of you. I'm still figuring out where everything is, but I'm getting there.\n84 | R01:S03:T007 | Milan | I can help you with that if you'd like. I know the area pretty well.\n85 | R01:S03:T008 | Elena | That would be great. I'd really appreciate it. I'm not used to this kind of community event yet.\n86 | R01:S03:T009 | Milan | No worries, Elena. It takes time to get comfortable. I'm just happy to see you here and help out if I can.\n87 | R01:S03:T010 | Elena | You're very friendly. I think I'll enjoy living here with people like you around.\n88 | R01:S03:T011 | Milan | I hope so. I'm always up for making new connections. Maybe we can grab coffee sometime and get to know each other better.\n89 | R01:S03:T012 | Elena | That sounds nice. I'd like that. I'll make sure to get your number so we can plan it.\n90 | R01:S03:T013 | Milan | Here you go. I'll text you my number. Let me know when you're free, and I'll be there.\n91 | R01:S03:T014 | Elena | Thanks, Milan. I'm looking forward to it.\nReturn JSON only.",
+    "prompt_sha256": "e1e293227cfe5708832858031e918732f07c41946670b36062fd55af013105cc",
+    "dialogue_turn_count": 91,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-25652:P01:T012"
+          ],
+          "trigger": [
+            "cc-train-episode-25652:P03:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-25652:P04:T007"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-25652:P01:T012"
+          ],
+          "trigger": [
+            "cc-train-episode-25652:P03:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-25652:P04:T013"
+          ]
+        },
+        "discriminative_variable": "self-care impact",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          48
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-25652:P01:T012"
+          ],
+          "trigger": [
+            "R01:S01:T001"
+          ],
+          "after_state": [
+            "R01:S01:T014"
+          ]
+        },
+        "discriminative_variable": "leadership readiness",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          64,
+          77
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

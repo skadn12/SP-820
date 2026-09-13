@@ -1,0 +1,2075 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-229160-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-229160:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-229160:P03:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-229160:P04:T002\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-229160:P01:T001 | Emily | Hey, have you ever been to that gift shop on Main Street?\ncc-train-episode-229160:P01:T002 | James | Which one? There are so many gift shops around there.\ncc-train-episode-229160:P01:T003 | Emily | I think it's called \"Gifted\" or something like that.\ncc-train-episode-229160:P01:T004 | James | Oh yeah, I've been there a few times. What did you find there?\ncc-train-episode-229160:P01:T005 | Emily | I actually found a beautiful necklace for my sister's birthday. It's really unique and I think she'll love it.\ncc-train-episode-229160:P01:T006 | James | That's great! What's the pendant on it?\ncc-train-episode-229160:P01:T007 | Emily | It's a small rose made out of wire and beads. It's really pretty and delicate.\ncc-train-episode-229160:P01:T008 | James | I'm sure she'll love it. You always find the best gifts for people.\ncc-train-episode-229160:P01:T009 | Emily | Thanks! I just want to make sure that they feel special and loved on their special day.\ncc-train-episode-229160:P01:T010 | James | Speaking of gifts, have you finished your Christmas shopping yet?\ncc-train-episode-229160:P01:T011 | Emily | Nope, not yet. I still have a few people left on my list. How about you?\ncc-train-episode-229160:P01:T012 | James | I finished last month! I like to get it all done early so I can relax and enjoy the holidays.\ncc-train-episode-229160:P01:T013 | Emily | That's a smart idea. Maybe I should start earlier next year.\ncc-train-episode-229160:P01:T014 | James | Definitely. And next time you go to \"Gifted\", let me know. I might need to pick up some gifts for my family too.\ncc-train-episode-229160:P02:T001 | Emily | Hey, I was thinking of going to the park to swing. Want to come with me?\ncc-train-episode-229160:P02:T002 | James | Yeah, that sounds like fun! What else do you want to do at the park?\ncc-train-episode-229160:P02:T003 | Emily | Hmm, maybe we could have a picnic or play some frisbee.\ncc-train-episode-229160:P02:T004 | James | Those are both great ideas! Do you have a frisbee?\ncc-train-episode-229160:P02:T005 | Emily | No, I don't have one with me, but I'm sure we could find one at the park.\ncc-train-episode-229160:P02:T006 | James | Sounds good to me! Let's go swing first though, I used to love that as a kid.\ncc-train-episode-229160:P02:T007 | Emily | Me too, it's so relaxing. I actually bought a necklace for my sister from that shop we went to a few months ago. She loved it.\ncc-train-episode-229160:P02:T008 | James | Oh yeah, I remember that shop. What kind of necklace did you get?\ncc-train-episode-229160:P02:T009 | Emily | It was a really pretty silver one with a small diamond. I think it suited her style perfectly.\ncc-train-episode-229160:P02:T010 | James | That sounds lovely. Maybe we can go back there sometime and I can pick something out for my mom's birthday.\ncc-train-episode-229160:P02:T011 | Emily | Definitely! I'm sure you'll find something great. But for now, let's go enjoy the park.\ncc-train-episode-229160:P03:T001 | Emily | , I have some news to share with you. I became a naturalized citizen last year and I decided to join the Army Reserve. I want to give back to the country that has given me so much.\ncc-train-episode-229160:P03:T002 | James | Wow, that's a big decision,. I admire your dedication and commitment to serving our country and community.\ncc-train-episode-229160:P03:T003 | Emily | Thank you,. It was a tough decision, but I feel it's the right thing to do.\ncc-train-episode-229160:P03:T004 | James | How did your family and friends react to your decision?\ncc-train-episode-229160:P03:T005 | Emily | Some were surprised, but everyone has been supportive. They understand my reasoning behind it and I'm happy to have their support.\ncc-train-episode-229160:P03:T006 | James | That's great to hear. I'm sure you'll make a great soldier and serve our country well.\ncc-train-episode-229160:P03:T007 | Emily | I hope so,. It's a big responsibility, but I'm ready for the challenge.\ncc-train-episode-229160:P03:T008 | James | You're a strong and capable person,. I have no doubt that you'll do great in the Army Reserve.\ncc-train-episode-229160:P03:T009 | Emily | Thank you,. I appreciate your support and encouragement.\ncc-train-episode-229160:P03:T010 | Emily | By the way, do you remember when we went to the park and swung on the swings together?\ncc-train-episode-229160:P03:T011 | James | Yes, I do. That was so much fun! Why do you bring that up?\ncc-train-episode-229160:P03:T012 | Emily | Well, I still swing sometimes when I need a break from everything. It's a great stress reliever.\ncc-train-episode-229160:P03:T013 | James | That's a good idea,. Maybe we should plan a trip to the park soon and swing together again.\ncc-train-episode-229160:P03:T014 | Emily | I like that idea,. Maybe we could also have a picnic and enjoy the nice weather.\ncc-train-episode-229160:P03:T015 | James | Yes, that sounds like a perfect way to spend the day. Let's plan on it soon!\ncc-train-episode-229160:P04:T001 | Emily | I just finished my latest piece. It took so much research to get all the details right, but I think it's my best work yet.\ncc-train-episode-229160:P04:T002 | James | Wow, I can't wait to see it! Your attention to detail always pays off in such beautiful pieces. \ncc-train-episode-229160:P04:T003 | Emily | Thank you! I just feel like it's important to do the research and make sure everything is accurate. \ncc-train-episode-229160:P04:T004 | James | Definitely, it really shows in the final product. Have you thought about doing a gallery show soon? \ncc-train-episode-229160:P04:T005 | Emily | Actually, yes! I'm in the process of putting together a portfolio for some galleries I'm interested in. \ncc-train-episode-229160:P04:T006 | James | That's so exciting! I know you'll find a great gallery to showcase your amazing work. \ncc-train-episode-229160:P04:T007 | Emily | Thanks, I really hope so. It's just nerve-wracking to put yourself out there like that. \ncc-train-episode-229160:P04:T008 | James | I completely understand, but I have no doubt that your talent and hard work will speak for itself. \ncc-train-episode-229160:P04:T009 | Emily | Thanks for the support, it really means a lot. \ncc-train-episode-229160:P04:T010 | James | Of course, I'm always here to support you. Remember when we went to the park and you were showing me your sketches? That was such a fun day. \ncc-train-episode-229160:P04:T011 | Emily | Yes! I remember that. It's always great to share my work with friends. \ncc-train-episode-229160:P04:T012 | James | And I remember when you told me about joining the Army Reserve. That was a big decision, but I know you're passionate about giving back. \ncc-train-episode-229160:P04:T013 | Emily | Absolutely, it's an honor to serve my community and my country. It's just another way for me to use my skills and make a difference. \ncc-train-episode-229160:P04:T014 | James | I admire your dedication to making a positive impact. It's truly inspiring. \ncc-train-episode-229160:P04:T015 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-229160:P05:T001 | Emily | Hey, do you want to grab lunch together?\ncc-train-episode-229160:P05:T002 | James | Sure, that sounds great. Where do you want to go?\ncc-train-episode-229160:P05:T003 | Emily | How about the park? We can swing and have a picnic.\ncc-train-episode-229160:P05:T004 | James | Sounds like a plan. I'll bring sandwiches and you can bring drinks.\ncc-train-episode-229160:P05:T005 | Emily | Perfect. I'm excited to swing. It's been a while.\ncc-train-episode-229160:P05:T006 | James | Me too. We can also play frisbee or kick a ball around.\ncc-train-episode-229160:P05:T007 | Emily | That sounds like fun! I've been meaning to tell you something, but I'm not sure how to say it.\ncc-train-episode-229160:P05:T008 | James | What is it?\ncc-train-episode-229160:P05:T009 | Emily | I have a crush on you.\ncc-train-episode-229160:P05:T010 | James | Oh wow, I had no idea.\ncc-train-episode-229160:P05:T011 | Emily | Yeah, I've been too shy to tell you. I just hope it doesn't make things awkward between us.\ncc-train-episode-229160:P05:T012 | James | Don't worry, it won't be awkward. I really appreciate your honesty. \ncc-train-episode-229160:P05:T013 | Emily | Thanks, that means a lot. I'm glad we can still be friends.\ncc-train-episode-229160:P05:T014 | James | Of course we can. And who knows? Maybe in the future we can see where this goes.\ncc-train-episode-229160:P05:T015 | Emily | That sounds like a plan. But for now, let's just enjoy our lunch and the park.\nR01:S01:T001 | Emily | Hey James, I just got the confirmation that my first training session is next week. I'm actually really excited about it.\nR01:S01:T002 | James | That's fantastic, Emily! I knew you'd be ready for this. I can drive you there if you'd like.\nR01:S01:T003 | Emily | You would? That would be so helpful. I was actually wondering if you could help me with some logistics too.\nR01:S01:T004 | James | Of course. What do you need? I'm happy to help in any way I can.\nR01:S01:T005 | Emily | Well, I need to know what to bring and if there's anything I should prepare for beforehand.\nR01:S01:T006 | James | Let me check my notes from when I joined. I remember they gave us a list of essentials. I can share that with you.\nR01:S01:T007 | Emily | That would be amazing. I want to make sure I'm not unprepared, especially since I'm new to this.\nR01:S01:T008 | James | You're not new to being strong and capable, Emily. You've got this. I'm just glad I can be part of your support system.\nR01:S01:T009 | Emily | Thank you for saying that. I know it's a big step, but I feel like this is where I'm meant to be.\nR01:S01:T010 | James | I believe in you. You've always been driven and passionate about helping others. This is a great fit for you.\nR01:S01:T011 | Emily | I just hope I can live up to the expectations I've set for myself. It's a lot to take on.\nR01:S01:T012 | James | You're already doing great. Just take it one step at a time, and don't hesitate to ask for help when you need it.\nR01:S01:T013 | Emily | I'll keep that in mind. I'm really looking forward to starting next week. It feels like the beginning of something new.\nR01:S01:T014 | James | That's the spirit. I can't wait to see where this journey takes you. Let me know if you need anything else.\nR01:S01:T015 | Emily | Next week is here! I'm at the training center now, and it's everything I imagined. Thank you for driving me, James.\nR01:S01:T016 | James | You're welcome, Emily. I'm proud of you for taking this step. How's the first day going so far?\nR01:S01:T017 | Emily | It's intense, but I'm handling it. They went over basic drills and introduced us to the team. I feel like I'm finally where I'm meant to be.\nR01:S01:T018 | James | That's exactly what I hoped to hear. You're going to do great, and I'm here if you need anything.\nR01:S02:T001 | Emily | Hey James, I just got something in the mail. Let me read it to you.\nR01:S02:T002 | James | Sure, what is it?\nR01:S02:T003 | Emily | It says, 'Congratulations, Emily Carter. Your enrollment in the Army Reserve has been officially confirmed. You are now a member of the United States Army Reserve.'\nR01:S02:T004 | James | Wow, that’s amazing! I’m so proud of you for taking this step.\nR01:S02:T005 | Emily | Thanks, James. I’m really excited. It feels like everything’s finally clicking into place.\nR01:S02:T006 | James | That’s great to hear. I know this is a big commitment, but I believe in you.\nR01:S02:T007 | Emily | I appreciate that. By the way, are you free next weekend? I have my first training session, and I’d love to have you there.\nR01:S02:T008 | James | Next weekend? Let me check my schedule. I think I can make it. That sounds like a good way to support you.\nR01:S02:T009 | Emily | Really? That would mean a lot. I’ll send you the details as soon as I get them.\nR01:S02:T010 | James | Looking forward to it. You’re going to do great, Emily.\nR01:S02:T011 | Emily | Thanks again, James. I couldn’t have done this without your encouragement.\nR01:S02:T012 | James | You’re very welcome. Let me know if there’s anything else I can help with.",
+      "prompt_sha256": "27b08478a10adb3dceb05d7ec217a98a5c338d8b617930250a657124515766f0",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a key factor that contributed to Emily's decision to join the Army Reserve?",
+          "options": {
+            "A": "Her desire to give back to the country that gave her so much.",
+            "B": "Her need to find a new hobby.",
+            "C": "Her interest in becoming a professional artist.",
+            "D": "Her need to spend more time with James."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily's efforts to manage her workload and maintain sustainability?",
+          "options": {
+            "A": "She finished her Christmas shopping early.",
+            "B": "She joined the Army Reserve to give back to the country.",
+            "C": "She researched extensively before completing her latest piece.",
+            "D": "She planned to go to the park to relax and swing.",
+            "E": "She sent James a detailed list of training essentials."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P01:T012",
+            "cc-train-episode-229160:P03:T012",
+            "cc-train-episode-229160:P04:T003",
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P01:T012",
+              "cc-train-episode-229160:P03:T012",
+              "cc-train-episode-229160:P04:T003"
+            ],
+            "after_state": [
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Emily's life, based on the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily joined the Army Reserve.",
+            "I2": "Emily finished her latest art piece.",
+            "I3": "Emily went to the park and had a picnic with James.",
+            "I4": "Emily told James she had a crush on him."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P03:T010",
+            "cc-train-episode-229160:P04:T001",
+            "cc-train-episode-229160:P05:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P03:T010"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P05:T009"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P04:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a primary reason Emily mentioned for wanting to start her training early?",
+          "options": {
+            "A": "She wanted to avoid being unprepared.",
+            "B": "She wanted to spend more time with James.",
+            "C": "She wanted to finish her art portfolio before the session.",
+            "D": "She wanted to get a promotion at work."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-229160-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-229160:P01:T001 | Emily | Hey, have you ever been to that gift shop on Main Street?\ncc-train-episode-229160:P01:T002 | James | Which one? There are so many gift shops around there.\ncc-train-episode-229160:P01:T003 | Emily | I think it's called \"Gifted\" or something like that.\ncc-train-episode-229160:P01:T004 | James | Oh yeah, I've been there a few times. What did you find there?\ncc-train-episode-229160:P01:T005 | Emily | I actually found a beautiful necklace for my sister's birthday. It's really unique and I think she'll love it.\ncc-train-episode-229160:P01:T006 | James | That's great! What's the pendant on it?\ncc-train-episode-229160:P01:T007 | Emily | It's a small rose made out of wire and beads. It's really pretty and delicate.\ncc-train-episode-229160:P01:T008 | James | I'm sure she'll love it. You always find the best gifts for people.\ncc-train-episode-229160:P01:T009 | Emily | Thanks! I just want to make sure that they feel special and loved on their special day.\ncc-train-episode-229160:P01:T010 | James | Speaking of gifts, have you finished your Christmas shopping yet?\ncc-train-episode-229160:P01:T011 | Emily | Nope, not yet. I still have a few people left on my list. How about you?\ncc-train-episode-229160:P01:T012 | James | I finished last month! I like to get it all done early so I can relax and enjoy the holidays.\ncc-train-episode-229160:P01:T013 | Emily | That's a smart idea. Maybe I should start earlier next year.\ncc-train-episode-229160:P01:T014 | James | Definitely. And next time you go to \"Gifted\", let me know. I might need to pick up some gifts for my family too.\ncc-train-episode-229160:P02:T001 | Emily | Hey, I was thinking of going to the park to swing. Want to come with me?\ncc-train-episode-229160:P02:T002 | James | Yeah, that sounds like fun! What else do you want to do at the park?\ncc-train-episode-229160:P02:T003 | Emily | Hmm, maybe we could have a picnic or play some frisbee.\ncc-train-episode-229160:P02:T004 | James | Those are both great ideas! Do you have a frisbee?\ncc-train-episode-229160:P02:T005 | Emily | No, I don't have one with me, but I'm sure we could find one at the park.\ncc-train-episode-229160:P02:T006 | James | Sounds good to me! Let's go swing first though, I used to love that as a kid.\ncc-train-episode-229160:P02:T007 | Emily | Me too, it's so relaxing. I actually bought a necklace for my sister from that shop we went to a few months ago. She loved it.\ncc-train-episode-229160:P02:T008 | James | Oh yeah, I remember that shop. What kind of necklace did you get?\ncc-train-episode-229160:P02:T009 | Emily | It was a really pretty silver one with a small diamond. I think it suited her style perfectly.\ncc-train-episode-229160:P02:T010 | James | That sounds lovely. Maybe we can go back there sometime and I can pick something out for my mom's birthday.\ncc-train-episode-229160:P02:T011 | Emily | Definitely! I'm sure you'll find something great. But for now, let's go enjoy the park.\ncc-train-episode-229160:P03:T001 | Emily | , I have some news to share with you. I became a naturalized citizen last year and I decided to join the Army Reserve. I want to give back to the country that has given me so much.\ncc-train-episode-229160:P03:T002 | James | Wow, that's a big decision,. I admire your dedication and commitment to serving our country and community.\ncc-train-episode-229160:P03:T003 | Emily | Thank you,. It was a tough decision, but I feel it's the right thing to do.\ncc-train-episode-229160:P03:T004 | James | How did your family and friends react to your decision?\ncc-train-episode-229160:P03:T005 | Emily | Some were surprised, but everyone has been supportive. They understand my reasoning behind it and I'm happy to have their support.\ncc-train-episode-229160:P03:T006 | James | That's great to hear. I'm sure you'll make a great soldier and serve our country well.\ncc-train-episode-229160:P03:T007 | Emily | I hope so,. It's a big responsibility, but I'm ready for the challenge.\ncc-train-episode-229160:P03:T008 | James | You're a strong and capable person,. I have no doubt that you'll do great in the Army Reserve.\ncc-train-episode-229160:P03:T009 | Emily | Thank you,. I appreciate your support and encouragement.\ncc-train-episode-229160:P03:T010 | Emily | By the way, do you remember when we went to the park and swung on the swings together?\ncc-train-episode-229160:P03:T011 | James | Yes, I do. That was so much fun! Why do you bring that up?\ncc-train-episode-229160:P03:T012 | Emily | Well, I still swing sometimes when I need a break from everything. It's a great stress reliever.\ncc-train-episode-229160:P03:T013 | James | That's a good idea,. Maybe we should plan a trip to the park soon and swing together again.\ncc-train-episode-229160:P03:T014 | Emily | I like that idea,. Maybe we could also have a picnic and enjoy the nice weather.\ncc-train-episode-229160:P03:T015 | James | Yes, that sounds like a perfect way to spend the day. Let's plan on it soon!\ncc-train-episode-229160:P04:T001 | Emily | I just finished my latest piece. It took so much research to get all the details right, but I think it's my best work yet.\ncc-train-episode-229160:P04:T002 | James | Wow, I can't wait to see it! Your attention to detail always pays off in such beautiful pieces. \ncc-train-episode-229160:P04:T003 | Emily | Thank you! I just feel like it's important to do the research and make sure everything is accurate. \ncc-train-episode-229160:P04:T004 | James | Definitely, it really shows in the final product. Have you thought about doing a gallery show soon? \ncc-train-episode-229160:P04:T005 | Emily | Actually, yes! I'm in the process of putting together a portfolio for some galleries I'm interested in. \ncc-train-episode-229160:P04:T006 | James | That's so exciting! I know you'll find a great gallery to showcase your amazing work. \ncc-train-episode-229160:P04:T007 | Emily | Thanks, I really hope so. It's just nerve-wracking to put yourself out there like that. \ncc-train-episode-229160:P04:T008 | James | I completely understand, but I have no doubt that your talent and hard work will speak for itself. \ncc-train-episode-229160:P04:T009 | Emily | Thanks for the support, it really means a lot. \ncc-train-episode-229160:P04:T010 | James | Of course, I'm always here to support you. Remember when we went to the park and you were showing me your sketches? That was such a fun day. \ncc-train-episode-229160:P04:T011 | Emily | Yes! I remember that. It's always great to share my work with friends. \ncc-train-episode-229160:P04:T012 | James | And I remember when you told me about joining the Army Reserve. That was a big decision, but I know you're passionate about giving back. \ncc-train-episode-229160:P04:T013 | Emily | Absolutely, it's an honor to serve my community and my country. It's just another way for me to use my skills and make a difference. \ncc-train-episode-229160:P04:T014 | James | I admire your dedication to making a positive impact. It's truly inspiring. \ncc-train-episode-229160:P04:T015 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-229160:P05:T001 | Emily | Hey, do you want to grab lunch together?\ncc-train-episode-229160:P05:T002 | James | Sure, that sounds great. Where do you want to go?\ncc-train-episode-229160:P05:T003 | Emily | How about the park? We can swing and have a picnic.\ncc-train-episode-229160:P05:T004 | James | Sounds like a plan. I'll bring sandwiches and you can bring drinks.\ncc-train-episode-229160:P05:T005 | Emily | Perfect. I'm excited to swing. It's been a while.\ncc-train-episode-229160:P05:T006 | James | Me too. We can also play frisbee or kick a ball around.\ncc-train-episode-229160:P05:T007 | Emily | That sounds like fun! I've been meaning to tell you something, but I'm not sure how to say it.\ncc-train-episode-229160:P05:T008 | James | What is it?\ncc-train-episode-229160:P05:T009 | Emily | I have a crush on you.\ncc-train-episode-229160:P05:T010 | James | Oh wow, I had no idea.\ncc-train-episode-229160:P05:T011 | Emily | Yeah, I've been too shy to tell you. I just hope it doesn't make things awkward between us.\ncc-train-episode-229160:P05:T012 | James | Don't worry, it won't be awkward. I really appreciate your honesty. \ncc-train-episode-229160:P05:T013 | Emily | Thanks, that means a lot. I'm glad we can still be friends.\ncc-train-episode-229160:P05:T014 | James | Of course we can. And who knows? Maybe in the future we can see where this goes.\ncc-train-episode-229160:P05:T015 | Emily | That sounds like a plan. But for now, let's just enjoy our lunch and the park.\nR01:S01:T001 | Emily | Hey James, I just got the confirmation that my first training session is next week. I'm actually really excited about it.\nR01:S01:T002 | James | That's fantastic, Emily! I knew you'd be ready for this. I can drive you there if you'd like.\nR01:S01:T003 | Emily | You would? That would be so helpful. I was actually wondering if you could help me with some logistics too.\nR01:S01:T004 | James | Of course. What do you need? I'm happy to help in any way I can.\nR01:S01:T005 | Emily | Well, I need to know what to bring and if there's anything I should prepare for beforehand.\nR01:S01:T006 | James | Let me check my notes from when I joined. I remember they gave us a list of essentials. I can share that with you.\nR01:S01:T007 | Emily | That would be amazing. I want to make sure I'm not unprepared, especially since I'm new to this.\nR01:S01:T008 | James | You're not new to being strong and capable, Emily. You've got this. I'm just glad I can be part of your support system.\nR01:S01:T009 | Emily | Thank you for saying that. I know it's a big step, but I feel like this is where I'm meant to be.\nR01:S01:T010 | James | I believe in you. You've always been driven and passionate about helping others. This is a great fit for you.\nR01:S01:T011 | Emily | I just hope I can live up to the expectations I've set for myself. It's a lot to take on.\nR01:S01:T012 | James | You're already doing great. Just take it one step at a time, and don't hesitate to ask for help when you need it.\nR01:S01:T013 | Emily | I'll keep that in mind. I'm really looking forward to starting next week. It feels like the beginning of something new.\nR01:S01:T014 | James | That's the spirit. I can't wait to see where this journey takes you. Let me know if you need anything else.\nR01:S01:T015 | Emily | Next week is here! I'm at the training center now, and it's everything I imagined. Thank you for driving me, James.\nR01:S01:T016 | James | You're welcome, Emily. I'm proud of you for taking this step. How's the first day going so far?\nR01:S01:T017 | Emily | It's intense, but I'm handling it. They went over basic drills and introduced us to the team. I feel like I'm finally where I'm meant to be.\nR01:S01:T018 | James | That's exactly what I hoped to hear. You're going to do great, and I'm here if you need anything.\nR01:S02:T001 | Emily | Hey James, I just got something in the mail. Let me read it to you.\nR01:S02:T002 | James | Sure, what is it?\nR01:S02:T003 | Emily | It says, 'Congratulations, Emily Carter. Your enrollment in the Army Reserve has been officially confirmed. You are now a member of the United States Army Reserve.'\nR01:S02:T004 | James | Wow, that’s amazing! I’m so proud of you for taking this step.\nR01:S02:T005 | Emily | Thanks, James. I’m really excited. It feels like everything’s finally clicking into place.\nR01:S02:T006 | James | That’s great to hear. I know this is a big commitment, but I believe in you.\nR01:S02:T007 | Emily | I appreciate that. By the way, are you free next weekend? I have my first training session, and I’d love to have you there.\nR01:S02:T008 | James | Next weekend? Let me check my schedule. I think I can make it. That sounds like a good way to support you.\nR01:S02:T009 | Emily | Really? That would mean a lot. I’ll send you the details as soon as I get them.\nR01:S02:T010 | James | Looking forward to it. You’re going to do great, Emily.\nR01:S02:T011 | Emily | Thanks again, James. I couldn’t have done this without your encouragement.\nR01:S02:T012 | James | You’re very welcome. Let me know if there’s anything else I can help with.",
+      "prompt_sha256": "75e36492aae3dc700c8a3d85d796a7d1a2914bd6f78025f2aebd8bd71d833833",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily buy for her sister from the gift shop?",
+          "options": {
+            "A": "A silver necklace with a small diamond",
+            "B": "A rose pendant made of wire and beads",
+            "C": "A frisbee",
+            "D": "A painting"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "gift shop item",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the reason Emily decided to join the Army Reserve?",
+          "options": {
+            "A": "To give back to the country that gave her so much",
+            "B": "To find a new job",
+            "C": "To meet new people",
+            "D": "To get a better education"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "motivation for joining the Army Reserve",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say about Emily's decision to join the Army Reserve?",
+          "options": {
+            "A": "He said it was a big decision but admired her dedication",
+            "B": "He said it was a mistake and he didn't support it",
+            "C": "He said he was jealous of her commitment",
+            "D": "He said he would join her too"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's reaction to Emily's decision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about the park in the context of her Army Reserve training?",
+          "options": {
+            "A": "She said she still swings there when she needs a break",
+            "B": "She said she never goes to the park anymore",
+            "C": "She said the park is too crowded for training",
+            "D": "She said she used to play frisbee there"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's park activity in relation to her training",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily mention as things she wanted to do at the park?",
+          "options": {
+            "A": "Swing",
+            "B": "Play frisbee",
+            "C": "Have a picnic",
+            "D": "Go shopping",
+            "E": "Attend a gallery show"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T003",
+            "cc-train-episode-229160:P02:T005",
+            "cc-train-episode-229160:P05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T003",
+              "cc-train-episode-229160:P02:T005",
+              "cc-train-episode-229160:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's park activities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did James offer to help Emily with?",
+          "options": {
+            "A": "Logistics for her Army Reserve training",
+            "B": "Finding a frisbee for the park",
+            "C": "Choosing a gift for her sister",
+            "D": "Driving her to the training center",
+            "E": "Helping her with her art portfolio"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P01:T002",
+            "cc-train-episode-229160:P01:T003",
+            "R01:S01:T002",
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P01:T002",
+              "cc-train-episode-229160:P01:T003",
+              "R01:S01:T002",
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's support for Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily tells James she has a crush on him.",
+            "I2": "Emily mentions buying a necklace for her sister from the gift shop.",
+            "I3": "James confirms he can drive Emily to her Army Reserve training.",
+            "I4": "Emily shares news about becoming a naturalized citizen and joining the Army Reserve."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I2",
+            "I1",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P02:T007",
+            "cc-train-episode-229160:P05:T009",
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P02:T007",
+              "cc-train-episode-229160:P05:T009",
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she still swings at the park when she needs a break.",
+            "I2": "James asks Emily what kind of necklace she got for her sister.",
+            "I3": "Emily tells James she bought a necklace for her sister from the gift shop.",
+            "I4": "James says he remembers the shop and suggests going back for gifts."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T007",
+            "cc-train-episode-229160:P02:T008",
+            "cc-train-episode-229160:P03:T012",
+            "cc-train-episode-229160:P02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T007",
+              "cc-train-episode-229160:P02:T008",
+              "cc-train-episode-229160:P03:T012",
+              "cc-train-episode-229160:P02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "evidence"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "evidence"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-229160-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"recreational activity influence\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-229160:P02:T011\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-229160:P03:T010\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-229160:P04:T010\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"recreational activity influence\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-229160:P01:T001 | Emily | Hey, have you ever been to that gift shop on Main Street?\ncc-train-episode-229160:P01:T002 | James | Which one? There are so many gift shops around there.\ncc-train-episode-229160:P01:T003 | Emily | I think it's called \"Gifted\" or something like that.\ncc-train-episode-229160:P01:T004 | James | Oh yeah, I've been there a few times. What did you find there?\ncc-train-episode-229160:P01:T005 | Emily | I actually found a beautiful necklace for my sister's birthday. It's really unique and I think she'll love it.\ncc-train-episode-229160:P01:T006 | James | That's great! What's the pendant on it?\ncc-train-episode-229160:P01:T007 | Emily | It's a small rose made out of wire and beads. It's really pretty and delicate.\ncc-train-episode-229160:P01:T008 | James | I'm sure she'll love it. You always find the best gifts for people.\ncc-train-episode-229160:P01:T009 | Emily | Thanks! I just want to make sure that they feel special and loved on their special day.\ncc-train-episode-229160:P01:T010 | James | Speaking of gifts, have you finished your Christmas shopping yet?\ncc-train-episode-229160:P01:T011 | Emily | Nope, not yet. I still have a few people left on my list. How about you?\ncc-train-episode-229160:P01:T012 | James | I finished last month! I like to get it all done early so I can relax and enjoy the holidays.\ncc-train-episode-229160:P01:T013 | Emily | That's a smart idea. Maybe I should start earlier next year.\ncc-train-episode-229160:P01:T014 | James | Definitely. And next time you go to \"Gifted\", let me know. I might need to pick up some gifts for my family too.\ncc-train-episode-229160:P02:T001 | Emily | Hey, I was thinking of going to the park to swing. Want to come with me?\ncc-train-episode-229160:P02:T002 | James | Yeah, that sounds like fun! What else do you want to do at the park?\ncc-train-episode-229160:P02:T003 | Emily | Hmm, maybe we could have a picnic or play some frisbee.\ncc-train-episode-229160:P02:T004 | James | Those are both great ideas! Do you have a frisbee?\ncc-train-episode-229160:P02:T005 | Emily | No, I don't have one with me, but I'm sure we could find one at the park.\ncc-train-episode-229160:P02:T006 | James | Sounds good to me! Let's go swing first though, I used to love that as a kid.\ncc-train-episode-229160:P02:T007 | Emily | Me too, it's so relaxing. I actually bought a necklace for my sister from that shop we went to a few months ago. She loved it.\ncc-train-episode-229160:P02:T008 | James | Oh yeah, I remember that shop. What kind of necklace did you get?\ncc-train-episode-229160:P02:T009 | Emily | It was a really pretty silver one with a small diamond. I think it suited her style perfectly.\ncc-train-episode-229160:P02:T010 | James | That sounds lovely. Maybe we can go back there sometime and I can pick something out for my mom's birthday.\ncc-train-episode-229160:P02:T011 | Emily | Definitely! I'm sure you'll find something great. But for now, let's go enjoy the park.\ncc-train-episode-229160:P03:T001 | Emily | , I have some news to share with you. I became a naturalized citizen last year and I decided to join the Army Reserve. I want to give back to the country that has given me so much.\ncc-train-episode-229160:P03:T002 | James | Wow, that's a big decision,. I admire your dedication and commitment to serving our country and community.\ncc-train-episode-229160:P03:T003 | Emily | Thank you,. It was a tough decision, but I feel it's the right thing to do.\ncc-train-episode-229160:P03:T004 | James | How did your family and friends react to your decision?\ncc-train-episode-229160:P03:T005 | Emily | Some were surprised, but everyone has been supportive. They understand my reasoning behind it and I'm happy to have their support.\ncc-train-episode-229160:P03:T006 | James | That's great to hear. I'm sure you'll make a great soldier and serve our country well.\ncc-train-episode-229160:P03:T007 | Emily | I hope so,. It's a big responsibility, but I'm ready for the challenge.\ncc-train-episode-229160:P03:T008 | James | You're a strong and capable person,. I have no doubt that you'll do great in the Army Reserve.\ncc-train-episode-229160:P03:T009 | Emily | Thank you,. I appreciate your support and encouragement.\ncc-train-episode-229160:P03:T010 | Emily | By the way, do you remember when we went to the park and swung on the swings together?\ncc-train-episode-229160:P03:T011 | James | Yes, I do. That was so much fun! Why do you bring that up?\ncc-train-episode-229160:P03:T012 | Emily | Well, I still swing sometimes when I need a break from everything. It's a great stress reliever.\ncc-train-episode-229160:P03:T013 | James | That's a good idea,. Maybe we should plan a trip to the park soon and swing together again.\ncc-train-episode-229160:P03:T014 | Emily | I like that idea,. Maybe we could also have a picnic and enjoy the nice weather.\ncc-train-episode-229160:P03:T015 | James | Yes, that sounds like a perfect way to spend the day. Let's plan on it soon!\ncc-train-episode-229160:P04:T001 | Emily | I just finished my latest piece. It took so much research to get all the details right, but I think it's my best work yet.\ncc-train-episode-229160:P04:T002 | James | Wow, I can't wait to see it! Your attention to detail always pays off in such beautiful pieces. \ncc-train-episode-229160:P04:T003 | Emily | Thank you! I just feel like it's important to do the research and make sure everything is accurate. \ncc-train-episode-229160:P04:T004 | James | Definitely, it really shows in the final product. Have you thought about doing a gallery show soon? \ncc-train-episode-229160:P04:T005 | Emily | Actually, yes! I'm in the process of putting together a portfolio for some galleries I'm interested in. \ncc-train-episode-229160:P04:T006 | James | That's so exciting! I know you'll find a great gallery to showcase your amazing work. \ncc-train-episode-229160:P04:T007 | Emily | Thanks, I really hope so. It's just nerve-wracking to put yourself out there like that. \ncc-train-episode-229160:P04:T008 | James | I completely understand, but I have no doubt that your talent and hard work will speak for itself. \ncc-train-episode-229160:P04:T009 | Emily | Thanks for the support, it really means a lot. \ncc-train-episode-229160:P04:T010 | James | Of course, I'm always here to support you. Remember when we went to the park and you were showing me your sketches? That was such a fun day. \ncc-train-episode-229160:P04:T011 | Emily | Yes! I remember that. It's always great to share my work with friends. \ncc-train-episode-229160:P04:T012 | James | And I remember when you told me about joining the Army Reserve. That was a big decision, but I know you're passionate about giving back. \ncc-train-episode-229160:P04:T013 | Emily | Absolutely, it's an honor to serve my community and my country. It's just another way for me to use my skills and make a difference. \ncc-train-episode-229160:P04:T014 | James | I admire your dedication to making a positive impact. It's truly inspiring. \ncc-train-episode-229160:P04:T015 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-229160:P05:T001 | Emily | Hey, do you want to grab lunch together?\ncc-train-episode-229160:P05:T002 | James | Sure, that sounds great. Where do you want to go?\ncc-train-episode-229160:P05:T003 | Emily | How about the park? We can swing and have a picnic.\ncc-train-episode-229160:P05:T004 | James | Sounds like a plan. I'll bring sandwiches and you can bring drinks.\ncc-train-episode-229160:P05:T005 | Emily | Perfect. I'm excited to swing. It's been a while.\ncc-train-episode-229160:P05:T006 | James | Me too. We can also play frisbee or kick a ball around.\ncc-train-episode-229160:P05:T007 | Emily | That sounds like fun! I've been meaning to tell you something, but I'm not sure how to say it.\ncc-train-episode-229160:P05:T008 | James | What is it?\ncc-train-episode-229160:P05:T009 | Emily | I have a crush on you.\ncc-train-episode-229160:P05:T010 | James | Oh wow, I had no idea.\ncc-train-episode-229160:P05:T011 | Emily | Yeah, I've been too shy to tell you. I just hope it doesn't make things awkward between us.\ncc-train-episode-229160:P05:T012 | James | Don't worry, it won't be awkward. I really appreciate your honesty. \ncc-train-episode-229160:P05:T013 | Emily | Thanks, that means a lot. I'm glad we can still be friends.\ncc-train-episode-229160:P05:T014 | James | Of course we can. And who knows? Maybe in the future we can see where this goes.\ncc-train-episode-229160:P05:T015 | Emily | That sounds like a plan. But for now, let's just enjoy our lunch and the park.\nR01:S01:T001 | Emily | Hey James, I just got the confirmation that my first training session is next week. I'm actually really excited about it.\nR01:S01:T002 | James | That's fantastic, Emily! I knew you'd be ready for this. I can drive you there if you'd like.\nR01:S01:T003 | Emily | You would? That would be so helpful. I was actually wondering if you could help me with some logistics too.\nR01:S01:T004 | James | Of course. What do you need? I'm happy to help in any way I can.\nR01:S01:T005 | Emily | Well, I need to know what to bring and if there's anything I should prepare for beforehand.\nR01:S01:T006 | James | Let me check my notes from when I joined. I remember they gave us a list of essentials. I can share that with you.\nR01:S01:T007 | Emily | That would be amazing. I want to make sure I'm not unprepared, especially since I'm new to this.\nR01:S01:T008 | James | You're not new to being strong and capable, Emily. You've got this. I'm just glad I can be part of your support system.\nR01:S01:T009 | Emily | Thank you for saying that. I know it's a big step, but I feel like this is where I'm meant to be.\nR01:S01:T010 | James | I believe in you. You've always been driven and passionate about helping others. This is a great fit for you.\nR01:S01:T011 | Emily | I just hope I can live up to the expectations I've set for myself. It's a lot to take on.\nR01:S01:T012 | James | You're already doing great. Just take it one step at a time, and don't hesitate to ask for help when you need it.\nR01:S01:T013 | Emily | I'll keep that in mind. I'm really looking forward to starting next week. It feels like the beginning of something new.\nR01:S01:T014 | James | That's the spirit. I can't wait to see where this journey takes you. Let me know if you need anything else.\nR01:S01:T015 | Emily | Next week is here! I'm at the training center now, and it's everything I imagined. Thank you for driving me, James.\nR01:S01:T016 | James | You're welcome, Emily. I'm proud of you for taking this step. How's the first day going so far?\nR01:S01:T017 | Emily | It's intense, but I'm handling it. They went over basic drills and introduced us to the team. I feel like I'm finally where I'm meant to be.\nR01:S01:T018 | James | That's exactly what I hoped to hear. You're going to do great, and I'm here if you need anything.\nR01:S02:T001 | Emily | Hey James, I just got something in the mail. Let me read it to you.\nR01:S02:T002 | James | Sure, what is it?\nR01:S02:T003 | Emily | It says, 'Congratulations, Emily Carter. Your enrollment in the Army Reserve has been officially confirmed. You are now a member of the United States Army Reserve.'\nR01:S02:T004 | James | Wow, that’s amazing! I’m so proud of you for taking this step.\nR01:S02:T005 | Emily | Thanks, James. I’m really excited. It feels like everything’s finally clicking into place.\nR01:S02:T006 | James | That’s great to hear. I know this is a big commitment, but I believe in you.\nR01:S02:T007 | Emily | I appreciate that. By the way, are you free next weekend? I have my first training session, and I’d love to have you there.\nR01:S02:T008 | James | Next weekend? Let me check my schedule. I think I can make it. That sounds like a good way to support you.\nR01:S02:T009 | Emily | Really? That would mean a lot. I’ll send you the details as soon as I get them.\nR01:S02:T010 | James | Looking forward to it. You’re going to do great, Emily.\nR01:S02:T011 | Emily | Thanks again, James. I couldn’t have done this without your encouragement.\nR01:S02:T012 | James | You’re very welcome. Let me know if there’s anything else I can help with.",
+      "prompt_sha256": "56e6de9351889831a4b16819c08da000d30fe42c94988754d86b6433bb196035",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily mentioned joining the Army Reserve?",
+          "options": {
+            "A": "To give back to the country that gave her so much",
+            "B": "To find a new hobby",
+            "C": "To spend more time with James",
+            "D": "To start a new business"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P04:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P04:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "recreational activity influence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the influence of recreational activities on Emily's emotional state?",
+          "options": {
+            "A": "Swinging and picnics help her relieve stress and feel relaxed",
+            "B": "Swinging and picnics make her feel anxious and overwhelmed",
+            "C": "Swinging and picnics distract her from her responsibilities",
+            "D": "Swinging and picnics are just for fun and have no real impact"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T012",
+            "cc-train-episode-229160:P05:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T010"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "recreational activity influence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of recreational activities that Emily finds relaxing or enjoyable?",
+          "options": {
+            "A": "Swinging on the park swings",
+            "B": "Having a picnic",
+            "C": "Training in the Army Reserve",
+            "D": "Shopping for gifts",
+            "E": "Playing frisbee"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T006",
+            "cc-train-episode-229160:P03:T012",
+            "cc-train-episode-229160:P02:T003",
+            "cc-train-episode-229160:P05:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P02:T006",
+              "cc-train-episode-229160:P03:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P02:T003",
+              "cc-train-episode-229160:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "recreational activity influence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue, based on the influence of recreational activities on Emily's emotional state.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she still swings sometimes when she needs a break.",
+            "I2": "Emily tells James she has a crush on him.",
+            "I3": "Emily shares her excitement about joining the Army Reserve.",
+            "I4": "Emily finds a necklace for her sister at the gift shop."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P01:T005",
+            "cc-train-episode-229160:P03:T012",
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P05:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P01:T005",
+              "cc-train-episode-229160:P03:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P05:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "recreational activity influence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-229160-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-229160:P01:T001 | Emily | Hey, have you ever been to that gift shop on Main Street?\ncc-train-episode-229160:P01:T002 | James | Which one? There are so many gift shops around there.\ncc-train-episode-229160:P01:T003 | Emily | I think it's called \"Gifted\" or something like that.\ncc-train-episode-229160:P01:T004 | James | Oh yeah, I've been there a few times. What did you find there?\ncc-train-episode-229160:P01:T005 | Emily | I actually found a beautiful necklace for my sister's birthday. It's really unique and I think she'll love it.\ncc-train-episode-229160:P01:T006 | James | That's great! What's the pendant on it?\ncc-train-episode-229160:P01:T007 | Emily | It's a small rose made out of wire and beads. It's really pretty and delicate.\ncc-train-episode-229160:P01:T008 | James | I'm sure she'll love it. You always find the best gifts for people.\ncc-train-episode-229160:P01:T009 | Emily | Thanks! I just want to make sure that they feel special and loved on their special day.\ncc-train-episode-229160:P01:T010 | James | Speaking of gifts, have you finished your Christmas shopping yet?\ncc-train-episode-229160:P01:T011 | Emily | Nope, not yet. I still have a few people left on my list. How about you?\ncc-train-episode-229160:P01:T012 | James | I finished last month! I like to get it all done early so I can relax and enjoy the holidays.\ncc-train-episode-229160:P01:T013 | Emily | That's a smart idea. Maybe I should start earlier next year.\ncc-train-episode-229160:P01:T014 | James | Definitely. And next time you go to \"Gifted\", let me know. I might need to pick up some gifts for my family too.\ncc-train-episode-229160:P02:T001 | Emily | Hey, I was thinking of going to the park to swing. Want to come with me?\ncc-train-episode-229160:P02:T002 | James | Yeah, that sounds like fun! What else do you want to do at the park?\ncc-train-episode-229160:P02:T003 | Emily | Hmm, maybe we could have a picnic or play some frisbee.\ncc-train-episode-229160:P02:T004 | James | Those are both great ideas! Do you have a frisbee?\ncc-train-episode-229160:P02:T005 | Emily | No, I don't have one with me, but I'm sure we could find one at the park.\ncc-train-episode-229160:P02:T006 | James | Sounds good to me! Let's go swing first though, I used to love that as a kid.\ncc-train-episode-229160:P02:T007 | Emily | Me too, it's so relaxing. I actually bought a necklace for my sister from that shop we went to a few months ago. She loved it.\ncc-train-episode-229160:P02:T008 | James | Oh yeah, I remember that shop. What kind of necklace did you get?\ncc-train-episode-229160:P02:T009 | Emily | It was a really pretty silver one with a small diamond. I think it suited her style perfectly.\ncc-train-episode-229160:P02:T010 | James | That sounds lovely. Maybe we can go back there sometime and I can pick something out for my mom's birthday.\ncc-train-episode-229160:P02:T011 | Emily | Definitely! I'm sure you'll find something great. But for now, let's go enjoy the park.\ncc-train-episode-229160:P03:T001 | Emily | , I have some news to share with you. I became a naturalized citizen last year and I decided to join the Army Reserve. I want to give back to the country that has given me so much.\ncc-train-episode-229160:P03:T002 | James | Wow, that's a big decision,. I admire your dedication and commitment to serving our country and community.\ncc-train-episode-229160:P03:T003 | Emily | Thank you,. It was a tough decision, but I feel it's the right thing to do.\ncc-train-episode-229160:P03:T004 | James | How did your family and friends react to your decision?\ncc-train-episode-229160:P03:T005 | Emily | Some were surprised, but everyone has been supportive. They understand my reasoning behind it and I'm happy to have their support.\ncc-train-episode-229160:P03:T006 | James | That's great to hear. I'm sure you'll make a great soldier and serve our country well.\ncc-train-episode-229160:P03:T007 | Emily | I hope so,. It's a big responsibility, but I'm ready for the challenge.\ncc-train-episode-229160:P03:T008 | James | You're a strong and capable person,. I have no doubt that you'll do great in the Army Reserve.\ncc-train-episode-229160:P03:T009 | Emily | Thank you,. I appreciate your support and encouragement.\ncc-train-episode-229160:P03:T010 | Emily | By the way, do you remember when we went to the park and swung on the swings together?\ncc-train-episode-229160:P03:T011 | James | Yes, I do. That was so much fun! Why do you bring that up?\ncc-train-episode-229160:P03:T012 | Emily | Well, I still swing sometimes when I need a break from everything. It's a great stress reliever.\ncc-train-episode-229160:P03:T013 | James | That's a good idea,. Maybe we should plan a trip to the park soon and swing together again.\ncc-train-episode-229160:P03:T014 | Emily | I like that idea,. Maybe we could also have a picnic and enjoy the nice weather.\ncc-train-episode-229160:P03:T015 | James | Yes, that sounds like a perfect way to spend the day. Let's plan on it soon!\ncc-train-episode-229160:P04:T001 | Emily | I just finished my latest piece. It took so much research to get all the details right, but I think it's my best work yet.\ncc-train-episode-229160:P04:T002 | James | Wow, I can't wait to see it! Your attention to detail always pays off in such beautiful pieces. \ncc-train-episode-229160:P04:T003 | Emily | Thank you! I just feel like it's important to do the research and make sure everything is accurate. \ncc-train-episode-229160:P04:T004 | James | Definitely, it really shows in the final product. Have you thought about doing a gallery show soon? \ncc-train-episode-229160:P04:T005 | Emily | Actually, yes! I'm in the process of putting together a portfolio for some galleries I'm interested in. \ncc-train-episode-229160:P04:T006 | James | That's so exciting! I know you'll find a great gallery to showcase your amazing work. \ncc-train-episode-229160:P04:T007 | Emily | Thanks, I really hope so. It's just nerve-wracking to put yourself out there like that. \ncc-train-episode-229160:P04:T008 | James | I completely understand, but I have no doubt that your talent and hard work will speak for itself. \ncc-train-episode-229160:P04:T009 | Emily | Thanks for the support, it really means a lot. \ncc-train-episode-229160:P04:T010 | James | Of course, I'm always here to support you. Remember when we went to the park and you were showing me your sketches? That was such a fun day. \ncc-train-episode-229160:P04:T011 | Emily | Yes! I remember that. It's always great to share my work with friends. \ncc-train-episode-229160:P04:T012 | James | And I remember when you told me about joining the Army Reserve. That was a big decision, but I know you're passionate about giving back. \ncc-train-episode-229160:P04:T013 | Emily | Absolutely, it's an honor to serve my community and my country. It's just another way for me to use my skills and make a difference. \ncc-train-episode-229160:P04:T014 | James | I admire your dedication to making a positive impact. It's truly inspiring. \ncc-train-episode-229160:P04:T015 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-229160:P05:T001 | Emily | Hey, do you want to grab lunch together?\ncc-train-episode-229160:P05:T002 | James | Sure, that sounds great. Where do you want to go?\ncc-train-episode-229160:P05:T003 | Emily | How about the park? We can swing and have a picnic.\ncc-train-episode-229160:P05:T004 | James | Sounds like a plan. I'll bring sandwiches and you can bring drinks.\ncc-train-episode-229160:P05:T005 | Emily | Perfect. I'm excited to swing. It's been a while.\ncc-train-episode-229160:P05:T006 | James | Me too. We can also play frisbee or kick a ball around.\ncc-train-episode-229160:P05:T007 | Emily | That sounds like fun! I've been meaning to tell you something, but I'm not sure how to say it.\ncc-train-episode-229160:P05:T008 | James | What is it?\ncc-train-episode-229160:P05:T009 | Emily | I have a crush on you.\ncc-train-episode-229160:P05:T010 | James | Oh wow, I had no idea.\ncc-train-episode-229160:P05:T011 | Emily | Yeah, I've been too shy to tell you. I just hope it doesn't make things awkward between us.\ncc-train-episode-229160:P05:T012 | James | Don't worry, it won't be awkward. I really appreciate your honesty. \ncc-train-episode-229160:P05:T013 | Emily | Thanks, that means a lot. I'm glad we can still be friends.\ncc-train-episode-229160:P05:T014 | James | Of course we can. And who knows? Maybe in the future we can see where this goes.\ncc-train-episode-229160:P05:T015 | Emily | That sounds like a plan. But for now, let's just enjoy our lunch and the park.\nR01:S01:T001 | Emily | Hey James, I just got the confirmation that my first training session is next week. I'm actually really excited about it.\nR01:S01:T002 | James | That's fantastic, Emily! I knew you'd be ready for this. I can drive you there if you'd like.\nR01:S01:T003 | Emily | You would? That would be so helpful. I was actually wondering if you could help me with some logistics too.\nR01:S01:T004 | James | Of course. What do you need? I'm happy to help in any way I can.\nR01:S01:T005 | Emily | Well, I need to know what to bring and if there's anything I should prepare for beforehand.\nR01:S01:T006 | James | Let me check my notes from when I joined. I remember they gave us a list of essentials. I can share that with you.\nR01:S01:T007 | Emily | That would be amazing. I want to make sure I'm not unprepared, especially since I'm new to this.\nR01:S01:T008 | James | You're not new to being strong and capable, Emily. You've got this. I'm just glad I can be part of your support system.\nR01:S01:T009 | Emily | Thank you for saying that. I know it's a big step, but I feel like this is where I'm meant to be.\nR01:S01:T010 | James | I believe in you. You've always been driven and passionate about helping others. This is a great fit for you.\nR01:S01:T011 | Emily | I just hope I can live up to the expectations I've set for myself. It's a lot to take on.\nR01:S01:T012 | James | You're already doing great. Just take it one step at a time, and don't hesitate to ask for help when you need it.\nR01:S01:T013 | Emily | I'll keep that in mind. I'm really looking forward to starting next week. It feels like the beginning of something new.\nR01:S01:T014 | James | That's the spirit. I can't wait to see where this journey takes you. Let me know if you need anything else.\nR01:S01:T015 | Emily | Next week is here! I'm at the training center now, and it's everything I imagined. Thank you for driving me, James.\nR01:S01:T016 | James | You're welcome, Emily. I'm proud of you for taking this step. How's the first day going so far?\nR01:S01:T017 | Emily | It's intense, but I'm handling it. They went over basic drills and introduced us to the team. I feel like I'm finally where I'm meant to be.\nR01:S01:T018 | James | That's exactly what I hoped to hear. You're going to do great, and I'm here if you need anything.\nR01:S02:T001 | Emily | Hey James, I just got something in the mail. Let me read it to you.\nR01:S02:T002 | James | Sure, what is it?\nR01:S02:T003 | Emily | It says, 'Congratulations, Emily Carter. Your enrollment in the Army Reserve has been officially confirmed. You are now a member of the United States Army Reserve.'\nR01:S02:T004 | James | Wow, that’s amazing! I’m so proud of you for taking this step.\nR01:S02:T005 | Emily | Thanks, James. I’m really excited. It feels like everything’s finally clicking into place.\nR01:S02:T006 | James | That’s great to hear. I know this is a big commitment, but I believe in you.\nR01:S02:T007 | Emily | I appreciate that. By the way, are you free next weekend? I have my first training session, and I’d love to have you there.\nR01:S02:T008 | James | Next weekend? Let me check my schedule. I think I can make it. That sounds like a good way to support you.\nR01:S02:T009 | Emily | Really? That would mean a lot. I’ll send you the details as soon as I get them.\nR01:S02:T010 | James | Looking forward to it. You’re going to do great, Emily.\nR01:S02:T011 | Emily | Thanks again, James. I couldn’t have done this without your encouragement.\nR01:S02:T012 | James | You’re very welcome. Let me know if there’s anything else I can help with.",
+      "prompt_sha256": "a05a9607e15b715d90b74eacffca541551985556d95970eacd46664eefbeb912",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily decided to join the Army Reserve?",
+          "options": {
+            "A": "To give back to the country that gave her so much",
+            "B": "To find a new hobby",
+            "C": "Because James encouraged her to do so",
+            "D": "To get a better job"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reason for joining Army Reserve",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily find at the gift shop that she later gave to her sister?",
+          "options": {
+            "A": "A small rose made out of wire and beads",
+            "B": "A silver necklace with a small diamond",
+            "C": "A frisbee",
+            "D": "A painting"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "gift shop item",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say about Emily's decision to join the Army Reserve?",
+          "options": {
+            "A": "He said it was a big decision and he admired her dedication",
+            "B": "He said it was a mistake and he didn't support it",
+            "C": "He said he was jealous of her commitment",
+            "D": "He said he would join her too"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's reaction to Emily's decision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about the park in her later conversation with James?",
+          "options": {
+            "A": "She said it was a great place to relax and swing",
+            "B": "She said she hated going to the park",
+            "C": "She said it was too crowded for her",
+            "D": "She said she never went there"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's view of the park",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as things Emily wanted to do at the park?",
+          "options": {
+            "A": "Swing",
+            "B": "Play frisbee",
+            "C": "Have a picnic",
+            "D": "Go shopping",
+            "E": "Do yoga"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T003",
+            "cc-train-episode-229160:P02:T006",
+            "cc-train-episode-229160:P05:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T003",
+              "cc-train-episode-229160:P02:T006",
+              "cc-train-episode-229160:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "activities at the park",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as reasons Emily felt the Army Reserve was the right choice?",
+          "options": {
+            "A": "She wanted to give back to the country",
+            "B": "She wanted to get a better job",
+            "C": "She felt it was a way to use her skills and make a difference",
+            "D": "She wanted to impress James",
+            "E": "She wanted to meet new people"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's motivations for joining the Army Reserve",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue:",
+          "options": {},
+          "items": {
+            "I1": "Emily tells James she has a crush on him.",
+            "I2": "Emily mentions buying a necklace for her sister from the gift shop.",
+            "I3": "Emily confirms her enrollment in the Army Reserve.",
+            "I4": "Emily and James plan to go to the park for lunch."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T007",
+            "cc-train-episode-229160:P05:T009",
+            "cc-train-episode-229160:P05:T003",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T007",
+              "cc-train-episode-229160:P05:T009",
+              "cc-train-episode-229160:P05:T003",
+              "R01:S02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue:",
+          "options": {},
+          "items": {
+            "I1": "Emily says she bought a necklace for her sister from the gift shop.",
+            "I2": "James asks Emily what kind of necklace she got.",
+            "I3": "Emily says she found a necklace for her sister's birthday.",
+            "I4": "James says he remembers the shop and suggests going back for gifts."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P01:T005",
+            "cc-train-episode-229160:P02:T007",
+            "cc-train-episode-229160:P02:T008",
+            "cc-train-episode-229160:P02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P01:T005",
+              "cc-train-episode-229160:P02:T007",
+              "cc-train-episode-229160:P02:T008",
+              "cc-train-episode-229160:P02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of statements about the necklace",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-229160-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"personal commitment validation\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-229160:P03:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-229160:P04:T012\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-229160:P05:T004\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"personal commitment validation\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-229160:P01:T001 | Emily | Hey, have you ever been to that gift shop on Main Street?\ncc-train-episode-229160:P01:T002 | James | Which one? There are so many gift shops around there.\ncc-train-episode-229160:P01:T003 | Emily | I think it's called \"Gifted\" or something like that.\ncc-train-episode-229160:P01:T004 | James | Oh yeah, I've been there a few times. What did you find there?\ncc-train-episode-229160:P01:T005 | Emily | I actually found a beautiful necklace for my sister's birthday. It's really unique and I think she'll love it.\ncc-train-episode-229160:P01:T006 | James | That's great! What's the pendant on it?\ncc-train-episode-229160:P01:T007 | Emily | It's a small rose made out of wire and beads. It's really pretty and delicate.\ncc-train-episode-229160:P01:T008 | James | I'm sure she'll love it. You always find the best gifts for people.\ncc-train-episode-229160:P01:T009 | Emily | Thanks! I just want to make sure that they feel special and loved on their special day.\ncc-train-episode-229160:P01:T010 | James | Speaking of gifts, have you finished your Christmas shopping yet?\ncc-train-episode-229160:P01:T011 | Emily | Nope, not yet. I still have a few people left on my list. How about you?\ncc-train-episode-229160:P01:T012 | James | I finished last month! I like to get it all done early so I can relax and enjoy the holidays.\ncc-train-episode-229160:P01:T013 | Emily | That's a smart idea. Maybe I should start earlier next year.\ncc-train-episode-229160:P01:T014 | James | Definitely. And next time you go to \"Gifted\", let me know. I might need to pick up some gifts for my family too.\ncc-train-episode-229160:P02:T001 | Emily | Hey, I was thinking of going to the park to swing. Want to come with me?\ncc-train-episode-229160:P02:T002 | James | Yeah, that sounds like fun! What else do you want to do at the park?\ncc-train-episode-229160:P02:T003 | Emily | Hmm, maybe we could have a picnic or play some frisbee.\ncc-train-episode-229160:P02:T004 | James | Those are both great ideas! Do you have a frisbee?\ncc-train-episode-229160:P02:T005 | Emily | No, I don't have one with me, but I'm sure we could find one at the park.\ncc-train-episode-229160:P02:T006 | James | Sounds good to me! Let's go swing first though, I used to love that as a kid.\ncc-train-episode-229160:P02:T007 | Emily | Me too, it's so relaxing. I actually bought a necklace for my sister from that shop we went to a few months ago. She loved it.\ncc-train-episode-229160:P02:T008 | James | Oh yeah, I remember that shop. What kind of necklace did you get?\ncc-train-episode-229160:P02:T009 | Emily | It was a really pretty silver one with a small diamond. I think it suited her style perfectly.\ncc-train-episode-229160:P02:T010 | James | That sounds lovely. Maybe we can go back there sometime and I can pick something out for my mom's birthday.\ncc-train-episode-229160:P02:T011 | Emily | Definitely! I'm sure you'll find something great. But for now, let's go enjoy the park.\ncc-train-episode-229160:P03:T001 | Emily | , I have some news to share with you. I became a naturalized citizen last year and I decided to join the Army Reserve. I want to give back to the country that has given me so much.\ncc-train-episode-229160:P03:T002 | James | Wow, that's a big decision,. I admire your dedication and commitment to serving our country and community.\ncc-train-episode-229160:P03:T003 | Emily | Thank you,. It was a tough decision, but I feel it's the right thing to do.\ncc-train-episode-229160:P03:T004 | James | How did your family and friends react to your decision?\ncc-train-episode-229160:P03:T005 | Emily | Some were surprised, but everyone has been supportive. They understand my reasoning behind it and I'm happy to have their support.\ncc-train-episode-229160:P03:T006 | James | That's great to hear. I'm sure you'll make a great soldier and serve our country well.\ncc-train-episode-229160:P03:T007 | Emily | I hope so,. It's a big responsibility, but I'm ready for the challenge.\ncc-train-episode-229160:P03:T008 | James | You're a strong and capable person,. I have no doubt that you'll do great in the Army Reserve.\ncc-train-episode-229160:P03:T009 | Emily | Thank you,. I appreciate your support and encouragement.\ncc-train-episode-229160:P03:T010 | Emily | By the way, do you remember when we went to the park and swung on the swings together?\ncc-train-episode-229160:P03:T011 | James | Yes, I do. That was so much fun! Why do you bring that up?\ncc-train-episode-229160:P03:T012 | Emily | Well, I still swing sometimes when I need a break from everything. It's a great stress reliever.\ncc-train-episode-229160:P03:T013 | James | That's a good idea,. Maybe we should plan a trip to the park soon and swing together again.\ncc-train-episode-229160:P03:T014 | Emily | I like that idea,. Maybe we could also have a picnic and enjoy the nice weather.\ncc-train-episode-229160:P03:T015 | James | Yes, that sounds like a perfect way to spend the day. Let's plan on it soon!\ncc-train-episode-229160:P04:T001 | Emily | I just finished my latest piece. It took so much research to get all the details right, but I think it's my best work yet.\ncc-train-episode-229160:P04:T002 | James | Wow, I can't wait to see it! Your attention to detail always pays off in such beautiful pieces. \ncc-train-episode-229160:P04:T003 | Emily | Thank you! I just feel like it's important to do the research and make sure everything is accurate. \ncc-train-episode-229160:P04:T004 | James | Definitely, it really shows in the final product. Have you thought about doing a gallery show soon? \ncc-train-episode-229160:P04:T005 | Emily | Actually, yes! I'm in the process of putting together a portfolio for some galleries I'm interested in. \ncc-train-episode-229160:P04:T006 | James | That's so exciting! I know you'll find a great gallery to showcase your amazing work. \ncc-train-episode-229160:P04:T007 | Emily | Thanks, I really hope so. It's just nerve-wracking to put yourself out there like that. \ncc-train-episode-229160:P04:T008 | James | I completely understand, but I have no doubt that your talent and hard work will speak for itself. \ncc-train-episode-229160:P04:T009 | Emily | Thanks for the support, it really means a lot. \ncc-train-episode-229160:P04:T010 | James | Of course, I'm always here to support you. Remember when we went to the park and you were showing me your sketches? That was such a fun day. \ncc-train-episode-229160:P04:T011 | Emily | Yes! I remember that. It's always great to share my work with friends. \ncc-train-episode-229160:P04:T012 | James | And I remember when you told me about joining the Army Reserve. That was a big decision, but I know you're passionate about giving back. \ncc-train-episode-229160:P04:T013 | Emily | Absolutely, it's an honor to serve my community and my country. It's just another way for me to use my skills and make a difference. \ncc-train-episode-229160:P04:T014 | James | I admire your dedication to making a positive impact. It's truly inspiring. \ncc-train-episode-229160:P04:T015 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-229160:P05:T001 | Emily | Hey, do you want to grab lunch together?\ncc-train-episode-229160:P05:T002 | James | Sure, that sounds great. Where do you want to go?\ncc-train-episode-229160:P05:T003 | Emily | How about the park? We can swing and have a picnic.\ncc-train-episode-229160:P05:T004 | James | Sounds like a plan. I'll bring sandwiches and you can bring drinks.\ncc-train-episode-229160:P05:T005 | Emily | Perfect. I'm excited to swing. It's been a while.\ncc-train-episode-229160:P05:T006 | James | Me too. We can also play frisbee or kick a ball around.\ncc-train-episode-229160:P05:T007 | Emily | That sounds like fun! I've been meaning to tell you something, but I'm not sure how to say it.\ncc-train-episode-229160:P05:T008 | James | What is it?\ncc-train-episode-229160:P05:T009 | Emily | I have a crush on you.\ncc-train-episode-229160:P05:T010 | James | Oh wow, I had no idea.\ncc-train-episode-229160:P05:T011 | Emily | Yeah, I've been too shy to tell you. I just hope it doesn't make things awkward between us.\ncc-train-episode-229160:P05:T012 | James | Don't worry, it won't be awkward. I really appreciate your honesty. \ncc-train-episode-229160:P05:T013 | Emily | Thanks, that means a lot. I'm glad we can still be friends.\ncc-train-episode-229160:P05:T014 | James | Of course we can. And who knows? Maybe in the future we can see where this goes.\ncc-train-episode-229160:P05:T015 | Emily | That sounds like a plan. But for now, let's just enjoy our lunch and the park.\nR01:S01:T001 | Emily | Hey James, I just got the confirmation that my first training session is next week. I'm actually really excited about it.\nR01:S01:T002 | James | That's fantastic, Emily! I knew you'd be ready for this. I can drive you there if you'd like.\nR01:S01:T003 | Emily | You would? That would be so helpful. I was actually wondering if you could help me with some logistics too.\nR01:S01:T004 | James | Of course. What do you need? I'm happy to help in any way I can.\nR01:S01:T005 | Emily | Well, I need to know what to bring and if there's anything I should prepare for beforehand.\nR01:S01:T006 | James | Let me check my notes from when I joined. I remember they gave us a list of essentials. I can share that with you.\nR01:S01:T007 | Emily | That would be amazing. I want to make sure I'm not unprepared, especially since I'm new to this.\nR01:S01:T008 | James | You're not new to being strong and capable, Emily. You've got this. I'm just glad I can be part of your support system.\nR01:S01:T009 | Emily | Thank you for saying that. I know it's a big step, but I feel like this is where I'm meant to be.\nR01:S01:T010 | James | I believe in you. You've always been driven and passionate about helping others. This is a great fit for you.\nR01:S01:T011 | Emily | I just hope I can live up to the expectations I've set for myself. It's a lot to take on.\nR01:S01:T012 | James | You're already doing great. Just take it one step at a time, and don't hesitate to ask for help when you need it.\nR01:S01:T013 | Emily | I'll keep that in mind. I'm really looking forward to starting next week. It feels like the beginning of something new.\nR01:S01:T014 | James | That's the spirit. I can't wait to see where this journey takes you. Let me know if you need anything else.\nR01:S01:T015 | Emily | Next week is here! I'm at the training center now, and it's everything I imagined. Thank you for driving me, James.\nR01:S01:T016 | James | You're welcome, Emily. I'm proud of you for taking this step. How's the first day going so far?\nR01:S01:T017 | Emily | It's intense, but I'm handling it. They went over basic drills and introduced us to the team. I feel like I'm finally where I'm meant to be.\nR01:S01:T018 | James | That's exactly what I hoped to hear. You're going to do great, and I'm here if you need anything.\nR01:S02:T001 | Emily | Hey James, I just got something in the mail. Let me read it to you.\nR01:S02:T002 | James | Sure, what is it?\nR01:S02:T003 | Emily | It says, 'Congratulations, Emily Carter. Your enrollment in the Army Reserve has been officially confirmed. You are now a member of the United States Army Reserve.'\nR01:S02:T004 | James | Wow, that’s amazing! I’m so proud of you for taking this step.\nR01:S02:T005 | Emily | Thanks, James. I’m really excited. It feels like everything’s finally clicking into place.\nR01:S02:T006 | James | That’s great to hear. I know this is a big commitment, but I believe in you.\nR01:S02:T007 | Emily | I appreciate that. By the way, are you free next weekend? I have my first training session, and I’d love to have you there.\nR01:S02:T008 | James | Next weekend? Let me check my schedule. I think I can make it. That sounds like a good way to support you.\nR01:S02:T009 | Emily | Really? That would mean a lot. I’ll send you the details as soon as I get them.\nR01:S02:T010 | James | Looking forward to it. You’re going to do great, Emily.\nR01:S02:T011 | Emily | Thanks again, James. I couldn’t have done this without your encouragement.\nR01:S02:T012 | James | You’re very welcome. Let me know if there’s anything else I can help with.",
+      "prompt_sha256": "b447c3ee60ff82d60ce035455153990f225f75069bf2ffcb603b3b576ba475e1",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What does Emily's statement 'It's a big responsibility, but I'm ready for the challenge' most directly indicate?",
+          "options": {
+            "A": "Emily is committed to her new role in the Army Reserve.",
+            "B": "Emily is unsure about her ability to handle the responsibilities.",
+            "C": "Emily is looking for more support from James.",
+            "D": "Emily is worried about the training schedule."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P03:T006",
+              "cc-train-episode-229160:P03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "personal commitment validation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best reflects Emily's personal commitment to her decision?",
+          "options": {
+            "A": "She is unsure if she made the right choice.",
+            "B": "She feels it's the right thing to do despite the difficulty.",
+            "C": "She is only doing it for the benefits it provides.",
+            "D": "She is doing it to impress others."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P03:T006",
+              "cc-train-episode-229160:P03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "personal commitment validation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following statements reflect Emily's personal commitment to her decision?",
+          "options": {
+            "A": "I became a naturalized citizen last year and I decided to join the Army Reserve.",
+            "B": "It's a big responsibility, but I'm ready for the challenge.",
+            "C": "I'm just glad I can be part of your support system.",
+            "D": "I want to give back to the country that has given me so much.",
+            "E": "I'm excited to swing and have a picnic."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P03:T007",
+            "cc-train-episode-229160:P03:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P03:T006",
+              "cc-train-episode-229160:P03:T007",
+              "cc-train-episode-229160:P03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "personal commitment validation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence that reflects Emily's journey of personal commitment validation.",
+          "options": {},
+          "items": {
+            "I1": "I became a naturalized citizen last year and I decided to join the Army Reserve.",
+            "I2": "It's a big responsibility, but I'm ready for the challenge.",
+            "I3": "I want to give back to the country that has given me so much.",
+            "I4": "They understand my reasoning behind it and I'm happy to have their support."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P03:T003",
+            "cc-train-episode-229160:P03:T007",
+            "cc-train-episode-229160:P03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-229160:P03:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-229160:P03:T005",
+              "cc-train-episode-229160:P03:T007",
+              "cc-train-episode-229160:P03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "personal commitment validation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-229160-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-229160:P01:T001 | Emily | Hey, have you ever been to that gift shop on Main Street?\ncc-train-episode-229160:P01:T002 | James | Which one? There are so many gift shops around there.\ncc-train-episode-229160:P01:T003 | Emily | I think it's called \"Gifted\" or something like that.\ncc-train-episode-229160:P01:T004 | James | Oh yeah, I've been there a few times. What did you find there?\ncc-train-episode-229160:P01:T005 | Emily | I actually found a beautiful necklace for my sister's birthday. It's really unique and I think she'll love it.\ncc-train-episode-229160:P01:T006 | James | That's great! What's the pendant on it?\ncc-train-episode-229160:P01:T007 | Emily | It's a small rose made out of wire and beads. It's really pretty and delicate.\ncc-train-episode-229160:P01:T008 | James | I'm sure she'll love it. You always find the best gifts for people.\ncc-train-episode-229160:P01:T009 | Emily | Thanks! I just want to make sure that they feel special and loved on their special day.\ncc-train-episode-229160:P01:T010 | James | Speaking of gifts, have you finished your Christmas shopping yet?\ncc-train-episode-229160:P01:T011 | Emily | Nope, not yet. I still have a few people left on my list. How about you?\ncc-train-episode-229160:P01:T012 | James | I finished last month! I like to get it all done early so I can relax and enjoy the holidays.\ncc-train-episode-229160:P01:T013 | Emily | That's a smart idea. Maybe I should start earlier next year.\ncc-train-episode-229160:P01:T014 | James | Definitely. And next time you go to \"Gifted\", let me know. I might need to pick up some gifts for my family too.\ncc-train-episode-229160:P02:T001 | Emily | Hey, I was thinking of going to the park to swing. Want to come with me?\ncc-train-episode-229160:P02:T002 | James | Yeah, that sounds like fun! What else do you want to do at the park?\ncc-train-episode-229160:P02:T003 | Emily | Hmm, maybe we could have a picnic or play some frisbee.\ncc-train-episode-229160:P02:T004 | James | Those are both great ideas! Do you have a frisbee?\ncc-train-episode-229160:P02:T005 | Emily | No, I don't have one with me, but I'm sure we could find one at the park.\ncc-train-episode-229160:P02:T006 | James | Sounds good to me! Let's go swing first though, I used to love that as a kid.\ncc-train-episode-229160:P02:T007 | Emily | Me too, it's so relaxing. I actually bought a necklace for my sister from that shop we went to a few months ago. She loved it.\ncc-train-episode-229160:P02:T008 | James | Oh yeah, I remember that shop. What kind of necklace did you get?\ncc-train-episode-229160:P02:T009 | Emily | It was a really pretty silver one with a small diamond. I think it suited her style perfectly.\ncc-train-episode-229160:P02:T010 | James | That sounds lovely. Maybe we can go back there sometime and I can pick something out for my mom's birthday.\ncc-train-episode-229160:P02:T011 | Emily | Definitely! I'm sure you'll find something great. But for now, let's go enjoy the park.\ncc-train-episode-229160:P03:T001 | Emily | , I have some news to share with you. I became a naturalized citizen last year and I decided to join the Army Reserve. I want to give back to the country that has given me so much.\ncc-train-episode-229160:P03:T002 | James | Wow, that's a big decision,. I admire your dedication and commitment to serving our country and community.\ncc-train-episode-229160:P03:T003 | Emily | Thank you,. It was a tough decision, but I feel it's the right thing to do.\ncc-train-episode-229160:P03:T004 | James | How did your family and friends react to your decision?\ncc-train-episode-229160:P03:T005 | Emily | Some were surprised, but everyone has been supportive. They understand my reasoning behind it and I'm happy to have their support.\ncc-train-episode-229160:P03:T006 | James | That's great to hear. I'm sure you'll make a great soldier and serve our country well.\ncc-train-episode-229160:P03:T007 | Emily | I hope so,. It's a big responsibility, but I'm ready for the challenge.\ncc-train-episode-229160:P03:T008 | James | You're a strong and capable person,. I have no doubt that you'll do great in the Army Reserve.\ncc-train-episode-229160:P03:T009 | Emily | Thank you,. I appreciate your support and encouragement.\ncc-train-episode-229160:P03:T010 | Emily | By the way, do you remember when we went to the park and swung on the swings together?\ncc-train-episode-229160:P03:T011 | James | Yes, I do. That was so much fun! Why do you bring that up?\ncc-train-episode-229160:P03:T012 | Emily | Well, I still swing sometimes when I need a break from everything. It's a great stress reliever.\ncc-train-episode-229160:P03:T013 | James | That's a good idea,. Maybe we should plan a trip to the park soon and swing together again.\ncc-train-episode-229160:P03:T014 | Emily | I like that idea,. Maybe we could also have a picnic and enjoy the nice weather.\ncc-train-episode-229160:P03:T015 | James | Yes, that sounds like a perfect way to spend the day. Let's plan on it soon!\ncc-train-episode-229160:P04:T001 | Emily | I just finished my latest piece. It took so much research to get all the details right, but I think it's my best work yet.\ncc-train-episode-229160:P04:T002 | James | Wow, I can't wait to see it! Your attention to detail always pays off in such beautiful pieces. \ncc-train-episode-229160:P04:T003 | Emily | Thank you! I just feel like it's important to do the research and make sure everything is accurate. \ncc-train-episode-229160:P04:T004 | James | Definitely, it really shows in the final product. Have you thought about doing a gallery show soon? \ncc-train-episode-229160:P04:T005 | Emily | Actually, yes! I'm in the process of putting together a portfolio for some galleries I'm interested in. \ncc-train-episode-229160:P04:T006 | James | That's so exciting! I know you'll find a great gallery to showcase your amazing work. \ncc-train-episode-229160:P04:T007 | Emily | Thanks, I really hope so. It's just nerve-wracking to put yourself out there like that. \ncc-train-episode-229160:P04:T008 | James | I completely understand, but I have no doubt that your talent and hard work will speak for itself. \ncc-train-episode-229160:P04:T009 | Emily | Thanks for the support, it really means a lot. \ncc-train-episode-229160:P04:T010 | James | Of course, I'm always here to support you. Remember when we went to the park and you were showing me your sketches? That was such a fun day. \ncc-train-episode-229160:P04:T011 | Emily | Yes! I remember that. It's always great to share my work with friends. \ncc-train-episode-229160:P04:T012 | James | And I remember when you told me about joining the Army Reserve. That was a big decision, but I know you're passionate about giving back. \ncc-train-episode-229160:P04:T013 | Emily | Absolutely, it's an honor to serve my community and my country. It's just another way for me to use my skills and make a difference. \ncc-train-episode-229160:P04:T014 | James | I admire your dedication to making a positive impact. It's truly inspiring. \ncc-train-episode-229160:P04:T015 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-229160:P05:T001 | Emily | Hey, do you want to grab lunch together?\ncc-train-episode-229160:P05:T002 | James | Sure, that sounds great. Where do you want to go?\ncc-train-episode-229160:P05:T003 | Emily | How about the park? We can swing and have a picnic.\ncc-train-episode-229160:P05:T004 | James | Sounds like a plan. I'll bring sandwiches and you can bring drinks.\ncc-train-episode-229160:P05:T005 | Emily | Perfect. I'm excited to swing. It's been a while.\ncc-train-episode-229160:P05:T006 | James | Me too. We can also play frisbee or kick a ball around.\ncc-train-episode-229160:P05:T007 | Emily | That sounds like fun! I've been meaning to tell you something, but I'm not sure how to say it.\ncc-train-episode-229160:P05:T008 | James | What is it?\ncc-train-episode-229160:P05:T009 | Emily | I have a crush on you.\ncc-train-episode-229160:P05:T010 | James | Oh wow, I had no idea.\ncc-train-episode-229160:P05:T011 | Emily | Yeah, I've been too shy to tell you. I just hope it doesn't make things awkward between us.\ncc-train-episode-229160:P05:T012 | James | Don't worry, it won't be awkward. I really appreciate your honesty. \ncc-train-episode-229160:P05:T013 | Emily | Thanks, that means a lot. I'm glad we can still be friends.\ncc-train-episode-229160:P05:T014 | James | Of course we can. And who knows? Maybe in the future we can see where this goes.\ncc-train-episode-229160:P05:T015 | Emily | That sounds like a plan. But for now, let's just enjoy our lunch and the park.\nR01:S01:T001 | Emily | Hey James, I just got the confirmation that my first training session is next week. I'm actually really excited about it.\nR01:S01:T002 | James | That's fantastic, Emily! I knew you'd be ready for this. I can drive you there if you'd like.\nR01:S01:T003 | Emily | You would? That would be so helpful. I was actually wondering if you could help me with some logistics too.\nR01:S01:T004 | James | Of course. What do you need? I'm happy to help in any way I can.\nR01:S01:T005 | Emily | Well, I need to know what to bring and if there's anything I should prepare for beforehand.\nR01:S01:T006 | James | Let me check my notes from when I joined. I remember they gave us a list of essentials. I can share that with you.\nR01:S01:T007 | Emily | That would be amazing. I want to make sure I'm not unprepared, especially since I'm new to this.\nR01:S01:T008 | James | You're not new to being strong and capable, Emily. You've got this. I'm just glad I can be part of your support system.\nR01:S01:T009 | Emily | Thank you for saying that. I know it's a big step, but I feel like this is where I'm meant to be.\nR01:S01:T010 | James | I believe in you. You've always been driven and passionate about helping others. This is a great fit for you.\nR01:S01:T011 | Emily | I just hope I can live up to the expectations I've set for myself. It's a lot to take on.\nR01:S01:T012 | James | You're already doing great. Just take it one step at a time, and don't hesitate to ask for help when you need it.\nR01:S01:T013 | Emily | I'll keep that in mind. I'm really looking forward to starting next week. It feels like the beginning of something new.\nR01:S01:T014 | James | That's the spirit. I can't wait to see where this journey takes you. Let me know if you need anything else.\nR01:S01:T015 | Emily | Next week is here! I'm at the training center now, and it's everything I imagined. Thank you for driving me, James.\nR01:S01:T016 | James | You're welcome, Emily. I'm proud of you for taking this step. How's the first day going so far?\nR01:S01:T017 | Emily | It's intense, but I'm handling it. They went over basic drills and introduced us to the team. I feel like I'm finally where I'm meant to be.\nR01:S01:T018 | James | That's exactly what I hoped to hear. You're going to do great, and I'm here if you need anything.\nR01:S02:T001 | Emily | Hey James, I just got something in the mail. Let me read it to you.\nR01:S02:T002 | James | Sure, what is it?\nR01:S02:T003 | Emily | It says, 'Congratulations, Emily Carter. Your enrollment in the Army Reserve has been officially confirmed. You are now a member of the United States Army Reserve.'\nR01:S02:T004 | James | Wow, that’s amazing! I’m so proud of you for taking this step.\nR01:S02:T005 | Emily | Thanks, James. I’m really excited. It feels like everything’s finally clicking into place.\nR01:S02:T006 | James | That’s great to hear. I know this is a big commitment, but I believe in you.\nR01:S02:T007 | Emily | I appreciate that. By the way, are you free next weekend? I have my first training session, and I’d love to have you there.\nR01:S02:T008 | James | Next weekend? Let me check my schedule. I think I can make it. That sounds like a good way to support you.\nR01:S02:T009 | Emily | Really? That would mean a lot. I’ll send you the details as soon as I get them.\nR01:S02:T010 | James | Looking forward to it. You’re going to do great, Emily.\nR01:S02:T011 | Emily | Thanks again, James. I couldn’t have done this without your encouragement.\nR01:S02:T012 | James | You’re very welcome. Let me know if there’s anything else I can help with.",
+      "prompt_sha256": "94654da04aa280886d746fce9ce9e46392a49cfa64a85798b36172dde0f03e47",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily decided to join the Army Reserve?",
+          "options": {
+            "A": "To give back to the country that gave her so much",
+            "B": "To find a new career path",
+            "C": "To get a better job offer",
+            "D": "To meet new people"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T001",
+            "cc-train-episode-229160:P03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T001",
+              "cc-train-episode-229160:P03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for joining the Army Reserve",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which activity did Emily mention as a way to relieve stress?",
+          "options": {
+            "A": "Swinging on the park swings",
+            "B": "Having a picnic",
+            "C": "Playing frisbee",
+            "D": "Doing research for her art"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "stress relief activity",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say she found at the gift shop on Main Street?",
+          "options": {
+            "A": "A unique necklace for her sister",
+            "B": "A frisbee for the park",
+            "C": "A confirmation letter for her Army Reserve training",
+            "D": "A new art portfolio"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P01:T005",
+            "cc-train-episode-229160:P02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P01:T005",
+              "cc-train-episode-229160:P02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "item found at the gift shop",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say he would bring for their picnic at the park?",
+          "options": {
+            "A": "Drinks",
+            "B": "Sandwiches",
+            "C": "A frisbee",
+            "D": "A confirmation letter"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P05:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P05:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "item James would bring",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some of the activities Emily and James discussed doing at the park?",
+          "options": {
+            "A": "Swinging on the swings",
+            "B": "Having a picnic",
+            "C": "Playing frisbee",
+            "D": "Doing research for art",
+            "E": "Joining the Army Reserve"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T002",
+            "cc-train-episode-229160:P02:T003",
+            "cc-train-episode-229160:P05:T003",
+            "cc-train-episode-229160:P05:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T002",
+              "cc-train-episode-229160:P02:T003",
+              "cc-train-episode-229160:P05:T003",
+              "cc-train-episode-229160:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "activities at the park",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What did James say about Emily's decision to join the Army Reserve?",
+          "options": {
+            "A": "He admires her dedication and commitment",
+            "B": "He thinks she will make a great soldier",
+            "C": "He believes she will find a better job",
+            "D": "He thinks it's a smart idea to start earlier",
+            "E": "He said it was a big step but believes she can handle it"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P03:T002",
+            "cc-train-episode-229160:P03:T008",
+            "cc-train-episode-229160:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P03:T002",
+              "cc-train-episode-229160:P03:T008",
+              "cc-train-episode-229160:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "James's opinion on Emily's decision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily tells James she has a crush on him.",
+            "I2": "Emily mentions she bought a necklace for her sister from the gift shop.",
+            "I3": "Emily confirms her enrollment in the Army Reserve.",
+            "I4": "James encourages Emily to take it one step at a time during her training."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P02:T007",
+            "cc-train-episode-229160:P05:T009",
+            "R01:S02:T003",
+            "R01:S01:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P02:T007",
+              "cc-train-episode-229160:P05:T009",
+              "R01:S02:T003",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she found a necklace for her sister's birthday.",
+            "I2": "James says he finished his Christmas shopping last month.",
+            "I3": "Emily mentions she became a naturalized citizen last year.",
+            "I4": "James encourages Emily to take it one step at a time during her training."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-229160:P01:T005",
+            "cc-train-episode-229160:P01:T012",
+            "R01:S01:T001",
+            "R01:S01:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-229160:P01:T005",
+              "cc-train-episode-229160:P01:T012",
+              "R01:S01:T001",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

@@ -1,0 +1,137 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-136202:P01:T001 | Emily | I can't believe you went behind my back and talked to our teacher about me!
+2 | cc-train-episode-136202:P01:T002 | James | I didn't mean to upset you. I just thought our teacher should know about the situation.
+3 | cc-train-episode-136202:P01:T003 | Emily | Well, you shouldn't have said anything. And now I'm so angry that I even ripped out a chunk of my hair in frustration.
+4 | cc-train-episode-136202:P01:T004 | James | That's really concerning. Have you thought about talking to a counselor or therapist about your anger issues?
+5 | cc-train-episode-136202:P01:T005 | Emily | What does that have to do with anything? You're the one who caused me to get so angry in the first place.
+6 | cc-train-episode-136202:P01:T006 | James | I understand that, but it's important to learn how to manage our emotions in a healthy way. And if we can't handle our anger, it can lead to harmful actions like what you did to your hair.
+7 | cc-train-episode-136202:P01:T007 | Emily | Fine, maybe I'll consider it. But right now I'm still upset with you.
+8 | cc-train-episode-136202:P01:T008 | James | I apologize again for upsetting you. Is there anything I can do to make it right?
+9 | cc-train-episode-136202:P01:T009 | Emily | I don't know. Maybe just give me some space for now. We can talk again when I'm ready.
+10 | cc-train-episode-136202:P02:T001 | Emily | Hey, James! It's been a while since we've talked. How are you doing?
+11 | cc-train-episode-136202:P02:T002 | James | Hey, Emily! I'm good, just keeping busy with classes and work. How about you?
+12 | cc-train-episode-136202:P02:T003 | Emily | I'm actually living in Europe now! It's been amazing exploring new countries and immersing myself in different cultures.
+13 | cc-train-episode-136202:P02:T004 | James | Wow, that's so cool! What countries have you been to so far?
+14 | cc-train-episode-136202:P02:T005 | Emily | I've been to France, Germany, Spain, and Italy. Each one has been so unique and beautiful.
+15 | cc-train-episode-136202:P02:T006 | James | That sounds amazing. Are you doing any photography while you're there?
+16 | cc-train-episode-136202:P02:T007 | Emily | Yes! In fact, I've been able to really hone my skills and I'm hoping to turn it into a career.
+17 | cc-train-episode-136202:P02:T008 | James | That's awesome. I remember how passionate you were about photography back in school. I'm sure you'll do great.
+18 | cc-train-episode-136202:P02:T009 | Emily | Thanks, James! It's just been amazing to have this opportunity to combine my love for travel and photography. 
+19 | cc-train-episode-136202:P02:T010 | James | I'm so happy for you, Emily. You've always had such a strong sense of adventure.
+20 | cc-train-episode-136202:P02:T011 | Emily | Yeah, life is too short not to seize every opportunity, right?
+21 | cc-train-episode-136202:P02:T012 | James | Absolutely. And it's so great to see you living your dreams.
+22 | cc-train-episode-136202:P03:T001 | Emily | , I need to talk to you about interrupting others when they are speaking. It's impolite and disrespectful.
+23 | cc-train-episode-136202:P03:T002 | James | Sorry, I didn't realize I was interrupting you. What happened that made you bring this up?
+24 | cc-train-episode-136202:P03:T003 | Emily | It's not just about me. I've noticed that you interrupt other classmates and it can be frustrating for everyone.
+25 | cc-train-episode-136202:P03:T004 | James | I didn't mean to be rude. Sometimes I just get excited and want to contribute to the conversation.
+26 | cc-train-episode-136202:P03:T005 | Emily | I understand that, but it's important to wait your turn to speak. It shows respect for the speaker and their thoughts.
+27 | cc-train-episode-136202:P03:T006 | James | Okay, I'll try to be more mindful of that.
+28 | cc-train-episode-136202:P03:T007 | Emily | Thank you. It's important to have good manners, especially in a professional setting. Which reminds me, have you heard from our classmate who moved to Europe?
+29 | cc-train-episode-136202:P03:T008 | James | Yes, I saw on social media that she's been traveling all over and taking some amazing photographs. It's incredible how she's pursuing her passion.
+30 | cc-train-episode-136202:P03:T009 | Emily | That's great to hear. It's inspiring to see someone following their dreams and exploring new cultures.
+31 | cc-train-episode-136202:P04:T001 | Emily | I always help my mom with the dishes. It's not a big deal, but it makes her happy.
+32 | cc-train-episode-136202:P04:T002 | James | That's really nice of you. I wish my siblings were as helpful as you.
+33 | cc-train-episode-136202:P04:T003 | Emily | I just think it's important to show gratitude and help out where you can.
+34 | cc-train-episode-136202:P04:T004 | James | Yeah, I try to help out too, but sometimes I forget or get lazy.
+35 | cc-train-episode-136202:P04:T005 | Emily | Well, it's the little things that count. Even just washing one dish can make a difference.
+36 | cc-train-episode-136202:P04:T006 | James | You're right. I'll try to be more mindful of that.
+37 | cc-train-episode-136202:P04:T007 | Emily | It's good to be aware of others' needs and help out when you can. It's just basic manners.
+38 | cc-train-episode-136202:P04:T008 | James | Speaking of manners, do you remember when you lectured me about interrupting others? I've been more conscious of it ever since.
+39 | cc-train-episode-136202:P04:T009 | Emily | Yes, I remember. It's just important to show respect for others when they're speaking.
+40 | cc-train-episode-136202:P04:T010 | James | I appreciate you pointing it out to me. I've been working on it and I think I've been doing better.
+41 | cc-train-episode-136202:P04:T011 | Emily | That's great to hear. I think it's important to always strive to be better. Just like how I'm trying to improve my photography skills.
+42 | cc-train-episode-136202:P04:T012 | James | Oh yeah, how's that going? I remember you were really passionate about it when we last spoke.
+43 | cc-train-episode-136202:P04:T013 | Emily | It's going well! I've been able to travel to different countries and capture some amazing shots. It's still a hobby for now, but I hope to turn it into a career someday.
+44 | cc-train-episode-136202:P04:T014 | James | That's awesome! It's amazing that you get to explore new countries and cultures while doing what you love.
+45 | cc-train-episode-136202:P04:T015 | Emily | It really is. I'm grateful for the opportunity and I'm excited to see where it takes me.
+46 | cc-train-episode-136202:P05:T001 | Emily | I am so frustrated with my friend. We always end up arguing and she's always starting it.
+47 | cc-train-episode-136202:P05:T002 | James | That sounds tough. Have you tried talking to her about how you feel?
+48 | cc-train-episode-136202:P05:T003 | Emily | I have, but she just gets defensive and we end up arguing even more.
+49 | cc-train-episode-136202:P05:T004 | James | Maybe it would be a good idea to take a break from the friendship for a little while. Sometimes it's helpful to have some space to gain perspective.
+50 | cc-train-episode-136202:P05:T005 | Emily | That's a good point. I just don't want to lose a friend.
+51 | cc-train-episode-136202:P05:T006 | James | I understand that, but it's important to prioritize your own well-being and mental health. Remember the time when you moved to Europe and explored different countries? That was such a great experience for you.
+52 | cc-train-episode-136202:P05:T007 | Emily | Yes, it was. I learned so much about myself and I grew as a person.
+53 | cc-train-episode-136202:P05:T008 | James | Maybe this conflict with your friend is an opportunity for growth as well. You can reflect on what you want out of a friendship and what kind of behavior you're willing to tolerate.
+54 | cc-train-episode-136202:P05:T009 | Emily | That's true. And remember when I lectured you about interrupting others? Maybe I need to take my own advice and listen better during arguments.
+55 | cc-train-episode-136202:P05:T010 | James | Exactly! And don't forget how you always help out with the dishes. That kind of selflessness and dedication can also be applied to relationships.
+56 | cc-train-episode-136202:P05:T011 | Emily | Thank you for your words of wisdom, I really appreciate it.
+57 | cc-train-episode-136202:P05:T012 | James | Anytime, that's what friends are for. And let me know if you need anything else, I'm always here to support you.
+58 | R01:S01:T001 | Emily | I've been thinking about what you said, James. I guess I need to take this seriously.
+59 | R01:S01:T002 | James | I'm glad to hear that. It's a big step, and I'm here to help if you need it.
+60 | R01:S01:T003 | Emily | Thanks. I think I'll start by booking a session with a therapist. I need to figure out how to handle my frustration better.
+61 | R01:S01:T004 | James | That's a great idea. I can help you find someone if you'd like. I know a few good ones in the area.
+62 | R01:S01:T005 | Emily | You really don't have to, but I appreciate the offer. I'll look into it and let you know.
+63 | R01:S01:T006 | James | Of course. And if you ever want to talk before your session, I'm here for you.
+64 | R01:S01:T007 | Emily | I know. I just need some time to process everything first. I'm not ready to dive into it yet.
+65 | R01:S01:T008 | James | Take all the time you need. It's not about rushing; it's about taking care of yourself.
+66 | R01:S01:T009 | Emily | I'm going to schedule something in the next week. I think it's time I start addressing this.
+67 | R01:S01:T010 | James | That's the first step. I'm proud of you for taking it, Emily.
+68 | R01:S01:T011 | Emily | You don't have to be proud. I just want to be better, and I know I can't do it alone.
+69 | R01:S01:T012 | James | You're not alone, Emily. I'm here to support you through this process.
+70 | R01:S01:T013 | Emily | I hope I can work through this. I don't want my anger to control me anymore.
+71 | R01:S01:T014 | James | You won't have to go through it alone. Let's make sure you're on the right path.
+72 | R01:S02:T001 | Emily | I've been thinking about what you said about taking a break from my friend. It's not easy, but I think I need it.
+73 | R01:S02:T002 | James | I know it's hard, but sometimes distance helps us see things more clearly. You deserve that.
+74 | R01:S02:T003 | Emily | I just don't want to lose her. We've been friends for so long, and I value that.
+75 | R01:S02:T004 | James | I understand, but it's not about losing her—it's about protecting yourself and finding peace.
+76 | R01:S02:T005 | Emily | You're right. I'll give her some space and see if things can be resolved later.
+77 | R01:S02:T006 | James | That's a good plan. If she's worth it, she'll come back when she's ready to listen.
+78 | R01:S02:T007 | Emily | I hope so. I'm going to message her and let her know I need some time to cool off.
+79 | R01:S02:T008 | James | You don't have to do it alone. If you need someone to talk to, I'm always here.
+80 | R01:S02:T009 | Emily | I know, and I really appreciate that. I'll keep you posted on how things go.
+81 | R01:S02:T010 | James | Take all the time you need. I'm not going anywhere, Emily.
+82 | R01:S02:T011 | Emily | I know. I just need to focus on myself right now and figure out what I want from this friendship.
+83 | R01:S02:T012 | James | Exactly. This break can be a chance to grow and understand what you truly need.
+84 | R01:S02:T013 | Emily | I'm going to take that chance. I'll be back in a few weeks and see where we are.
+85 | R01:S02:T014 | James | I look forward to that. You're stronger than you think, Emily.
+86 | R01:S03:T001 | James | Hey, Emily. I wanted to catch up. How's your photography coming along?
+87 | R01:S03:T002 | Emily | It's going well, actually. I just got back from a trip to the Swiss Alps and took some incredible shots.
+88 | R01:S03:T003 | James | That sounds amazing. I bet the photos are stunning. I'd love to see them sometime.
+89 | R01:S03:T004 | Emily | I'll send you a few. It's been a great way to focus and express myself without getting overwhelmed.
+90 | R01:S03:T005 | James | I'm glad to hear that. It's good to see you using your passion to stay grounded.
+91 | R01:S03:T006 | Emily | Thanks, James. I've been working on being more patient, especially when I'm talking to people.
+92 | R01:S03:T007 | James | That's great to hear. I've been trying to be more mindful of when I speak, too.
+93 | R01:S03:T008 | Emily | I noticed. You actually let me finish my sentences today without jumping in. That was refreshing.
+94 | R01:S03:T009 | James | I'm trying to be better. I remember your lecture, and I've been practicing. It's not perfect, but I'm getting there.
+95 | R01:S03:T010 | Emily | That's all that matters. Progress is what counts, not perfection.
+96 | R01:S03:T011 | James | You're right. I'm proud of myself for not interrupting you today. It felt good to listen.
+97 | R01:S03:T012 | Emily | I'm proud of you too. It's not easy to change habits, but you're doing it.
+98 | R01:S03:T013 | James | I owe you a lot, Emily. You've helped me grow in ways I didn't expect.
+99 | R01:S03:T014 | Emily | And I owe you for being there when I needed support. It's a two-way street, James.
+Return JSON only.

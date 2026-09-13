@@ -1,0 +1,154 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-38601:P01:T001 | Sam | Hey there! *gives a big hug and kiss on the cheek* What's up?
+2 | cc-train-episode-38601:P01:T002 | Sidney | Hi! Not much, just lounging around. What brings you over?
+3 | cc-train-episode-38601:P01:T003 | Sam | I was wondering if you'd be up for a night of movie-watching and junk food-eating?
+4 | cc-train-episode-38601:P01:T004 | Sidney | That sounds fun! What movies do you have in mind?
+5 | cc-train-episode-38601:P01:T005 | Sam | I was thinking we could start off with something light, maybe a comedy? Then move on to horror movies as the night goes on.
+6 | cc-train-episode-38601:P01:T006 | Sidney | That's a good idea! Do you have any specific movies in mind?
+7 | cc-train-episode-38601:P01:T007 | Sam | I just picked up a few new releases from the video store, but we can browse through them together and pick something out.
+8 | cc-train-episode-38601:P01:T008 | Sidney | Sounds good to me! Do you mind if I bring something to snack on as well?
+9 | cc-train-episode-38601:P01:T009 | Sam | Of course not, the more snacks the merrier! 
+10 | cc-train-episode-38601:P01:T010 | Sidney | Great, I'll bring over some chips and dip. Do you want me to pick up anything else on my way there?
+11 | cc-train-episode-38601:P01:T011 | Sam | No, that should be enough. I'll make sure we have enough drinks on hand. 
+12 | cc-train-episode-38601:P01:T012 | Sidney | Alright, I'll see you in a bit then!
+13 | cc-train-episode-38601:P01:T013 | Sam | See you soon!
+14 | cc-train-episode-38601:P02:T001 | Sam | Hi, Sidney! How's it going?
+15 | cc-train-episode-38601:P02:T002 | Sidney | Hey, Sam! I'm doing pretty well. How about you?
+16 | cc-train-episode-38601:P02:T003 | Sam | I'm good too, thanks. Actually, I've been thinking a lot about you lately.
+17 | cc-train-episode-38601:P02:T004 | Sidney | Really? What's been on your mind?
+18 | cc-train-episode-38601:P02:T005 | Sam | Well, to be honest, I have feelings for you. I've had them for a while now, and I just couldn't keep them to myself any longer.
+19 | cc-train-episode-38601:P02:T006 | Sidney | Wow, I had no idea. That's really sweet of you to say.
+20 | cc-train-episode-38601:P02:T007 | Sam | I'm glad you think so. I just wanted to be honest with you and let you know how I feel.
+21 | cc-train-episode-38601:P02:T008 | Sidney | I appreciate your honesty, Sam. But I have to admit that I've never really thought of you in that way.
+22 | cc-train-episode-38601:P02:T009 | Sam | That's okay, Sidney. I understand if you don't feel the same. I just wanted to tell you how I feel and see what you thought.
+23 | cc-train-episode-38601:P02:T010 | Sidney | I appreciate that, Sam. And who knows, maybe something will develop between us in the future.
+24 | cc-train-episode-38601:P02:T011 | Sam | That would be amazing! But for now, I'm just happy being your neighbor and friend.
+25 | cc-train-episode-38601:P02:T012 | Sidney | Same here, Sam. You're a great person and I'm grateful to have you as my neighbor and friend.
+26 | cc-train-episode-38601:P02:T013 | Sam | Thanks, Sidney. I feel the same way about you. Speaking of which, do you want to grab some lunch together later?
+27 | cc-train-episode-38601:P02:T014 | Sidney | Sure, that sounds like a great idea. Where should we go?
+28 | cc-train-episode-38601:P02:T015 | Sam | How about that new Italian place down the street?
+29 | cc-train-episode-38601:P02:T016 | Sidney | Sounds perfect! Let's meet there at noon? 
+30 | cc-train-episode-38601:P02:T017 | Sam | Great, see you then! 
+31 | cc-train-episode-38601:P02:T018 | Sidney | Looking forward to it! 
+32 | cc-train-episode-38601:P02:T019 | Sam | Bye, Sidney! 
+33 | cc-train-episode-38601:P02:T020 | Sidney | Bye, Sam!
+34 | cc-train-episode-38601:P03:T001 | Sam | Hey, I just finished my project and I feel so relieved.
+35 | cc-train-episode-38601:P03:T002 | Sidney | That's great news! How did it go?
+36 | cc-train-episode-38601:P03:T003 | Sam | It was a lot of work, but I'm really happy with how it turned out. It was definitely worth all the effort.
+37 | cc-train-episode-38601:P03:T004 | Sidney | I'm sure it was. You always put so much hard work into everything you do.
+38 | cc-train-episode-38601:P03:T005 | Sam | Thanks, that means a lot. It's important to me to do my best, but it's also important to take a break once in a while and relax.
+39 | cc-train-episode-38601:P03:T006 | Sidney | Absolutely. In fact, I was thinking about hosting a movie night again soon. Would you like to join me?
+40 | cc-train-episode-38601:P03:T007 | Sam | That sounds like a great idea! It reminds me of the last movie night we had together. We had so much fun watching movies and eating junk food.
+41 | cc-train-episode-38601:P03:T008 | Sidney | Yes, it was a blast. I always enjoy spending time with you. Speaking of which, do you remember that conversation we had a couple of years ago?
+42 | cc-train-episode-38601:P03:T009 | Sam | Which one?
+43 | cc-train-episode-38601:P03:T010 | Sidney | The one where you were telling me how much you liked me and your heart fluttered when you saw me?
+44 | cc-train-episode-38601:P03:T011 | Sam | Oh, that conversation. Yeah, I remember it. Do you still have the same effect on me?
+45 | cc-train-episode-38601:P03:T012 | Sidney | I don't know, you tell me. Do I?
+46 | cc-train-episode-38601:P03:T013 | Sam | Absolutely. I still get butterflies in my stomach whenever I see you. You're one of the few people in my life who can make me feel like that.
+47 | cc-train-episode-38601:P03:T014 | Sidney | Well, you certainly know how to make me feel special. I'm glad we have such a strong and meaningful friendship.
+48 | cc-train-episode-38601:P04:T001 | Sam | Hey there, how are you?
+49 | cc-train-episode-38601:P04:T002 | Sidney | Hi! I'm doing well, thanks. How about you?
+50 | cc-train-episode-38601:P04:T003 | Sam | I'm great. I just finished watering and fertilizing your plants. They're looking really healthy.
+51 | cc-train-episode-38601:P04:T004 | Sidney | Oh, thank you so much for taking care of them. I've been so busy with work that I haven't had the chance to give them the attention they need.
+52 | cc-train-episode-38601:P04:T005 | Sam | No problem at all. I enjoy doing it. It's a nice change of pace from my own work.
+53 | cc-train-episode-38601:P04:T006 | Sidney | That's very kind of you. I'll make sure to repay the favor sometime.
+54 | cc-train-episode-38601:P04:T007 | Sam | Don't worry about it. I don't mind at all. Actually, it reminds me of the time when you asked me to come over for a movie night and we ended up having so much junk food that we were both sick the next day.
+55 | cc-train-episode-38601:P04:T008 | Sidney | Haha, yes, I remember that. That was such a fun night.
+56 | cc-train-episode-38601:P04:T009 | Sam | It really was. And speaking of movies, have you watched anything good lately?
+57 | cc-train-episode-38601:P04:T010 | Sidney | Not really. I've been so busy with work that I haven't had much time for leisure activities. How about you?
+58 | cc-train-episode-38601:P04:T011 | Sam | I just watched a documentary about the history of jazz music. It was really interesting.
+59 | cc-train-episode-38601:P04:T012 | Sidney | That sounds great. I should check it out. You always have good recommendations.
+60 | cc-train-episode-38601:P04:T013 | Sam | Thanks. I'll text you the name of it so you can take a look.
+61 | cc-train-episode-38601:P04:T014 | Sidney | Sounds good. Thanks again for taking care of the plants. You're a lifesaver.
+62 | cc-train-episode-38601:P04:T015 | Sam | Anytime. See you soon!
+63 | cc-train-episode-38601:P05:T001 | Sam | Hi! It's good to see you again.
+64 | cc-train-episode-38601:P05:T002 | Sidney | It's good to see you too. How have you been?
+65 | cc-train-episode-38601:P05:T003 | Sam | I've been better now that I'm finally free. It feels like a weight has been lifted off my shoulders.
+66 | cc-train-episode-38601:P05:T004 | Sidney | I'm glad to hear that. Do you have any plans for what you want to do now that you're out?
+67 | cc-train-episode-38601:P05:T005 | Sam | I've been thinking about it a lot while I was in prison. I want to start my life anew, maybe go to school and get a degree. I want to make something of myself.
+68 | cc-train-episode-38601:P05:T006 | Sidney | That sounds like a great plan. I'm here to support you in any way I can.
+69 | cc-train-episode-38601:P05:T007 | Sam | Thanks, that means a lot to me. You've always been a great friend to me.
+70 | cc-train-episode-38601:P05:T008 | Sidney | Of course, we've been through a lot together. Remember when we used to watch movies and eat junk food all night?
+71 | cc-train-episode-38601:P05:T009 | Sam | (laughs) Yeah, those were good times. And then there was that project I was working on. You were there for me when I was exhausted and proud at the same time.
+72 | cc-train-episode-38601:P05:T010 | Sidney | And I remember the plants I had to leave behind when I went on that long vacation. You helped me take care of them for a month.
+73 | cc-train-episode-38601:P05:T011 | Sam | I enjoyed it, actually. It made me feel helpful. I guess life is full of little things like that.
+74 | cc-train-episode-38601:P05:T012 | Sidney | Exactly. And I'm happy that you're finally back to living your life. Remember, I'm here to support you every step of the way.
+75 | R01:S01:T001 | Sam | Sidney, I've been thinking a lot lately, and I wanted to ask you something important.
+76 | R01:S01:T002 | Sidney | Yeah? What's on your mind, Sam?
+77 | R01:S01:T003 | Sam | Do you see a future with me... romantically?
+78 | R01:S01:T004 | Sidney | I didn't expect you to bring this up so soon.
+79 | R01:S01:T005 | Sam | I know it's a big question, but I felt like it was time to be honest.
+80 | R01:S01:T006 | Sidney | Honestly, Sam, I've always valued our friendship. It's been really special to me.
+81 | R01:S01:T007 | Sam | I'm glad to hear that. I don't want to lose that, but I also don't want to ignore how I feel about you.
+82 | R01:S01:T008 | Sidney | I feel the same way. There's something real between us, and I'm open to exploring it.
+83 | R01:S01:T009 | Sam | That means a lot to me. I don't want to rush things, though.
+84 | R01:S01:T010 | Sidney | No, I agree. Let's take it slow and see where it goes.
+85 | R01:S01:T011 | Sam | So, we can still be friends, and maybe... more?
+86 | R01:S01:T012 | Sidney | Of course. I'd like that.
+87 | R01:S01:T013 | Sam | Then let's keep spending time together, just like we always have.
+88 | R01:S01:T014 | Sidney | Deal. I'm looking forward to seeing where this goes.
+89 | R01:S02:T001 | Sam | Hey, Sidney, I just met my new neighbor, Elena. She's really friendly and seems like a great person.
+90 | R01:S02:T002 | Sidney | Oh, that's nice to hear. I hope she's as cool as you are.
+91 | R01:S02:T003 | Sam | I think she'll be cool. She mentioned she loves movies and snacks, so I thought maybe she'd like to join us for lunch today.
+92 | R01:S02:T004 | Sidney | That's a great idea. I'd love to meet her. You think she'd be okay with that?
+93 | R01:S02:T005 | Sam | I'm sure she would. She said she's been looking for a good place to eat, and this one's been on my list for a while.
+94 | R01:S02:T006 | Sidney | Then let's do it. I'm curious to see what kind of person she is.
+95 | R01:S02:T007 | Sam | Alright, I'll go get her. She's just a few doors down, so it shouldn't take long.
+96 | R01:S02:T008 | Elena | Hey, Sam! I heard you were going to introduce me to a friend. Is that true?
+97 | R01:S02:T009 | Sam | Yes, it is! This is Sidney. We've been neighbors for a while and have a great friendship.
+98 | R01:S02:T010 | Sidney | Nice to meet you, Elena. I'm Sidney. Sam's told me a lot about you already.
+99 | R01:S02:T011 | Elena | That's sweet of him. I'm glad to meet you too. You seem like a fun person.
+100 | R01:S02:T012 | Sam | We're all set. Let's order and get to know each other a bit better.
+101 | R01:S02:T013 | Sidney | I'd love that. I'm always up for a good conversation over a nice meal.
+102 | R01:S02:T014 | Elena | Same here. Let's make this a memorable lunch!
+103 | R01:S03:T001 | Sam | Remember that time we watched horror movies and ate so much junk food we were both sick the next day?
+104 | R01:S03:T002 | Sidney | How could I forget? We had to take turns running to the bathroom, and I think we both ended up with food poisoning.
+105 | R01:S03:T003 | Sam | That was a wild night. But maybe we can try to be a bit more responsible this time around.
+106 | R01:S03:T004 | Sidney | I agree. I've been trying to eat better, and I think we could make the next movie night more balanced.
+107 | R01:S03:T005 | Sam | What if we bring popcorn and some fruit instead of chips and dip? It's still fun, but maybe a bit healthier.
+108 | R01:S03:T006 | Sidney | That's a solid plan. I'd be happy to try it. I think we could even make it a theme night—like 'healthy horror' or something.
+109 | R01:S03:T007 | Sam | I love that idea. 'Healthy horror' sounds like a great way to keep the fun but also take care of ourselves.
+110 | R01:S03:T008 | Sidney | Let's do it. I'll bring the fruit, and you can bring the popcorn. We'll set the date soon.
+111 | R01:S03:T009 | Sam | Deal. I'll make sure the movie list is ready by then. Maybe we can even watch a few documentaries to mix things up.
+112 | R01:S03:T010 | Sidney | That's a good idea. I'm always up for learning something new, especially if it's with you.
+113 | R01:S03:T011 | Sam | I'm glad you're on board. I think this could be the best movie night yet.
+114 | R01:S03:T012 | Sidney | I'm looking forward to it. It's nice to see our friendship growing in new ways.
+115 | R01:S03:T013 | Sam | It really has. I'm just happy we're still having fun and making memories together.
+116 | R01:S03:T014 | Sidney | Absolutely. Let's make this a regular thing again, but with a twist.
+Return JSON only.

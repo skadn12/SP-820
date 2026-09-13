@@ -1,0 +1,2140 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-194901-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-194901:P02:T005\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-194901:P04:T005\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-194901:P05:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-194901:P01:T001 | Emily | Hey, did you catch the game last night? My favorite team won!\ncc-train-episode-194901:P01:T002 | James | Sorry, I'm just trying to finish up this report before the deadline. Can we chat later?\ncc-train-episode-194901:P01:T003 | Emily | Oh, sure, no problem. I was just excited about the win and thought I'd share. How's your work going?\ncc-train-episode-194901:P01:T004 | James | It's going well, just trying to stay focused. Did you get a chance to finish that project we were working on last week?\ncc-train-episode-194901:P01:T005 | Emily | Yes, I did! It took some time, but I'm happy with how it turned out. Do you need any help on your report?\ncc-train-episode-194901:P01:T006 | James | Actually, yes, that would be great. Would you mind taking a look at it before I submit it?\ncc-train-episode-194901:P01:T007 | Emily | Of course! I'll take a break from my work and help you out.\ncc-train-episode-194901:P02:T001 | Emily | Hey, I just wanted to tell you that I really appreciate how honest you are with me.\ncc-train-episode-194901:P02:T002 | James | Oh, thanks. What brought this up?\ncc-train-episode-194901:P02:T003 | Emily | Well, I've noticed that you never sugarcoat things or tell me what you think I want to hear. It's refreshing to have someone who I can trust to always tell the truth.\ncc-train-episode-194901:P02:T004 | James | I think that's important in any working relationship. It's better to be upfront and honest, even if it might be uncomfortable in the moment.\ncc-train-episode-194901:P02:T005 | Emily | Definitely. It makes me feel like I can trust you more and that we have a stronger working relationship because of it.\ncc-train-episode-194901:P02:T006 | James | That's good to hear. I feel the same way about you. You're always straightforward with me too.\ncc-train-episode-194901:P02:T007 | Emily | Thanks, I try to be. It's better for us to communicate honestly and openly, rather than holding back and causing misunderstandings.\ncc-train-episode-194901:P02:T008 | James | I completely agree. Speaking of communication, have you made any progress on that project we were discussing last week?\ncc-train-episode-194901:P03:T001 | Emily | Hey, did you see the email about the meeting today?\ncc-train-episode-194901:P03:T002 | James | Yeah, I did. What's it about?\ncc-train-episode-194901:P03:T003 | Emily | It's a presentation on our team's project progress. I really want to impress our boss and get a raise.\ncc-train-episode-194901:P03:T004 | James | That sounds like a good opportunity to show your value to the company.\ncc-train-episode-194901:P03:T005 | Emily | Exactly! I've been putting a lot of effort into this project and I want to make sure it doesn't go unnoticed.\ncc-train-episode-194901:P03:T006 | James | I understand that feeling. I always try to do my best work and be a valuable member of the team.\ncc-train-episode-194901:P03:T007 | Emily | Yeah, you definitely are. I appreciate how honest you are and how I can always trust you.\ncc-train-episode-194901:P03:T008 | James | Thanks, I take that as a big compliment. It's important to have trust and honesty in the workplace.\ncc-train-episode-194901:P03:T009 | Emily | For sure. It makes me feel more comfortable working with you and it's easier to collaborate on projects.\ncc-train-episode-194901:P03:T010 | James | Agreed. Speaking of collaboration, do you need any help with your presentation for the meeting?\ncc-train-episode-194901:P03:T011 | Emily | Actually, that would be great! Thanks, I appreciate it.\ncc-train-episode-194901:P04:T001 | Emily | Hey, did I ever tell you about my graduation day?\ncc-train-episode-194901:P04:T002 | James | No, I don't think so. What happened?\ncc-train-episode-194901:P04:T003 | Emily | Well, it was such an amazing day for me. I worked so hard for four years to get my degree and finally walking across that stage to receive my diploma was a moment I'll never forget.\ncc-train-episode-194901:P04:T004 | James | That sounds incredible. What obstacles did you have to overcome to get there?\ncc-train-episode-194901:P04:T005 | Emily | Oh, there were quite a few. I had to balance working part-time, studying, and taking care of my family. But I persevered and I'm grateful for everyone who supported me along the way.\ncc-train-episode-194901:P04:T006 | James | That's really impressive. It shows how determined and hardworking you are. You should be proud of yourself.\ncc-train-episode-194901:P04:T007 | Emily | Thanks, I am. It's moments like this that make all the hard work worth it.\ncc-train-episode-194901:P04:T008 | James | Definitely. It also shows that you have a bright future ahead of you. Speaking of the future, have you been preparing for the meeting with the boss?\ncc-train-episode-194901:P04:T009 | Emily | Yes, I have. I'm excited to show him my progress and how valuable I am to the company.\ncc-train-episode-194901:P05:T001 | Emily | Hey, did you catch the news last night?\ncc-train-episode-194901:P05:T002 | James | No, I didn't have time. What was on it?\ncc-train-episode-194901:P05:T003 | Emily | They had a report on the upcoming elections and the candidates' platforms.\ncc-train-episode-194901:P05:T004 | James | Ah, I see. I'm not really interested in politics.\ncc-train-episode-194901:P05:T005 | Emily | That's okay, I'm also excited about the weather forecast for the weekend. It looks like we're in for some sunny days ahead.\ncc-train-episode-194901:P05:T006 | James | Yeah, that sounds great. Speaking of being interested in things, I remember we talked about your passion for sports before.\ncc-train-episode-194901:P05:T007 | Emily | Yes, I love sports! I follow my favorite teams closely and try to catch all their games.\ncc-train-episode-194901:P05:T008 | James | That's cool. I'm not really into sports, but I remember you mentioning how you trusted me because I never lied to you.\ncc-train-episode-194901:P05:T009 | Emily | Yes, that's true. Trust is so important in the workplace and it's good to know that I can count on you.\ncc-train-episode-194901:P05:T010 | James | Definitely. Speaking of the workplace, I know you're working towards impressing the boss and getting a raise. How's that going?\ncc-train-episode-194901:P05:T011 | Emily | It's going well, I actually organized a meeting last week to showcase my skills and ideas.\ncc-train-episode-194901:P05:T012 | James | That's great to hear. I remember when we talked about your graduation and how proud you were of yourself for overcoming obstacles. It's inspiring to see you continue to strive for success.\ncc-train-episode-194901:P05:T013 | Emily | Thank you, I appreciate your support. I think it's important to always set new goals and work towards them.\ncc-train-episode-194901:P05:T014 | James | Absolutely, setting goals and working towards them is what keeps us motivated. Speaking of which, how do you stay updated on what's going on in the world?\ncc-train-episode-194901:P05:T015 | Emily | I watch the news on TV, it's a great way to stay informed about current events and what to expect in the future.\ncc-train-episode-194901:P05:T016 | James | That's a good idea. It's always good to be aware of what's happening in the world around us.\nR01:S01:T001 | Emily | Hey James, I just got the email about the meeting today. It's about our team's project progress, and I really want to make sure I present it well.\nR01:S01:T002 | James | Oh, I saw that too. Let me know if you need help organizing the slides or practicing your talk.\nR01:S01:T003 | Emily | Actually, I was hoping you'd help me review the slides. I want to highlight the team's achievements and show how valuable I've been to the company.\nR01:S01:T004 | James | Sure, I'd be happy to. Let me take a look at them first thing tomorrow. What parts are you most nervous about?\nR01:S01:T005 | Emily | I think the data section is the trickiest. I want to make sure it's clear and impactful without being too technical.\nR01:S01:T006 | James | That makes sense. Maybe we can simplify some of the jargon and focus on the outcomes instead of the process.\nR01:S01:T007 | Emily | Yes, that sounds like a good idea. I was also thinking about who should present which part of the project.\nR01:S01:T008 | James | I think you should take the lead. You've been the main driver of this project, and your enthusiasm will shine through.\nR01:S01:T009 | Emily | I appreciate that. I'll make sure to structure the presentation so it flows well and everyone gets a chance to speak.\nR01:S01:T010 | James | Exactly. Let's make a list of who's responsible for what and assign speaking roles. That way, we can all be on the same page.\nR01:S01:T011 | Emily | Great, I'll start putting that together tonight. Can we rehearse it tomorrow before the meeting?\nR01:S01:T012 | James | Absolutely, I'll block out some time. I want to make sure you're confident and ready to impress the boss.\nR01:S01:T013 | Emily | Thanks, James. I know I can count on you to help me prepare. It means a lot.\nR01:S01:T014 | James | Of course, Emily. We're a team, and I believe in your ability to deliver. Let's make this presentation the best it can be.\nR01:S01:T015 | Emily | I'll send you the slides by this evening so we can go over them together. Also, I need to decide who will present the data, the timeline, and the budget sections.\nR01:S01:T016 | James | Perfect. I'll review them and let you know if I see anything that needs simplifying or reorganizing. For the speaking roles, I think Sarah should handle the timeline since she's been tracking it, and Mark can cover the budget as he's the finance lead.\nR01:S01:T017 | Emily | That works. I'll assign Sarah and Mark to those sections and let them know. What about the data part? Should I present that myself or have someone else take it?\nR01:S02:T001 | Emily | Hey, Elena, I'm Emily. I just moved in next door and wanted to introduce myself.\nR01:S02:T002 | Elena | Oh, nice to meet you! I've heard a bit about the new neighbor. What do you do for work?\nR01:S02:T003 | Emily | I work on project development here at the company. Right now, I'm preparing for a big presentation to our boss about the team's progress.\nR01:S02:T004 | Elena | That sounds important. I'm a graphic designer, so if you need any visual support for your slides, feel free to ask.\nR01:S02:T005 | Emily | Thanks, that's really kind of you. I'm actually working on a presentation that could use some visuals to make the data more engaging.\nR01:S02:T006 | Elena | I'd be happy to help. What's the main goal of the presentation?\nR01:S02:T007 | Emily | I want to show how much I've contributed to the project and maybe even get a raise. It's a big deal for me.\nR01:S02:T008 | Elena | That's impressive. I admire people who work hard and set goals for themselves. What kind of data are you presenting?\nR01:S02:T009 | Emily | It's mostly about the project timeline, budget efficiency, and some key results we've achieved so far.\nR01:S02:T010 | Elena | I can help you visualize the timeline and results. It might make your points stand out more clearly.\nR01:S02:T011 | Emily | That would be amazing! I was just thinking about how to make the slides more dynamic. Maybe we can meet later this week to discuss it?\nR01:S02:T012 | Elena | Sure, I'm free on Wednesday. Let's meet then and see how we can make your presentation shine.\nR01:S02:T013 | Emily | Thanks, Elena. I'm really glad I reached out. I think this could be a great collaboration opportunity.\nR01:S02:T014 | Elena | I'm looking forward to it. It's always good to connect with people who are passionate about their work.\nR01:S03:T001 | Emily | Hey James, I was wondering if you'd be up for a quick run-through of the presentation before the meeting?\nR01:S03:T002 | James | Of course, I'm free in an hour. Let's meet in the conference room and go over it together.\nR01:S03:T003 | Emily | Thanks, I really appreciate you taking the time to help me out. I want to make sure I'm ready.\nR01:S03:T004 | James | You're welcome. I'll be there. Let's start with the opening slides and work our way through.\nR01:S03:T005 | Emily | Okay, I'll bring the slides and notes. I think I've got the structure down, but I'd like your input on the flow.\nR01:S03:T006 | James | I'll be there with a fresh perspective. Let's make sure the key results are emphasized and the boss understands your value.\nR01:S03:T007 | Emily | That's exactly what I'm aiming for. I want to show how much I've contributed and how I can help the team grow.\nR01:S03:T008 | James | You're doing great, Emily. Your confidence is strong, and your clarity is improving. Keep that up.\nR01:S03:T009 | Emily | Thanks, I'm trying my best. I think I'm getting better at presenting complex ideas in a simple way.\nR01:S03:T010 | James | You're definitely on the right track. I noticed you're more relaxed now, and that shows in your delivery.\nR01:S03:T011 | Emily | I think I'm starting to feel more at ease. It helps knowing I have someone like you to support me.\nR01:S03:T012 | James | That's what I'm here for. Let's go through the slides one more time and then I'll give you a few pointers for the Q&A part.\nR01:S03:T013 | Emily | Sounds good. I'm ready to practice and make sure I'm fully prepared for the meeting.\nR01:S03:T014 | James | Perfect. I'll see you in an hour. You're going to do great, Emily.",
+      "prompt_sha256": "53db791149f98304945544af2fff46949465b39cdd9f53a9d2e929c71a148a57",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is preparing for the meeting with the boss?",
+          "options": {
+            "A": "To showcase her contributions and seek a raise",
+            "B": "To discuss her recent graduation and future goals",
+            "C": "To ask James for help with his report",
+            "D": "To talk about the weather forecast for the weekend"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003",
+            "R01:S01:T015",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001",
+              "R01:S01:T003",
+              "R01:S01:T015"
+            ],
+            "trigger": [
+              "R01:S02:T007"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily feels confident about her presentation?",
+          "options": {
+            "A": "She has a clear structure for the presentation",
+            "B": "She has support from James and Elena",
+            "C": "She is focused on the process rather than the outcomes",
+            "D": "She has simplified the technical jargon in the slides",
+            "E": "She has practiced with James multiple times"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T009",
+            "R01:S01:T016",
+            "R01:S03:T005",
+            "R01:S03:T008",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T009",
+              "R01:S01:T016",
+              "R01:S03:T005"
+            ],
+            "trigger": [],
+            "after_state": [
+              "R01:S03:T008",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's preparation for the meeting with the boss.",
+          "options": {},
+          "items": {
+            "I1": "Emily organized a meeting to showcase her skills and ideas.",
+            "I2": "Emily asked James to review her slides and help with the presentation.",
+            "I3": "Emily decided to collaborate with Elena for visual support.",
+            "I4": "Emily rehearsed the presentation with James before the meeting."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T006",
+            "R01:S02:T011",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001",
+              "R01:S01:T006"
+            ],
+            "trigger": [],
+            "after_state": [
+              "R01:S02:T011",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the primary focus of Emily's presentation to the boss?",
+          "options": {
+            "A": "To highlight the team's achievements and her own contributions",
+            "B": "To discuss the upcoming elections and political platforms",
+            "C": "To share her graduation experience and future goals",
+            "D": "To ask for help with her report from James"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S02:T007",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T003",
+              "R01:S02:T007"
+            ],
+            "trigger": [],
+            "after_state": [
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-194901-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-194901:P01:T001 | Emily | Hey, did you catch the game last night? My favorite team won!\ncc-train-episode-194901:P01:T002 | James | Sorry, I'm just trying to finish up this report before the deadline. Can we chat later?\ncc-train-episode-194901:P01:T003 | Emily | Oh, sure, no problem. I was just excited about the win and thought I'd share. How's your work going?\ncc-train-episode-194901:P01:T004 | James | It's going well, just trying to stay focused. Did you get a chance to finish that project we were working on last week?\ncc-train-episode-194901:P01:T005 | Emily | Yes, I did! It took some time, but I'm happy with how it turned out. Do you need any help on your report?\ncc-train-episode-194901:P01:T006 | James | Actually, yes, that would be great. Would you mind taking a look at it before I submit it?\ncc-train-episode-194901:P01:T007 | Emily | Of course! I'll take a break from my work and help you out.\ncc-train-episode-194901:P02:T001 | Emily | Hey, I just wanted to tell you that I really appreciate how honest you are with me.\ncc-train-episode-194901:P02:T002 | James | Oh, thanks. What brought this up?\ncc-train-episode-194901:P02:T003 | Emily | Well, I've noticed that you never sugarcoat things or tell me what you think I want to hear. It's refreshing to have someone who I can trust to always tell the truth.\ncc-train-episode-194901:P02:T004 | James | I think that's important in any working relationship. It's better to be upfront and honest, even if it might be uncomfortable in the moment.\ncc-train-episode-194901:P02:T005 | Emily | Definitely. It makes me feel like I can trust you more and that we have a stronger working relationship because of it.\ncc-train-episode-194901:P02:T006 | James | That's good to hear. I feel the same way about you. You're always straightforward with me too.\ncc-train-episode-194901:P02:T007 | Emily | Thanks, I try to be. It's better for us to communicate honestly and openly, rather than holding back and causing misunderstandings.\ncc-train-episode-194901:P02:T008 | James | I completely agree. Speaking of communication, have you made any progress on that project we were discussing last week?\ncc-train-episode-194901:P03:T001 | Emily | Hey, did you see the email about the meeting today?\ncc-train-episode-194901:P03:T002 | James | Yeah, I did. What's it about?\ncc-train-episode-194901:P03:T003 | Emily | It's a presentation on our team's project progress. I really want to impress our boss and get a raise.\ncc-train-episode-194901:P03:T004 | James | That sounds like a good opportunity to show your value to the company.\ncc-train-episode-194901:P03:T005 | Emily | Exactly! I've been putting a lot of effort into this project and I want to make sure it doesn't go unnoticed.\ncc-train-episode-194901:P03:T006 | James | I understand that feeling. I always try to do my best work and be a valuable member of the team.\ncc-train-episode-194901:P03:T007 | Emily | Yeah, you definitely are. I appreciate how honest you are and how I can always trust you.\ncc-train-episode-194901:P03:T008 | James | Thanks, I take that as a big compliment. It's important to have trust and honesty in the workplace.\ncc-train-episode-194901:P03:T009 | Emily | For sure. It makes me feel more comfortable working with you and it's easier to collaborate on projects.\ncc-train-episode-194901:P03:T010 | James | Agreed. Speaking of collaboration, do you need any help with your presentation for the meeting?\ncc-train-episode-194901:P03:T011 | Emily | Actually, that would be great! Thanks, I appreciate it.\ncc-train-episode-194901:P04:T001 | Emily | Hey, did I ever tell you about my graduation day?\ncc-train-episode-194901:P04:T002 | James | No, I don't think so. What happened?\ncc-train-episode-194901:P04:T003 | Emily | Well, it was such an amazing day for me. I worked so hard for four years to get my degree and finally walking across that stage to receive my diploma was a moment I'll never forget.\ncc-train-episode-194901:P04:T004 | James | That sounds incredible. What obstacles did you have to overcome to get there?\ncc-train-episode-194901:P04:T005 | Emily | Oh, there were quite a few. I had to balance working part-time, studying, and taking care of my family. But I persevered and I'm grateful for everyone who supported me along the way.\ncc-train-episode-194901:P04:T006 | James | That's really impressive. It shows how determined and hardworking you are. You should be proud of yourself.\ncc-train-episode-194901:P04:T007 | Emily | Thanks, I am. It's moments like this that make all the hard work worth it.\ncc-train-episode-194901:P04:T008 | James | Definitely. It also shows that you have a bright future ahead of you. Speaking of the future, have you been preparing for the meeting with the boss?\ncc-train-episode-194901:P04:T009 | Emily | Yes, I have. I'm excited to show him my progress and how valuable I am to the company.\ncc-train-episode-194901:P05:T001 | Emily | Hey, did you catch the news last night?\ncc-train-episode-194901:P05:T002 | James | No, I didn't have time. What was on it?\ncc-train-episode-194901:P05:T003 | Emily | They had a report on the upcoming elections and the candidates' platforms.\ncc-train-episode-194901:P05:T004 | James | Ah, I see. I'm not really interested in politics.\ncc-train-episode-194901:P05:T005 | Emily | That's okay, I'm also excited about the weather forecast for the weekend. It looks like we're in for some sunny days ahead.\ncc-train-episode-194901:P05:T006 | James | Yeah, that sounds great. Speaking of being interested in things, I remember we talked about your passion for sports before.\ncc-train-episode-194901:P05:T007 | Emily | Yes, I love sports! I follow my favorite teams closely and try to catch all their games.\ncc-train-episode-194901:P05:T008 | James | That's cool. I'm not really into sports, but I remember you mentioning how you trusted me because I never lied to you.\ncc-train-episode-194901:P05:T009 | Emily | Yes, that's true. Trust is so important in the workplace and it's good to know that I can count on you.\ncc-train-episode-194901:P05:T010 | James | Definitely. Speaking of the workplace, I know you're working towards impressing the boss and getting a raise. How's that going?\ncc-train-episode-194901:P05:T011 | Emily | It's going well, I actually organized a meeting last week to showcase my skills and ideas.\ncc-train-episode-194901:P05:T012 | James | That's great to hear. I remember when we talked about your graduation and how proud you were of yourself for overcoming obstacles. It's inspiring to see you continue to strive for success.\ncc-train-episode-194901:P05:T013 | Emily | Thank you, I appreciate your support. I think it's important to always set new goals and work towards them.\ncc-train-episode-194901:P05:T014 | James | Absolutely, setting goals and working towards them is what keeps us motivated. Speaking of which, how do you stay updated on what's going on in the world?\ncc-train-episode-194901:P05:T015 | Emily | I watch the news on TV, it's a great way to stay informed about current events and what to expect in the future.\ncc-train-episode-194901:P05:T016 | James | That's a good idea. It's always good to be aware of what's happening in the world around us.\nR01:S01:T001 | Emily | Hey James, I just got the email about the meeting today. It's about our team's project progress, and I really want to make sure I present it well.\nR01:S01:T002 | James | Oh, I saw that too. Let me know if you need help organizing the slides or practicing your talk.\nR01:S01:T003 | Emily | Actually, I was hoping you'd help me review the slides. I want to highlight the team's achievements and show how valuable I've been to the company.\nR01:S01:T004 | James | Sure, I'd be happy to. Let me take a look at them first thing tomorrow. What parts are you most nervous about?\nR01:S01:T005 | Emily | I think the data section is the trickiest. I want to make sure it's clear and impactful without being too technical.\nR01:S01:T006 | James | That makes sense. Maybe we can simplify some of the jargon and focus on the outcomes instead of the process.\nR01:S01:T007 | Emily | Yes, that sounds like a good idea. I was also thinking about who should present which part of the project.\nR01:S01:T008 | James | I think you should take the lead. You've been the main driver of this project, and your enthusiasm will shine through.\nR01:S01:T009 | Emily | I appreciate that. I'll make sure to structure the presentation so it flows well and everyone gets a chance to speak.\nR01:S01:T010 | James | Exactly. Let's make a list of who's responsible for what and assign speaking roles. That way, we can all be on the same page.\nR01:S01:T011 | Emily | Great, I'll start putting that together tonight. Can we rehearse it tomorrow before the meeting?\nR01:S01:T012 | James | Absolutely, I'll block out some time. I want to make sure you're confident and ready to impress the boss.\nR01:S01:T013 | Emily | Thanks, James. I know I can count on you to help me prepare. It means a lot.\nR01:S01:T014 | James | Of course, Emily. We're a team, and I believe in your ability to deliver. Let's make this presentation the best it can be.\nR01:S01:T015 | Emily | I'll send you the slides by this evening so we can go over them together. Also, I need to decide who will present the data, the timeline, and the budget sections.\nR01:S01:T016 | James | Perfect. I'll review them and let you know if I see anything that needs simplifying or reorganizing. For the speaking roles, I think Sarah should handle the timeline since she's been tracking it, and Mark can cover the budget as he's the finance lead.\nR01:S01:T017 | Emily | That works. I'll assign Sarah and Mark to those sections and let them know. What about the data part? Should I present that myself or have someone else take it?\nR01:S02:T001 | Emily | Hey, Elena, I'm Emily. I just moved in next door and wanted to introduce myself.\nR01:S02:T002 | Elena | Oh, nice to meet you! I've heard a bit about the new neighbor. What do you do for work?\nR01:S02:T003 | Emily | I work on project development here at the company. Right now, I'm preparing for a big presentation to our boss about the team's progress.\nR01:S02:T004 | Elena | That sounds important. I'm a graphic designer, so if you need any visual support for your slides, feel free to ask.\nR01:S02:T005 | Emily | Thanks, that's really kind of you. I'm actually working on a presentation that could use some visuals to make the data more engaging.\nR01:S02:T006 | Elena | I'd be happy to help. What's the main goal of the presentation?\nR01:S02:T007 | Emily | I want to show how much I've contributed to the project and maybe even get a raise. It's a big deal for me.\nR01:S02:T008 | Elena | That's impressive. I admire people who work hard and set goals for themselves. What kind of data are you presenting?\nR01:S02:T009 | Emily | It's mostly about the project timeline, budget efficiency, and some key results we've achieved so far.\nR01:S02:T010 | Elena | I can help you visualize the timeline and results. It might make your points stand out more clearly.\nR01:S02:T011 | Emily | That would be amazing! I was just thinking about how to make the slides more dynamic. Maybe we can meet later this week to discuss it?\nR01:S02:T012 | Elena | Sure, I'm free on Wednesday. Let's meet then and see how we can make your presentation shine.\nR01:S02:T013 | Emily | Thanks, Elena. I'm really glad I reached out. I think this could be a great collaboration opportunity.\nR01:S02:T014 | Elena | I'm looking forward to it. It's always good to connect with people who are passionate about their work.\nR01:S03:T001 | Emily | Hey James, I was wondering if you'd be up for a quick run-through of the presentation before the meeting?\nR01:S03:T002 | James | Of course, I'm free in an hour. Let's meet in the conference room and go over it together.\nR01:S03:T003 | Emily | Thanks, I really appreciate you taking the time to help me out. I want to make sure I'm ready.\nR01:S03:T004 | James | You're welcome. I'll be there. Let's start with the opening slides and work our way through.\nR01:S03:T005 | Emily | Okay, I'll bring the slides and notes. I think I've got the structure down, but I'd like your input on the flow.\nR01:S03:T006 | James | I'll be there with a fresh perspective. Let's make sure the key results are emphasized and the boss understands your value.\nR01:S03:T007 | Emily | That's exactly what I'm aiming for. I want to show how much I've contributed and how I can help the team grow.\nR01:S03:T008 | James | You're doing great, Emily. Your confidence is strong, and your clarity is improving. Keep that up.\nR01:S03:T009 | Emily | Thanks, I'm trying my best. I think I'm getting better at presenting complex ideas in a simple way.\nR01:S03:T010 | James | You're definitely on the right track. I noticed you're more relaxed now, and that shows in your delivery.\nR01:S03:T011 | Emily | I think I'm starting to feel more at ease. It helps knowing I have someone like you to support me.\nR01:S03:T012 | James | That's what I'm here for. Let's go through the slides one more time and then I'll give you a few pointers for the Q&A part.\nR01:S03:T013 | Emily | Sounds good. I'm ready to practice and make sure I'm fully prepared for the meeting.\nR01:S03:T014 | James | Perfect. I'll see you in an hour. You're going to do great, Emily.",
+      "prompt_sha256": "b449065257b513dc7172341442104236d7751b9f3024c0d435c35e5d13f898de",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily wants to impress the boss during the meeting?",
+          "options": {
+            "A": "To get a raise",
+            "B": "To show her team's progress",
+            "C": "To prove her honesty in the workplace",
+            "D": "To demonstrate her ability to organize reports"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T003",
+            "R01:S01:T015",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P03:T003",
+              "R01:S01:T015",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "project_progress",
+            "personal_goals"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's motivation for the meeting",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "project_progress",
+            "personal_goals"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily mentions for trusting James?",
+          "options": {
+            "A": "He is honest with her",
+            "B": "He is always straightforward",
+            "C": "He helps her with her work",
+            "D": "He is a good listener"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P02:T003",
+            "cc-train-episode-194901:P05:T009",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P02:T003",
+              "cc-train-episode-194901:P05:T009",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trust_and_honesty",
+            "workplace_relationship"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's trust in James",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trust_and_honesty",
+            "workplace_relationship"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the key elements Emily wants to highlight in her presentation?",
+          "options": {
+            "A": "Project timeline",
+            "B": "Budget efficiency",
+            "C": "Personal achievements",
+            "D": "Team collaboration",
+            "E": "Key results achieved"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T009",
+            "R01:S01:T015",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T009",
+              "R01:S01:T015",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "project_progress",
+            "presentation_content"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "Presentation content focus",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "project_progress",
+            "presentation_content"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following people have offered to help Emily with her presentation?",
+          "options": {
+            "A": "James",
+            "B": "Elena",
+            "C": "Sarah",
+            "D": "Mark",
+            "E": "Her boss"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S02:T004",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T002",
+              "R01:S02:T004",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "collaboration",
+            "support_network"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Supporters of Emily's presentation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "collaboration",
+            "support_network"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily asks James to review her presentation slides",
+            "I2": "Emily mentions her graduation day and the obstacles she faced",
+            "I3": "James offers to help Emily rehearse the presentation",
+            "I4": "Elena offers to help with visual support for the slides"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S03:T001",
+            "R01:S02:T004",
+            "cc-train-episode-194901:P04:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S03:T001",
+              "R01:S02:T004",
+              "cc-train-episode-194901:P04:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "presentation_preparation",
+            "personal_background"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "presentation_preparation",
+            "personal_background"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she wants to impress the boss and get a raise",
+            "I2": "James says he's not interested in politics",
+            "I3": "Emily mentions her favorite team won a game",
+            "I4": "James says he'll review the slides and help with the presentation"
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P01:T001",
+            "cc-train-episode-194901:P05:T004",
+            "R01:S01:T003",
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P01:T001",
+              "cc-train-episode-194901:P05:T004",
+              "R01:S01:T003",
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "presentation_preparation",
+            "personal_background"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Dialogue sequence",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "presentation_preparation",
+            "personal_background"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest to make Emily's presentation more effective?",
+          "options": {
+            "A": "Include more technical details",
+            "B": "Simplify the jargon and focus on outcomes",
+            "C": "Add more slides about the team's history",
+            "D": "Make it more about his work than hers"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "presentation_content",
+            "communication_strategy"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Presentation improvement suggestions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "presentation_content",
+            "communication_strategy"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason James gives for being honest in the workplace?",
+          "options": {
+            "A": "It helps build trust",
+            "B": "It makes communication easier",
+            "C": "It helps avoid misunderstandings",
+            "D": "It helps him get a raise"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P02:T004",
+            "cc-train-episode-194901:P03:T008",
+            "R01:S03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P02:T004",
+              "cc-train-episode-194901:P03:T008",
+              "R01:S03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trust_and_honesty",
+            "workplace_relationship"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's views on honesty",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trust_and_honesty",
+            "workplace_relationship"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-194901-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"collaboration readiness\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-194901:P03:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-194901:P03:T010\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-194901:P03:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"collaboration readiness\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-194901:P01:T001 | Emily | Hey, did you catch the game last night? My favorite team won!\ncc-train-episode-194901:P01:T002 | James | Sorry, I'm just trying to finish up this report before the deadline. Can we chat later?\ncc-train-episode-194901:P01:T003 | Emily | Oh, sure, no problem. I was just excited about the win and thought I'd share. How's your work going?\ncc-train-episode-194901:P01:T004 | James | It's going well, just trying to stay focused. Did you get a chance to finish that project we were working on last week?\ncc-train-episode-194901:P01:T005 | Emily | Yes, I did! It took some time, but I'm happy with how it turned out. Do you need any help on your report?\ncc-train-episode-194901:P01:T006 | James | Actually, yes, that would be great. Would you mind taking a look at it before I submit it?\ncc-train-episode-194901:P01:T007 | Emily | Of course! I'll take a break from my work and help you out.\ncc-train-episode-194901:P02:T001 | Emily | Hey, I just wanted to tell you that I really appreciate how honest you are with me.\ncc-train-episode-194901:P02:T002 | James | Oh, thanks. What brought this up?\ncc-train-episode-194901:P02:T003 | Emily | Well, I've noticed that you never sugarcoat things or tell me what you think I want to hear. It's refreshing to have someone who I can trust to always tell the truth.\ncc-train-episode-194901:P02:T004 | James | I think that's important in any working relationship. It's better to be upfront and honest, even if it might be uncomfortable in the moment.\ncc-train-episode-194901:P02:T005 | Emily | Definitely. It makes me feel like I can trust you more and that we have a stronger working relationship because of it.\ncc-train-episode-194901:P02:T006 | James | That's good to hear. I feel the same way about you. You're always straightforward with me too.\ncc-train-episode-194901:P02:T007 | Emily | Thanks, I try to be. It's better for us to communicate honestly and openly, rather than holding back and causing misunderstandings.\ncc-train-episode-194901:P02:T008 | James | I completely agree. Speaking of communication, have you made any progress on that project we were discussing last week?\ncc-train-episode-194901:P03:T001 | Emily | Hey, did you see the email about the meeting today?\ncc-train-episode-194901:P03:T002 | James | Yeah, I did. What's it about?\ncc-train-episode-194901:P03:T003 | Emily | It's a presentation on our team's project progress. I really want to impress our boss and get a raise.\ncc-train-episode-194901:P03:T004 | James | That sounds like a good opportunity to show your value to the company.\ncc-train-episode-194901:P03:T005 | Emily | Exactly! I've been putting a lot of effort into this project and I want to make sure it doesn't go unnoticed.\ncc-train-episode-194901:P03:T006 | James | I understand that feeling. I always try to do my best work and be a valuable member of the team.\ncc-train-episode-194901:P03:T007 | Emily | Yeah, you definitely are. I appreciate how honest you are and how I can always trust you.\ncc-train-episode-194901:P03:T008 | James | Thanks, I take that as a big compliment. It's important to have trust and honesty in the workplace.\ncc-train-episode-194901:P03:T009 | Emily | For sure. It makes me feel more comfortable working with you and it's easier to collaborate on projects.\ncc-train-episode-194901:P03:T010 | James | Agreed. Speaking of collaboration, do you need any help with your presentation for the meeting?\ncc-train-episode-194901:P03:T011 | Emily | Actually, that would be great! Thanks, I appreciate it.\ncc-train-episode-194901:P04:T001 | Emily | Hey, did I ever tell you about my graduation day?\ncc-train-episode-194901:P04:T002 | James | No, I don't think so. What happened?\ncc-train-episode-194901:P04:T003 | Emily | Well, it was such an amazing day for me. I worked so hard for four years to get my degree and finally walking across that stage to receive my diploma was a moment I'll never forget.\ncc-train-episode-194901:P04:T004 | James | That sounds incredible. What obstacles did you have to overcome to get there?\ncc-train-episode-194901:P04:T005 | Emily | Oh, there were quite a few. I had to balance working part-time, studying, and taking care of my family. But I persevered and I'm grateful for everyone who supported me along the way.\ncc-train-episode-194901:P04:T006 | James | That's really impressive. It shows how determined and hardworking you are. You should be proud of yourself.\ncc-train-episode-194901:P04:T007 | Emily | Thanks, I am. It's moments like this that make all the hard work worth it.\ncc-train-episode-194901:P04:T008 | James | Definitely. It also shows that you have a bright future ahead of you. Speaking of the future, have you been preparing for the meeting with the boss?\ncc-train-episode-194901:P04:T009 | Emily | Yes, I have. I'm excited to show him my progress and how valuable I am to the company.\ncc-train-episode-194901:P05:T001 | Emily | Hey, did you catch the news last night?\ncc-train-episode-194901:P05:T002 | James | No, I didn't have time. What was on it?\ncc-train-episode-194901:P05:T003 | Emily | They had a report on the upcoming elections and the candidates' platforms.\ncc-train-episode-194901:P05:T004 | James | Ah, I see. I'm not really interested in politics.\ncc-train-episode-194901:P05:T005 | Emily | That's okay, I'm also excited about the weather forecast for the weekend. It looks like we're in for some sunny days ahead.\ncc-train-episode-194901:P05:T006 | James | Yeah, that sounds great. Speaking of being interested in things, I remember we talked about your passion for sports before.\ncc-train-episode-194901:P05:T007 | Emily | Yes, I love sports! I follow my favorite teams closely and try to catch all their games.\ncc-train-episode-194901:P05:T008 | James | That's cool. I'm not really into sports, but I remember you mentioning how you trusted me because I never lied to you.\ncc-train-episode-194901:P05:T009 | Emily | Yes, that's true. Trust is so important in the workplace and it's good to know that I can count on you.\ncc-train-episode-194901:P05:T010 | James | Definitely. Speaking of the workplace, I know you're working towards impressing the boss and getting a raise. How's that going?\ncc-train-episode-194901:P05:T011 | Emily | It's going well, I actually organized a meeting last week to showcase my skills and ideas.\ncc-train-episode-194901:P05:T012 | James | That's great to hear. I remember when we talked about your graduation and how proud you were of yourself for overcoming obstacles. It's inspiring to see you continue to strive for success.\ncc-train-episode-194901:P05:T013 | Emily | Thank you, I appreciate your support. I think it's important to always set new goals and work towards them.\ncc-train-episode-194901:P05:T014 | James | Absolutely, setting goals and working towards them is what keeps us motivated. Speaking of which, how do you stay updated on what's going on in the world?\ncc-train-episode-194901:P05:T015 | Emily | I watch the news on TV, it's a great way to stay informed about current events and what to expect in the future.\ncc-train-episode-194901:P05:T016 | James | That's a good idea. It's always good to be aware of what's happening in the world around us.\nR01:S01:T001 | Emily | Hey James, I just got the email about the meeting today. It's about our team's project progress, and I really want to make sure I present it well.\nR01:S01:T002 | James | Oh, I saw that too. Let me know if you need help organizing the slides or practicing your talk.\nR01:S01:T003 | Emily | Actually, I was hoping you'd help me review the slides. I want to highlight the team's achievements and show how valuable I've been to the company.\nR01:S01:T004 | James | Sure, I'd be happy to. Let me take a look at them first thing tomorrow. What parts are you most nervous about?\nR01:S01:T005 | Emily | I think the data section is the trickiest. I want to make sure it's clear and impactful without being too technical.\nR01:S01:T006 | James | That makes sense. Maybe we can simplify some of the jargon and focus on the outcomes instead of the process.\nR01:S01:T007 | Emily | Yes, that sounds like a good idea. I was also thinking about who should present which part of the project.\nR01:S01:T008 | James | I think you should take the lead. You've been the main driver of this project, and your enthusiasm will shine through.\nR01:S01:T009 | Emily | I appreciate that. I'll make sure to structure the presentation so it flows well and everyone gets a chance to speak.\nR01:S01:T010 | James | Exactly. Let's make a list of who's responsible for what and assign speaking roles. That way, we can all be on the same page.\nR01:S01:T011 | Emily | Great, I'll start putting that together tonight. Can we rehearse it tomorrow before the meeting?\nR01:S01:T012 | James | Absolutely, I'll block out some time. I want to make sure you're confident and ready to impress the boss.\nR01:S01:T013 | Emily | Thanks, James. I know I can count on you to help me prepare. It means a lot.\nR01:S01:T014 | James | Of course, Emily. We're a team, and I believe in your ability to deliver. Let's make this presentation the best it can be.\nR01:S01:T015 | Emily | I'll send you the slides by this evening so we can go over them together. Also, I need to decide who will present the data, the timeline, and the budget sections.\nR01:S01:T016 | James | Perfect. I'll review them and let you know if I see anything that needs simplifying or reorganizing. For the speaking roles, I think Sarah should handle the timeline since she's been tracking it, and Mark can cover the budget as he's the finance lead.\nR01:S01:T017 | Emily | That works. I'll assign Sarah and Mark to those sections and let them know. What about the data part? Should I present that myself or have someone else take it?\nR01:S02:T001 | Emily | Hey, Elena, I'm Emily. I just moved in next door and wanted to introduce myself.\nR01:S02:T002 | Elena | Oh, nice to meet you! I've heard a bit about the new neighbor. What do you do for work?\nR01:S02:T003 | Emily | I work on project development here at the company. Right now, I'm preparing for a big presentation to our boss about the team's progress.\nR01:S02:T004 | Elena | That sounds important. I'm a graphic designer, so if you need any visual support for your slides, feel free to ask.\nR01:S02:T005 | Emily | Thanks, that's really kind of you. I'm actually working on a presentation that could use some visuals to make the data more engaging.\nR01:S02:T006 | Elena | I'd be happy to help. What's the main goal of the presentation?\nR01:S02:T007 | Emily | I want to show how much I've contributed to the project and maybe even get a raise. It's a big deal for me.\nR01:S02:T008 | Elena | That's impressive. I admire people who work hard and set goals for themselves. What kind of data are you presenting?\nR01:S02:T009 | Emily | It's mostly about the project timeline, budget efficiency, and some key results we've achieved so far.\nR01:S02:T010 | Elena | I can help you visualize the timeline and results. It might make your points stand out more clearly.\nR01:S02:T011 | Emily | That would be amazing! I was just thinking about how to make the slides more dynamic. Maybe we can meet later this week to discuss it?\nR01:S02:T012 | Elena | Sure, I'm free on Wednesday. Let's meet then and see how we can make your presentation shine.\nR01:S02:T013 | Emily | Thanks, Elena. I'm really glad I reached out. I think this could be a great collaboration opportunity.\nR01:S02:T014 | Elena | I'm looking forward to it. It's always good to connect with people who are passionate about their work.\nR01:S03:T001 | Emily | Hey James, I was wondering if you'd be up for a quick run-through of the presentation before the meeting?\nR01:S03:T002 | James | Of course, I'm free in an hour. Let's meet in the conference room and go over it together.\nR01:S03:T003 | Emily | Thanks, I really appreciate you taking the time to help me out. I want to make sure I'm ready.\nR01:S03:T004 | James | You're welcome. I'll be there. Let's start with the opening slides and work our way through.\nR01:S03:T005 | Emily | Okay, I'll bring the slides and notes. I think I've got the structure down, but I'd like your input on the flow.\nR01:S03:T006 | James | I'll be there with a fresh perspective. Let's make sure the key results are emphasized and the boss understands your value.\nR01:S03:T007 | Emily | That's exactly what I'm aiming for. I want to show how much I've contributed and how I can help the team grow.\nR01:S03:T008 | James | You're doing great, Emily. Your confidence is strong, and your clarity is improving. Keep that up.\nR01:S03:T009 | Emily | Thanks, I'm trying my best. I think I'm getting better at presenting complex ideas in a simple way.\nR01:S03:T010 | James | You're definitely on the right track. I noticed you're more relaxed now, and that shows in your delivery.\nR01:S03:T011 | Emily | I think I'm starting to feel more at ease. It helps knowing I have someone like you to support me.\nR01:S03:T012 | James | That's what I'm here for. Let's go through the slides one more time and then I'll give you a few pointers for the Q&A part.\nR01:S03:T013 | Emily | Sounds good. I'm ready to practice and make sure I'm fully prepared for the meeting.\nR01:S03:T014 | James | Perfect. I'll see you in an hour. You're going to do great, Emily.",
+      "prompt_sha256": "8daa2709e190c145ea1d03465c4a7973083637b1f2e72aeab835e93b19d6ac69",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is confident about her presentation to the boss?",
+          "options": {
+            "A": "She has been working on the project for a long time and has a clear understanding of its progress.",
+            "B": "She has a strong support system and is receiving help from James and Elena.",
+            "C": "She is focused on the weather forecast and is distracted from work.",
+            "D": "She is more interested in sports than in her work performance."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T013",
+            "R01:S02:T013",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T013"
+            ],
+            "trigger": [
+              "R01:S03:T011"
+            ],
+            "after_state": [
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "collaboration readiness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best reflects the causal chain related to Emily's collaboration readiness?",
+          "options": {
+            "A": "Emily's honesty and trustworthiness led to James offering to help with her presentation.",
+            "B": "Emily's interest in sports led to her being more open to collaboration.",
+            "C": "Emily's graduation experience made her more ready to collaborate with others.",
+            "D": "Emily's focus on the weather forecast made her more willing to work with others."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T010",
+            "cc-train-episode-194901:P03:T011",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-194901:P03:T011"
+            ],
+            "trigger": [
+              "cc-train-episode-194901:P03:T010"
+            ],
+            "after_state": [
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "collaboration readiness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following statements demonstrate Emily's collaboration readiness? (Select all that apply)",
+          "options": {
+            "A": "Emily is excited about the presentation and wants to impress the boss.",
+            "B": "Emily is open to feedback and asks James to review her slides.",
+            "C": "Emily is focused on the weather forecast and not on work.",
+            "D": "Emily is willing to ask Elena for help with visuals for the presentation.",
+            "E": "Emily is more interested in sports than in her work."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S02:T005",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T003"
+            ],
+            "trigger": [],
+            "after_state": [
+              "R01:S02:T005",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "collaboration readiness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue, based on the causal chain of collaboration readiness.",
+          "options": {},
+          "items": {
+            "I1": "Emily asks James to review her presentation slides.",
+            "I2": "Emily expresses her desire to impress the boss and get a raise.",
+            "I3": "James offers to help Emily with her presentation.",
+            "I4": "Emily asks Elena for help with visuals for the presentation."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T001",
+            "R01:S01:T012",
+            "R01:S02:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T003"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T012",
+              "R01:S02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "collaboration readiness",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-194901-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-194901:P01:T001 | Emily | Hey, did you catch the game last night? My favorite team won!\ncc-train-episode-194901:P01:T002 | James | Sorry, I'm just trying to finish up this report before the deadline. Can we chat later?\ncc-train-episode-194901:P01:T003 | Emily | Oh, sure, no problem. I was just excited about the win and thought I'd share. How's your work going?\ncc-train-episode-194901:P01:T004 | James | It's going well, just trying to stay focused. Did you get a chance to finish that project we were working on last week?\ncc-train-episode-194901:P01:T005 | Emily | Yes, I did! It took some time, but I'm happy with how it turned out. Do you need any help on your report?\ncc-train-episode-194901:P01:T006 | James | Actually, yes, that would be great. Would you mind taking a look at it before I submit it?\ncc-train-episode-194901:P01:T007 | Emily | Of course! I'll take a break from my work and help you out.\ncc-train-episode-194901:P02:T001 | Emily | Hey, I just wanted to tell you that I really appreciate how honest you are with me.\ncc-train-episode-194901:P02:T002 | James | Oh, thanks. What brought this up?\ncc-train-episode-194901:P02:T003 | Emily | Well, I've noticed that you never sugarcoat things or tell me what you think I want to hear. It's refreshing to have someone who I can trust to always tell the truth.\ncc-train-episode-194901:P02:T004 | James | I think that's important in any working relationship. It's better to be upfront and honest, even if it might be uncomfortable in the moment.\ncc-train-episode-194901:P02:T005 | Emily | Definitely. It makes me feel like I can trust you more and that we have a stronger working relationship because of it.\ncc-train-episode-194901:P02:T006 | James | That's good to hear. I feel the same way about you. You're always straightforward with me too.\ncc-train-episode-194901:P02:T007 | Emily | Thanks, I try to be. It's better for us to communicate honestly and openly, rather than holding back and causing misunderstandings.\ncc-train-episode-194901:P02:T008 | James | I completely agree. Speaking of communication, have you made any progress on that project we were discussing last week?\ncc-train-episode-194901:P03:T001 | Emily | Hey, did you see the email about the meeting today?\ncc-train-episode-194901:P03:T002 | James | Yeah, I did. What's it about?\ncc-train-episode-194901:P03:T003 | Emily | It's a presentation on our team's project progress. I really want to impress our boss and get a raise.\ncc-train-episode-194901:P03:T004 | James | That sounds like a good opportunity to show your value to the company.\ncc-train-episode-194901:P03:T005 | Emily | Exactly! I've been putting a lot of effort into this project and I want to make sure it doesn't go unnoticed.\ncc-train-episode-194901:P03:T006 | James | I understand that feeling. I always try to do my best work and be a valuable member of the team.\ncc-train-episode-194901:P03:T007 | Emily | Yeah, you definitely are. I appreciate how honest you are and how I can always trust you.\ncc-train-episode-194901:P03:T008 | James | Thanks, I take that as a big compliment. It's important to have trust and honesty in the workplace.\ncc-train-episode-194901:P03:T009 | Emily | For sure. It makes me feel more comfortable working with you and it's easier to collaborate on projects.\ncc-train-episode-194901:P03:T010 | James | Agreed. Speaking of collaboration, do you need any help with your presentation for the meeting?\ncc-train-episode-194901:P03:T011 | Emily | Actually, that would be great! Thanks, I appreciate it.\ncc-train-episode-194901:P04:T001 | Emily | Hey, did I ever tell you about my graduation day?\ncc-train-episode-194901:P04:T002 | James | No, I don't think so. What happened?\ncc-train-episode-194901:P04:T003 | Emily | Well, it was such an amazing day for me. I worked so hard for four years to get my degree and finally walking across that stage to receive my diploma was a moment I'll never forget.\ncc-train-episode-194901:P04:T004 | James | That sounds incredible. What obstacles did you have to overcome to get there?\ncc-train-episode-194901:P04:T005 | Emily | Oh, there were quite a few. I had to balance working part-time, studying, and taking care of my family. But I persevered and I'm grateful for everyone who supported me along the way.\ncc-train-episode-194901:P04:T006 | James | That's really impressive. It shows how determined and hardworking you are. You should be proud of yourself.\ncc-train-episode-194901:P04:T007 | Emily | Thanks, I am. It's moments like this that make all the hard work worth it.\ncc-train-episode-194901:P04:T008 | James | Definitely. It also shows that you have a bright future ahead of you. Speaking of the future, have you been preparing for the meeting with the boss?\ncc-train-episode-194901:P04:T009 | Emily | Yes, I have. I'm excited to show him my progress and how valuable I am to the company.\ncc-train-episode-194901:P05:T001 | Emily | Hey, did you catch the news last night?\ncc-train-episode-194901:P05:T002 | James | No, I didn't have time. What was on it?\ncc-train-episode-194901:P05:T003 | Emily | They had a report on the upcoming elections and the candidates' platforms.\ncc-train-episode-194901:P05:T004 | James | Ah, I see. I'm not really interested in politics.\ncc-train-episode-194901:P05:T005 | Emily | That's okay, I'm also excited about the weather forecast for the weekend. It looks like we're in for some sunny days ahead.\ncc-train-episode-194901:P05:T006 | James | Yeah, that sounds great. Speaking of being interested in things, I remember we talked about your passion for sports before.\ncc-train-episode-194901:P05:T007 | Emily | Yes, I love sports! I follow my favorite teams closely and try to catch all their games.\ncc-train-episode-194901:P05:T008 | James | That's cool. I'm not really into sports, but I remember you mentioning how you trusted me because I never lied to you.\ncc-train-episode-194901:P05:T009 | Emily | Yes, that's true. Trust is so important in the workplace and it's good to know that I can count on you.\ncc-train-episode-194901:P05:T010 | James | Definitely. Speaking of the workplace, I know you're working towards impressing the boss and getting a raise. How's that going?\ncc-train-episode-194901:P05:T011 | Emily | It's going well, I actually organized a meeting last week to showcase my skills and ideas.\ncc-train-episode-194901:P05:T012 | James | That's great to hear. I remember when we talked about your graduation and how proud you were of yourself for overcoming obstacles. It's inspiring to see you continue to strive for success.\ncc-train-episode-194901:P05:T013 | Emily | Thank you, I appreciate your support. I think it's important to always set new goals and work towards them.\ncc-train-episode-194901:P05:T014 | James | Absolutely, setting goals and working towards them is what keeps us motivated. Speaking of which, how do you stay updated on what's going on in the world?\ncc-train-episode-194901:P05:T015 | Emily | I watch the news on TV, it's a great way to stay informed about current events and what to expect in the future.\ncc-train-episode-194901:P05:T016 | James | That's a good idea. It's always good to be aware of what's happening in the world around us.\nR01:S01:T001 | Emily | Hey James, I just got the email about the meeting today. It's about our team's project progress, and I really want to make sure I present it well.\nR01:S01:T002 | James | Oh, I saw that too. Let me know if you need help organizing the slides or practicing your talk.\nR01:S01:T003 | Emily | Actually, I was hoping you'd help me review the slides. I want to highlight the team's achievements and show how valuable I've been to the company.\nR01:S01:T004 | James | Sure, I'd be happy to. Let me take a look at them first thing tomorrow. What parts are you most nervous about?\nR01:S01:T005 | Emily | I think the data section is the trickiest. I want to make sure it's clear and impactful without being too technical.\nR01:S01:T006 | James | That makes sense. Maybe we can simplify some of the jargon and focus on the outcomes instead of the process.\nR01:S01:T007 | Emily | Yes, that sounds like a good idea. I was also thinking about who should present which part of the project.\nR01:S01:T008 | James | I think you should take the lead. You've been the main driver of this project, and your enthusiasm will shine through.\nR01:S01:T009 | Emily | I appreciate that. I'll make sure to structure the presentation so it flows well and everyone gets a chance to speak.\nR01:S01:T010 | James | Exactly. Let's make a list of who's responsible for what and assign speaking roles. That way, we can all be on the same page.\nR01:S01:T011 | Emily | Great, I'll start putting that together tonight. Can we rehearse it tomorrow before the meeting?\nR01:S01:T012 | James | Absolutely, I'll block out some time. I want to make sure you're confident and ready to impress the boss.\nR01:S01:T013 | Emily | Thanks, James. I know I can count on you to help me prepare. It means a lot.\nR01:S01:T014 | James | Of course, Emily. We're a team, and I believe in your ability to deliver. Let's make this presentation the best it can be.\nR01:S01:T015 | Emily | I'll send you the slides by this evening so we can go over them together. Also, I need to decide who will present the data, the timeline, and the budget sections.\nR01:S01:T016 | James | Perfect. I'll review them and let you know if I see anything that needs simplifying or reorganizing. For the speaking roles, I think Sarah should handle the timeline since she's been tracking it, and Mark can cover the budget as he's the finance lead.\nR01:S01:T017 | Emily | That works. I'll assign Sarah and Mark to those sections and let them know. What about the data part? Should I present that myself or have someone else take it?\nR01:S02:T001 | Emily | Hey, Elena, I'm Emily. I just moved in next door and wanted to introduce myself.\nR01:S02:T002 | Elena | Oh, nice to meet you! I've heard a bit about the new neighbor. What do you do for work?\nR01:S02:T003 | Emily | I work on project development here at the company. Right now, I'm preparing for a big presentation to our boss about the team's progress.\nR01:S02:T004 | Elena | That sounds important. I'm a graphic designer, so if you need any visual support for your slides, feel free to ask.\nR01:S02:T005 | Emily | Thanks, that's really kind of you. I'm actually working on a presentation that could use some visuals to make the data more engaging.\nR01:S02:T006 | Elena | I'd be happy to help. What's the main goal of the presentation?\nR01:S02:T007 | Emily | I want to show how much I've contributed to the project and maybe even get a raise. It's a big deal for me.\nR01:S02:T008 | Elena | That's impressive. I admire people who work hard and set goals for themselves. What kind of data are you presenting?\nR01:S02:T009 | Emily | It's mostly about the project timeline, budget efficiency, and some key results we've achieved so far.\nR01:S02:T010 | Elena | I can help you visualize the timeline and results. It might make your points stand out more clearly.\nR01:S02:T011 | Emily | That would be amazing! I was just thinking about how to make the slides more dynamic. Maybe we can meet later this week to discuss it?\nR01:S02:T012 | Elena | Sure, I'm free on Wednesday. Let's meet then and see how we can make your presentation shine.\nR01:S02:T013 | Emily | Thanks, Elena. I'm really glad I reached out. I think this could be a great collaboration opportunity.\nR01:S02:T014 | Elena | I'm looking forward to it. It's always good to connect with people who are passionate about their work.\nR01:S03:T001 | Emily | Hey James, I was wondering if you'd be up for a quick run-through of the presentation before the meeting?\nR01:S03:T002 | James | Of course, I'm free in an hour. Let's meet in the conference room and go over it together.\nR01:S03:T003 | Emily | Thanks, I really appreciate you taking the time to help me out. I want to make sure I'm ready.\nR01:S03:T004 | James | You're welcome. I'll be there. Let's start with the opening slides and work our way through.\nR01:S03:T005 | Emily | Okay, I'll bring the slides and notes. I think I've got the structure down, but I'd like your input on the flow.\nR01:S03:T006 | James | I'll be there with a fresh perspective. Let's make sure the key results are emphasized and the boss understands your value.\nR01:S03:T007 | Emily | That's exactly what I'm aiming for. I want to show how much I've contributed and how I can help the team grow.\nR01:S03:T008 | James | You're doing great, Emily. Your confidence is strong, and your clarity is improving. Keep that up.\nR01:S03:T009 | Emily | Thanks, I'm trying my best. I think I'm getting better at presenting complex ideas in a simple way.\nR01:S03:T010 | James | You're definitely on the right track. I noticed you're more relaxed now, and that shows in your delivery.\nR01:S03:T011 | Emily | I think I'm starting to feel more at ease. It helps knowing I have someone like you to support me.\nR01:S03:T012 | James | That's what I'm here for. Let's go through the slides one more time and then I'll give you a few pointers for the Q&A part.\nR01:S03:T013 | Emily | Sounds good. I'm ready to practice and make sure I'm fully prepared for the meeting.\nR01:S03:T014 | James | Perfect. I'll see you in an hour. You're going to do great, Emily.",
+      "prompt_sha256": "374446bef74b9b373576841281e378cffea39d8d1e9e8750aa1cd126f4226da9",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily wants to impress her boss during the meeting?",
+          "options": {
+            "A": "To get a raise and recognition for her work",
+            "B": "To show her team's progress in a clear way",
+            "C": "To prove that she is more confident in presenting",
+            "D": "To demonstrate her ability to simplify technical data"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T003",
+            "R01:S01:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P03:T003",
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "project_progress",
+            "personal_goals"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's motivation for the presentation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "project_progress",
+            "personal_goals"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason James gives for being honest with Emily?",
+          "options": {
+            "A": "To maintain a strong working relationship",
+            "B": "To avoid causing misunderstandings",
+            "C": "To ensure Emily feels comfortable working with him",
+            "D": "To make the presentation more engaging"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P02:T004",
+            "cc-train-episode-194901:P02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P02:T004",
+              "cc-train-episode-194901:P02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "workplace_dynamics",
+            "communication_style"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's rationale for honesty",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "workplace_dynamics",
+            "communication_style"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily believe is the result of having an honest and open communication style in the workplace?",
+          "options": {
+            "A": "It leads to more promotions",
+            "B": "It helps avoid misunderstandings and builds trust",
+            "C": "It increases the number of meetings",
+            "D": "It makes the boss more interested in politics"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P02:T007",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P02:T007",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "workplace_dynamics",
+            "communication_style"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Effect of honesty in workplace communication",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "workplace_dynamics",
+            "communication_style"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Emily stays updated on current events?",
+          "options": {
+            "A": "By watching the news on TV",
+            "B": "By reading emails from her boss",
+            "C": "By discussing politics with James",
+            "D": "By following the weather forecast"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P05:T015",
+            "cc-train-episode-194901:P05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P05:T015",
+              "cc-train-episode-194901:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "information_sources",
+            "personal_interests"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's methods of staying informed",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "information_sources",
+            "personal_interests"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily is preparing for the meeting with her boss?",
+          "options": {
+            "A": "To showcase her team's progress",
+            "B": "To get a raise and recognition for her work",
+            "C": "To improve her communication with James",
+            "D": "To demonstrate her ability to simplify complex data",
+            "E": "To discuss the weather forecast for the weekend"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T003",
+            "R01:S01:T005",
+            "R01:S01:T015"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P03:T003",
+              "R01:S01:T005",
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "project_progress",
+            "personal_goals",
+            "presentation_skills"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's motivations for the meeting",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "project_progress",
+            "personal_goals",
+            "presentation_skills"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as ways to improve the presentation?",
+          "options": {
+            "A": "Simplify technical jargon",
+            "B": "Add visuals to make data more engaging",
+            "C": "Discuss the weather forecast",
+            "D": "Focus on outcomes rather than process",
+            "E": "Review the slides with Elena"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006",
+            "R01:S02:T005",
+            "R01:S01:T005",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T006",
+              "R01:S02:T005",
+              "R01:S01:T005",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "presentation_skills",
+            "collaboration",
+            "data_clarity"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I002",
+          "discriminative_variable": "Presentation improvement strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "presentation_skills",
+            "collaboration",
+            "data_clarity"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue:",
+          "options": {},
+          "items": {
+            "I1": "Emily asks James to review her presentation slides.",
+            "I2": "James suggests simplifying the jargon in the slides.",
+            "I3": "Emily mentions she wants to get a raise.",
+            "I4": "Elena offers to help with visual design for the slides."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T003",
+            "R01:S01:T015",
+            "R01:S01:T006",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P03:T003",
+              "R01:S01:T015",
+              "R01:S01:T006",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "project_progress",
+            "presentation_skills",
+            "collaboration"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of presentation preparation events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "project_progress",
+            "presentation_skills",
+            "collaboration"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue:",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she's been working on a project for four years.",
+            "I2": "James asks Emily about the obstacles she faced.",
+            "I3": "Emily talks about balancing work, study, and family.",
+            "I4": "James compliments Emily on her determination."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P04:T003",
+            "cc-train-episode-194901:P04:T004",
+            "cc-train-episode-194901:P04:T005",
+            "cc-train-episode-194901:P04:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P04:T003",
+              "cc-train-episode-194901:P04:T004",
+              "cc-train-episode-194901:P04:T005",
+              "cc-train-episode-194901:P04:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "personal_goals",
+            "workplace_dynamics",
+            "project_progress"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of Emily's graduation story discussion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "personal_goals",
+            "workplace_dynamics",
+            "project_progress"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-194901-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"presentation clarity\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"R01:S01:T005\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T006\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"presentation clarity\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-194901:P01:T001 | Emily | Hey, did you catch the game last night? My favorite team won!\ncc-train-episode-194901:P01:T002 | James | Sorry, I'm just trying to finish up this report before the deadline. Can we chat later?\ncc-train-episode-194901:P01:T003 | Emily | Oh, sure, no problem. I was just excited about the win and thought I'd share. How's your work going?\ncc-train-episode-194901:P01:T004 | James | It's going well, just trying to stay focused. Did you get a chance to finish that project we were working on last week?\ncc-train-episode-194901:P01:T005 | Emily | Yes, I did! It took some time, but I'm happy with how it turned out. Do you need any help on your report?\ncc-train-episode-194901:P01:T006 | James | Actually, yes, that would be great. Would you mind taking a look at it before I submit it?\ncc-train-episode-194901:P01:T007 | Emily | Of course! I'll take a break from my work and help you out.\ncc-train-episode-194901:P02:T001 | Emily | Hey, I just wanted to tell you that I really appreciate how honest you are with me.\ncc-train-episode-194901:P02:T002 | James | Oh, thanks. What brought this up?\ncc-train-episode-194901:P02:T003 | Emily | Well, I've noticed that you never sugarcoat things or tell me what you think I want to hear. It's refreshing to have someone who I can trust to always tell the truth.\ncc-train-episode-194901:P02:T004 | James | I think that's important in any working relationship. It's better to be upfront and honest, even if it might be uncomfortable in the moment.\ncc-train-episode-194901:P02:T005 | Emily | Definitely. It makes me feel like I can trust you more and that we have a stronger working relationship because of it.\ncc-train-episode-194901:P02:T006 | James | That's good to hear. I feel the same way about you. You're always straightforward with me too.\ncc-train-episode-194901:P02:T007 | Emily | Thanks, I try to be. It's better for us to communicate honestly and openly, rather than holding back and causing misunderstandings.\ncc-train-episode-194901:P02:T008 | James | I completely agree. Speaking of communication, have you made any progress on that project we were discussing last week?\ncc-train-episode-194901:P03:T001 | Emily | Hey, did you see the email about the meeting today?\ncc-train-episode-194901:P03:T002 | James | Yeah, I did. What's it about?\ncc-train-episode-194901:P03:T003 | Emily | It's a presentation on our team's project progress. I really want to impress our boss and get a raise.\ncc-train-episode-194901:P03:T004 | James | That sounds like a good opportunity to show your value to the company.\ncc-train-episode-194901:P03:T005 | Emily | Exactly! I've been putting a lot of effort into this project and I want to make sure it doesn't go unnoticed.\ncc-train-episode-194901:P03:T006 | James | I understand that feeling. I always try to do my best work and be a valuable member of the team.\ncc-train-episode-194901:P03:T007 | Emily | Yeah, you definitely are. I appreciate how honest you are and how I can always trust you.\ncc-train-episode-194901:P03:T008 | James | Thanks, I take that as a big compliment. It's important to have trust and honesty in the workplace.\ncc-train-episode-194901:P03:T009 | Emily | For sure. It makes me feel more comfortable working with you and it's easier to collaborate on projects.\ncc-train-episode-194901:P03:T010 | James | Agreed. Speaking of collaboration, do you need any help with your presentation for the meeting?\ncc-train-episode-194901:P03:T011 | Emily | Actually, that would be great! Thanks, I appreciate it.\ncc-train-episode-194901:P04:T001 | Emily | Hey, did I ever tell you about my graduation day?\ncc-train-episode-194901:P04:T002 | James | No, I don't think so. What happened?\ncc-train-episode-194901:P04:T003 | Emily | Well, it was such an amazing day for me. I worked so hard for four years to get my degree and finally walking across that stage to receive my diploma was a moment I'll never forget.\ncc-train-episode-194901:P04:T004 | James | That sounds incredible. What obstacles did you have to overcome to get there?\ncc-train-episode-194901:P04:T005 | Emily | Oh, there were quite a few. I had to balance working part-time, studying, and taking care of my family. But I persevered and I'm grateful for everyone who supported me along the way.\ncc-train-episode-194901:P04:T006 | James | That's really impressive. It shows how determined and hardworking you are. You should be proud of yourself.\ncc-train-episode-194901:P04:T007 | Emily | Thanks, I am. It's moments like this that make all the hard work worth it.\ncc-train-episode-194901:P04:T008 | James | Definitely. It also shows that you have a bright future ahead of you. Speaking of the future, have you been preparing for the meeting with the boss?\ncc-train-episode-194901:P04:T009 | Emily | Yes, I have. I'm excited to show him my progress and how valuable I am to the company.\ncc-train-episode-194901:P05:T001 | Emily | Hey, did you catch the news last night?\ncc-train-episode-194901:P05:T002 | James | No, I didn't have time. What was on it?\ncc-train-episode-194901:P05:T003 | Emily | They had a report on the upcoming elections and the candidates' platforms.\ncc-train-episode-194901:P05:T004 | James | Ah, I see. I'm not really interested in politics.\ncc-train-episode-194901:P05:T005 | Emily | That's okay, I'm also excited about the weather forecast for the weekend. It looks like we're in for some sunny days ahead.\ncc-train-episode-194901:P05:T006 | James | Yeah, that sounds great. Speaking of being interested in things, I remember we talked about your passion for sports before.\ncc-train-episode-194901:P05:T007 | Emily | Yes, I love sports! I follow my favorite teams closely and try to catch all their games.\ncc-train-episode-194901:P05:T008 | James | That's cool. I'm not really into sports, but I remember you mentioning how you trusted me because I never lied to you.\ncc-train-episode-194901:P05:T009 | Emily | Yes, that's true. Trust is so important in the workplace and it's good to know that I can count on you.\ncc-train-episode-194901:P05:T010 | James | Definitely. Speaking of the workplace, I know you're working towards impressing the boss and getting a raise. How's that going?\ncc-train-episode-194901:P05:T011 | Emily | It's going well, I actually organized a meeting last week to showcase my skills and ideas.\ncc-train-episode-194901:P05:T012 | James | That's great to hear. I remember when we talked about your graduation and how proud you were of yourself for overcoming obstacles. It's inspiring to see you continue to strive for success.\ncc-train-episode-194901:P05:T013 | Emily | Thank you, I appreciate your support. I think it's important to always set new goals and work towards them.\ncc-train-episode-194901:P05:T014 | James | Absolutely, setting goals and working towards them is what keeps us motivated. Speaking of which, how do you stay updated on what's going on in the world?\ncc-train-episode-194901:P05:T015 | Emily | I watch the news on TV, it's a great way to stay informed about current events and what to expect in the future.\ncc-train-episode-194901:P05:T016 | James | That's a good idea. It's always good to be aware of what's happening in the world around us.\nR01:S01:T001 | Emily | Hey James, I just got the email about the meeting today. It's about our team's project progress, and I really want to make sure I present it well.\nR01:S01:T002 | James | Oh, I saw that too. Let me know if you need help organizing the slides or practicing your talk.\nR01:S01:T003 | Emily | Actually, I was hoping you'd help me review the slides. I want to highlight the team's achievements and show how valuable I've been to the company.\nR01:S01:T004 | James | Sure, I'd be happy to. Let me take a look at them first thing tomorrow. What parts are you most nervous about?\nR01:S01:T005 | Emily | I think the data section is the trickiest. I want to make sure it's clear and impactful without being too technical.\nR01:S01:T006 | James | That makes sense. Maybe we can simplify some of the jargon and focus on the outcomes instead of the process.\nR01:S01:T007 | Emily | Yes, that sounds like a good idea. I was also thinking about who should present which part of the project.\nR01:S01:T008 | James | I think you should take the lead. You've been the main driver of this project, and your enthusiasm will shine through.\nR01:S01:T009 | Emily | I appreciate that. I'll make sure to structure the presentation so it flows well and everyone gets a chance to speak.\nR01:S01:T010 | James | Exactly. Let's make a list of who's responsible for what and assign speaking roles. That way, we can all be on the same page.\nR01:S01:T011 | Emily | Great, I'll start putting that together tonight. Can we rehearse it tomorrow before the meeting?\nR01:S01:T012 | James | Absolutely, I'll block out some time. I want to make sure you're confident and ready to impress the boss.\nR01:S01:T013 | Emily | Thanks, James. I know I can count on you to help me prepare. It means a lot.\nR01:S01:T014 | James | Of course, Emily. We're a team, and I believe in your ability to deliver. Let's make this presentation the best it can be.\nR01:S01:T015 | Emily | I'll send you the slides by this evening so we can go over them together. Also, I need to decide who will present the data, the timeline, and the budget sections.\nR01:S01:T016 | James | Perfect. I'll review them and let you know if I see anything that needs simplifying or reorganizing. For the speaking roles, I think Sarah should handle the timeline since she's been tracking it, and Mark can cover the budget as he's the finance lead.\nR01:S01:T017 | Emily | That works. I'll assign Sarah and Mark to those sections and let them know. What about the data part? Should I present that myself or have someone else take it?\nR01:S02:T001 | Emily | Hey, Elena, I'm Emily. I just moved in next door and wanted to introduce myself.\nR01:S02:T002 | Elena | Oh, nice to meet you! I've heard a bit about the new neighbor. What do you do for work?\nR01:S02:T003 | Emily | I work on project development here at the company. Right now, I'm preparing for a big presentation to our boss about the team's progress.\nR01:S02:T004 | Elena | That sounds important. I'm a graphic designer, so if you need any visual support for your slides, feel free to ask.\nR01:S02:T005 | Emily | Thanks, that's really kind of you. I'm actually working on a presentation that could use some visuals to make the data more engaging.\nR01:S02:T006 | Elena | I'd be happy to help. What's the main goal of the presentation?\nR01:S02:T007 | Emily | I want to show how much I've contributed to the project and maybe even get a raise. It's a big deal for me.\nR01:S02:T008 | Elena | That's impressive. I admire people who work hard and set goals for themselves. What kind of data are you presenting?\nR01:S02:T009 | Emily | It's mostly about the project timeline, budget efficiency, and some key results we've achieved so far.\nR01:S02:T010 | Elena | I can help you visualize the timeline and results. It might make your points stand out more clearly.\nR01:S02:T011 | Emily | That would be amazing! I was just thinking about how to make the slides more dynamic. Maybe we can meet later this week to discuss it?\nR01:S02:T012 | Elena | Sure, I'm free on Wednesday. Let's meet then and see how we can make your presentation shine.\nR01:S02:T013 | Emily | Thanks, Elena. I'm really glad I reached out. I think this could be a great collaboration opportunity.\nR01:S02:T014 | Elena | I'm looking forward to it. It's always good to connect with people who are passionate about their work.\nR01:S03:T001 | Emily | Hey James, I was wondering if you'd be up for a quick run-through of the presentation before the meeting?\nR01:S03:T002 | James | Of course, I'm free in an hour. Let's meet in the conference room and go over it together.\nR01:S03:T003 | Emily | Thanks, I really appreciate you taking the time to help me out. I want to make sure I'm ready.\nR01:S03:T004 | James | You're welcome. I'll be there. Let's start with the opening slides and work our way through.\nR01:S03:T005 | Emily | Okay, I'll bring the slides and notes. I think I've got the structure down, but I'd like your input on the flow.\nR01:S03:T006 | James | I'll be there with a fresh perspective. Let's make sure the key results are emphasized and the boss understands your value.\nR01:S03:T007 | Emily | That's exactly what I'm aiming for. I want to show how much I've contributed and how I can help the team grow.\nR01:S03:T008 | James | You're doing great, Emily. Your confidence is strong, and your clarity is improving. Keep that up.\nR01:S03:T009 | Emily | Thanks, I'm trying my best. I think I'm getting better at presenting complex ideas in a simple way.\nR01:S03:T010 | James | You're definitely on the right track. I noticed you're more relaxed now, and that shows in your delivery.\nR01:S03:T011 | Emily | I think I'm starting to feel more at ease. It helps knowing I have someone like you to support me.\nR01:S03:T012 | James | That's what I'm here for. Let's go through the slides one more time and then I'll give you a few pointers for the Q&A part.\nR01:S03:T013 | Emily | Sounds good. I'm ready to practice and make sure I'm fully prepared for the meeting.\nR01:S03:T014 | James | Perfect. I'll see you in an hour. You're going to do great, Emily.",
+      "prompt_sha256": "cba45073607bd2d046b3fae5d71b2bce0bf04f793bac6df5366024fb4f92e858",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main concern Emily had about her presentation?",
+          "options": {
+            "A": "She was worried about the data section being too technical.",
+            "B": "She was concerned about the boss not showing up to the meeting.",
+            "C": "She was unsure about the team's overall progress.",
+            "D": "She was worried about the visual design of the slides."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T005"
+            ],
+            "trigger": []
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "presentation clarity",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What did James suggest to improve the clarity of the presentation?",
+          "options": {
+            "A": "He suggested focusing on outcomes rather than the process.",
+            "B": "He suggested adding more technical details to the slides.",
+            "C": "He suggested making the presentation longer to cover more topics.",
+            "D": "He suggested asking Elena to handle the entire presentation."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "presentation clarity",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as ways to improve presentation clarity?",
+          "options": {
+            "A": "Simplifying jargon",
+            "B": "Focusing on outcomes",
+            "C": "Adding more technical details",
+            "D": "Using visuals to make data more engaging",
+            "E": "Making the presentation longer"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "R01:S01:T006"
+            ],
+            "after_state": [
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "presentation clarity",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following steps in the process of preparing for the presentation based on the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her concern about the data section being too technical.",
+            "I2": "James suggests simplifying jargon and focusing on outcomes.",
+            "I3": "Elena offers to help with visual design to make the data more engaging.",
+            "I4": "Emily decides to meet with Elena to discuss the visuals."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S01:T006",
+            "R01:S02:T010",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T005"
+            ],
+            "trigger": [
+              "R01:S01:T006"
+            ],
+            "after_state": [
+              "R01:S02:T010",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "presentation clarity",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-194901-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-194901:P01:T001 | Emily | Hey, did you catch the game last night? My favorite team won!\ncc-train-episode-194901:P01:T002 | James | Sorry, I'm just trying to finish up this report before the deadline. Can we chat later?\ncc-train-episode-194901:P01:T003 | Emily | Oh, sure, no problem. I was just excited about the win and thought I'd share. How's your work going?\ncc-train-episode-194901:P01:T004 | James | It's going well, just trying to stay focused. Did you get a chance to finish that project we were working on last week?\ncc-train-episode-194901:P01:T005 | Emily | Yes, I did! It took some time, but I'm happy with how it turned out. Do you need any help on your report?\ncc-train-episode-194901:P01:T006 | James | Actually, yes, that would be great. Would you mind taking a look at it before I submit it?\ncc-train-episode-194901:P01:T007 | Emily | Of course! I'll take a break from my work and help you out.\ncc-train-episode-194901:P02:T001 | Emily | Hey, I just wanted to tell you that I really appreciate how honest you are with me.\ncc-train-episode-194901:P02:T002 | James | Oh, thanks. What brought this up?\ncc-train-episode-194901:P02:T003 | Emily | Well, I've noticed that you never sugarcoat things or tell me what you think I want to hear. It's refreshing to have someone who I can trust to always tell the truth.\ncc-train-episode-194901:P02:T004 | James | I think that's important in any working relationship. It's better to be upfront and honest, even if it might be uncomfortable in the moment.\ncc-train-episode-194901:P02:T005 | Emily | Definitely. It makes me feel like I can trust you more and that we have a stronger working relationship because of it.\ncc-train-episode-194901:P02:T006 | James | That's good to hear. I feel the same way about you. You're always straightforward with me too.\ncc-train-episode-194901:P02:T007 | Emily | Thanks, I try to be. It's better for us to communicate honestly and openly, rather than holding back and causing misunderstandings.\ncc-train-episode-194901:P02:T008 | James | I completely agree. Speaking of communication, have you made any progress on that project we were discussing last week?\ncc-train-episode-194901:P03:T001 | Emily | Hey, did you see the email about the meeting today?\ncc-train-episode-194901:P03:T002 | James | Yeah, I did. What's it about?\ncc-train-episode-194901:P03:T003 | Emily | It's a presentation on our team's project progress. I really want to impress our boss and get a raise.\ncc-train-episode-194901:P03:T004 | James | That sounds like a good opportunity to show your value to the company.\ncc-train-episode-194901:P03:T005 | Emily | Exactly! I've been putting a lot of effort into this project and I want to make sure it doesn't go unnoticed.\ncc-train-episode-194901:P03:T006 | James | I understand that feeling. I always try to do my best work and be a valuable member of the team.\ncc-train-episode-194901:P03:T007 | Emily | Yeah, you definitely are. I appreciate how honest you are and how I can always trust you.\ncc-train-episode-194901:P03:T008 | James | Thanks, I take that as a big compliment. It's important to have trust and honesty in the workplace.\ncc-train-episode-194901:P03:T009 | Emily | For sure. It makes me feel more comfortable working with you and it's easier to collaborate on projects.\ncc-train-episode-194901:P03:T010 | James | Agreed. Speaking of collaboration, do you need any help with your presentation for the meeting?\ncc-train-episode-194901:P03:T011 | Emily | Actually, that would be great! Thanks, I appreciate it.\ncc-train-episode-194901:P04:T001 | Emily | Hey, did I ever tell you about my graduation day?\ncc-train-episode-194901:P04:T002 | James | No, I don't think so. What happened?\ncc-train-episode-194901:P04:T003 | Emily | Well, it was such an amazing day for me. I worked so hard for four years to get my degree and finally walking across that stage to receive my diploma was a moment I'll never forget.\ncc-train-episode-194901:P04:T004 | James | That sounds incredible. What obstacles did you have to overcome to get there?\ncc-train-episode-194901:P04:T005 | Emily | Oh, there were quite a few. I had to balance working part-time, studying, and taking care of my family. But I persevered and I'm grateful for everyone who supported me along the way.\ncc-train-episode-194901:P04:T006 | James | That's really impressive. It shows how determined and hardworking you are. You should be proud of yourself.\ncc-train-episode-194901:P04:T007 | Emily | Thanks, I am. It's moments like this that make all the hard work worth it.\ncc-train-episode-194901:P04:T008 | James | Definitely. It also shows that you have a bright future ahead of you. Speaking of the future, have you been preparing for the meeting with the boss?\ncc-train-episode-194901:P04:T009 | Emily | Yes, I have. I'm excited to show him my progress and how valuable I am to the company.\ncc-train-episode-194901:P05:T001 | Emily | Hey, did you catch the news last night?\ncc-train-episode-194901:P05:T002 | James | No, I didn't have time. What was on it?\ncc-train-episode-194901:P05:T003 | Emily | They had a report on the upcoming elections and the candidates' platforms.\ncc-train-episode-194901:P05:T004 | James | Ah, I see. I'm not really interested in politics.\ncc-train-episode-194901:P05:T005 | Emily | That's okay, I'm also excited about the weather forecast for the weekend. It looks like we're in for some sunny days ahead.\ncc-train-episode-194901:P05:T006 | James | Yeah, that sounds great. Speaking of being interested in things, I remember we talked about your passion for sports before.\ncc-train-episode-194901:P05:T007 | Emily | Yes, I love sports! I follow my favorite teams closely and try to catch all their games.\ncc-train-episode-194901:P05:T008 | James | That's cool. I'm not really into sports, but I remember you mentioning how you trusted me because I never lied to you.\ncc-train-episode-194901:P05:T009 | Emily | Yes, that's true. Trust is so important in the workplace and it's good to know that I can count on you.\ncc-train-episode-194901:P05:T010 | James | Definitely. Speaking of the workplace, I know you're working towards impressing the boss and getting a raise. How's that going?\ncc-train-episode-194901:P05:T011 | Emily | It's going well, I actually organized a meeting last week to showcase my skills and ideas.\ncc-train-episode-194901:P05:T012 | James | That's great to hear. I remember when we talked about your graduation and how proud you were of yourself for overcoming obstacles. It's inspiring to see you continue to strive for success.\ncc-train-episode-194901:P05:T013 | Emily | Thank you, I appreciate your support. I think it's important to always set new goals and work towards them.\ncc-train-episode-194901:P05:T014 | James | Absolutely, setting goals and working towards them is what keeps us motivated. Speaking of which, how do you stay updated on what's going on in the world?\ncc-train-episode-194901:P05:T015 | Emily | I watch the news on TV, it's a great way to stay informed about current events and what to expect in the future.\ncc-train-episode-194901:P05:T016 | James | That's a good idea. It's always good to be aware of what's happening in the world around us.\nR01:S01:T001 | Emily | Hey James, I just got the email about the meeting today. It's about our team's project progress, and I really want to make sure I present it well.\nR01:S01:T002 | James | Oh, I saw that too. Let me know if you need help organizing the slides or practicing your talk.\nR01:S01:T003 | Emily | Actually, I was hoping you'd help me review the slides. I want to highlight the team's achievements and show how valuable I've been to the company.\nR01:S01:T004 | James | Sure, I'd be happy to. Let me take a look at them first thing tomorrow. What parts are you most nervous about?\nR01:S01:T005 | Emily | I think the data section is the trickiest. I want to make sure it's clear and impactful without being too technical.\nR01:S01:T006 | James | That makes sense. Maybe we can simplify some of the jargon and focus on the outcomes instead of the process.\nR01:S01:T007 | Emily | Yes, that sounds like a good idea. I was also thinking about who should present which part of the project.\nR01:S01:T008 | James | I think you should take the lead. You've been the main driver of this project, and your enthusiasm will shine through.\nR01:S01:T009 | Emily | I appreciate that. I'll make sure to structure the presentation so it flows well and everyone gets a chance to speak.\nR01:S01:T010 | James | Exactly. Let's make a list of who's responsible for what and assign speaking roles. That way, we can all be on the same page.\nR01:S01:T011 | Emily | Great, I'll start putting that together tonight. Can we rehearse it tomorrow before the meeting?\nR01:S01:T012 | James | Absolutely, I'll block out some time. I want to make sure you're confident and ready to impress the boss.\nR01:S01:T013 | Emily | Thanks, James. I know I can count on you to help me prepare. It means a lot.\nR01:S01:T014 | James | Of course, Emily. We're a team, and I believe in your ability to deliver. Let's make this presentation the best it can be.\nR01:S01:T015 | Emily | I'll send you the slides by this evening so we can go over them together. Also, I need to decide who will present the data, the timeline, and the budget sections.\nR01:S01:T016 | James | Perfect. I'll review them and let you know if I see anything that needs simplifying or reorganizing. For the speaking roles, I think Sarah should handle the timeline since she's been tracking it, and Mark can cover the budget as he's the finance lead.\nR01:S01:T017 | Emily | That works. I'll assign Sarah and Mark to those sections and let them know. What about the data part? Should I present that myself or have someone else take it?\nR01:S02:T001 | Emily | Hey, Elena, I'm Emily. I just moved in next door and wanted to introduce myself.\nR01:S02:T002 | Elena | Oh, nice to meet you! I've heard a bit about the new neighbor. What do you do for work?\nR01:S02:T003 | Emily | I work on project development here at the company. Right now, I'm preparing for a big presentation to our boss about the team's progress.\nR01:S02:T004 | Elena | That sounds important. I'm a graphic designer, so if you need any visual support for your slides, feel free to ask.\nR01:S02:T005 | Emily | Thanks, that's really kind of you. I'm actually working on a presentation that could use some visuals to make the data more engaging.\nR01:S02:T006 | Elena | I'd be happy to help. What's the main goal of the presentation?\nR01:S02:T007 | Emily | I want to show how much I've contributed to the project and maybe even get a raise. It's a big deal for me.\nR01:S02:T008 | Elena | That's impressive. I admire people who work hard and set goals for themselves. What kind of data are you presenting?\nR01:S02:T009 | Emily | It's mostly about the project timeline, budget efficiency, and some key results we've achieved so far.\nR01:S02:T010 | Elena | I can help you visualize the timeline and results. It might make your points stand out more clearly.\nR01:S02:T011 | Emily | That would be amazing! I was just thinking about how to make the slides more dynamic. Maybe we can meet later this week to discuss it?\nR01:S02:T012 | Elena | Sure, I'm free on Wednesday. Let's meet then and see how we can make your presentation shine.\nR01:S02:T013 | Emily | Thanks, Elena. I'm really glad I reached out. I think this could be a great collaboration opportunity.\nR01:S02:T014 | Elena | I'm looking forward to it. It's always good to connect with people who are passionate about their work.\nR01:S03:T001 | Emily | Hey James, I was wondering if you'd be up for a quick run-through of the presentation before the meeting?\nR01:S03:T002 | James | Of course, I'm free in an hour. Let's meet in the conference room and go over it together.\nR01:S03:T003 | Emily | Thanks, I really appreciate you taking the time to help me out. I want to make sure I'm ready.\nR01:S03:T004 | James | You're welcome. I'll be there. Let's start with the opening slides and work our way through.\nR01:S03:T005 | Emily | Okay, I'll bring the slides and notes. I think I've got the structure down, but I'd like your input on the flow.\nR01:S03:T006 | James | I'll be there with a fresh perspective. Let's make sure the key results are emphasized and the boss understands your value.\nR01:S03:T007 | Emily | That's exactly what I'm aiming for. I want to show how much I've contributed and how I can help the team grow.\nR01:S03:T008 | James | You're doing great, Emily. Your confidence is strong, and your clarity is improving. Keep that up.\nR01:S03:T009 | Emily | Thanks, I'm trying my best. I think I'm getting better at presenting complex ideas in a simple way.\nR01:S03:T010 | James | You're definitely on the right track. I noticed you're more relaxed now, and that shows in your delivery.\nR01:S03:T011 | Emily | I think I'm starting to feel more at ease. It helps knowing I have someone like you to support me.\nR01:S03:T012 | James | That's what I'm here for. Let's go through the slides one more time and then I'll give you a few pointers for the Q&A part.\nR01:S03:T013 | Emily | Sounds good. I'm ready to practice and make sure I'm fully prepared for the meeting.\nR01:S03:T014 | James | Perfect. I'll see you in an hour. You're going to do great, Emily.",
+      "prompt_sha256": "b61276e6f970cf0e5479ac86a17c59560f21bff4de1f142b13687e23cc481d4a",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily wants to impress her boss during the meeting?",
+          "options": {
+            "A": "To get a raise and recognition for her contributions",
+            "B": "To show off her new skills in graphic design",
+            "C": "To prove that she is the best at organizing meetings",
+            "D": "To ensure James gets a promotion"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T003",
+            "cc-train-episode-194901:P05:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P03:T003",
+              "cc-train-episode-194901:P05:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "project_progress",
+            "personal_goals"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's motivation for the meeting",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "project_progress",
+            "personal_goals"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason James gives for being honest with Emily?",
+          "options": {
+            "A": "To maintain a strong working relationship",
+            "B": "To avoid causing misunderstandings",
+            "C": "To ensure Emily gets a raise",
+            "D": "To be upfront even if it's uncomfortable"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P02:T004",
+            "cc-train-episode-194901:P03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P02:T004",
+              "cc-train-episode-194901:P03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "workplace_dynamics",
+            "communication_style"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "James's rationale for honesty",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "workplace_dynamics",
+            "communication_style"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily believe is the most important factor in her collaboration with James?",
+          "options": {
+            "A": "James's ability to design slides",
+            "B": "James's honesty and trustworthiness",
+            "C": "James's interest in sports",
+            "D": "James's knowledge of the weather"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P02:T007",
+            "cc-train-episode-194901:P05:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P02:T007",
+              "cc-train-episode-194901:P05:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trust_and_honesty",
+            "collaboration"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's perception of James's role in collaboration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trust_and_honesty",
+            "collaboration"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Emily plans to make her presentation more engaging?",
+          "options": {
+            "A": "Using visuals to highlight key results",
+            "B": "Simplifying technical jargon",
+            "C": "Focusing on the process rather than the outcomes",
+            "D": "Rehearsing with James"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P05:T015",
+            "R01:S02:T010",
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P05:T015",
+              "R01:S02:T010",
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "presentation_preparation",
+            "communication_style"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's presentation strategy",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "presentation_preparation",
+            "communication_style"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for wanting to get a raise?",
+          "options": {
+            "A": "To show her value to the company",
+            "B": "To improve her communication skills",
+            "C": "To be recognized for her hard work and contributions",
+            "D": "To help James finish his report faster",
+            "E": "To feel more confident in her role"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T003",
+            "R01:S01:T005",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P03:T003",
+              "R01:S01:T005",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "personal_goals",
+            "project_progress"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's motivations for the presentation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "personal_goals",
+            "project_progress"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as ways to improve the presentation?",
+          "options": {
+            "A": "Simplifying technical jargon",
+            "B": "Adding visuals to highlight key results",
+            "C": "Focusing on the process rather than the outcomes",
+            "D": "Rehearsing with James",
+            "E": "Using the weather forecast as a metaphor"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006",
+            "R01:S02:T010",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T006",
+              "R01:S02:T010",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "presentation_preparation",
+            "collaboration"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "Presentation improvement strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "presentation_preparation",
+            "collaboration"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her graduation day and the obstacles she overcame.",
+            "I2": "Emily asks James to review her presentation slides.",
+            "I3": "Emily introduces herself to Elena and mentions her presentation.",
+            "I4": "Emily and James rehearse the presentation before the meeting."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P04:T003",
+            "R01:S01:T001",
+            "R01:S02:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P04:T003",
+              "R01:S01:T001",
+              "R01:S02:T001",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_sequence",
+            "project_progress"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Event sequence in the dialogue",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal_sequence",
+            "project_progress"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she wants to impress the boss and get a raise.",
+            "I2": "James suggests simplifying the jargon in the slides.",
+            "I3": "Emily asks James to help her review the slides.",
+            "I4": "James agrees to help and suggests rehearsing."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-194901:P03:T003",
+            "R01:S01:T001",
+            "R01:S01:T006",
+            "R01:S01:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-194901:P03:T003",
+              "R01:S01:T001",
+              "R01:S01:T006",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_sequence",
+            "communication_style"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Dialogue flow and sequence",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal_sequence",
+            "communication_style"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

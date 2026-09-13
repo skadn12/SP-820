@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-19053:P01:T001 | Emily | Good morning, everyone! As the chairperson, I’d like to get this meeting started. We have a lot to cover today, so let’s get started.\n2 | cc-train-episode-19053:P01:T002 | James | Sounds good to me. What’s first on the agenda?\n3 | cc-train-episode-19053:P01:T003 | Emily | We need to discuss the new project that’s been assigned to our team. I’ve reviewed the objectives, and it seems quite challenging. I wanted to get everyone’s thoughts on how we could approach this together.\n4 | cc-train-episode-19053:P01:T004 | James | I agree that this project is ambitious, but I think we’re up for the challenge. Have you outlined specific goals that we should aim for?\n5 | cc-train-episode-19053:P01:T005 | Emily | Not yet, but I’m planning to do that later this week. I wanted to get everyone’s initial thoughts on how we could break down the project and set achievable milestones.\n6 | cc-train-episode-19053:P01:T006 | James | That sounds like a good approach. Have you already identified the roles people will play in the project? \n7 | cc-train-episode-19053:P01:T007 | Emily | Yes, I have. However, I’m open to suggestions on changes, as the most important thing is that we have a well-oiled machine that’s working together.\n8 | cc-train-episode-19053:P01:T008 | James | I couldn’t agree more. Collaboration and communication are key to making this project a success. We should have regular check-ins to ensure that we’re staying on track and make any necessary adjustments.\n9 | cc-train-episode-19053:P01:T009 | Emily | Excellent points, James. Let’s plan to have those check-ins periodically. For now, can we all commit to reviewing the project details and come to our next meeting with specific ideas on how we can tackle each milestone?\n10 | cc-train-episode-19053:P01:T010 | James | Absolutely. Thanks for leading this conversation, Emily. I feel confident that we can make this project a success if we work together. \n11 | cc-train-episode-19053:P01:T011 | Emily | My pleasure. It’s always a pleasure to lead a team with such talented individuals. Let’s make this happen!\n12 | cc-train-episode-19053:P02:T001 | Emily | Sorry, I just had to make a quick phone call. It was my friend who I haven't talked to in a while.\n13 | cc-train-episode-19053:P02:T002 | James | No problem. Is everything alright?\n14 | cc-train-episode-19053:P02:T003 | Emily | Yes, everything is fine. I just wanted to see how he's doing. It's been a while since we caught up.\n15 | cc-train-episode-19053:P02:T004 | James | That's nice. How did the call go?\n16 | cc-train-episode-19053:P02:T005 | Emily | It went well. We talked about our families, our jobs, and some old memories. It was really nice to hear his voice again.\n17 | cc-train-episode-19053:P02:T006 | James | I'm glad to hear that. It's important to stay in touch with friends, especially during these times.\n18 | cc-train-episode-19053:P02:T007 | Emily | Absolutely. I feel like with all the work and responsibilities we have, we often forget to reach out to the people we care about.\n19 | cc-train-episode-19053:P02:T008 | James | That's true. I think it's important to make time for the people who matter to us.\n20 | cc-train-episode-19053:P02:T009 | Emily | Exactly. And it doesn't have to be a long conversation. Even a quick \"hello\" or \"how are you doing\" can go a long way.\n21 | cc-train-episode-19053:P02:T010 | James | Yes, I agree. It's the little things that count.\n22 | cc-train-episode-19053:P02:T011 | Emily | Speaking of little things, did you have a chance to review the report I sent over?\n23 | cc-train-episode-19053:P02:T012 | James | Yes, I did. I have some feedback that I wanted to discuss with you.\n24 | cc-train-episode-19053:P02:T013 | Emily | Great, let's go over it together.\n25 | cc-train-episode-19053:P03:T001 | Emily | Wow, my skin is really feeling the effects of being out in the sun all day yesterday.\n26 | cc-train-episode-19053:P03:T002 | James | Did you wear sunscreen?\n27 | cc-train-episode-19053:P03:T003 | Emily | Yeah, I put on SPF 30 before I went out. But I guess I should have reapplied more frequently or worn a higher SPF.\n28 | cc-train-episode-19053:P03:T004 | James | Definitely. Exposure to UV rays can cause skin cancer and it's important to protect your skin.\n29 | cc-train-episode-19053:P03:T005 | Emily | I know, I've been trying to be more careful lately. A few years ago, I got a pretty bad sunburn and learned my lesson.\n30 | cc-train-episode-19053:P03:T006 | James | Yeah, I remember. That's why it's important to wear a hat and protective clothing too, if possible.\n31 | cc-train-episode-19053:P03:T007 | Emily | That's true. I should have worn a hat yesterday, but I didn't even think about it.\n32 | cc-train-episode-19053:P03:T008 | James | It happens to the best of us. Just make sure to be more careful in the future and take the necessary precautions to protect your skin from the harmful effects of the sun.\n33 | cc-train-episode-19053:P04:T001 | Emily | Hey, these are for you.\n34 | cc-train-episode-19053:P04:T002 | James | Oh wow, thank you! These are beautiful.\n35 | cc-train-episode-19053:P04:T003 | Emily | I saw them at the grocery store and thought of you.\n36 | cc-train-episode-19053:P04:T004 | James | That's so sweet, thank you. You know, these will look great in my living room.\n37 | cc-train-episode-19053:P04:T005 | Emily | I'm glad you like them. Speaking of the grocery store, remember when I called my friend from there a couple of years ago?\n38 | cc-train-episode-19053:P04:T006 | James | Yes, I remember. That was pretty convenient.\n39 | cc-train-episode-19053:P04:T007 | Emily | Yeah, technology has come a long way since then. Now, I can just use my smartphone to make calls anywhere.\n40 | cc-train-episode-19053:P04:T008 | James | That's true, but we still have to take care of our health. Like the time when you applied SPF 30 before heading outdoors.\n41 | cc-train-episode-19053:P04:T009 | Emily | Yes, it's important to protect our skin from the harmful UV rays. I learned my lesson that day.\n42 | cc-train-episode-19053:P04:T010 | James | Absolutely, it's always better to be safe than sorry. Anyway, thanks again for the flowers. They really brightened up my day.\n43 | cc-train-episode-19053:P04:T011 | Emily | You're welcome. It's always nice to see a smile on your face.\n44 | cc-train-episode-19053:P05:T001 | Emily | , do you remember that time I gave you flowers?\n45 | cc-train-episode-19053:P05:T002 | James | Of course I do! It was so sweet of you.\n46 | cc-train-episode-19053:P05:T003 | Emily | I'm glad you liked them. I just wanted to do something nice for you.\n47 | cc-train-episode-19053:P05:T004 | James | Well, I really appreciated the gesture. It definitely brightened up my day.\n48 | cc-train-episode-19053:P05:T005 | Emily | I'm happy to hear that. It's always nice to do something kind for someone else.\n49 | cc-train-episode-19053:P05:T006 | James | Absolutely. Do you remember the last time we talked about doing something kind for others?\n50 | cc-train-episode-19053:P05:T007 | Emily | I think it was when we were discussing volunteering at the local animal shelter.\n51 | cc-train-episode-19053:P05:T008 | James | That's right. We should definitely look into that again soon.\n52 | cc-train-episode-19053:P05:T009 | Emily | I'm game. Let's make a plan to do that together.\n53 | R01:S01:T001 | Emily | Hey James, I was thinking about the animal shelter. I checked their website this morning and there are some volunteer slots open next Saturday.\n54 | R01:S01:T002 | James | That’s great, Emily. I’ve been meaning to get back into volunteering. What time are the slots available?\n55 | R01:S01:T003 | Emily | The earliest one starts at 9 AM. I thought that would be a good time for us to meet up and get started.\n56 | R01:S01:T004 | James | 9 AM sounds perfect. I can be there by 9:15 if that’s okay with you.\n57 | R01:S01:T005 | Emily | That’s more than fine. I’ll make sure to be there by 9. I’ve been looking forward to this.\n58 | R01:S01:T006 | James | Me too. I remember how much fun we had last time. It’s good to give back to the community.\n59 | R01:S01:T007 | Emily | Absolutely. I think it’s important to take time out of our busy schedules for something meaningful.\n60 | R01:S01:T008 | James | You’re right. I’ve been feeling like I need to reconnect with that part of my life. Let’s make it happen.\n61 | R01:S01:T009 | Emily | I’ll send you a reminder the night before, just to be sure we don’t forget.\n62 | R01:S01:T010 | James | That’s thoughtful of you. I’ll be looking out for that message.\n63 | R01:S01:T011 | Emily | I’ll also bring some snacks for after the session. It’s been a while since we had a break like that.\n64 | R01:S01:T012 | James | That’s a nice touch. I think we’ll need it after a few hours of work with the animals.\n65 | R01:S01:T013 | Emily | I’m glad you’re on board. I think this will be a great way to start the weekend.\n66 | R01:S01:T014 | James | Agreed. Let’s make sure we’re both there and ready to help. Saturday can’t come soon enough.\n67 | R01:S02:T001 | Emily | James, I’ve been thinking about the project we discussed earlier. I think we should set up our first check-in meeting to make sure we’re both on the same page.\n68 | R01:S02:T002 | James | That’s a good idea. I was actually thinking the same thing. When would you like to do it?\n69 | R01:S02:T003 | Emily | How about Wednesday? I know it’s not too far from now, and it’ll give us time to get our thoughts together.\n70 | R01:S02:T004 | James | Wednesday works for me. I can block off some time in the afternoon. What time do you think is best?\n71 | R01:S02:T005 | Emily | Let’s say 2 PM. That should be enough time to go over the project details and set some goals.\n72 | R01:S02:T006 | James | 2 PM on Wednesday sounds good. I’ll make sure to be there and bring any notes I have.\n73 | R01:S02:T007 | Emily | I appreciate that. I’ll send out a calendar invite with the details so we can both confirm the time.\n74 | R01:S02:T008 | James | That’s a smart move. I’ll check my email for the invite and let you know if I need to adjust anything.\n75 | R01:S02:T009 | Emily | Perfect. I’ll also prepare a draft of the project goals and milestones to bring to the meeting.\n76 | R01:S02:T010 | James | That’s helpful. I’ll review them beforehand so we can have a productive discussion.\n77 | R01:S02:T011 | Emily | I’m glad we’re both committed to this. It’s going to be a big project, but I think we can handle it.\n78 | R01:S02:T012 | James | You’re right. With the way we’ve been working together, I feel confident we’ll get it done.\n79 | R01:S02:T013 | Emily | I’m looking forward to it. Let’s make sure we both show up ready to collaborate and make progress.\n80 | R01:S02:T014 | James | Deal. I’ll see you on Wednesday, and we’ll get this project off to a great start.\nReturn JSON only.",
+    "prompt_sha256": "ec8c21318f51289726b38b499b985f73c71e412cd6053c60f608caebbc600dee",
+    "dialogue_turn_count": 80,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-19053:P02:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-19053:P03:T007"
+          ],
+          "after_state": [
+            "cc-train-episode-19053:P04:T010"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-19053:P02:T011"
+          ],
+          "trigger": [
+            "cc-train-episode-19053:P03:T003"
+          ],
+          "after_state": [
+            "cc-train-episode-19053:P04:T009"
+          ]
+        },
+        "discriminative_variable": "sun protection effectiveness",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          22,
+          27,
+          41
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-19053:P05:T008"
+          ],
+          "trigger": [
+            "R01:S01:T001"
+          ],
+          "after_state": [
+            "R01:S01:T008"
+          ]
+        },
+        "discriminative_variable": "volunteering commitment",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          51,
+          53,
+          60
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

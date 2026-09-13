@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-229686:P01:T001 | Emily | I can't believe my boss scolded me in front of everyone like that. It was so humiliating.\n2 | cc-train-episode-229686:P01:T002 | James | That sounds really tough. Did she give you a reason why she did it in public?\n3 | cc-train-episode-229686:P01:T003 | Emily | No, she just started yelling at me. I felt like everyone was looking at me and judging me.\n4 | cc-train-episode-229686:P01:T004 | James | I'm sorry that happened to you. Have you talked to your boss about how it made you feel?\n5 | cc-train-episode-229686:P01:T005 | Emily | Not yet, but I plan to. I don't want to let her think that kind of behavior is acceptable.\n6 | cc-train-episode-229686:P01:T006 | James | I agree. It's important to stand up for yourself and communicate your boundaries. Maybe you can ask to have a private meeting with her to talk about what happened.\n7 | cc-train-episode-229686:P01:T007 | Emily | That's a good idea. I don't want to cause any conflict, but I also don't want to be treated like that again.\n8 | cc-train-episode-229686:P01:T008 | James | Definitely. And remember, it's okay to set boundaries and advocate for yourself in the workplace. You deserve to be treated with respect.\n9 | cc-train-episode-229686:P02:T001 | Emily | Hey, I brought your stuff to the office today. Sorry it took me a few days to get it back to you.\n10 | cc-train-episode-229686:P02:T002 | James | Thank you so much! I was worried I lost everything when I left it at your place.\n11 | cc-train-episode-229686:P02:T003 | Emily | No problem. I wanted to make sure I got everything back to you safely. \n12 | cc-train-episode-229686:P02:T004 | James | You're always so considerate. I appreciate that about you.\n13 | cc-train-episode-229686:P02:T005 | Emily | Thanks, I try my best to be thoughtful towards others.\n14 | cc-train-episode-229686:P02:T006 | James | Speaking of being thoughtful, have things improved with your boss since the incident last week?\n15 | cc-train-episode-229686:P02:T007 | Emily | Not really. We haven't had much interaction since then, but I'm still pretty upset about it. It's hard to let it go.\n16 | cc-train-episode-229686:P02:T008 | James | I can imagine. Do you think it's worth talking to her about how you felt?\n17 | cc-train-episode-229686:P02:T009 | Emily | I'm not sure. I don't want to cause any more problems, but at the same time, I don't want her to treat me or anyone else that way in the future.\n18 | cc-train-episode-229686:P02:T010 | James | That's understandable. Maybe it's worth talking to HR about it first before approaching your boss directly.\n19 | cc-train-episode-229686:P02:T011 | Emily | Yeah, I didn't think of that. Thanks for the suggestion.\n20 | cc-train-episode-229686:P03:T001 | Emily | I've been thinking a lot about my family lately.\n21 | cc-train-episode-229686:P03:T002 | James | What about them?\n22 | cc-train-episode-229686:P03:T003 | Emily | I just feel like I need to step up and be more responsible. They depend on me.\n23 | cc-train-episode-229686:P03:T004 | James | That sounds like a good idea. What do you plan on doing?\n24 | cc-train-episode-229686:P03:T005 | Emily | Well, I've been putting in applications at different places. I really want to get a job and start providing for them.\n25 | cc-train-episode-229686:P03:T006 | James | That's really admirable of you. I'm sure they'll appreciate it.\n26 | cc-train-episode-229686:P03:T007 | Emily | Yeah, I just hate feeling like I'm not doing enough for them. Especially after that incident with my boss.\n27 | cc-train-episode-229686:P03:T008 | James | Speaking of that, have things improved at work?\n28 | cc-train-episode-229686:P03:T009 | Emily | A little bit, but I still feel like I'm walking on eggshells around my boss. It's tough.\n29 | cc-train-episode-229686:P03:T010 | James | Just hang in there. And remember, getting a job and providing for your family is a great way to take control of your life and your happiness.\n30 | cc-train-episode-229686:P04:T001 | Emily | Hey, James, I've decided to adopt your attitude and be more popular like you.\n31 | cc-train-episode-229686:P04:T002 | James | Oh, really? That's interesting, Emily. But, just so you know, popularity isn't everything. It's more important to be true to yourself.\n32 | cc-train-episode-229686:P04:T003 | Emily | I know, but I want people to like me and admire me like they do to you.\n33 | cc-train-episode-229686:P04:T004 | James | Well, I appreciate that, Emily. But, being popular shouldn't be the goal. It should come naturally when you are kind and friendly to others.\n34 | cc-train-episode-229686:P04:T005 | Emily | That's a good point. I think I've been too focused on my image, and I need to change my attitude. By the way, thanks for returning my stuff and for being such a good friend.\n35 | cc-train-episode-229686:P04:T006 | James | No problem, Emily. That's what friends are for. And I'm glad to see that you're starting to prioritize what's truly important in life. \n36 | cc-train-episode-229686:P04:T007 | Emily | Yeah, I realized that I have a responsibility to my family, and I want to be more responsible by getting a job and providing for them.\n37 | cc-train-episode-229686:P04:T008 | James | That's a great idea, Emily. Just remember to not lose sight of who you are and what truly matters. I'm here to support you in any way I can.\n38 | cc-train-episode-229686:P05:T001 | Emily | What's that noise? Do you hear it?\n39 | cc-train-episode-229686:P05:T002 | James | Yeah, it sounds like a fan.\n40 | cc-train-episode-229686:P05:T003 | Emily | A fan? Where is it coming from?\n41 | cc-train-episode-229686:P05:T004 | James | I think it's coming from the breakroom. Maybe someone left the fan on.\n42 | cc-train-episode-229686:P05:T005 | Emily | Oh, okay. I'll go check it out.\n43 | cc-train-episode-229686:P05:T006 | James | Sure, go ahead. \n44 | cc-train-episode-229686:P05:T007 | Emily | (returns) You were right, it was the fan in the breakroom. Thanks for telling me where it was coming from.\n45 | cc-train-episode-229686:P05:T008 | James | No problem. Hey, speaking of responsibility, how's your job search going?\n46 | cc-train-episode-229686:P05:T009 | Emily | It's going well, actually. I have a few interviews lined up and I'm feeling hopeful.\n47 | cc-train-episode-229686:P05:T010 | James | That's great to hear. I'm sure you'll find something soon.\n48 | cc-train-episode-229686:P05:T011 | Emily | Thanks for the encouragement. And by the way, I hope you don't mind, but I've been trying to adopt some of your positive qualities. \n49 | cc-train-episode-229686:P05:T012 | James | Really? That's interesting. Which qualities specifically?\n50 | cc-train-episode-229686:P05:T013 | Emily | Well, I noticed that you're really popular around here, and I admire that. So I started trying to dress like you and act like you.\n51 | cc-train-episode-229686:P05:T014 | James | (laughs) That's flattering, but you don't have to change for anyone. Just be yourself.\n52 | cc-train-episode-229686:P05:T015 | Emily | You're right. I shouldn't try too hard to be someone else. But I do look up to you as a role model.\n53 | cc-train-episode-229686:P05:T016 | James | That's sweet of you to say. Just remember that being popular isn't everything. What's most important is being confident and comfortable in your own skin.\n54 | cc-train-episode-229686:P05:T017 | Emily | You're right. Thanks for the advice, I really appreciate it.\n55 | R01:S01:T001 | Emily | I've been thinking about what you said, James. I need to address what happened with my boss, and I think I'll start by asking for a private meeting.\n56 | R01:S01:T002 | James | That's a solid move. She might not realize how it affected you, and it's important to make your voice heard.\n57 | R01:S01:T003 | Emily | I'm nervous, but I know I can't let it slide. I'll send her an email today to set something up.\n58 | R01:S01:T004 | James | Good. Let me know if you need help drafting it. You don't have to do this alone.\n59 | R01:S01:T005 | Emily | Thanks, I might take you up on that. I want to make sure I come across as professional but also clear about my feelings.\n60 | R01:S01:T006 | James | Exactly. You can say you'd like to discuss some feedback and how to ensure a more respectful work environment.\n61 | R01:S01:T007 | Emily | I like that phrasing. It sounds like I'm not attacking her, just asking for better communication.\n62 | R01:S01:T008 | James | That's the right approach. You're not just venting—you're advocating for yourself and your team.\n63 | R01:S01:T009 | Emily | I'll do that. I just hope she takes it seriously and doesn't get defensive.\n64 | R01:S01:T010 | James | She might, or she might not. Either way, you've taken the first step. That's what matters.\n65 | R01:S01:T011 | Emily | I guess I just need to be ready for any response. I'll let you know how it goes.\n66 | R01:S01:T012 | James | You got this, Emily. And if she doesn't listen, HR is always an option. You're not alone in this.\n67 | R01:S01:T013 | Emily | I'll keep that in mind. I just want to make sure I don't end up in the same situation again.\n68 | R01:S01:T014 | James | You won't. You're taking control of your environment now. That's powerful.\n69 | R01:S01:T015 | Emily | I've just received a reply from her—she agreed to meet next Tuesday at 3 PM. I'll make sure to confirm the time and let her know I want to discuss feedback and communication.\n70 | R01:S01:T016 | James | Great! That's a concrete step. Just remember to stay calm and focused on your goals during the meeting.\n71 | R01:S01:T017 | Emily | I will. I'm going to prepare a few points to make sure I cover everything clearly.\n72 | R01:S01:T018 | James | That's smart. Let me know if you want to run them by me before the meeting.\n73 | R01:S01:T019 | Emily | I appreciate that. I'll send you the draft once I have it.\n74 | R01:S01:T020 | James | Looking forward to it. You've got this, Emily.\n75 | R01:S01:T021 | Emily | Thanks, James. I feel more confident now knowing I have support.\n76 | R01:S02:T001 | Emily | Hey James, I just went to check out that noise you mentioned earlier. It was definitely the fan in the breakroom.\n77 | R01:S02:T002 | James | Oh, good. I was worried it might be something else. Let's go turn it off.\n78 | R01:S02:T003 | Emily | Sure. I'll just grab my phone to take a quick picture of the fan in case we need to show someone else later.\n79 | R01:S02:T004 | James | That's a smart idea. I'll make sure to mention it to the team during our next meeting about energy conservation.\n80 | R01:S02:T005 | Emily | You think they'll listen? I mean, I've seen people ignore these kinds of things before.\n81 | R01:S02:T006 | James | They might not, but it's still worth bringing up. Small steps lead to bigger changes.\n82 | R01:S02:T007 | Emily | Okay, I'll help you with that. But first, let's just turn the fan off and make sure no one else is using it.\n83 | R01:S02:T008 | James | Agreed. Let me check the other rooms to see if there are any other fans or devices left on.\n84 | R01:S02:T009 | Emily | I'll check the kitchen and the printer area. I don't want to miss anything.\n85 | R01:S02:T010 | James | Thanks, Emily. You're really taking this seriously. I appreciate that.\n86 | R01:S02:T011 | Emily | I do. It's not just about fixing this fan—it's about making sure the office is a better place for everyone.\n87 | R01:S02:T012 | James | Exactly. And if we can get people to be more mindful, it'll help all of us focus better.\n88 | R01:S02:T013 | Emily | I'll make a note to remind people to turn off their devices when they leave. Maybe we can put up a sign too.\n89 | R01:S02:T014 | James | That's a great idea. Let's get that done by the end of the week.\n90 | R01:S03:T001 | Emily | James, I've been thinking about how we can make the office quieter. What if we set up a noise management plan?\n91 | R01:S03:T002 | James | That's a good idea. Let's start by listing all the common noise sources we've noticed lately.\n92 | R01:S03:T003 | Emily | Okay, the fan in the breakroom, the printer in the corner, and sometimes people talking too loudly in the open area.\n93 | R01:S03:T004 | James | Right. Maybe we can suggest quiet hours or set up a sign to remind people to keep their voices down when others are working.\n94 | R01:S03:T005 | Emily | I like the quiet hours idea. It could help people focus without feeling restricted.\n95 | R01:S03:T006 | James | Exactly. And we could also ask the office manager to install sound-dampening panels in the open area.\n96 | R01:S03:T007 | Emily | That might be a bit expensive, but I think it's worth it. We could present it as a way to improve productivity.\n97 | R01:S03:T008 | James | Agreed. I'll bring it up in the next team meeting. You can help me draft the proposal.\n98 | R01:S03:T009 | Emily | Sure, I'd be happy to. I just want to make sure the office is a place where people can work without distractions.\n99 | R01:S03:T010 | James | That's exactly what I was thinking. You're really stepping up to make things better for everyone.\n100 | R01:S03:T011 | Emily | Thanks. I've been feeling like I need to take more responsibility, and this feels like a good way to do it.\n101 | R01:S03:T012 | James | You're doing great, Emily. It's not just about being responsible—it's about being proactive and leading by example.\n102 | R01:S03:T013 | Emily | I'll keep that in mind. I want to be more like you, James. Not just in popularity, but in how you handle things with confidence.\n103 | R01:S03:T014 | James | You don't have to be like me, Emily. Just be the best version of yourself. That's what matters most.\nReturn JSON only.",
+    "prompt_sha256": "e329336c44bf4621839ac0c3316e49fe4f72908eba132adcbeccf1ade8b758ca",
+    "dialogue_turn_count": 103,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-229686:P02:T004"
+          ],
+          "trigger": [
+            "cc-train-episode-229686:P04:T002"
+          ],
+          "after_state": [
+            "cc-train-episode-229686:P05:T005"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-229686:P03:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-229686:P03:T009"
+          ],
+          "after_state": [
+            "cc-train-episode-229686:P05:T009"
+          ]
+        },
+        "discriminative_variable": "personal responsibility and motivation",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          22,
+          28,
+          46
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S01:T005"
+          ],
+          "trigger": [
+            "R01:S01:T006"
+          ],
+          "after_state": [
+            "R01:S01:T015"
+          ]
+        },
+        "discriminative_variable": "approach to conflict resolution",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          59,
+          60,
+          69
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

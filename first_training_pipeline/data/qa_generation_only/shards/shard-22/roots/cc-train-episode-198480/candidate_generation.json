@@ -1,0 +1,2403 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-198480-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-198480:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-198480:P04:T001\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-198480:P04:T012\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.\ncc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?\ncc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.\ncc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?\ncc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.\ncc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?\ncc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.\ncc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!\ncc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.\ncc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?\ncc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.\ncc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.\ncc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.\ncc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?\ncc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.\ncc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.\ncc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.\ncc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?\ncc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.\ncc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?\ncc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.\ncc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.\ncc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.\ncc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.\ncc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?\ncc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.\ncc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.\ncc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.\ncc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.\ncc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.\ncc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?\ncc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?\ncc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.\ncc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?\ncc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.\ncc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?\ncc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.\ncc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.\ncc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.\ncc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.\ncc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.\ncc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.\ncc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.\ncc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.\ncc-train-episode-198480:P05:T002 | David | That's great! What did you do?\ncc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.\ncc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.\ncc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.\ncc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?\ncc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.\ncc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.\ncc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.\ncc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.\ncc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.\nR01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.\nR01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?\nR01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.\nR01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.\nR01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.\nR01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.\nR01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.\nR01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.\nR01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?\nR01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.\nR01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.\nR01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.\nR01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.\nR01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.\nR01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.\nR01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.\nR01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.\nR01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.\nR01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.\nR01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.\nR01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.\nR01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.\nR01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.\nR01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.\nR01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.\nR01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.\nR01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.\nR01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.\nR01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.\nR01:S03:T002 | David | I see. What did he say specifically?\nR01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.\nR01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.\nR01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.\nR01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.\nR01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.\nR01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.\nR01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.\nR01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.\nR01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.\nR01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.\nR01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.\nR01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?",
+      "prompt_sha256": "1a44122fe2e9d42032054476c7c4f2029ae9cddab48eade8737703934ba6a8c7",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is more confident about her proposal now?",
+          "options": {
+            "A": "She revised the timeline and budget based on her boss's feedback.",
+            "B": "She had a conversation with David about open relationships.",
+            "C": "She packed David's suitcase for his trip.",
+            "D": "She ate a fast food lunch after David returned from his trip."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following show Emily's approach to handling work challenges?",
+          "options": {
+            "A": "She revises her proposal based on feedback.",
+            "B": "She discusses personal topics like open relationships with David.",
+            "C": "She packs David's suitcase for his trip.",
+            "D": "She prepares a backup plan for her proposal.",
+            "E": "She eats fast food for convenience."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S03:T007",
+            "R01:S01:T003",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's process of handling her proposal.",
+          "options": {},
+          "items": {
+            "I1": "Emily submitted her proposal to her boss.",
+            "I2": "Emily revised the proposal based on feedback.",
+            "I3": "Emily prepared a backup plan.",
+            "I4": "Emily felt nervous about submitting the proposal."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T005",
+            "R01:S01:T003",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S01:T003",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents Emily's mindset when handling her proposal?",
+          "options": {
+            "A": "She is relying on luck to get approval.",
+            "B": "She is preparing for possible feedback and making improvements.",
+            "C": "She is avoiding any discussion about her work with David.",
+            "D": "She is only focused on the success of the marketing campaign."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T005",
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T003"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-198480-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.\ncc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?\ncc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.\ncc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?\ncc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.\ncc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?\ncc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.\ncc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!\ncc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.\ncc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?\ncc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.\ncc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.\ncc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.\ncc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?\ncc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.\ncc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.\ncc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.\ncc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?\ncc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.\ncc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?\ncc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.\ncc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.\ncc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.\ncc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.\ncc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?\ncc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.\ncc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.\ncc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.\ncc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.\ncc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.\ncc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?\ncc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?\ncc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.\ncc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?\ncc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.\ncc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?\ncc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.\ncc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.\ncc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.\ncc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.\ncc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.\ncc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.\ncc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.\ncc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.\ncc-train-episode-198480:P05:T002 | David | That's great! What did you do?\ncc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.\ncc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.\ncc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.\ncc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?\ncc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.\ncc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.\ncc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.\ncc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.\ncc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.\nR01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.\nR01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?\nR01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.\nR01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.\nR01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.\nR01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.\nR01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.\nR01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.\nR01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?\nR01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.\nR01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.\nR01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.\nR01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.\nR01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.\nR01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.\nR01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.\nR01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.\nR01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.\nR01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.\nR01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.\nR01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.\nR01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.\nR01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.\nR01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.\nR01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.\nR01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.\nR01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.\nR01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.\nR01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.\nR01:S03:T002 | David | I see. What did he say specifically?\nR01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.\nR01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.\nR01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.\nR01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.\nR01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.\nR01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.\nR01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.\nR01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.\nR01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.\nR01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.\nR01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.\nR01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?",
+      "prompt_sha256": "ca2c3dec4ccded9afbdb8c84037e4c432644e878c47266c86a6ea6a531dc47fa",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do to prepare for the possibility of her boss rejecting her proposal?",
+          "options": {
+            "A": "She revised the timeline and budget based on feedback.",
+            "B": "She discussed the idea with her friend and considered an open relationship.",
+            "C": "She packed David's suitcase for his trip.",
+            "D": "She grabbed a fast food lunch to celebrate small victories."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "preparation for rejection",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily was nervous about submitting her proposal?",
+          "options": {
+            "A": "She was worried about the timeline and budget details.",
+            "B": "She was afraid of being judged for considering an open relationship.",
+            "C": "She was concerned about David's reaction to her personal life.",
+            "D": "She was unsure if her boss would approve it."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "nervousness about proposal submission",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do after receiving feedback on her proposal?",
+          "options": {
+            "A": "She decided to take a break and grab lunch.",
+            "B": "She revised the timeline and budget to make the proposal more credible.",
+            "C": "She discussed the idea with David about open relationships.",
+            "D": "She packed David's suitcase for his trip."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "response to feedback",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do to support David before his trip?",
+          "options": {
+            "A": "She revised his proposal for work.",
+            "B": "She packed his suitcase and made sure he had everything he needed.",
+            "C": "She discussed open relationships with him.",
+            "D": "She grabbed a fast food lunch with him."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "support for David's trip",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily did to support David in the past?",
+          "options": {
+            "A": "She packed his suitcase for his trip.",
+            "B": "She revised his proposal for work.",
+            "C": "She discussed open relationships with him.",
+            "D": "She grabbed a fast food lunch with him.",
+            "E": "She gave him feedback on his work."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S02:T004",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S02:T004",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "support actions for David",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gave for considering an open relationship?",
+          "options": {
+            "A": "Freedom to explore other connections without hurting the relationship.",
+            "B": "More excitement and diversity in the sex life.",
+            "C": "She wanted to be more strategic in her work.",
+            "D": "Risk of jealousy and lack of commitment.",
+            "E": "She wanted to be more open to feedback."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S04:T005",
+            "R01:S05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S04:T005",
+              "R01:S05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "reasons for considering open relationship",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily submitted her proposal for a new project.",
+            "I2": "David asked Emily about her backup plan.",
+            "I3": "Emily received feedback from her boss on the proposal.",
+            "I4": "Emily revised the timeline and budget based on the feedback."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T004",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T004",
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of proposal events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily discussed open relationships with David.",
+            "I2": "David asked Emily about her backup plan.",
+            "I3": "Emily packed David's suitcase for his trip.",
+            "I4": "Emily grabbed a fast food lunch after David's trip."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S01:T004",
+            "R01:S04:T011",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S01:T004",
+              "R01:S04:T011",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of personal and professional interactions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 6,
+        "invalid_candidate_count": 2,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-198480-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"response to rejection\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-198480:P01:T004\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-198480:P01:T007\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T004\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"response to rejection\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.\ncc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?\ncc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.\ncc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?\ncc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.\ncc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?\ncc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.\ncc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!\ncc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.\ncc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?\ncc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.\ncc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.\ncc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.\ncc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?\ncc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.\ncc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.\ncc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.\ncc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?\ncc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.\ncc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?\ncc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.\ncc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.\ncc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.\ncc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.\ncc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?\ncc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.\ncc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.\ncc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.\ncc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.\ncc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.\ncc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?\ncc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?\ncc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.\ncc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?\ncc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.\ncc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?\ncc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.\ncc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.\ncc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.\ncc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.\ncc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.\ncc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.\ncc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.\ncc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.\ncc-train-episode-198480:P05:T002 | David | That's great! What did you do?\ncc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.\ncc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.\ncc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.\ncc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?\ncc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.\ncc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.\ncc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.\ncc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.\ncc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.\nR01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.\nR01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?\nR01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.\nR01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.\nR01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.\nR01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.\nR01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.\nR01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.\nR01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?\nR01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.\nR01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.\nR01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.\nR01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.\nR01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.\nR01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.\nR01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.\nR01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.\nR01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.\nR01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.\nR01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.\nR01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.\nR01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.\nR01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.\nR01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.\nR01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.\nR01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.\nR01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.\nR01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.\nR01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.\nR01:S03:T002 | David | I see. What did he say specifically?\nR01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.\nR01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.\nR01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.\nR01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.\nR01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.\nR01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.\nR01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.\nR01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.\nR01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.\nR01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.\nR01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.\nR01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?",
+      "prompt_sha256": "4dbc929b85278e75ceb944dc71dbc8854ad5e58d9e62563896b887d97f0635bd",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What did Emily do after receiving feedback on her proposal from her boss?",
+          "options": {
+            "A": "She revised the timeline and added more budget details.",
+            "B": "She decided to abandon the proposal entirely.",
+            "C": "She asked David to submit it for her.",
+            "D": "She ignored the feedback and submitted it as is."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "response to rejection",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "How did Emily respond to the rejection of her previous proposal?",
+          "options": {
+            "A": "She ignored the feedback and submitted the same proposal again.",
+            "B": "She took the feedback and used it to improve her idea.",
+            "C": "She became angry and stopped working on projects.",
+            "D": "She left the company."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T007"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "cc-train-episode-198480:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "response to rejection",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily's response to rejection or feedback?",
+          "options": {
+            "A": "She revised her proposal based on her boss's feedback.",
+            "B": "She ignored the feedback and submitted the same proposal again.",
+            "C": "She used the feedback to improve her idea.",
+            "D": "She became angry and stopped working on projects.",
+            "E": "She prepared a backup plan in case of rejection."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S03:T007",
+            "cc-train-episode-198480:P01:T007",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "R01:S03:T007",
+              "R01:S01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-198480:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "response to rejection",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Emily's response to rejection and preparation for her current proposal.",
+          "options": {},
+          "items": {
+            "I1": "Emily prepared a backup plan.",
+            "I2": "Emily received feedback on her previous proposal.",
+            "I3": "Emily revised her current proposal based on her boss's feedback.",
+            "I4": "Emily submitted her current proposal."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T007",
+            "R01:S01:T003",
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "cc-train-episode-198480:P01:T007"
+            ],
+            "after_state": [
+              "R01:S01:T003",
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "response to rejection",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-198480-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.\ncc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?\ncc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.\ncc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?\ncc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.\ncc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?\ncc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.\ncc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!\ncc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.\ncc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?\ncc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.\ncc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.\ncc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.\ncc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?\ncc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.\ncc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.\ncc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.\ncc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?\ncc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.\ncc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?\ncc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.\ncc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.\ncc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.\ncc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.\ncc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?\ncc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.\ncc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.\ncc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.\ncc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.\ncc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.\ncc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?\ncc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?\ncc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.\ncc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?\ncc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.\ncc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?\ncc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.\ncc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.\ncc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.\ncc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.\ncc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.\ncc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.\ncc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.\ncc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.\ncc-train-episode-198480:P05:T002 | David | That's great! What did you do?\ncc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.\ncc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.\ncc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.\ncc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?\ncc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.\ncc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.\ncc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.\ncc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.\ncc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.\nR01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.\nR01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?\nR01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.\nR01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.\nR01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.\nR01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.\nR01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.\nR01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.\nR01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?\nR01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.\nR01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.\nR01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.\nR01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.\nR01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.\nR01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.\nR01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.\nR01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.\nR01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.\nR01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.\nR01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.\nR01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.\nR01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.\nR01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.\nR01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.\nR01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.\nR01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.\nR01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.\nR01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.\nR01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.\nR01:S03:T002 | David | I see. What did he say specifically?\nR01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.\nR01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.\nR01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.\nR01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.\nR01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.\nR01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.\nR01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.\nR01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.\nR01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.\nR01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.\nR01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.\nR01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?",
+      "prompt_sha256": "c906894bfd07185c06f3ef8e2f57ea04fb1e48c711e488153b5f5c5af9667e51",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily was nervous about submitting her proposal to the boss?",
+          "options": {
+            "A": "Because she had no backup plan in place.",
+            "B": "Because she was worried about the timeline being too optimistic.",
+            "C": "Because she had previously had a proposal rejected.",
+            "D": "Because she was unsure about the budget breakdown."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T005",
+            "cc-train-episode-198480:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P01:T005",
+              "cc-train-episode-198480:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "nervousness about proposal submission",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do to prepare for the possibility of her boss having concerns about the proposal?",
+          "options": {
+            "A": "She packed David's suitcase for his trip.",
+            "B": "She revised the timeline and budget breakdown.",
+            "C": "She discussed open relationships with David.",
+            "D": "She re-read the manual for the task."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T007",
+            "R01:S03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T007",
+              "R01:S03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "backup plan for proposal",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do to help David during his trip?",
+          "options": {
+            "A": "She revised his proposal for him.",
+            "B": "She discussed open relationships with him.",
+            "C": "She packed his suitcase and made sure he had everything he needed.",
+            "D": "She grabbed lunch with him after the trip."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P02:T003",
+            "cc-train-episode-198480:P03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P02:T003",
+              "cc-train-episode-198480:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "helping David during his trip",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do after David returned from his trip?",
+          "options": {
+            "A": "She submitted her proposal.",
+            "B": "She discussed open relationships with him.",
+            "C": "She grabbed lunch with him and caught up.",
+            "D": "She revised the timeline for her project."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P03:T009",
+            "cc-train-episode-198480:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P03:T009",
+              "cc-train-episode-198480:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "action after David's return",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some of the key elements Emily mentioned as important for making an open relationship work?",
+          "options": {
+            "A": "Trust",
+            "B": "Jealousy",
+            "C": "Communication",
+            "D": "Lack of commitment",
+            "E": "Mutual respect"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P04:T006",
+            "cc-train-episode-198480:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P04:T006",
+              "cc-train-episode-198480:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "elements for open relationship success",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some of the things Emily did to support David in the past?",
+          "options": {
+            "A": "She packed his suitcase for a trip.",
+            "B": "She revised his proposal for him.",
+            "C": "She helped him understand a task by re-reading the manual.",
+            "D": "She grabbed lunch with him after his trip.",
+            "E": "She discussed open relationships with him."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P02:T003",
+            "cc-train-episode-198480:P03:T009",
+            "cc-train-episode-198480:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P02:T003",
+              "cc-train-episode-198480:P03:T009",
+              "cc-train-episode-198480:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal|temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "support actions for David",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily submitted her first proposal.",
+            "I2": "David asked Emily about her backup plan.",
+            "I3": "Emily revised her proposal based on feedback.",
+            "I4": "David reminded Emily of the time she packed his suitcase."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T001",
+            "cc-train-episode-198480:P01:T004",
+            "cc-train-episode-198480:P04:T010",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P01:T001",
+              "cc-train-episode-198480:P01:T004",
+              "cc-train-episode-198480:P04:T010",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily discussed open relationships with David.",
+            "I2": "David asked Emily about her backup plan.",
+            "I3": "Emily revised her proposal based on feedback.",
+            "I4": "Emily grabbed lunch after David's trip."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P04:T001",
+            "cc-train-episode-198480:P01:T004",
+            "cc-train-episode-198480:P03:T009",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P04:T001",
+              "cc-train-episode-198480:P01:T004",
+              "cc-train-episode-198480:P03:T009",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-198480-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"proposal development timeline\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-198480:P01:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T001\"\n    ],\n    \"after_state\": [\n      \"R01:S03:T001\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"proposal development timeline\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.\ncc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?\ncc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.\ncc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?\ncc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.\ncc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?\ncc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.\ncc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!\ncc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.\ncc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?\ncc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.\ncc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.\ncc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.\ncc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?\ncc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.\ncc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.\ncc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.\ncc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?\ncc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.\ncc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?\ncc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.\ncc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.\ncc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.\ncc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.\ncc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?\ncc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.\ncc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.\ncc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.\ncc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.\ncc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.\ncc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?\ncc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?\ncc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.\ncc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?\ncc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.\ncc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?\ncc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.\ncc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.\ncc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.\ncc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.\ncc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.\ncc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.\ncc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.\ncc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.\ncc-train-episode-198480:P05:T002 | David | That's great! What did you do?\ncc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.\ncc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.\ncc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.\ncc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?\ncc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.\ncc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.\ncc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.\ncc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.\ncc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.\nR01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.\nR01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?\nR01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.\nR01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.\nR01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.\nR01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.\nR01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.\nR01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.\nR01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?\nR01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.\nR01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.\nR01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.\nR01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.\nR01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.\nR01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.\nR01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.\nR01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.\nR01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.\nR01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.\nR01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.\nR01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.\nR01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.\nR01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.\nR01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.\nR01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.\nR01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.\nR01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.\nR01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.\nR01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.\nR01:S03:T002 | David | I see. What did he say specifically?\nR01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.\nR01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.\nR01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.\nR01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.\nR01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.\nR01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.\nR01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.\nR01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.\nR01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.\nR01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.\nR01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.\nR01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?",
+      "prompt_sha256": "752a02961cefe0b870c2c68dc881f5fa6c1db8ac9ae1157049eef41225387f06",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily was nervous about submitting her proposal?",
+          "options": {
+            "A": "She was worried about the timeline being too optimistic.",
+            "B": "She was concerned about the budget breakdown being too vague.",
+            "C": "She was unsure if her boss would approve it.",
+            "D": "She was afraid of being judged for her ideas."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T005",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the timeline of Emily's proposal development?",
+          "options": {
+            "A": "She drafted it in the morning and submitted it immediately.",
+            "B": "She worked on it for weeks before submitting.",
+            "C": "She revised it after receiving feedback from her boss.",
+            "D": "She finalized it after lunch and submitted it later."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What are the key steps Emily took in the development of her proposal?",
+          "options": {
+            "A": "She drafted the proposal in the morning.",
+            "B": "She revised the timeline based on feedback.",
+            "C": "She discussed it with David during a trip.",
+            "D": "She added more details to the budget.",
+            "E": "She considered a backup plan in case of rejection."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T001",
+            "R01:S01:T003",
+            "R01:S03:T007",
+            "R01:S01:T005",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-198480:P01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S03:T007",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's proposal development process.",
+          "options": {},
+          "items": {
+            "I1": "Emily drafted the proposal in the morning.",
+            "I2": "She revised the timeline and budget based on feedback.",
+            "I3": "She submitted the proposal to her boss.",
+            "I4": "She considered a backup plan in case of rejection."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T001",
+            "R01:S01:T003",
+            "R01:S01:T009",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-198480:P01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S01:T009",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {
+          "multi_select": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-198480-contract_guided-repair-I003",
+    "repair_of": "cc-train-episode-198480-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"proposal development timeline\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-198480:P01:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T001\"\n    ],\n    \"after_state\": [\n      \"R01:S03:T001\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"proposal development timeline\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.\ncc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?\ncc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.\ncc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?\ncc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.\ncc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?\ncc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.\ncc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!\ncc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.\ncc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?\ncc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.\ncc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.\ncc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.\ncc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?\ncc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.\ncc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.\ncc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.\ncc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?\ncc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.\ncc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?\ncc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.\ncc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.\ncc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.\ncc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.\ncc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?\ncc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.\ncc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.\ncc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.\ncc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.\ncc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.\ncc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?\ncc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?\ncc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.\ncc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?\ncc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.\ncc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?\ncc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.\ncc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.\ncc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.\ncc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.\ncc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.\ncc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.\ncc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.\ncc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.\ncc-train-episode-198480:P05:T002 | David | That's great! What did you do?\ncc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.\ncc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.\ncc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.\ncc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?\ncc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.\ncc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.\ncc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.\ncc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.\ncc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.\nR01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.\nR01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?\nR01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.\nR01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.\nR01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.\nR01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.\nR01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.\nR01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.\nR01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?\nR01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.\nR01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.\nR01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.\nR01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.\nR01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.\nR01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.\nR01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.\nR01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.\nR01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.\nR01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.\nR01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.\nR01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.\nR01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.\nR01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.\nR01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.\nR01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.\nR01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.\nR01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.\nR01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.\nR01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.\nR01:S03:T002 | David | I see. What did he say specifically?\nR01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.\nR01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.\nR01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.\nR01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.\nR01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.\nR01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.\nR01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.\nR01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.\nR01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.\nR01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.\nR01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.\nR01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?\nREPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"What was the main reason Emily was nervous about submitting her proposal?\", \"options\": {\"A\": \"She was worried about the timeline being too optimistic.\", \"B\": \"She was concerned about the budget breakdown being too vague.\", \"C\": \"She was unsure if her boss would approve it.\", \"D\": \"She was afraid of being judged for her ideas.\"}, \"correct_option\": \"C\", \"gold\": [\"C\"], \"evidence_refs\": [\"R01:S01:T001\", \"R01:S01:T005\", \"R01:S03:T007\"], \"evidence_groups\": {\"before_state\": [\"R01:S01:T001\"], \"trigger\": [\"R01:S01:T005\"], \"after_state\": [\"R01:S03:T007\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"proposal development timeline\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"single_choice\", \"question\": \"Which of the following best describes the timeline of Emily's proposal development?\", \"options\": {\"A\": \"She drafted it in the morning and submitted it immediately.\", \"B\": \"She worked on it for weeks before submitting.\", \"C\": \"She revised it after receiving feedback from her boss.\", \"D\": \"She finalized it after lunch and submitted it later.\"}, \"correct_option\": \"D\", \"gold\": [\"D\"], \"evidence_refs\": [\"R01:S01:T001\", \"R01:S01:T003\", \"R01:S03:T001\", \"R01:S03:T007\"], \"evidence_groups\": {\"before_state\": [\"R01:S01:T001\"], \"trigger\": [\"R01:S01:T003\"], \"after_state\": [\"R01:S03:T001\", \"R01:S03:T007\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"proposal development timeline\", \"hypothesized_reasoning_type\": \"temporal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"What are the key steps Emily took in the development of her proposal?\", \"options\": {\"A\": \"She drafted the proposal in the morning.\", \"B\": \"She revised the timeline based on feedback.\", \"C\": \"She discussed it with David during a trip.\", \"D\": \"She added more details to the budget.\", \"E\": \"She considered a backup plan in case of rejection.\"}, \"correct_option\": \"A,B,D,E\", \"gold\": [\"A\", \"B\", \"D\", \"E\"], \"evidence_refs\": [\"cc-train-episode-198480:P01:T001\", \"R01:S01:T003\", \"R01:S03:T007\", \"R01:S01:T005\", \"R01:S03:T007\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-198480:P01:T001\"], \"trigger\": [\"R01:S01:T003\"], \"after_state\": [\"R01:S03:T007\", \"R01:S01:T005\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"proposal development timeline\", \"hypothesized_reasoning_type\": \"temporal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Arrange the following events in the order they occurred in Emily's proposal development process.\", \"options\": {\"I1\": \"Emily drafted the proposal in the morning.\", \"I2\": \"She revised the timeline and budget based on feedback.\", \"I3\": \"She submitted the proposal to her boss.\", \"I4\": \"She considered a backup plan in case of rejection.\"}, \"correct_option\": \"I1,I4,I3,I2\", \"gold\": [\"I1\", \"I4\", \"I3\", \"I2\"], \"evidence_refs\": [\"cc-train-episode-198480:P01:T001\", \"R01:S01:T003\", \"R01:S01:T009\", \"R01:S03:T007\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-198480:P01:T001\"], \"trigger\": [\"R01:S01:T003\"], \"after_state\": [\"R01:S01:T009\", \"R01:S03:T007\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"proposal development timeline\", \"hypothesized_reasoning_type\": \"temporal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "8eebe168dc131047c429fcad36d7d7cc525b446185f27676338c5fdb7daa20b6",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily was nervous about submitting her proposal?",
+          "options": {
+            "A": "She was worried about the timeline being too optimistic.",
+            "B": "She was concerned about the budget breakdown being too vague.",
+            "C": "She was unsure if her boss would approve it.",
+            "D": "She was afraid of being judged for her ideas."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the timeline of Emily's proposal development?",
+          "options": {
+            "A": "She drafted it in the morning and submitted it immediately.",
+            "B": "She worked on it for weeks before submitting.",
+            "C": "She revised it after receiving feedback from her boss.",
+            "D": "She finalized it after lunch and submitted it later."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What are the key steps Emily took in the development of her proposal?",
+          "options": {
+            "A": "She drafted the proposal in the morning.",
+            "B": "She revised the timeline based on feedback.",
+            "C": "She discussed it with David during a trip.",
+            "D": "She added more details to the budget.",
+            "E": "She considered a backup plan in case of rejection."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T001",
+            "R01:S01:T003",
+            "R01:S03:T007",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-198480:P01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S03:T007",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's proposal development process.",
+          "options": {},
+          "items": {
+            "I1": "Emily drafted the proposal in the morning.",
+            "I2": "She revised the timeline and budget based on feedback.",
+            "I3": "She submitted the proposal to her boss.",
+            "I4": "She considered a backup plan in case of rejection."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T001",
+            "R01:S01:T003",
+            "R01:S01:T009",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-198480:P01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "R01:S01:T009",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal development timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "f93191a6b4e8010ac75655973b9aa827ca6cb539fa04bca389102ee98a81f3f0"
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-198480-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"temporal_evolution\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-198480:P01:T001 | Emily | Hey, David! I spent the morning drafting a proposal for a new project at work. I'm excited to submit my idea to the boss.\ncc-train-episode-198480:P01:T002 | David | That's great news, Emily! What's the project about?\ncc-train-episode-198480:P01:T003 | Emily | It's a new marketing campaign for our latest product. I had a lot of ideas and I'm sure it will be a success.\ncc-train-episode-198480:P01:T004 | David | That sounds interesting. Do you have any backup plans in case the boss doesn't approve it?\ncc-train-episode-198480:P01:T005 | Emily | I haven't thought about it yet, but I'm hoping for the best. This project has a lot of potential and I think the boss will see that.\ncc-train-episode-198480:P01:T006 | David | Well, I hope so too. Remember the last time you proposed an idea and it didn't get approved? What did you do then?\ncc-train-episode-198480:P01:T007 | Emily | Oh yeah, I remember that. I took the feedback the boss gave me and used it to improve my idea. I'm hoping it won't come to that this time, but I'll keep that in mind.\ncc-train-episode-198480:P01:T008 | David | It's always good to have a backup plan. But I hope your proposal gets approved this time. Good luck, Emily!\ncc-train-episode-198480:P01:T009 | Emily | Thanks, David! Fingers crossed.\ncc-train-episode-198480:P02:T001 | Emily | Hey, how was your trip?\ncc-train-episode-198480:P02:T002 | David | It was great, thanks for asking. The conference was really informative and I got to meet a lot of interesting people.\ncc-train-episode-198480:P02:T003 | Emily | That's great to hear. I was really worried about you traveling by yourself. That's why I packed your suitcase for you.\ncc-train-episode-198480:P02:T004 | David | Yeah, I really appreciated that. You're always so thoughtful.\ncc-train-episode-198480:P02:T005 | Emily | Well, I just wanted to make sure you had everything you needed. It reminded me of the time when I was drafting that proposal for the new project at work. Remember how excited I was when I finally finished it?\ncc-train-episode-198480:P02:T006 | David | Of course, I remember. You were working on it for weeks.\ncc-train-episode-198480:P02:T007 | Emily | Yeah, and I was so nervous when I submitted it to our boss. But in the end, my hard work paid off and the project was a success.\ncc-train-episode-198480:P02:T008 | David | It's inspiring to see how dedicated you are to your work. I'm sure that proposal was amazing.\ncc-train-episode-198480:P02:T009 | Emily | Thanks, I put a lot of time and effort into it. And I think it's important to always go above and beyond in our jobs, you know?\ncc-train-episode-198480:P02:T010 | David | Absolutely. That's how we grow and succeed in our careers. And it's also how we can help and support each other, like you did when you packed my suitcase.\ncc-train-episode-198480:P02:T011 | Emily | Exactly. We need to be there for each other, both professionally and personally. And now that you're back from your trip, how about we grab lunch together later and catch up on everything?\ncc-train-episode-198480:P03:T001 | Emily | Man, I was starving so I stopped at a fast food joint for lunch. I got a burger and fries and ate it in my car.\ncc-train-episode-198480:P03:T002 | David | Yum, that sounds delicious! I haven't had fast food in ages.\ncc-train-episode-198480:P03:T003 | Emily | It's definitely not the healthiest option, but it hit the spot.\ncc-train-episode-198480:P03:T004 | David | Yeah, I know what you mean. Sometimes you just need some greasy food.\ncc-train-episode-198480:P03:T005 | Emily | Speaking of food, remember when I packed your suitcase for your trip and made sure you had everything you needed?\ncc-train-episode-198480:P03:T006 | David | Oh my gosh, yes! That was so sweet of you. I really appreciated it.\ncc-train-episode-198480:P03:T007 | Emily | I just wanted to make sure you had everything you needed, especially since you were flying alone.\ncc-train-episode-198480:P03:T008 | David | It meant a lot to me. You're such a good friend.\ncc-train-episode-198480:P03:T009 | Emily | Aw, thanks. You're a great friend too. And I hope my proposal for the new project at work gets approved.\ncc-train-episode-198480:P03:T010 | David | I'm sure it will! You put a lot of effort into it, and it sounds like a really great idea.\ncc-train-episode-198480:P04:T001 | Emily | Hey, have you ever thought about having an open relationship?\ncc-train-episode-198480:P04:T002 | David | Oh, that's an interesting topic. Why do you ask?\ncc-train-episode-198480:P04:T003 | Emily | A friend of mine brought it up and we talked about it for a while. I'm actually considering it.\ncc-train-episode-198480:P04:T004 | David | Really? I've never thought about being in an open relationship. What are the pros and cons from your perspective?\ncc-train-episode-198480:P04:T005 | Emily | Well, the pros are having the freedom to explore other connections without hurting our relationship, and it could bring more excitement and diversity to our sex lives. But the cons are the risk of jealousy, lack of commitment, and not knowing where we stand with each other.\ncc-train-episode-198480:P04:T006 | David | I can see where you're coming from, but I think it takes a lot of trust, communication, and mutual respect to make an open relationship work. Have you set any ground rules or boundaries with your friend?\ncc-train-episode-198480:P04:T007 | Emily | Yes, we agreed that we would always use protection, disclose all partners beforehand, and prioritize our primary relationship above all else. It's important to maintain honesty and transparency.\ncc-train-episode-198480:P04:T008 | David | I can understand that. I think it's great that you're open-minded and exploring different options. It's important to find what works for you and your partner(s), as long as it's consensual and ethical.\ncc-train-episode-198480:P04:T009 | Emily | I completely agree. It's not for everyone, but it's worth exploring and discussing with your partner. It's better to have an open dialogue than to keep your desires and feelings bottled up.\ncc-train-episode-198480:P04:T010 | David | That's true. Speaking of communication, remember when you helped me pack for my trip a couple of years ago? That was so thoughtful of you.\ncc-train-episode-198480:P04:T011 | Emily | Of course! I just wanted to make sure you had everything you needed and felt comfortable. And remember when I stopped at a fast food restaurant for lunch a few hours after that? Sometimes, fast food is just convenient and satisfying.\ncc-train-episode-198480:P04:T012 | David | Haha, yeah, I can relate. Anyway, it's great talking to you about these things. I always learn something new.\ncc-train-episode-198480:P04:T013 | Emily | Same here. It's refreshing to have open-minded conversations with colleagues.\ncc-train-episode-198480:P05:T001 | Emily | I was struggling with that task earlier, but I think I figured it out.\ncc-train-episode-198480:P05:T002 | David | That's great! What did you do?\ncc-train-episode-198480:P05:T003 | Emily | I just re-read the manual. It helped me better understand what I was supposed to do.\ncc-train-episode-198480:P05:T004 | David | Ah, I see. That makes sense. Reminds me of that time when I was packing for my trip and you helped me out.\ncc-train-episode-198480:P05:T005 | Emily | Yeah, I remember that. I just wanted to make sure you had everything you needed since you were flying alone.\ncc-train-episode-198480:P05:T006 | David | You really took care of me. And speaking of taking care, do you remember when we talked about that open relationship idea a few years ago?\ncc-train-episode-198480:P05:T007 | Emily | Yeah, I do. We had a pretty deep discussion about it and came to a mutual agreement.\ncc-train-episode-198480:P05:T008 | David | It was definitely an interesting conversation. It's nice that we can have open and honest discussions like that.\ncc-train-episode-198480:P05:T009 | Emily | Absolutely. It's always good to be able to share our thoughts and feelings with one another.\ncc-train-episode-198480:P05:T010 | David | And I'm glad that today's topic was a positive one. It's nice to share good news, even if it's just about understanding a task better.\ncc-train-episode-198480:P05:T011 | Emily | Agreed. Small victories can still be worth celebrating.\nR01:S01:T001 | Emily | I just finished reviewing my proposal one last time. It's ready to go, and I'm feeling more confident than I did this morning.\nR01:S01:T002 | David | That's fantastic, Emily. I know how much work you put into it. Are you going to submit it today?\nR01:S01:T003 | Emily | Yes, I'm going to send it over right after lunch. I also started thinking about a backup plan, just in case the boss has some concerns.\nR01:S01:T004 | David | You're being really proactive. I remember when your last proposal got rejected, and you used the feedback to improve it. That worked out well for you.\nR01:S01:T005 | Emily | Exactly. I learned that it's important to be prepared for any outcome. I don't want to be caught off guard this time.\nR01:S01:T006 | David | I'm sure the boss will appreciate your effort. If they do have any issues, you'll be ready to adapt.\nR01:S01:T007 | Emily | Thanks, David. I know I can count on you to support me, whether it's professionally or personally.\nR01:S01:T008 | David | Always. You've helped me out before, like when you packed my suitcase for that trip. I remember how much that meant to me.\nR01:S01:T009 | Emily | I just wanted to make sure you had everything you needed. That's what friends are for, right?\nR01:S01:T010 | David | Absolutely. And now, you're doing the same for yourself by preparing a backup plan. That's smart.\nR01:S01:T011 | Emily | I'm trying to be more strategic. I don't want to rely on luck this time—I want to be ready for anything.\nR01:S01:T012 | David | I respect that mindset. You're not just thinking about the proposal, you're thinking about your growth and your relationship with your work.\nR01:S01:T013 | Emily | I think that's the key. Growth happens when we're open to feedback and ready to pivot when needed.\nR01:S01:T014 | David | Well, I'm here if you need anything. And I'm sure your boss will be impressed with what you've got.\nR01:S02:T001 | Emily | David, I've been thinking a lot about how much your support means to me. It's not just in work, but in life too.\nR01:S02:T002 | David | I know. You've always been there for me, whether it was packing my suitcase or helping me through tough decisions.\nR01:S02:T003 | Emily | It's about being there for each other, no matter what. I remember when we talked about open relationships a few years back, and how honest we were with each other.\nR01:S02:T004 | David | That was a really open and trusting conversation. I think that's what makes our friendship so strong—being able to talk about anything without judgment.\nR01:S02:T005 | Emily | Exactly. I think that kind of trust is what helps us support each other in all areas of life, whether it's work or personal choices.\nR01:S02:T006 | David | I agree. You've always been someone I can rely on, and I know I can be there for you too. Like when you packed my suitcase for that trip.\nR01:S02:T007 | Emily | That was just one of many times I wanted to make sure you were taken care of. I think we both know we can count on each other.\nR01:S02:T008 | David | Yeah, and it's not just about the big things. It's also about the small moments, like when you grabbed lunch after my trip and we caught up.\nR01:S02:T009 | Emily | Right. Those little things build up to something bigger. I think that's why our conversations are so meaningful.\nR01:S02:T010 | David | I think so too. It's rare to find someone who listens and supports you without hesitation.\nR01:S02:T011 | Emily | And I'm grateful for that. I know I can always come to you with anything, and I hope you feel the same about me.\nR01:S02:T012 | David | I do. You're one of the few people I can be completely honest with, and that's a gift.\nR01:S02:T013 | Emily | I think we're lucky to have each other. It's not just about work—it's about being there for each other in every way.\nR01:S02:T014 | David | Agreed. I'm always here for you, Emily. And I know you're here for me too.\nR01:S03:T001 | Emily | I just got the feedback from my boss on the proposal. It's not bad, but there are a few areas he wants me to revise.\nR01:S03:T002 | David | I see. What did he say specifically?\nR01:S03:T003 | Emily | He mentioned that the timeline is a bit optimistic and that the budget breakdown needs more detail. I'm going to work on those points now.\nR01:S03:T004 | David | That's a solid start. I remember how nervous you were when you submitted your last proposal, and how you handled the feedback.\nR01:S03:T005 | Emily | Yeah, I took it as a chance to improve. This time, I'm going to be even more thorough. I don't want to repeat the same mistakes.\nR01:S03:T006 | David | You're already ahead of the game. I'm sure the revised version will be even stronger than the first one.\nR01:S03:T007 | Emily | Thanks, David. I've been revising the sections he mentioned. I've added more specifics to the budget and adjusted the timeline to be more realistic.\nR01:S03:T008 | David | That sounds like a great approach. You're not just making changes—you're making improvements based on real input.\nR01:S03:T009 | Emily | Exactly. I think this is going to make the proposal more credible and easier to approve. I'm going to send it back to him this afternoon.\nR01:S03:T010 | David | I'm impressed with how quickly you're adapting. You're really taking this seriously.\nR01:S03:T011 | Emily | I want to make sure it's the best it can be. I owe it to myself and to the team if it gets approved.\nR01:S03:T012 | David | You're doing the right thing. I remember how much you worked on that last proposal, and it paid off. This one will too.\nR01:S03:T013 | Emily | I hope so. I'm ready for the next round. It's just a matter of time before we get the go-ahead.\nR01:S03:T014 | David | I'm sure of it. And if not, you've got a backup plan ready, right?",
+      "prompt_sha256": "afb43e7635cddca40e446f7637b6cc621c000adfe564ae696021f27dc825b973",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was Emily's main reason for preparing a backup plan for her proposal?",
+          "options": {
+            "A": "To ensure she could adapt if the boss had concerns",
+            "B": "To make the proposal more exciting for the boss",
+            "C": "To avoid having to talk to David about it",
+            "D": "To prove she was more experienced than her colleagues"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P01:T004",
+            "R01:S01:T003",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P01:T004",
+              "R01:S01:T003",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "backup plan preparation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do after her boss gave feedback on her proposal?",
+          "options": {
+            "A": "She immediately submitted the revised version",
+            "B": "She revised the timeline and budget sections",
+            "C": "She decided to abandon the proposal",
+            "D": "She asked David to submit it for her"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T007",
+            "R01:S03:T008",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T007",
+              "R01:S03:T008",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "response to feedback",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily do to help David before his trip?",
+          "options": {
+            "A": "She gave him a detailed itinerary",
+            "B": "She packed his suitcase for him",
+            "C": "She booked his flight",
+            "D": "She sent him a care package"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-198480:P02:T003",
+            "cc-train-episode-198480:P03:T007",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-198480:P02:T003",
+              "cc-train-episode-198480:P03:T007",
+              "R01:S02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "pre-trip assistance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about the importance of communication in her conversation with David?",
+          "options": {
+            "A": "It's only important for work-related topics",
+            "B": "It's essential for personal and professional growth",
+            "C": "It's unnecessary if you're in a committed relationship",
+            "D": "It's better to avoid it to prevent conflict"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004",
+            "R01:S02:T005",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004",
+              "R01:S02:T005",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "importance of communication",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What were the areas Emily's boss wanted her to revise in her proposal?",
+          "options": {
+            "A": "The timeline",
+            "B": "The budget breakdown",
+            "C": "The marketing strategy",
+            "D": "The team structure",
+            "E": "The project title"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T003",
+            "R01:S03:T007",
+            "R01:S03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T003",
+              "R01:S03:T007",
+              "R01:S03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "areas for revision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What did Emily and David agree was important for maintaining a strong friendship?",
+          "options": {
+            "A": "Being honest about personal choices",
+            "B": "Always eating fast food together",
+            "C": "Supporting each other in both work and life",
+            "D": "Never discussing controversial topics",
+            "E": "Having open and trusting conversations"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S02:T004",
+            "R01:S02:T005",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S02:T004",
+              "R01:S02:T005",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship values",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily submitted her proposal to the boss",
+            "I2": "Emily revised the timeline and budget based on feedback",
+            "I3": "David asked Emily about her backup plan",
+            "I4": "Emily's boss gave feedback on the proposal"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T004",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T004",
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "proposal timeline",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily talked about open relationships with David",
+            "I2": "David asked Emily about the pros and cons of open relationships",
+            "I3": "Emily mentioned packing David's suitcase for his trip",
+            "I4": "David recalled how thoughtful Emily was during his trip"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T008",
+            "R01:S01:T009",
+            "R01:S02:T003",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T008",
+              "R01:S01:T009",
+              "R01:S02:T003",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship milestones",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

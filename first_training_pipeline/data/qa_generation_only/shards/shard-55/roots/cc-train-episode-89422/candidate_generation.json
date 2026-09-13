@@ -1,0 +1,2094 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-89422-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-89422:P02:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-89422:P04:T001\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-89422:P05:T001\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-89422:P01:T001 | Emily | Hi there, sorry for being late to the meeting yesterday. \ncc-train-episode-89422:P01:T002 | James | It's okay, but you missed out on important information about your child's academic progress.\ncc-train-episode-89422:P01:T003 | Emily | I know, it was irresponsible of me. I had a lot going on and lost track of time.\ncc-train-episode-89422:P01:T004 | James | It's important to prioritize these kinds of meetings, especially since your child's education is at stake.\ncc-train-episode-89422:P01:T005 | Emily | I understand that now. I'll make sure to be more responsible and prioritize these meetings in the future.\ncc-train-episode-89422:P01:T006 | James | That's good to hear. It's important to stay involved in your child's education and stay updated on their progress.\ncc-train-episode-89422:P01:T007 | Emily | Yes, I agree. I'll also make sure to set reminders and plan my day better to avoid being late to important meetings like this.\ncc-train-episode-89422:P01:T008 | James | That sounds like a good plan. Let me know if you need any help or support in staying on track with your responsibilities.\ncc-train-episode-89422:P01:T009 | Emily | Thank you, I appreciate it. And I'll make sure to follow up on any missed information on my child's progress with the teacher. \ncc-train-episode-89422:P01:T010 | James | That's a good idea. Let's make sure we both stay involved and informed about our children's education.\ncc-train-episode-89422:P02:T001 | Emily | Oh my goodness, I'm so glad I found you!\ncc-train-episode-89422:P02:T002 | James | What's going on? Why are you so out of breath?\ncc-train-episode-89422:P02:T003 | Emily | It's such a long story, but basically I lost my phone and I was afraid I wouldn't be able to find you.\ncc-train-episode-89422:P02:T004 | James | Is that all?\ncc-train-episode-89422:P02:T005 | Emily | No, it's not. I realized how much I rely on my phone and how much it consumes my life. I need to be more responsible with it.\ncc-train-episode-89422:P02:T006 | James | That's a good realization to have. It's important to disconnect sometimes.\ncc-train-episode-89422:P02:T007 | Emily | Speaking of being responsible, I wanted to apologize again for being late to that school meeting.\ncc-train-episode-89422:P02:T008 | James | It's okay, but it is important to be present for those things.\ncc-train-episode-89422:P02:T009 | Emily | I know, I know. I'm going to make sure I prioritize being on time and attending those important meetings in the future.\ncc-train-episode-89422:P02:T010 | James | That's great to hear. It's all about making progress and growth.\ncc-train-episode-89422:P03:T001 | Emily | Oh no, I just took a bad fall outside my house and I think I sprained my ankle!\ncc-train-episode-89422:P03:T002 | James | Are you okay? Do you need me to call an ambulance?\ncc-train-episode-89422:P03:T003 | Emily | No, no it's not that serious. But I can't put any weight on my foot, so I'll need some help getting inside.\ncc-train-episode-89422:P03:T004 | James | Of course, let me help you up and I'll walk you inside. Do you have any ice or anything to put on it?\ncc-train-episode-89422:P03:T005 | Emily | Yeah, I have an ice pack in the freezer. Thank you for helping me, I don't know what I would do without you.\ncc-train-episode-89422:P03:T006 | James | Don't worry about it, that's what neighbors are for. But be careful next time, we don't want you getting hurt again.\ncc-train-episode-89422:P03:T007 | Emily | You're right, I really need to start paying more attention to where I'm walking. Speaking of being careful, do you remember that time when I rushed to find you and almost knocked over a bunch of people in the process?\ncc-train-episode-89422:P03:T008 | James | Ha! Yes, I remember. You were so panicked and I was just standing there wondering what was going on.\ncc-train-episode-89422:P03:T009 | Emily | I'm sorry about that, but I was just so relieved to find you. And now, I'm relieved to have you here to help me out again.\ncc-train-episode-89422:P03:T010 | James | Anytime, neighbor. Let me grab that ice pack and we'll get you settled in.\ncc-train-episode-89422:P04:T001 | Emily | You know what, I've always loved reading books, but after volunteering at the library, I now feel inspired to pursue a degree in library science. \ncc-train-episode-89422:P04:T002 | James | That's fantastic! I can definitely see you thriving in that field. It's great that you're following your passion.\ncc-train-episode-89422:P04:T003 | Emily | Yeah, I'm really excited about it. I think it's important for people to have access to books and information, especially in today's digital age.\ncc-train-episode-89422:P04:T004 | James | Speaking of books, have you had a chance to check out that new novel that just came out?\ncc-train-episode-89422:P04:T005 | Emily | Not yet, I've been so busy with researching library science programs. But I'm definitely looking forward to some leisure reading once I get everything sorted out.\ncc-train-episode-89422:P04:T006 | James | I completely understand. By the way, how's your ankle doing? Is it any better?\ncc-train-episode-89422:P04:T007 | Emily | It's slowly getting there. I've been doing the exercises that the doctor recommended, and it's starting to feel a bit better. Thanks for asking! \ncc-train-episode-89422:P04:T008 | James | I'm glad to hear it. You took quite a tumble there, I was worried for you.\ncc-train-episode-89422:P04:T009 | Emily | Yeah, it was a bit scary. But I'm just glad it wasn't anything more serious.\ncc-train-episode-89422:P04:T010 | James | Definitely. And speaking of scary moments, remember when you were rushing to find me in that crowded area a few weeks ago? I was so relieved when I finally saw you.\ncc-train-episode-89422:P04:T011 | Emily | Oh, I remember. That was such a stressful situation. But I'm just glad we were able to find each other in the end.\ncc-train-episode-89422:P05:T001 | Emily | No problem at all, James. I love holding babies. \ncc-train-episode-89422:P05:T002 | James | You're a natural at it. I don't know how you do it. My little one always squirms when I hold her. \ncc-train-episode-89422:P05:T003 | Emily | Maybe she just likes the change of scenery. Being held by someone else can be exciting for babies. \ncc-train-episode-89422:P05:T004 | James | That's a good point. Hey, remember that time I found you in the middle of a crowded event and we hugged? \ncc-train-episode-89422:P05:T005 | Emily | Yes, I remember that. I was so relieved to find you. That event was overwhelming. \ncc-train-episode-89422:P05:T006 | James | It's funny how life works out like that. Sometimes we need someone to find us and give us a hug. \ncc-train-episode-89422:P05:T007 | Emily | Definitely. And speaking of needing help, do you remember when I sprained my ankle a few weeks ago? \ncc-train-episode-89422:P05:T008 | James | Yes, I remember. How's your ankle doing now? \ncc-train-episode-89422:P05:T009 | Emily | It's much better, thanks. I took it easy and stayed off of it for a few days. Now I'm walking without any issues. \ncc-train-episode-89422:P05:T010 | James | That's great to hear. By the way, congratulations on hitting the books and pursuing a degree in library science. \ncc-train-episode-89422:P05:T011 | Emily | Thank you, James. I'm excited to start this new chapter in my life. \ncc-train-episode-89422:P05:T012 | James | You're going to be an amazing librarian. And speaking of amazing, thank you again for holding my baby while I put on my shoes. You're a lifesaver. \ncc-train-episode-89422:P05:T013 | Emily | Anytime, James. Helping each other out is what neighbors are for.\nR01:S01:T001 | Emily | I need to get caught up on what happened at the school meeting yesterday. I was late, and I don’t want to miss anything important for my child.\nR01:S01:T002 | James | You're right to be concerned. I think the best way is for you to call the teacher and ask for a summary of the meeting.\nR01:S01:T003 | Emily | That’s a good idea. I’ll give her a call right now and make sure I get all the details.\nR01:S01:T004 | James | I’m sure she’ll be happy to help. Just let me know if you need anything else from me.\nR01:S01:T005 | Emily | Thanks, James. I’ll do that. I want to make sure I’m fully informed this time.\nR01:S01:T006 | James | You’re doing the right thing. It’s better to be proactive than to miss out again.\nR01:S01:T007 | Emily | I agree. I’ve been setting reminders on my phone and planning my days more carefully. It’s just a matter of time before I get this under control.\nR01:S01:T008 | James | That’s the spirit. I know you’ll do well. Just don’t forget to take it easy on your ankle while you’re at it.\nR01:S01:T009 | Emily | I won’t. I’ve been doing the exercises the doctor recommended, and I’m feeling better every day.\nR01:S01:T010 | James | Good. I’m glad you’re taking care of yourself. Now, let’s get you back on track with your child’s progress.\nR01:S01:T011 | Emily | I just called the teacher, and she said she’d send me the summary by email today.\nR01:S01:T012 | James | That’s great. You’ll have all the information you need by the end of the day.\nR01:S01:T013 | Emily | I can’t wait to read through it and make sure I understand everything that was discussed.\nR01:S01:T014 | James | You’ll be ready. And if you need help going over it, I’m here to help too.\nR01:S02:T001 | James | Hey, Emily, I was just thinking about something. I might need some help with babysitting in the future. I know you’ve got a way with kids, and I’d really appreciate it if you were willing to help out.\nR01:S02:T002 | Emily | Oh, James, that’s very kind of you to say. I’d be more than happy to help if you ever need me to.\nR01:S02:T003 | James | I’m glad to hear that. It’s reassuring to know I can count on you for that kind of support.\nR01:S02:T004 | Emily | Of course. I’ve always enjoyed helping out with kids, and I think it’s important for neighbors to look out for each other like that.\nR01:S02:T005 | James | You’re right. I’ve been trying to be more present for my daughter, but sometimes it’s just not possible. I’m grateful for your help.\nR01:S02:T006 | Emily | You’re very welcome. I remember when I helped you hold your baby the other day, and it felt good to be able to assist.\nR01:S02:T007 | James | That was a real lifesaver. I don’t know how I’d manage without people like you around.\nR01:S02:T008 | Emily | I think we all need a little help sometimes. It’s what makes a neighborhood feel like home.\nR01:S02:T009 | James | Exactly. I’ll keep that in mind, and I’ll let you know if I ever need anything.\nR01:S02:T010 | Emily | You do that. I’m always here if you need me, and I’m happy to help out whenever I can.\nR01:S02:T011 | James | That’s good to hear. I feel more confident knowing I can rely on you for support when I need it.\nR01:S02:T012 | Emily | You should. I think it’s important to build those kinds of relationships, especially with kids involved.\nR01:S02:T013 | James | Agreed. I’m looking forward to having you as a reliable neighbor in the future.\nR01:S02:T014 | Emily | Me too, James. I’m glad we can help each other out.\nR01:S03:T001 | Emily | Hey James, I was thinking about the school meeting next week. Maybe we could go together?\nR01:S03:T002 | James | That sounds like a great idea, Emily. It would be good to have some support and stay in the loop about what's going on with the kids.\nR01:S03:T003 | Emily | Yeah, I agree. We can talk to each other about it afterward too.\nR01:S03:T004 | James | Absolutely. Let me check my schedule and see what works for both of us.\nR01:S03:T005 | Emily | I'll do the same. We should pick a time that's convenient for both of us.\nR01:S03:T006 | James | I think Thursday at 3 PM might work. I have a free afternoon then.\nR01:S03:T007 | Emily | Perfect, that's when I have a meeting with the PTA too. We can combine it.\nR01:S03:T008 | James | Awesome, that way we can both be there and have a chance to discuss things.\nR01:S03:T009 | Emily | I'm glad we're on the same page. Let's make sure we both attend that meeting.\nR01:S03:T010 | James | Deal. It'll be good to have each other's support.",
+      "prompt_sha256": "20a35463ee0114e14feff8114a4e48664c3ce0974e679a7f44c07d2b6d1d4516",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily is prioritizing being on time for meetings now?",
+          "options": {
+            "A": "She wants to stay informed about her child's academic progress.",
+            "B": "She is trying to improve her relationship with James.",
+            "C": "She is preparing for a new degree in library science.",
+            "D": "She is trying to avoid being late for social events."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P02:T007",
+            "cc-train-episode-89422:P01:T002",
+            "cc-train-episode-89422:P01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P01:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P02:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes how Emily's behavior has changed in relation to her responsibilities?",
+          "options": {
+            "A": "She is more proactive in managing her time and commitments.",
+            "B": "She is more focused on her personal hobbies.",
+            "C": "She is less concerned about her child's education.",
+            "D": "She is more likely to miss important meetings."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P02:T007",
+            "cc-train-episode-89422:P01:T005",
+            "cc-train-episode-89422:P01:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P01:T002",
+              "cc-train-episode-89422:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P02:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P01:T005",
+              "cc-train-episode-89422:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What are the factors that have contributed to Emily's realization about her responsibilities?",
+          "options": {
+            "A": "She missed an important school meeting due to being late.",
+            "B": "She lost her phone and had trouble finding James.",
+            "C": "She had a fall and sprained her ankle.",
+            "D": "She is considering a degree in library science.",
+            "E": "She helped James hold his baby and felt a sense of purpose."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T001",
+            "cc-train-episode-89422:P02:T001",
+            "cc-train-episode-89422:P03:T001",
+            "cc-train-episode-89422:P05:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P01:T001",
+              "cc-train-episode-89422:P02:T001",
+              "cc-train-episode-89422:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P02:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's journey toward being more responsible.",
+          "options": {},
+          "items": {
+            "I1": "Emily missed a school meeting due to being late.",
+            "I2": "Emily realized she needed to be more responsible with her phone.",
+            "I3": "Emily sprained her ankle and needed help from James.",
+            "I4": "Emily decided to prioritize being on time for future meetings."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T001",
+            "cc-train-episode-89422:P02:T001",
+            "cc-train-episode-89422:P03:T001",
+            "cc-train-episode-89422:P01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P01:T001",
+              "cc-train-episode-89422:P02:T001",
+              "cc-train-episode-89422:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P02:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-89422-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-89422:P01:T001 | Emily | Hi there, sorry for being late to the meeting yesterday. \ncc-train-episode-89422:P01:T002 | James | It's okay, but you missed out on important information about your child's academic progress.\ncc-train-episode-89422:P01:T003 | Emily | I know, it was irresponsible of me. I had a lot going on and lost track of time.\ncc-train-episode-89422:P01:T004 | James | It's important to prioritize these kinds of meetings, especially since your child's education is at stake.\ncc-train-episode-89422:P01:T005 | Emily | I understand that now. I'll make sure to be more responsible and prioritize these meetings in the future.\ncc-train-episode-89422:P01:T006 | James | That's good to hear. It's important to stay involved in your child's education and stay updated on their progress.\ncc-train-episode-89422:P01:T007 | Emily | Yes, I agree. I'll also make sure to set reminders and plan my day better to avoid being late to important meetings like this.\ncc-train-episode-89422:P01:T008 | James | That sounds like a good plan. Let me know if you need any help or support in staying on track with your responsibilities.\ncc-train-episode-89422:P01:T009 | Emily | Thank you, I appreciate it. And I'll make sure to follow up on any missed information on my child's progress with the teacher. \ncc-train-episode-89422:P01:T010 | James | That's a good idea. Let's make sure we both stay involved and informed about our children's education.\ncc-train-episode-89422:P02:T001 | Emily | Oh my goodness, I'm so glad I found you!\ncc-train-episode-89422:P02:T002 | James | What's going on? Why are you so out of breath?\ncc-train-episode-89422:P02:T003 | Emily | It's such a long story, but basically I lost my phone and I was afraid I wouldn't be able to find you.\ncc-train-episode-89422:P02:T004 | James | Is that all?\ncc-train-episode-89422:P02:T005 | Emily | No, it's not. I realized how much I rely on my phone and how much it consumes my life. I need to be more responsible with it.\ncc-train-episode-89422:P02:T006 | James | That's a good realization to have. It's important to disconnect sometimes.\ncc-train-episode-89422:P02:T007 | Emily | Speaking of being responsible, I wanted to apologize again for being late to that school meeting.\ncc-train-episode-89422:P02:T008 | James | It's okay, but it is important to be present for those things.\ncc-train-episode-89422:P02:T009 | Emily | I know, I know. I'm going to make sure I prioritize being on time and attending those important meetings in the future.\ncc-train-episode-89422:P02:T010 | James | That's great to hear. It's all about making progress and growth.\ncc-train-episode-89422:P03:T001 | Emily | Oh no, I just took a bad fall outside my house and I think I sprained my ankle!\ncc-train-episode-89422:P03:T002 | James | Are you okay? Do you need me to call an ambulance?\ncc-train-episode-89422:P03:T003 | Emily | No, no it's not that serious. But I can't put any weight on my foot, so I'll need some help getting inside.\ncc-train-episode-89422:P03:T004 | James | Of course, let me help you up and I'll walk you inside. Do you have any ice or anything to put on it?\ncc-train-episode-89422:P03:T005 | Emily | Yeah, I have an ice pack in the freezer. Thank you for helping me, I don't know what I would do without you.\ncc-train-episode-89422:P03:T006 | James | Don't worry about it, that's what neighbors are for. But be careful next time, we don't want you getting hurt again.\ncc-train-episode-89422:P03:T007 | Emily | You're right, I really need to start paying more attention to where I'm walking. Speaking of being careful, do you remember that time when I rushed to find you and almost knocked over a bunch of people in the process?\ncc-train-episode-89422:P03:T008 | James | Ha! Yes, I remember. You were so panicked and I was just standing there wondering what was going on.\ncc-train-episode-89422:P03:T009 | Emily | I'm sorry about that, but I was just so relieved to find you. And now, I'm relieved to have you here to help me out again.\ncc-train-episode-89422:P03:T010 | James | Anytime, neighbor. Let me grab that ice pack and we'll get you settled in.\ncc-train-episode-89422:P04:T001 | Emily | You know what, I've always loved reading books, but after volunteering at the library, I now feel inspired to pursue a degree in library science. \ncc-train-episode-89422:P04:T002 | James | That's fantastic! I can definitely see you thriving in that field. It's great that you're following your passion.\ncc-train-episode-89422:P04:T003 | Emily | Yeah, I'm really excited about it. I think it's important for people to have access to books and information, especially in today's digital age.\ncc-train-episode-89422:P04:T004 | James | Speaking of books, have you had a chance to check out that new novel that just came out?\ncc-train-episode-89422:P04:T005 | Emily | Not yet, I've been so busy with researching library science programs. But I'm definitely looking forward to some leisure reading once I get everything sorted out.\ncc-train-episode-89422:P04:T006 | James | I completely understand. By the way, how's your ankle doing? Is it any better?\ncc-train-episode-89422:P04:T007 | Emily | It's slowly getting there. I've been doing the exercises that the doctor recommended, and it's starting to feel a bit better. Thanks for asking! \ncc-train-episode-89422:P04:T008 | James | I'm glad to hear it. You took quite a tumble there, I was worried for you.\ncc-train-episode-89422:P04:T009 | Emily | Yeah, it was a bit scary. But I'm just glad it wasn't anything more serious.\ncc-train-episode-89422:P04:T010 | James | Definitely. And speaking of scary moments, remember when you were rushing to find me in that crowded area a few weeks ago? I was so relieved when I finally saw you.\ncc-train-episode-89422:P04:T011 | Emily | Oh, I remember. That was such a stressful situation. But I'm just glad we were able to find each other in the end.\ncc-train-episode-89422:P05:T001 | Emily | No problem at all, James. I love holding babies. \ncc-train-episode-89422:P05:T002 | James | You're a natural at it. I don't know how you do it. My little one always squirms when I hold her. \ncc-train-episode-89422:P05:T003 | Emily | Maybe she just likes the change of scenery. Being held by someone else can be exciting for babies. \ncc-train-episode-89422:P05:T004 | James | That's a good point. Hey, remember that time I found you in the middle of a crowded event and we hugged? \ncc-train-episode-89422:P05:T005 | Emily | Yes, I remember that. I was so relieved to find you. That event was overwhelming. \ncc-train-episode-89422:P05:T006 | James | It's funny how life works out like that. Sometimes we need someone to find us and give us a hug. \ncc-train-episode-89422:P05:T007 | Emily | Definitely. And speaking of needing help, do you remember when I sprained my ankle a few weeks ago? \ncc-train-episode-89422:P05:T008 | James | Yes, I remember. How's your ankle doing now? \ncc-train-episode-89422:P05:T009 | Emily | It's much better, thanks. I took it easy and stayed off of it for a few days. Now I'm walking without any issues. \ncc-train-episode-89422:P05:T010 | James | That's great to hear. By the way, congratulations on hitting the books and pursuing a degree in library science. \ncc-train-episode-89422:P05:T011 | Emily | Thank you, James. I'm excited to start this new chapter in my life. \ncc-train-episode-89422:P05:T012 | James | You're going to be an amazing librarian. And speaking of amazing, thank you again for holding my baby while I put on my shoes. You're a lifesaver. \ncc-train-episode-89422:P05:T013 | Emily | Anytime, James. Helping each other out is what neighbors are for.\nR01:S01:T001 | Emily | I need to get caught up on what happened at the school meeting yesterday. I was late, and I don’t want to miss anything important for my child.\nR01:S01:T002 | James | You're right to be concerned. I think the best way is for you to call the teacher and ask for a summary of the meeting.\nR01:S01:T003 | Emily | That’s a good idea. I’ll give her a call right now and make sure I get all the details.\nR01:S01:T004 | James | I’m sure she’ll be happy to help. Just let me know if you need anything else from me.\nR01:S01:T005 | Emily | Thanks, James. I’ll do that. I want to make sure I’m fully informed this time.\nR01:S01:T006 | James | You’re doing the right thing. It’s better to be proactive than to miss out again.\nR01:S01:T007 | Emily | I agree. I’ve been setting reminders on my phone and planning my days more carefully. It’s just a matter of time before I get this under control.\nR01:S01:T008 | James | That’s the spirit. I know you’ll do well. Just don’t forget to take it easy on your ankle while you’re at it.\nR01:S01:T009 | Emily | I won’t. I’ve been doing the exercises the doctor recommended, and I’m feeling better every day.\nR01:S01:T010 | James | Good. I’m glad you’re taking care of yourself. Now, let’s get you back on track with your child’s progress.\nR01:S01:T011 | Emily | I just called the teacher, and she said she’d send me the summary by email today.\nR01:S01:T012 | James | That’s great. You’ll have all the information you need by the end of the day.\nR01:S01:T013 | Emily | I can’t wait to read through it and make sure I understand everything that was discussed.\nR01:S01:T014 | James | You’ll be ready. And if you need help going over it, I’m here to help too.\nR01:S02:T001 | James | Hey, Emily, I was just thinking about something. I might need some help with babysitting in the future. I know you’ve got a way with kids, and I’d really appreciate it if you were willing to help out.\nR01:S02:T002 | Emily | Oh, James, that’s very kind of you to say. I’d be more than happy to help if you ever need me to.\nR01:S02:T003 | James | I’m glad to hear that. It’s reassuring to know I can count on you for that kind of support.\nR01:S02:T004 | Emily | Of course. I’ve always enjoyed helping out with kids, and I think it’s important for neighbors to look out for each other like that.\nR01:S02:T005 | James | You’re right. I’ve been trying to be more present for my daughter, but sometimes it’s just not possible. I’m grateful for your help.\nR01:S02:T006 | Emily | You’re very welcome. I remember when I helped you hold your baby the other day, and it felt good to be able to assist.\nR01:S02:T007 | James | That was a real lifesaver. I don’t know how I’d manage without people like you around.\nR01:S02:T008 | Emily | I think we all need a little help sometimes. It’s what makes a neighborhood feel like home.\nR01:S02:T009 | James | Exactly. I’ll keep that in mind, and I’ll let you know if I ever need anything.\nR01:S02:T010 | Emily | You do that. I’m always here if you need me, and I’m happy to help out whenever I can.\nR01:S02:T011 | James | That’s good to hear. I feel more confident knowing I can rely on you for support when I need it.\nR01:S02:T012 | Emily | You should. I think it’s important to build those kinds of relationships, especially with kids involved.\nR01:S02:T013 | James | Agreed. I’m looking forward to having you as a reliable neighbor in the future.\nR01:S02:T014 | Emily | Me too, James. I’m glad we can help each other out.\nR01:S03:T001 | Emily | Hey James, I was thinking about the school meeting next week. Maybe we could go together?\nR01:S03:T002 | James | That sounds like a great idea, Emily. It would be good to have some support and stay in the loop about what's going on with the kids.\nR01:S03:T003 | Emily | Yeah, I agree. We can talk to each other about it afterward too.\nR01:S03:T004 | James | Absolutely. Let me check my schedule and see what works for both of us.\nR01:S03:T005 | Emily | I'll do the same. We should pick a time that's convenient for both of us.\nR01:S03:T006 | James | I think Thursday at 3 PM might work. I have a free afternoon then.\nR01:S03:T007 | Emily | Perfect, that's when I have a meeting with the PTA too. We can combine it.\nR01:S03:T008 | James | Awesome, that way we can both be there and have a chance to discuss things.\nR01:S03:T009 | Emily | I'm glad we're on the same page. Let's make sure we both attend that meeting.\nR01:S03:T010 | James | Deal. It'll be good to have each other's support.",
+      "prompt_sha256": "4928f4149986f6961a6753dbf27788eb715726cb8978726ae595fbe36d52f451",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily was late to the meeting in the first conversation?",
+          "options": {
+            "A": "She had a lot going on and lost track of time.",
+            "B": "She was helping James with his baby.",
+            "C": "She was looking for James in a crowded area.",
+            "D": "She was setting reminders on her phone."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason for lateness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest Emily do to catch up on the school meeting she missed?",
+          "options": {
+            "A": "Attend the next meeting with him.",
+            "B": "Call the teacher and ask for a summary.",
+            "C": "Read a new novel.",
+            "D": "Set reminders for future meetings."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "method to catch up on missed meeting",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily say she will do to avoid being late to important meetings in the future?",
+          "options": {
+            "A": "Call the teacher for summaries.",
+            "B": "Set reminders and plan her day better.",
+            "C": "Volunteer at the library.",
+            "D": "Take more time to walk carefully."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "future action to avoid lateness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James say about Emily's realization regarding her phone use?",
+          "options": {
+            "A": "He said it was a good idea to pursue a degree in library science.",
+            "B": "He said it was important to disconnect sometimes.",
+            "C": "He said she should take it easy on her ankle.",
+            "D": "He said she should combine meetings with the PTA."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's response to Emily's realization",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily has done or plans to do to improve her responsibility?",
+          "options": {
+            "A": "Call the teacher for a summary of the meeting.",
+            "B": "Set reminders on her phone.",
+            "C": "Volunteer at the library.",
+            "D": "Plan her days more carefully.",
+            "E": "Take more time to walk carefully."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "cc-train-episode-89422:P01:T007",
+            "cc-train-episode-89422:P03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "cc-train-episode-89422:P01:T007",
+              "cc-train-episode-89422:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's actions to improve responsibility",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for being late to the meeting?",
+          "options": {
+            "A": "She had a lot going on and lost track of time.",
+            "B": "She was looking for James in a crowded area.",
+            "C": "She was helping James with his baby.",
+            "D": "She was setting reminders on her phone.",
+            "E": "She was overwhelmed at an event."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003",
+            "cc-train-episode-89422:P02:T003",
+            "cc-train-episode-89422:P05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003",
+              "cc-train-episode-89422:P02:T003",
+              "cc-train-episode-89422:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "reasons for being late",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily lost her phone and was afraid she wouldn't find James.",
+            "I2": "Emily apologized for being late to the school meeting.",
+            "I3": "Emily sprained her ankle and needed help getting inside.",
+            "I4": "Emily and James agreed to attend the school meeting together next week."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T001",
+            "cc-train-episode-89422:P03:T001",
+            "cc-train-episode-89422:P02:T001",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T001",
+              "cc-train-episode-89422:P03:T001",
+              "cc-train-episode-89422:P02:T001",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she will make sure to be more responsible with her phone.",
+            "I2": "James says he was worried about Emily's ankle.",
+            "I3": "Emily says she will follow up with the teacher on missed information.",
+            "I4": "James says he is glad to hear Emily is taking care of herself."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P02:T005",
+            "cc-train-episode-89422:P04:T007",
+            "R01:S01:T008",
+            "R01:S01:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P02:T005",
+              "cc-train-episode-89422:P04:T007",
+              "R01:S01:T008",
+              "R01:S01:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-89422-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"injury recovery process\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-89422:P03:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-89422:P03:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-89422:P04:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"injury recovery process\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-89422:P01:T001 | Emily | Hi there, sorry for being late to the meeting yesterday. \ncc-train-episode-89422:P01:T002 | James | It's okay, but you missed out on important information about your child's academic progress.\ncc-train-episode-89422:P01:T003 | Emily | I know, it was irresponsible of me. I had a lot going on and lost track of time.\ncc-train-episode-89422:P01:T004 | James | It's important to prioritize these kinds of meetings, especially since your child's education is at stake.\ncc-train-episode-89422:P01:T005 | Emily | I understand that now. I'll make sure to be more responsible and prioritize these meetings in the future.\ncc-train-episode-89422:P01:T006 | James | That's good to hear. It's important to stay involved in your child's education and stay updated on their progress.\ncc-train-episode-89422:P01:T007 | Emily | Yes, I agree. I'll also make sure to set reminders and plan my day better to avoid being late to important meetings like this.\ncc-train-episode-89422:P01:T008 | James | That sounds like a good plan. Let me know if you need any help or support in staying on track with your responsibilities.\ncc-train-episode-89422:P01:T009 | Emily | Thank you, I appreciate it. And I'll make sure to follow up on any missed information on my child's progress with the teacher. \ncc-train-episode-89422:P01:T010 | James | That's a good idea. Let's make sure we both stay involved and informed about our children's education.\ncc-train-episode-89422:P02:T001 | Emily | Oh my goodness, I'm so glad I found you!\ncc-train-episode-89422:P02:T002 | James | What's going on? Why are you so out of breath?\ncc-train-episode-89422:P02:T003 | Emily | It's such a long story, but basically I lost my phone and I was afraid I wouldn't be able to find you.\ncc-train-episode-89422:P02:T004 | James | Is that all?\ncc-train-episode-89422:P02:T005 | Emily | No, it's not. I realized how much I rely on my phone and how much it consumes my life. I need to be more responsible with it.\ncc-train-episode-89422:P02:T006 | James | That's a good realization to have. It's important to disconnect sometimes.\ncc-train-episode-89422:P02:T007 | Emily | Speaking of being responsible, I wanted to apologize again for being late to that school meeting.\ncc-train-episode-89422:P02:T008 | James | It's okay, but it is important to be present for those things.\ncc-train-episode-89422:P02:T009 | Emily | I know, I know. I'm going to make sure I prioritize being on time and attending those important meetings in the future.\ncc-train-episode-89422:P02:T010 | James | That's great to hear. It's all about making progress and growth.\ncc-train-episode-89422:P03:T001 | Emily | Oh no, I just took a bad fall outside my house and I think I sprained my ankle!\ncc-train-episode-89422:P03:T002 | James | Are you okay? Do you need me to call an ambulance?\ncc-train-episode-89422:P03:T003 | Emily | No, no it's not that serious. But I can't put any weight on my foot, so I'll need some help getting inside.\ncc-train-episode-89422:P03:T004 | James | Of course, let me help you up and I'll walk you inside. Do you have any ice or anything to put on it?\ncc-train-episode-89422:P03:T005 | Emily | Yeah, I have an ice pack in the freezer. Thank you for helping me, I don't know what I would do without you.\ncc-train-episode-89422:P03:T006 | James | Don't worry about it, that's what neighbors are for. But be careful next time, we don't want you getting hurt again.\ncc-train-episode-89422:P03:T007 | Emily | You're right, I really need to start paying more attention to where I'm walking. Speaking of being careful, do you remember that time when I rushed to find you and almost knocked over a bunch of people in the process?\ncc-train-episode-89422:P03:T008 | James | Ha! Yes, I remember. You were so panicked and I was just standing there wondering what was going on.\ncc-train-episode-89422:P03:T009 | Emily | I'm sorry about that, but I was just so relieved to find you. And now, I'm relieved to have you here to help me out again.\ncc-train-episode-89422:P03:T010 | James | Anytime, neighbor. Let me grab that ice pack and we'll get you settled in.\ncc-train-episode-89422:P04:T001 | Emily | You know what, I've always loved reading books, but after volunteering at the library, I now feel inspired to pursue a degree in library science. \ncc-train-episode-89422:P04:T002 | James | That's fantastic! I can definitely see you thriving in that field. It's great that you're following your passion.\ncc-train-episode-89422:P04:T003 | Emily | Yeah, I'm really excited about it. I think it's important for people to have access to books and information, especially in today's digital age.\ncc-train-episode-89422:P04:T004 | James | Speaking of books, have you had a chance to check out that new novel that just came out?\ncc-train-episode-89422:P04:T005 | Emily | Not yet, I've been so busy with researching library science programs. But I'm definitely looking forward to some leisure reading once I get everything sorted out.\ncc-train-episode-89422:P04:T006 | James | I completely understand. By the way, how's your ankle doing? Is it any better?\ncc-train-episode-89422:P04:T007 | Emily | It's slowly getting there. I've been doing the exercises that the doctor recommended, and it's starting to feel a bit better. Thanks for asking! \ncc-train-episode-89422:P04:T008 | James | I'm glad to hear it. You took quite a tumble there, I was worried for you.\ncc-train-episode-89422:P04:T009 | Emily | Yeah, it was a bit scary. But I'm just glad it wasn't anything more serious.\ncc-train-episode-89422:P04:T010 | James | Definitely. And speaking of scary moments, remember when you were rushing to find me in that crowded area a few weeks ago? I was so relieved when I finally saw you.\ncc-train-episode-89422:P04:T011 | Emily | Oh, I remember. That was such a stressful situation. But I'm just glad we were able to find each other in the end.\ncc-train-episode-89422:P05:T001 | Emily | No problem at all, James. I love holding babies. \ncc-train-episode-89422:P05:T002 | James | You're a natural at it. I don't know how you do it. My little one always squirms when I hold her. \ncc-train-episode-89422:P05:T003 | Emily | Maybe she just likes the change of scenery. Being held by someone else can be exciting for babies. \ncc-train-episode-89422:P05:T004 | James | That's a good point. Hey, remember that time I found you in the middle of a crowded event and we hugged? \ncc-train-episode-89422:P05:T005 | Emily | Yes, I remember that. I was so relieved to find you. That event was overwhelming. \ncc-train-episode-89422:P05:T006 | James | It's funny how life works out like that. Sometimes we need someone to find us and give us a hug. \ncc-train-episode-89422:P05:T007 | Emily | Definitely. And speaking of needing help, do you remember when I sprained my ankle a few weeks ago? \ncc-train-episode-89422:P05:T008 | James | Yes, I remember. How's your ankle doing now? \ncc-train-episode-89422:P05:T009 | Emily | It's much better, thanks. I took it easy and stayed off of it for a few days. Now I'm walking without any issues. \ncc-train-episode-89422:P05:T010 | James | That's great to hear. By the way, congratulations on hitting the books and pursuing a degree in library science. \ncc-train-episode-89422:P05:T011 | Emily | Thank you, James. I'm excited to start this new chapter in my life. \ncc-train-episode-89422:P05:T012 | James | You're going to be an amazing librarian. And speaking of amazing, thank you again for holding my baby while I put on my shoes. You're a lifesaver. \ncc-train-episode-89422:P05:T013 | Emily | Anytime, James. Helping each other out is what neighbors are for.\nR01:S01:T001 | Emily | I need to get caught up on what happened at the school meeting yesterday. I was late, and I don’t want to miss anything important for my child.\nR01:S01:T002 | James | You're right to be concerned. I think the best way is for you to call the teacher and ask for a summary of the meeting.\nR01:S01:T003 | Emily | That’s a good idea. I’ll give her a call right now and make sure I get all the details.\nR01:S01:T004 | James | I’m sure she’ll be happy to help. Just let me know if you need anything else from me.\nR01:S01:T005 | Emily | Thanks, James. I’ll do that. I want to make sure I’m fully informed this time.\nR01:S01:T006 | James | You’re doing the right thing. It’s better to be proactive than to miss out again.\nR01:S01:T007 | Emily | I agree. I’ve been setting reminders on my phone and planning my days more carefully. It’s just a matter of time before I get this under control.\nR01:S01:T008 | James | That’s the spirit. I know you’ll do well. Just don’t forget to take it easy on your ankle while you’re at it.\nR01:S01:T009 | Emily | I won’t. I’ve been doing the exercises the doctor recommended, and I’m feeling better every day.\nR01:S01:T010 | James | Good. I’m glad you’re taking care of yourself. Now, let’s get you back on track with your child’s progress.\nR01:S01:T011 | Emily | I just called the teacher, and she said she’d send me the summary by email today.\nR01:S01:T012 | James | That’s great. You’ll have all the information you need by the end of the day.\nR01:S01:T013 | Emily | I can’t wait to read through it and make sure I understand everything that was discussed.\nR01:S01:T014 | James | You’ll be ready. And if you need help going over it, I’m here to help too.\nR01:S02:T001 | James | Hey, Emily, I was just thinking about something. I might need some help with babysitting in the future. I know you’ve got a way with kids, and I’d really appreciate it if you were willing to help out.\nR01:S02:T002 | Emily | Oh, James, that’s very kind of you to say. I’d be more than happy to help if you ever need me to.\nR01:S02:T003 | James | I’m glad to hear that. It’s reassuring to know I can count on you for that kind of support.\nR01:S02:T004 | Emily | Of course. I’ve always enjoyed helping out with kids, and I think it’s important for neighbors to look out for each other like that.\nR01:S02:T005 | James | You’re right. I’ve been trying to be more present for my daughter, but sometimes it’s just not possible. I’m grateful for your help.\nR01:S02:T006 | Emily | You’re very welcome. I remember when I helped you hold your baby the other day, and it felt good to be able to assist.\nR01:S02:T007 | James | That was a real lifesaver. I don’t know how I’d manage without people like you around.\nR01:S02:T008 | Emily | I think we all need a little help sometimes. It’s what makes a neighborhood feel like home.\nR01:S02:T009 | James | Exactly. I’ll keep that in mind, and I’ll let you know if I ever need anything.\nR01:S02:T010 | Emily | You do that. I’m always here if you need me, and I’m happy to help out whenever I can.\nR01:S02:T011 | James | That’s good to hear. I feel more confident knowing I can rely on you for support when I need it.\nR01:S02:T012 | Emily | You should. I think it’s important to build those kinds of relationships, especially with kids involved.\nR01:S02:T013 | James | Agreed. I’m looking forward to having you as a reliable neighbor in the future.\nR01:S02:T014 | Emily | Me too, James. I’m glad we can help each other out.\nR01:S03:T001 | Emily | Hey James, I was thinking about the school meeting next week. Maybe we could go together?\nR01:S03:T002 | James | That sounds like a great idea, Emily. It would be good to have some support and stay in the loop about what's going on with the kids.\nR01:S03:T003 | Emily | Yeah, I agree. We can talk to each other about it afterward too.\nR01:S03:T004 | James | Absolutely. Let me check my schedule and see what works for both of us.\nR01:S03:T005 | Emily | I'll do the same. We should pick a time that's convenient for both of us.\nR01:S03:T006 | James | I think Thursday at 3 PM might work. I have a free afternoon then.\nR01:S03:T007 | Emily | Perfect, that's when I have a meeting with the PTA too. We can combine it.\nR01:S03:T008 | James | Awesome, that way we can both be there and have a chance to discuss things.\nR01:S03:T009 | Emily | I'm glad we're on the same page. Let's make sure we both attend that meeting.\nR01:S03:T010 | James | Deal. It'll be good to have each other's support.",
+      "prompt_sha256": "2aafefbd2dde928048424b430fd3f2bf9d4e2ce18d3bea0a3d45e566d2a7e69c",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What caused Emily to start paying more attention to her injury recovery process?",
+          "options": {
+            "A": "She realized how much she relies on her phone and needed to be more responsible.",
+            "B": "She was reminded by James about the importance of being present for school meetings.",
+            "C": "She had a bad fall and needed help getting inside, which made her reflect on her carelessness.",
+            "D": "She was offered help with babysitting and felt motivated to be more organized."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P03:T001",
+            "cc-train-episode-89422:P03:T006",
+            "cc-train-episode-89422:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P03:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "injury recovery process",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a direct result of Emily's injury?",
+          "options": {
+            "A": "She started volunteering at the library.",
+            "B": "She began setting reminders on her phone.",
+            "C": "She started doing the exercises the doctor recommended.",
+            "D": "She decided to pursue a degree in library science."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P03:T001",
+            "cc-train-episode-89422:P03:T006",
+            "cc-train-episode-89422:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P03:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "injury recovery process",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What actions did Emily take as part of her injury recovery process?",
+          "options": {
+            "A": "She set reminders on her phone.",
+            "B": "She did the exercises the doctor recommended.",
+            "C": "She called the teacher for a summary of the school meeting.",
+            "D": "She stayed off her ankle for a few days.",
+            "E": "She started volunteering at the library."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P03:T001",
+            "cc-train-episode-89422:P03:T006",
+            "cc-train-episode-89422:P04:T007",
+            "cc-train-episode-89422:P05:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P03:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P04:T007",
+              "cc-train-episode-89422:P05:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "injury recovery process",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's injury recovery process.",
+          "options": {},
+          "items": {
+            "I1": "She had a bad fall and sprained her ankle.",
+            "I2": "She needed help getting inside and relied on James.",
+            "I3": "She started doing the exercises the doctor recommended.",
+            "I4": "She was able to walk without issues again."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P03:T001",
+            "cc-train-episode-89422:P03:T003",
+            "cc-train-episode-89422:P04:T007",
+            "cc-train-episode-89422:P05:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-89422:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-89422:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-89422:P04:T007",
+              "cc-train-episode-89422:P05:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "injury recovery process",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-89422-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-89422:P01:T001 | Emily | Hi there, sorry for being late to the meeting yesterday. \ncc-train-episode-89422:P01:T002 | James | It's okay, but you missed out on important information about your child's academic progress.\ncc-train-episode-89422:P01:T003 | Emily | I know, it was irresponsible of me. I had a lot going on and lost track of time.\ncc-train-episode-89422:P01:T004 | James | It's important to prioritize these kinds of meetings, especially since your child's education is at stake.\ncc-train-episode-89422:P01:T005 | Emily | I understand that now. I'll make sure to be more responsible and prioritize these meetings in the future.\ncc-train-episode-89422:P01:T006 | James | That's good to hear. It's important to stay involved in your child's education and stay updated on their progress.\ncc-train-episode-89422:P01:T007 | Emily | Yes, I agree. I'll also make sure to set reminders and plan my day better to avoid being late to important meetings like this.\ncc-train-episode-89422:P01:T008 | James | That sounds like a good plan. Let me know if you need any help or support in staying on track with your responsibilities.\ncc-train-episode-89422:P01:T009 | Emily | Thank you, I appreciate it. And I'll make sure to follow up on any missed information on my child's progress with the teacher. \ncc-train-episode-89422:P01:T010 | James | That's a good idea. Let's make sure we both stay involved and informed about our children's education.\ncc-train-episode-89422:P02:T001 | Emily | Oh my goodness, I'm so glad I found you!\ncc-train-episode-89422:P02:T002 | James | What's going on? Why are you so out of breath?\ncc-train-episode-89422:P02:T003 | Emily | It's such a long story, but basically I lost my phone and I was afraid I wouldn't be able to find you.\ncc-train-episode-89422:P02:T004 | James | Is that all?\ncc-train-episode-89422:P02:T005 | Emily | No, it's not. I realized how much I rely on my phone and how much it consumes my life. I need to be more responsible with it.\ncc-train-episode-89422:P02:T006 | James | That's a good realization to have. It's important to disconnect sometimes.\ncc-train-episode-89422:P02:T007 | Emily | Speaking of being responsible, I wanted to apologize again for being late to that school meeting.\ncc-train-episode-89422:P02:T008 | James | It's okay, but it is important to be present for those things.\ncc-train-episode-89422:P02:T009 | Emily | I know, I know. I'm going to make sure I prioritize being on time and attending those important meetings in the future.\ncc-train-episode-89422:P02:T010 | James | That's great to hear. It's all about making progress and growth.\ncc-train-episode-89422:P03:T001 | Emily | Oh no, I just took a bad fall outside my house and I think I sprained my ankle!\ncc-train-episode-89422:P03:T002 | James | Are you okay? Do you need me to call an ambulance?\ncc-train-episode-89422:P03:T003 | Emily | No, no it's not that serious. But I can't put any weight on my foot, so I'll need some help getting inside.\ncc-train-episode-89422:P03:T004 | James | Of course, let me help you up and I'll walk you inside. Do you have any ice or anything to put on it?\ncc-train-episode-89422:P03:T005 | Emily | Yeah, I have an ice pack in the freezer. Thank you for helping me, I don't know what I would do without you.\ncc-train-episode-89422:P03:T006 | James | Don't worry about it, that's what neighbors are for. But be careful next time, we don't want you getting hurt again.\ncc-train-episode-89422:P03:T007 | Emily | You're right, I really need to start paying more attention to where I'm walking. Speaking of being careful, do you remember that time when I rushed to find you and almost knocked over a bunch of people in the process?\ncc-train-episode-89422:P03:T008 | James | Ha! Yes, I remember. You were so panicked and I was just standing there wondering what was going on.\ncc-train-episode-89422:P03:T009 | Emily | I'm sorry about that, but I was just so relieved to find you. And now, I'm relieved to have you here to help me out again.\ncc-train-episode-89422:P03:T010 | James | Anytime, neighbor. Let me grab that ice pack and we'll get you settled in.\ncc-train-episode-89422:P04:T001 | Emily | You know what, I've always loved reading books, but after volunteering at the library, I now feel inspired to pursue a degree in library science. \ncc-train-episode-89422:P04:T002 | James | That's fantastic! I can definitely see you thriving in that field. It's great that you're following your passion.\ncc-train-episode-89422:P04:T003 | Emily | Yeah, I'm really excited about it. I think it's important for people to have access to books and information, especially in today's digital age.\ncc-train-episode-89422:P04:T004 | James | Speaking of books, have you had a chance to check out that new novel that just came out?\ncc-train-episode-89422:P04:T005 | Emily | Not yet, I've been so busy with researching library science programs. But I'm definitely looking forward to some leisure reading once I get everything sorted out.\ncc-train-episode-89422:P04:T006 | James | I completely understand. By the way, how's your ankle doing? Is it any better?\ncc-train-episode-89422:P04:T007 | Emily | It's slowly getting there. I've been doing the exercises that the doctor recommended, and it's starting to feel a bit better. Thanks for asking! \ncc-train-episode-89422:P04:T008 | James | I'm glad to hear it. You took quite a tumble there, I was worried for you.\ncc-train-episode-89422:P04:T009 | Emily | Yeah, it was a bit scary. But I'm just glad it wasn't anything more serious.\ncc-train-episode-89422:P04:T010 | James | Definitely. And speaking of scary moments, remember when you were rushing to find me in that crowded area a few weeks ago? I was so relieved when I finally saw you.\ncc-train-episode-89422:P04:T011 | Emily | Oh, I remember. That was such a stressful situation. But I'm just glad we were able to find each other in the end.\ncc-train-episode-89422:P05:T001 | Emily | No problem at all, James. I love holding babies. \ncc-train-episode-89422:P05:T002 | James | You're a natural at it. I don't know how you do it. My little one always squirms when I hold her. \ncc-train-episode-89422:P05:T003 | Emily | Maybe she just likes the change of scenery. Being held by someone else can be exciting for babies. \ncc-train-episode-89422:P05:T004 | James | That's a good point. Hey, remember that time I found you in the middle of a crowded event and we hugged? \ncc-train-episode-89422:P05:T005 | Emily | Yes, I remember that. I was so relieved to find you. That event was overwhelming. \ncc-train-episode-89422:P05:T006 | James | It's funny how life works out like that. Sometimes we need someone to find us and give us a hug. \ncc-train-episode-89422:P05:T007 | Emily | Definitely. And speaking of needing help, do you remember when I sprained my ankle a few weeks ago? \ncc-train-episode-89422:P05:T008 | James | Yes, I remember. How's your ankle doing now? \ncc-train-episode-89422:P05:T009 | Emily | It's much better, thanks. I took it easy and stayed off of it for a few days. Now I'm walking without any issues. \ncc-train-episode-89422:P05:T010 | James | That's great to hear. By the way, congratulations on hitting the books and pursuing a degree in library science. \ncc-train-episode-89422:P05:T011 | Emily | Thank you, James. I'm excited to start this new chapter in my life. \ncc-train-episode-89422:P05:T012 | James | You're going to be an amazing librarian. And speaking of amazing, thank you again for holding my baby while I put on my shoes. You're a lifesaver. \ncc-train-episode-89422:P05:T013 | Emily | Anytime, James. Helping each other out is what neighbors are for.\nR01:S01:T001 | Emily | I need to get caught up on what happened at the school meeting yesterday. I was late, and I don’t want to miss anything important for my child.\nR01:S01:T002 | James | You're right to be concerned. I think the best way is for you to call the teacher and ask for a summary of the meeting.\nR01:S01:T003 | Emily | That’s a good idea. I’ll give her a call right now and make sure I get all the details.\nR01:S01:T004 | James | I’m sure she’ll be happy to help. Just let me know if you need anything else from me.\nR01:S01:T005 | Emily | Thanks, James. I’ll do that. I want to make sure I’m fully informed this time.\nR01:S01:T006 | James | You’re doing the right thing. It’s better to be proactive than to miss out again.\nR01:S01:T007 | Emily | I agree. I’ve been setting reminders on my phone and planning my days more carefully. It’s just a matter of time before I get this under control.\nR01:S01:T008 | James | That’s the spirit. I know you’ll do well. Just don’t forget to take it easy on your ankle while you’re at it.\nR01:S01:T009 | Emily | I won’t. I’ve been doing the exercises the doctor recommended, and I’m feeling better every day.\nR01:S01:T010 | James | Good. I’m glad you’re taking care of yourself. Now, let’s get you back on track with your child’s progress.\nR01:S01:T011 | Emily | I just called the teacher, and she said she’d send me the summary by email today.\nR01:S01:T012 | James | That’s great. You’ll have all the information you need by the end of the day.\nR01:S01:T013 | Emily | I can’t wait to read through it and make sure I understand everything that was discussed.\nR01:S01:T014 | James | You’ll be ready. And if you need help going over it, I’m here to help too.\nR01:S02:T001 | James | Hey, Emily, I was just thinking about something. I might need some help with babysitting in the future. I know you’ve got a way with kids, and I’d really appreciate it if you were willing to help out.\nR01:S02:T002 | Emily | Oh, James, that’s very kind of you to say. I’d be more than happy to help if you ever need me to.\nR01:S02:T003 | James | I’m glad to hear that. It’s reassuring to know I can count on you for that kind of support.\nR01:S02:T004 | Emily | Of course. I’ve always enjoyed helping out with kids, and I think it’s important for neighbors to look out for each other like that.\nR01:S02:T005 | James | You’re right. I’ve been trying to be more present for my daughter, but sometimes it’s just not possible. I’m grateful for your help.\nR01:S02:T006 | Emily | You’re very welcome. I remember when I helped you hold your baby the other day, and it felt good to be able to assist.\nR01:S02:T007 | James | That was a real lifesaver. I don’t know how I’d manage without people like you around.\nR01:S02:T008 | Emily | I think we all need a little help sometimes. It’s what makes a neighborhood feel like home.\nR01:S02:T009 | James | Exactly. I’ll keep that in mind, and I’ll let you know if I ever need anything.\nR01:S02:T010 | Emily | You do that. I’m always here if you need me, and I’m happy to help out whenever I can.\nR01:S02:T011 | James | That’s good to hear. I feel more confident knowing I can rely on you for support when I need it.\nR01:S02:T012 | Emily | You should. I think it’s important to build those kinds of relationships, especially with kids involved.\nR01:S02:T013 | James | Agreed. I’m looking forward to having you as a reliable neighbor in the future.\nR01:S02:T014 | Emily | Me too, James. I’m glad we can help each other out.\nR01:S03:T001 | Emily | Hey James, I was thinking about the school meeting next week. Maybe we could go together?\nR01:S03:T002 | James | That sounds like a great idea, Emily. It would be good to have some support and stay in the loop about what's going on with the kids.\nR01:S03:T003 | Emily | Yeah, I agree. We can talk to each other about it afterward too.\nR01:S03:T004 | James | Absolutely. Let me check my schedule and see what works for both of us.\nR01:S03:T005 | Emily | I'll do the same. We should pick a time that's convenient for both of us.\nR01:S03:T006 | James | I think Thursday at 3 PM might work. I have a free afternoon then.\nR01:S03:T007 | Emily | Perfect, that's when I have a meeting with the PTA too. We can combine it.\nR01:S03:T008 | James | Awesome, that way we can both be there and have a chance to discuss things.\nR01:S03:T009 | Emily | I'm glad we're on the same page. Let's make sure we both attend that meeting.\nR01:S03:T010 | James | Deal. It'll be good to have each other's support.",
+      "prompt_sha256": "11eb40c60965436933d9cfb6f5f246270b4c123e2c30e2b3e1b3655639185e30",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most direct consequence of Emily being late to the school meeting?",
+          "options": {
+            "A": "She missed important information about her child's academic progress.",
+            "B": "She decided to pursue a degree in library science.",
+            "C": "She lost her phone and had to find James.",
+            "D": "She sprained her ankle and needed help getting inside."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's lateness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily mentions for being late to the meeting?",
+          "options": {
+            "A": "She was helping James hold his baby.",
+            "B": "She was rushing to find James in a crowded area.",
+            "C": "She had a lot going on and lost track of time.",
+            "D": "She was setting reminders on her phone."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Reason for lateness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest Emily do to catch up on the school meeting?",
+          "options": {
+            "A": "Attend the next meeting with him.",
+            "B": "Call the teacher and ask for a summary.",
+            "C": "Read a new novel.",
+            "D": "Set reminders on her phone."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's suggestion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily say she will do to avoid being late to meetings in the future?",
+          "options": {
+            "A": "Call the teacher for summaries.",
+            "B": "Set reminders and plan her day better.",
+            "C": "Volunteer at the library.",
+            "D": "Take more care with her ankle."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's future plan",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for being late to the meeting?",
+          "options": {
+            "A": "She had a lot going on and lost track of time.",
+            "B": "She was helping James hold his baby.",
+            "C": "She lost her phone and was afraid of not finding James.",
+            "D": "She was setting reminders on her phone.",
+            "E": "She was involved in a crowded event and had to find James."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003",
+            "cc-train-episode-89422:P03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003",
+              "cc-train-episode-89422:P03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Reasons for lateness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Emily plans to improve her punctuality?",
+          "options": {
+            "A": "Call the teacher for a summary.",
+            "B": "Set reminders on her phone.",
+            "C": "Plan her day more carefully.",
+            "D": "Attend the next meeting with James.",
+            "E": "Stay off her ankle for a few days."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T007",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T007",
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's improvement plan",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events that led to Emily being late to the school meeting in the correct sequence.",
+          "options": {},
+          "items": {
+            "I1": "Emily had a lot going on and lost track of time.",
+            "I2": "James reminded her about the importance of attending meetings.",
+            "I3": "Emily called the teacher to get a summary of the meeting.",
+            "I4": "Emily apologized for being late."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003",
+            "cc-train-episode-89422:P01:T001",
+            "R01:S01:T002",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003",
+              "cc-train-episode-89422:P01:T001",
+              "R01:S01:T002",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events that led to Emily's realization about her phone usage in the correct sequence.",
+          "options": {},
+          "items": {
+            "I1": "Emily lost her phone and was afraid of not finding James.",
+            "I2": "Emily realized how much she relied on her phone.",
+            "I3": "James reminded her to be present for important meetings.",
+            "I4": "Emily decided to be more responsible with her phone."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P02:T003",
+            "cc-train-episode-89422:P02:T005",
+            "cc-train-episode-89422:P02:T007",
+            "cc-train-episode-89422:P02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P02:T003",
+              "cc-train-episode-89422:P02:T005",
+              "cc-train-episode-89422:P02:T007",
+              "cc-train-episode-89422:P02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of phone realization",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-89422-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"information retrieval methods\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"R01:S01:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T002\"\n    ],\n    \"after_state\": [\n      \"R01:S02:T001\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"information retrieval methods\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-89422:P01:T001 | Emily | Hi there, sorry for being late to the meeting yesterday. \ncc-train-episode-89422:P01:T002 | James | It's okay, but you missed out on important information about your child's academic progress.\ncc-train-episode-89422:P01:T003 | Emily | I know, it was irresponsible of me. I had a lot going on and lost track of time.\ncc-train-episode-89422:P01:T004 | James | It's important to prioritize these kinds of meetings, especially since your child's education is at stake.\ncc-train-episode-89422:P01:T005 | Emily | I understand that now. I'll make sure to be more responsible and prioritize these meetings in the future.\ncc-train-episode-89422:P01:T006 | James | That's good to hear. It's important to stay involved in your child's education and stay updated on their progress.\ncc-train-episode-89422:P01:T007 | Emily | Yes, I agree. I'll also make sure to set reminders and plan my day better to avoid being late to important meetings like this.\ncc-train-episode-89422:P01:T008 | James | That sounds like a good plan. Let me know if you need any help or support in staying on track with your responsibilities.\ncc-train-episode-89422:P01:T009 | Emily | Thank you, I appreciate it. And I'll make sure to follow up on any missed information on my child's progress with the teacher. \ncc-train-episode-89422:P01:T010 | James | That's a good idea. Let's make sure we both stay involved and informed about our children's education.\ncc-train-episode-89422:P02:T001 | Emily | Oh my goodness, I'm so glad I found you!\ncc-train-episode-89422:P02:T002 | James | What's going on? Why are you so out of breath?\ncc-train-episode-89422:P02:T003 | Emily | It's such a long story, but basically I lost my phone and I was afraid I wouldn't be able to find you.\ncc-train-episode-89422:P02:T004 | James | Is that all?\ncc-train-episode-89422:P02:T005 | Emily | No, it's not. I realized how much I rely on my phone and how much it consumes my life. I need to be more responsible with it.\ncc-train-episode-89422:P02:T006 | James | That's a good realization to have. It's important to disconnect sometimes.\ncc-train-episode-89422:P02:T007 | Emily | Speaking of being responsible, I wanted to apologize again for being late to that school meeting.\ncc-train-episode-89422:P02:T008 | James | It's okay, but it is important to be present for those things.\ncc-train-episode-89422:P02:T009 | Emily | I know, I know. I'm going to make sure I prioritize being on time and attending those important meetings in the future.\ncc-train-episode-89422:P02:T010 | James | That's great to hear. It's all about making progress and growth.\ncc-train-episode-89422:P03:T001 | Emily | Oh no, I just took a bad fall outside my house and I think I sprained my ankle!\ncc-train-episode-89422:P03:T002 | James | Are you okay? Do you need me to call an ambulance?\ncc-train-episode-89422:P03:T003 | Emily | No, no it's not that serious. But I can't put any weight on my foot, so I'll need some help getting inside.\ncc-train-episode-89422:P03:T004 | James | Of course, let me help you up and I'll walk you inside. Do you have any ice or anything to put on it?\ncc-train-episode-89422:P03:T005 | Emily | Yeah, I have an ice pack in the freezer. Thank you for helping me, I don't know what I would do without you.\ncc-train-episode-89422:P03:T006 | James | Don't worry about it, that's what neighbors are for. But be careful next time, we don't want you getting hurt again.\ncc-train-episode-89422:P03:T007 | Emily | You're right, I really need to start paying more attention to where I'm walking. Speaking of being careful, do you remember that time when I rushed to find you and almost knocked over a bunch of people in the process?\ncc-train-episode-89422:P03:T008 | James | Ha! Yes, I remember. You were so panicked and I was just standing there wondering what was going on.\ncc-train-episode-89422:P03:T009 | Emily | I'm sorry about that, but I was just so relieved to find you. And now, I'm relieved to have you here to help me out again.\ncc-train-episode-89422:P03:T010 | James | Anytime, neighbor. Let me grab that ice pack and we'll get you settled in.\ncc-train-episode-89422:P04:T001 | Emily | You know what, I've always loved reading books, but after volunteering at the library, I now feel inspired to pursue a degree in library science. \ncc-train-episode-89422:P04:T002 | James | That's fantastic! I can definitely see you thriving in that field. It's great that you're following your passion.\ncc-train-episode-89422:P04:T003 | Emily | Yeah, I'm really excited about it. I think it's important for people to have access to books and information, especially in today's digital age.\ncc-train-episode-89422:P04:T004 | James | Speaking of books, have you had a chance to check out that new novel that just came out?\ncc-train-episode-89422:P04:T005 | Emily | Not yet, I've been so busy with researching library science programs. But I'm definitely looking forward to some leisure reading once I get everything sorted out.\ncc-train-episode-89422:P04:T006 | James | I completely understand. By the way, how's your ankle doing? Is it any better?\ncc-train-episode-89422:P04:T007 | Emily | It's slowly getting there. I've been doing the exercises that the doctor recommended, and it's starting to feel a bit better. Thanks for asking! \ncc-train-episode-89422:P04:T008 | James | I'm glad to hear it. You took quite a tumble there, I was worried for you.\ncc-train-episode-89422:P04:T009 | Emily | Yeah, it was a bit scary. But I'm just glad it wasn't anything more serious.\ncc-train-episode-89422:P04:T010 | James | Definitely. And speaking of scary moments, remember when you were rushing to find me in that crowded area a few weeks ago? I was so relieved when I finally saw you.\ncc-train-episode-89422:P04:T011 | Emily | Oh, I remember. That was such a stressful situation. But I'm just glad we were able to find each other in the end.\ncc-train-episode-89422:P05:T001 | Emily | No problem at all, James. I love holding babies. \ncc-train-episode-89422:P05:T002 | James | You're a natural at it. I don't know how you do it. My little one always squirms when I hold her. \ncc-train-episode-89422:P05:T003 | Emily | Maybe she just likes the change of scenery. Being held by someone else can be exciting for babies. \ncc-train-episode-89422:P05:T004 | James | That's a good point. Hey, remember that time I found you in the middle of a crowded event and we hugged? \ncc-train-episode-89422:P05:T005 | Emily | Yes, I remember that. I was so relieved to find you. That event was overwhelming. \ncc-train-episode-89422:P05:T006 | James | It's funny how life works out like that. Sometimes we need someone to find us and give us a hug. \ncc-train-episode-89422:P05:T007 | Emily | Definitely. And speaking of needing help, do you remember when I sprained my ankle a few weeks ago? \ncc-train-episode-89422:P05:T008 | James | Yes, I remember. How's your ankle doing now? \ncc-train-episode-89422:P05:T009 | Emily | It's much better, thanks. I took it easy and stayed off of it for a few days. Now I'm walking without any issues. \ncc-train-episode-89422:P05:T010 | James | That's great to hear. By the way, congratulations on hitting the books and pursuing a degree in library science. \ncc-train-episode-89422:P05:T011 | Emily | Thank you, James. I'm excited to start this new chapter in my life. \ncc-train-episode-89422:P05:T012 | James | You're going to be an amazing librarian. And speaking of amazing, thank you again for holding my baby while I put on my shoes. You're a lifesaver. \ncc-train-episode-89422:P05:T013 | Emily | Anytime, James. Helping each other out is what neighbors are for.\nR01:S01:T001 | Emily | I need to get caught up on what happened at the school meeting yesterday. I was late, and I don’t want to miss anything important for my child.\nR01:S01:T002 | James | You're right to be concerned. I think the best way is for you to call the teacher and ask for a summary of the meeting.\nR01:S01:T003 | Emily | That’s a good idea. I’ll give her a call right now and make sure I get all the details.\nR01:S01:T004 | James | I’m sure she’ll be happy to help. Just let me know if you need anything else from me.\nR01:S01:T005 | Emily | Thanks, James. I’ll do that. I want to make sure I’m fully informed this time.\nR01:S01:T006 | James | You’re doing the right thing. It’s better to be proactive than to miss out again.\nR01:S01:T007 | Emily | I agree. I’ve been setting reminders on my phone and planning my days more carefully. It’s just a matter of time before I get this under control.\nR01:S01:T008 | James | That’s the spirit. I know you’ll do well. Just don’t forget to take it easy on your ankle while you’re at it.\nR01:S01:T009 | Emily | I won’t. I’ve been doing the exercises the doctor recommended, and I’m feeling better every day.\nR01:S01:T010 | James | Good. I’m glad you’re taking care of yourself. Now, let’s get you back on track with your child’s progress.\nR01:S01:T011 | Emily | I just called the teacher, and she said she’d send me the summary by email today.\nR01:S01:T012 | James | That’s great. You’ll have all the information you need by the end of the day.\nR01:S01:T013 | Emily | I can’t wait to read through it and make sure I understand everything that was discussed.\nR01:S01:T014 | James | You’ll be ready. And if you need help going over it, I’m here to help too.\nR01:S02:T001 | James | Hey, Emily, I was just thinking about something. I might need some help with babysitting in the future. I know you’ve got a way with kids, and I’d really appreciate it if you were willing to help out.\nR01:S02:T002 | Emily | Oh, James, that’s very kind of you to say. I’d be more than happy to help if you ever need me to.\nR01:S02:T003 | James | I’m glad to hear that. It’s reassuring to know I can count on you for that kind of support.\nR01:S02:T004 | Emily | Of course. I’ve always enjoyed helping out with kids, and I think it’s important for neighbors to look out for each other like that.\nR01:S02:T005 | James | You’re right. I’ve been trying to be more present for my daughter, but sometimes it’s just not possible. I’m grateful for your help.\nR01:S02:T006 | Emily | You’re very welcome. I remember when I helped you hold your baby the other day, and it felt good to be able to assist.\nR01:S02:T007 | James | That was a real lifesaver. I don’t know how I’d manage without people like you around.\nR01:S02:T008 | Emily | I think we all need a little help sometimes. It’s what makes a neighborhood feel like home.\nR01:S02:T009 | James | Exactly. I’ll keep that in mind, and I’ll let you know if I ever need anything.\nR01:S02:T010 | Emily | You do that. I’m always here if you need me, and I’m happy to help out whenever I can.\nR01:S02:T011 | James | That’s good to hear. I feel more confident knowing I can rely on you for support when I need it.\nR01:S02:T012 | Emily | You should. I think it’s important to build those kinds of relationships, especially with kids involved.\nR01:S02:T013 | James | Agreed. I’m looking forward to having you as a reliable neighbor in the future.\nR01:S02:T014 | Emily | Me too, James. I’m glad we can help each other out.\nR01:S03:T001 | Emily | Hey James, I was thinking about the school meeting next week. Maybe we could go together?\nR01:S03:T002 | James | That sounds like a great idea, Emily. It would be good to have some support and stay in the loop about what's going on with the kids.\nR01:S03:T003 | Emily | Yeah, I agree. We can talk to each other about it afterward too.\nR01:S03:T004 | James | Absolutely. Let me check my schedule and see what works for both of us.\nR01:S03:T005 | Emily | I'll do the same. We should pick a time that's convenient for both of us.\nR01:S03:T006 | James | I think Thursday at 3 PM might work. I have a free afternoon then.\nR01:S03:T007 | Emily | Perfect, that's when I have a meeting with the PTA too. We can combine it.\nR01:S03:T008 | James | Awesome, that way we can both be there and have a chance to discuss things.\nR01:S03:T009 | Emily | I'm glad we're on the same page. Let's make sure we both attend that meeting.\nR01:S03:T010 | James | Deal. It'll be good to have each other's support.",
+      "prompt_sha256": "46490bda6f7e30fce543cf3b8519c21c1bac4a8e5966813e9a0184fd7a7975cd",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What method did James suggest for Emily to catch up on the school meeting details?",
+          "options": {
+            "A": "Calling the teacher for a summary",
+            "B": "Reviewing the meeting notes herself",
+            "C": "Attending the next meeting with the teacher",
+            "D": "Asking the principal for a report"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "information retrieval methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of information retrieval methods mentioned in the dialogue?",
+          "options": {
+            "A": "Calling the teacher for a summary",
+            "B": "Reading books for leisure",
+            "C": "Checking out a new novel",
+            "D": "Reviewing meeting notes",
+            "E": "Setting reminders on a phone"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S01:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001",
+              "R01:S01:T011"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "information retrieval methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following steps Emily took to catch up on the school meeting information, based on the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily called the teacher for a summary.",
+            "I2": "Emily set reminders on her phone.",
+            "I3": "Emily asked James for help with babysitting.",
+            "I4": "Emily received the summary via email."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T011",
+            "R01:S01:T007",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ],
+            "after_state": [
+              "R01:S01:T011",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "information retrieval methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is an example of a method Emily used to retrieve information about her child's academic progress?",
+          "options": {
+            "A": "Calling the teacher for a summary",
+            "B": "Reviewing the meeting notes herself",
+            "C": "Checking out a new novel",
+            "D": "Asking James for help with babysitting"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "information retrieval methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-89422-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-89422:P01:T001 | Emily | Hi there, sorry for being late to the meeting yesterday. \ncc-train-episode-89422:P01:T002 | James | It's okay, but you missed out on important information about your child's academic progress.\ncc-train-episode-89422:P01:T003 | Emily | I know, it was irresponsible of me. I had a lot going on and lost track of time.\ncc-train-episode-89422:P01:T004 | James | It's important to prioritize these kinds of meetings, especially since your child's education is at stake.\ncc-train-episode-89422:P01:T005 | Emily | I understand that now. I'll make sure to be more responsible and prioritize these meetings in the future.\ncc-train-episode-89422:P01:T006 | James | That's good to hear. It's important to stay involved in your child's education and stay updated on their progress.\ncc-train-episode-89422:P01:T007 | Emily | Yes, I agree. I'll also make sure to set reminders and plan my day better to avoid being late to important meetings like this.\ncc-train-episode-89422:P01:T008 | James | That sounds like a good plan. Let me know if you need any help or support in staying on track with your responsibilities.\ncc-train-episode-89422:P01:T009 | Emily | Thank you, I appreciate it. And I'll make sure to follow up on any missed information on my child's progress with the teacher. \ncc-train-episode-89422:P01:T010 | James | That's a good idea. Let's make sure we both stay involved and informed about our children's education.\ncc-train-episode-89422:P02:T001 | Emily | Oh my goodness, I'm so glad I found you!\ncc-train-episode-89422:P02:T002 | James | What's going on? Why are you so out of breath?\ncc-train-episode-89422:P02:T003 | Emily | It's such a long story, but basically I lost my phone and I was afraid I wouldn't be able to find you.\ncc-train-episode-89422:P02:T004 | James | Is that all?\ncc-train-episode-89422:P02:T005 | Emily | No, it's not. I realized how much I rely on my phone and how much it consumes my life. I need to be more responsible with it.\ncc-train-episode-89422:P02:T006 | James | That's a good realization to have. It's important to disconnect sometimes.\ncc-train-episode-89422:P02:T007 | Emily | Speaking of being responsible, I wanted to apologize again for being late to that school meeting.\ncc-train-episode-89422:P02:T008 | James | It's okay, but it is important to be present for those things.\ncc-train-episode-89422:P02:T009 | Emily | I know, I know. I'm going to make sure I prioritize being on time and attending those important meetings in the future.\ncc-train-episode-89422:P02:T010 | James | That's great to hear. It's all about making progress and growth.\ncc-train-episode-89422:P03:T001 | Emily | Oh no, I just took a bad fall outside my house and I think I sprained my ankle!\ncc-train-episode-89422:P03:T002 | James | Are you okay? Do you need me to call an ambulance?\ncc-train-episode-89422:P03:T003 | Emily | No, no it's not that serious. But I can't put any weight on my foot, so I'll need some help getting inside.\ncc-train-episode-89422:P03:T004 | James | Of course, let me help you up and I'll walk you inside. Do you have any ice or anything to put on it?\ncc-train-episode-89422:P03:T005 | Emily | Yeah, I have an ice pack in the freezer. Thank you for helping me, I don't know what I would do without you.\ncc-train-episode-89422:P03:T006 | James | Don't worry about it, that's what neighbors are for. But be careful next time, we don't want you getting hurt again.\ncc-train-episode-89422:P03:T007 | Emily | You're right, I really need to start paying more attention to where I'm walking. Speaking of being careful, do you remember that time when I rushed to find you and almost knocked over a bunch of people in the process?\ncc-train-episode-89422:P03:T008 | James | Ha! Yes, I remember. You were so panicked and I was just standing there wondering what was going on.\ncc-train-episode-89422:P03:T009 | Emily | I'm sorry about that, but I was just so relieved to find you. And now, I'm relieved to have you here to help me out again.\ncc-train-episode-89422:P03:T010 | James | Anytime, neighbor. Let me grab that ice pack and we'll get you settled in.\ncc-train-episode-89422:P04:T001 | Emily | You know what, I've always loved reading books, but after volunteering at the library, I now feel inspired to pursue a degree in library science. \ncc-train-episode-89422:P04:T002 | James | That's fantastic! I can definitely see you thriving in that field. It's great that you're following your passion.\ncc-train-episode-89422:P04:T003 | Emily | Yeah, I'm really excited about it. I think it's important for people to have access to books and information, especially in today's digital age.\ncc-train-episode-89422:P04:T004 | James | Speaking of books, have you had a chance to check out that new novel that just came out?\ncc-train-episode-89422:P04:T005 | Emily | Not yet, I've been so busy with researching library science programs. But I'm definitely looking forward to some leisure reading once I get everything sorted out.\ncc-train-episode-89422:P04:T006 | James | I completely understand. By the way, how's your ankle doing? Is it any better?\ncc-train-episode-89422:P04:T007 | Emily | It's slowly getting there. I've been doing the exercises that the doctor recommended, and it's starting to feel a bit better. Thanks for asking! \ncc-train-episode-89422:P04:T008 | James | I'm glad to hear it. You took quite a tumble there, I was worried for you.\ncc-train-episode-89422:P04:T009 | Emily | Yeah, it was a bit scary. But I'm just glad it wasn't anything more serious.\ncc-train-episode-89422:P04:T010 | James | Definitely. And speaking of scary moments, remember when you were rushing to find me in that crowded area a few weeks ago? I was so relieved when I finally saw you.\ncc-train-episode-89422:P04:T011 | Emily | Oh, I remember. That was such a stressful situation. But I'm just glad we were able to find each other in the end.\ncc-train-episode-89422:P05:T001 | Emily | No problem at all, James. I love holding babies. \ncc-train-episode-89422:P05:T002 | James | You're a natural at it. I don't know how you do it. My little one always squirms when I hold her. \ncc-train-episode-89422:P05:T003 | Emily | Maybe she just likes the change of scenery. Being held by someone else can be exciting for babies. \ncc-train-episode-89422:P05:T004 | James | That's a good point. Hey, remember that time I found you in the middle of a crowded event and we hugged? \ncc-train-episode-89422:P05:T005 | Emily | Yes, I remember that. I was so relieved to find you. That event was overwhelming. \ncc-train-episode-89422:P05:T006 | James | It's funny how life works out like that. Sometimes we need someone to find us and give us a hug. \ncc-train-episode-89422:P05:T007 | Emily | Definitely. And speaking of needing help, do you remember when I sprained my ankle a few weeks ago? \ncc-train-episode-89422:P05:T008 | James | Yes, I remember. How's your ankle doing now? \ncc-train-episode-89422:P05:T009 | Emily | It's much better, thanks. I took it easy and stayed off of it for a few days. Now I'm walking without any issues. \ncc-train-episode-89422:P05:T010 | James | That's great to hear. By the way, congratulations on hitting the books and pursuing a degree in library science. \ncc-train-episode-89422:P05:T011 | Emily | Thank you, James. I'm excited to start this new chapter in my life. \ncc-train-episode-89422:P05:T012 | James | You're going to be an amazing librarian. And speaking of amazing, thank you again for holding my baby while I put on my shoes. You're a lifesaver. \ncc-train-episode-89422:P05:T013 | Emily | Anytime, James. Helping each other out is what neighbors are for.\nR01:S01:T001 | Emily | I need to get caught up on what happened at the school meeting yesterday. I was late, and I don’t want to miss anything important for my child.\nR01:S01:T002 | James | You're right to be concerned. I think the best way is for you to call the teacher and ask for a summary of the meeting.\nR01:S01:T003 | Emily | That’s a good idea. I’ll give her a call right now and make sure I get all the details.\nR01:S01:T004 | James | I’m sure she’ll be happy to help. Just let me know if you need anything else from me.\nR01:S01:T005 | Emily | Thanks, James. I’ll do that. I want to make sure I’m fully informed this time.\nR01:S01:T006 | James | You’re doing the right thing. It’s better to be proactive than to miss out again.\nR01:S01:T007 | Emily | I agree. I’ve been setting reminders on my phone and planning my days more carefully. It’s just a matter of time before I get this under control.\nR01:S01:T008 | James | That’s the spirit. I know you’ll do well. Just don’t forget to take it easy on your ankle while you’re at it.\nR01:S01:T009 | Emily | I won’t. I’ve been doing the exercises the doctor recommended, and I’m feeling better every day.\nR01:S01:T010 | James | Good. I’m glad you’re taking care of yourself. Now, let’s get you back on track with your child’s progress.\nR01:S01:T011 | Emily | I just called the teacher, and she said she’d send me the summary by email today.\nR01:S01:T012 | James | That’s great. You’ll have all the information you need by the end of the day.\nR01:S01:T013 | Emily | I can’t wait to read through it and make sure I understand everything that was discussed.\nR01:S01:T014 | James | You’ll be ready. And if you need help going over it, I’m here to help too.\nR01:S02:T001 | James | Hey, Emily, I was just thinking about something. I might need some help with babysitting in the future. I know you’ve got a way with kids, and I’d really appreciate it if you were willing to help out.\nR01:S02:T002 | Emily | Oh, James, that’s very kind of you to say. I’d be more than happy to help if you ever need me to.\nR01:S02:T003 | James | I’m glad to hear that. It’s reassuring to know I can count on you for that kind of support.\nR01:S02:T004 | Emily | Of course. I’ve always enjoyed helping out with kids, and I think it’s important for neighbors to look out for each other like that.\nR01:S02:T005 | James | You’re right. I’ve been trying to be more present for my daughter, but sometimes it’s just not possible. I’m grateful for your help.\nR01:S02:T006 | Emily | You’re very welcome. I remember when I helped you hold your baby the other day, and it felt good to be able to assist.\nR01:S02:T007 | James | That was a real lifesaver. I don’t know how I’d manage without people like you around.\nR01:S02:T008 | Emily | I think we all need a little help sometimes. It’s what makes a neighborhood feel like home.\nR01:S02:T009 | James | Exactly. I’ll keep that in mind, and I’ll let you know if I ever need anything.\nR01:S02:T010 | Emily | You do that. I’m always here if you need me, and I’m happy to help out whenever I can.\nR01:S02:T011 | James | That’s good to hear. I feel more confident knowing I can rely on you for support when I need it.\nR01:S02:T012 | Emily | You should. I think it’s important to build those kinds of relationships, especially with kids involved.\nR01:S02:T013 | James | Agreed. I’m looking forward to having you as a reliable neighbor in the future.\nR01:S02:T014 | Emily | Me too, James. I’m glad we can help each other out.\nR01:S03:T001 | Emily | Hey James, I was thinking about the school meeting next week. Maybe we could go together?\nR01:S03:T002 | James | That sounds like a great idea, Emily. It would be good to have some support and stay in the loop about what's going on with the kids.\nR01:S03:T003 | Emily | Yeah, I agree. We can talk to each other about it afterward too.\nR01:S03:T004 | James | Absolutely. Let me check my schedule and see what works for both of us.\nR01:S03:T005 | Emily | I'll do the same. We should pick a time that's convenient for both of us.\nR01:S03:T006 | James | I think Thursday at 3 PM might work. I have a free afternoon then.\nR01:S03:T007 | Emily | Perfect, that's when I have a meeting with the PTA too. We can combine it.\nR01:S03:T008 | James | Awesome, that way we can both be there and have a chance to discuss things.\nR01:S03:T009 | Emily | I'm glad we're on the same page. Let's make sure we both attend that meeting.\nR01:S03:T010 | James | Deal. It'll be good to have each other's support.",
+      "prompt_sha256": "a077722ca7b32e010f7224c520c69200dc9e5a8dcacdca81bc2ae6c0fcd0993c",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily was late to the meeting in the first conversation?",
+          "options": {
+            "A": "She had a lot going on and lost track of time.",
+            "B": "She was helping James with his baby.",
+            "C": "She was looking for James in a crowded area.",
+            "D": "She was reading a new novel."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for lateness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Emily plans to be more responsible in the future?",
+          "options": {
+            "A": "Setting reminders on her phone.",
+            "B": "Calling the teacher for a summary of the meeting.",
+            "C": "Paying more attention to where she's walking.",
+            "D": "Volunteering at the library more often."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T007",
+            "cc-train-episode-89422:P03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T007",
+              "cc-train-episode-89422:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "future responsibility strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest Emily do to catch up on the school meeting?",
+          "options": {
+            "A": "Attend the next meeting with him.",
+            "B": "Call the teacher and ask for a summary.",
+            "C": "Read a new novel.",
+            "D": "Volunteer at the library."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T002",
+            "cc-train-episode-89422:P01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T002",
+              "cc-train-episode-89422:P01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "suggested action to catch up",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary concern Emily expresses about her child's education?",
+          "options": {
+            "A": "She wants to be more involved.",
+            "B": "She is worried about her ankle.",
+            "C": "She is afraid of missing important meetings.",
+            "D": "She is concerned about her phone usage."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T005",
+            "cc-train-episode-89422:P01:T006",
+            "cc-train-episode-89422:P03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T005",
+              "cc-train-episode-89422:P01:T006",
+              "cc-train-episode-89422:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "child's education concern",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Emily plans to improve her responsibility?",
+          "options": {
+            "A": "Setting reminders on her phone.",
+            "B": "Calling the teacher for a summary of the meeting.",
+            "C": "Paying more attention to where she's walking.",
+            "D": "Volunteering at the library.",
+            "E": "Combining meetings with other events."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T007",
+            "cc-train-episode-89422:P03:T007",
+            "cc-train-episode-89422:P05:T001",
+            "cc-train-episode-89422:P05:T007",
+            "cc-train-episode-89422:P03:T007",
+            "cc-train-episode-89422:P05:T007",
+            "cc-train-episode-89422:P05:T009",
+            "cc-train-episode-89422:P03:T009",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T007",
+              "cc-train-episode-89422:P03:T007",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "responsibility improvement methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for being late to the meeting?",
+          "options": {
+            "A": "She had a lot going on and lost track of time.",
+            "B": "She was looking for James in a crowded area.",
+            "C": "She was helping James with his baby.",
+            "D": "She was reading a new novel.",
+            "E": "She was setting reminders on her phone."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003",
+            "cc-train-episode-89422:P02:T003",
+            "cc-train-episode-89422:P03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003",
+              "cc-train-episode-89422:P02:T003",
+              "cc-train-episode-89422:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for lateness",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily lost her phone and was afraid of not finding James.",
+            "I2": "Emily apologized for being late to the school meeting.",
+            "I3": "Emily sprained her ankle and needed help getting inside.",
+            "I4": "Emily and James agreed to attend the school meeting together next week."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T001",
+            "cc-train-episode-89422:P02:T001",
+            "cc-train-episode-89422:P03:T001",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T001",
+              "cc-train-episode-89422:P02:T001",
+              "cc-train-episode-89422:P03:T001",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily said she would call the teacher for a summary of the meeting.",
+            "I2": "James asked if Emily needed help with babysitting.",
+            "I3": "Emily mentioned her ankle was getting better.",
+            "I4": "James and Emily agreed to attend the school meeting together next week."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-89422:P01:T003",
+            "cc-train-episode-89422:P04:T007",
+            "R01:S02:T001",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-89422:P01:T003",
+              "cc-train-episode-89422:P04:T007",
+              "R01:S02:T001",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "statement sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

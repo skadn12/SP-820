@@ -1,0 +1,124 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I002",
+  "intent_type": "causal_chain",
+  "discriminative_variable": "health improvement motivation",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-109164:P03:T001"
+    ],
+    "trigger": [
+      "cc-train-episode-109164:P04:T006"
+    ],
+    "after_state": [
+      "cc-train-episode-109164:P04:T009"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I002", "discriminative_variable": "health improvement motivation", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-109164:P01:T001 | Emily | I'm really struggling at school. I just can't seem to keep up with my classes.
+cc-train-episode-109164:P01:T002 | James | Have you talked to your teachers about it? Maybe they can help you come up with a plan to get back on track.
+cc-train-episode-109164:P01:T003 | Emily | I haven't yet, but I will. But it's not just school. My parents are getting a divorce and I feel like everything is falling apart.
+cc-train-episode-109164:P01:T004 | James | That's really tough. Have you talked to anyone about how you're feeling?
+cc-train-episode-109164:P01:T005 | Emily | No, I haven't. I feel like I don't have anyone to talk to. I don't have any friends.
+cc-train-episode-109164:P01:T006 | James | That must be really hard. But trust me, you're not alone. You can talk to me anytime you need to.
+cc-train-episode-109164:P01:T007 | Emily | Thank you, that means a lot to me. But honestly, everything is just making me feel really down. I think I might be depressed.
+cc-train-episode-109164:P01:T008 | James | It's important to take care of your mental health. Have you considered talking to a professional about how you're feeling?
+cc-train-episode-109164:P01:T009 | Emily | I haven't, but maybe it's a good idea. I just feel like everything is so overwhelming right now.
+cc-train-episode-109164:P01:T010 | James | It's understandable to feel that way. But remember, you're strong and you will get through this. And if you ever need someone to talk to, I'm here for you.
+cc-train-episode-109164:P02:T001 | Emily | Have you ever had that feeling where you just want to leave everything behind and start fresh somewhere else?
+cc-train-episode-109164:P02:T002 | James | I can't say that I have. Is everything okay?
+cc-train-episode-109164:P02:T003 | Emily | I don't know. I feel like everywhere I look, there are reminders of my problems. School, home, even my neighborhood. I just want a change of scenery.
+cc-train-episode-109164:P02:T004 | James | I get where you're coming from, but running away won't solve your problems. You'll just be taking them with you.
+cc-train-episode-109164:P02:T005 | Emily | I know, but sometimes I feel like I'm suffocating. The world below me looks so vast and full of possibilities. Maybe there's something out there for me.
+cc-train-episode-109164:P02:T006 | James | It's natural to feel that way, especially with everything going on in your life. But instead of running away, maybe you could try to make small changes in your current environment to improve it.
+cc-train-episode-109164:P02:T007 | Emily | That's true. Maybe I could join a club or talk to a therapist about my feelings. It's just hard to see the light at the end of the tunnel sometimes.
+cc-train-episode-109164:P02:T008 | James | I understand. Just remember, you're not alone in this. You have friends who care about you and are here to support you through it all.
+cc-train-episode-109164:P03:T001 | Emily | Hey, have you noticed that I've lost some weight?
+cc-train-episode-109164:P03:T002 | James | Really? Congratulations! How did you do it?
+cc-train-episode-109164:P03:T003 | Emily | I'm on a strict diet and I exercise regularly. It's been really challenging, but I feel great now!
+cc-train-episode-109164:P03:T004 | James | I've been trying to eat healthier too, but it's hard to stick to a diet sometimes.
+cc-train-episode-109164:P03:T005 | Emily | Yeah, it definitely takes discipline and dedication. But it's worth it in the end.
+cc-train-episode-109164:P03:T006 | James | I can imagine. So, have you been doing anything else besides eating well and working out?
+cc-train-episode-109164:P03:T007 | Emily | Not really. I've just been focusing on taking care of myself. It's been a nice change of pace from everything else that's been going on in my life.
+cc-train-episode-109164:P03:T008 | James | I understand. How have things been with your family and in school lately?
+cc-train-episode-109164:P03:T009 | Emily | It's been tough, but I'm managing. I try not to let everything else affect my progress with my diet and exercise. It's been a good distraction for me.
+cc-train-episode-109164:P03:T010 | James | That's good to hear. Just remember to take care of yourself mentally as well. Your health is important in all aspects.
+cc-train-episode-109164:P03:T011 | Emily | Definitely. Thanks for the reminder. I'll keep that in mind.
+cc-train-episode-109164:P04:T001 | Emily |  I'm having a hard time comprehending what was discussed during class. Do you understand it better?
+cc-train-episode-109164:P04:T002 | James |  Yeah, I have a better understanding. Do you want me to explain it to you?
+cc-train-episode-109164:P04:T003 | Emily |  Yes, please. I'm just trying to make sure there isn't anything important that I missed.
+cc-train-episode-109164:P04:T004 | James |  So, basically, the professor was discussing the different types of renewable energy sources that we can use to help the environment. He mentioned solar, wind, and hydro energy.
+cc-train-episode-109164:P04:T005 | Emily |  Oh, I see. That makes sense now. Thanks for explaining it to me.
+cc-train-episode-109164:P04:T006 | James |  No problem. Do you remember our conversation about your diet a few weeks ago?
+cc-train-episode-109164:P04:T007 | Emily |  Yes, I do. I'm still keeping up with it.
+cc-train-episode-109164:P04:T008 | James |  That's great! I can see that you have lost a few pounds already.
+cc-train-episode-109164:P04:T009 | Emily |  Thank you for noticing. It hasn't been easy, but I'm determined to stick with it.
+cc-train-episode-109164:P04:T010 | James |  You got this! Keep up the good work. By the way, how have you been feeling lately?
+cc-train-episode-109164:P04:T011 | Emily |  Honestly, I've been feeling a bit overwhelmed with school and my personal life.
+cc-train-episode-109164:P04:T012 | James |  I'm sorry to hear that. Do you want to talk about it?
+cc-train-episode-109164:P04:T013 | Emily |  Yeah, that would be nice.
+cc-train-episode-109164:P05:T001 | Emily |  I can't believe she's here. Why did she have to come?
+cc-train-episode-109164:P05:T002 | James |  Who are you talking about?
+cc-train-episode-109164:P05:T003 | Emily |  My ex-girlfriend. She's trying to approach me.
+cc-train-episode-109164:P05:T004 | James |  Do you want me to distract her for you?
+cc-train-episode-109164:P05:T005 | Emily |  No, it's fine. I'll just walk the other way.
+cc-train-episode-109164:P05:T006 | James |  Are you okay? You seem really upset.
+cc-train-episode-109164:P05:T007 | Emily |  I just don't want to deal with her right now. It brings up a lot of painful memories.
+cc-train-episode-109164:P05:T008 | James |  I understand. Have you thought about talking to a therapist about it?
+cc-train-episode-109164:P05:T009 | Emily |  Yeah, I've been seeing someone for a while now. It does help, but sometimes the memories still come back to haunt me.
+cc-train-episode-109164:P05:T010 | James |  It's okay to take your time and move on at your own pace. You're strong enough to get through this.
+cc-train-episode-109164:P05:T011 | Emily |  Thanks, I needed to hear that. 
+cc-train-episode-109164:P05:T012 | James |  Of course. We all have our struggles, but it's important to remember that we're not alone and that we have people who support us.
+cc-train-episode-109164:P05:T013 | Emily |  Yeah, you're right. It feels good to have friends who understand.
+R01:S01:T001 | James | You know, I've been thinking about how you've been doing with your workouts and your studies. Maybe we could find a way to combine them so you can feel more balanced.
+R01:S01:T002 | Emily | That sounds good, but I'm not sure how I'd manage both without getting overwhelmed.
+R01:S01:T003 | James | It doesn't have to be complicated. What if we set aside specific times each day for both? Like, 30 minutes for exercise and 15 for reviewing notes?
+R01:S01:T004 | Emily | I guess that could work. But I'm worried I won't have the energy to do both after a long day.
+R01:S01:T005 | James | I understand. But remember, even a short workout can help clear your mind and make studying more effective.
+R01:S01:T006 | Emily | You're right. I feel more focused after I work out, even if it's just a quick session.
+R01:S01:T007 | James | Exactly. And if you ever feel like you're not keeping up, we can adjust the schedule together.
+R01:S01:T008 | Emily | That would be really helpful. I just need someone to help me stay on track.
+R01:S01:T009 | James | I'm here for that. Let's start by picking a time that works best for you, and we'll build from there.
+R01:S01:T010 | Emily | Maybe after dinner? I usually have some time then before I go to bed.
+R01:S01:T011 | James | Perfect. We can do a short walk or some light stretching, and then review your notes. It'll help you unwind and prepare for the next day.
+R01:S01:T012 | Emily | I like that idea. It feels like it would give me a chance to breathe and not feel so stuck.
+R01:S01:T013 | James | That's the goal. Let's make this a habit, and see how it helps you with everything else.
+R01:S01:T014 | Emily | Okay, I'm in. Let's try it out and see how it goes.
+R01:S02:T001 | James | I remember when you mentioned feeling overwhelmed with school and your personal life. I've been in a similar situation before, and talking to someone helped me a lot.
+R01:S02:T002 | Emily | Yeah, I know. I've been going to a therapist, but sometimes it's hard to move past the pain.
+R01:S02:T003 | James | I get that. But there are other people who can help too, like your school counselor. I've spoken with them before, and they're really good at what they do.
+R01:S02:T004 | Emily | A school counselor? I hadn't thought about that. What do they do exactly?
+R01:S02:T005 | James | They help students with academic planning, stress management, and even personal issues. They can connect you with resources you might not know about.
+R01:S02:T006 | Emily | That does sound useful. I'm not sure if I should reach out, though.
+R01:S02:T007 | James | You don't have to do it alone. I can give you their contact information if you'd like. They're really approachable.
+R01:S02:T008 | Emily | You would do that? I don't know what to say.
+R01:S02:T009 | James | Of course. I just want to help you feel better. You've helped me through a lot, and I want to return the favor.
+R01:S02:T010 | Emily | Thank you, James. I'll think about it. It's just hard to take another step when everything feels so heavy.
+R01:S02:T011 | James | I know it's hard, but taking that step could be the beginning of something positive for you.
+R01:S02:T012 | Emily | You're right. I'll give them a call sometime this week.
+R01:S02:T013 | James | Great. I'll send you their info right away. And if you ever need to talk, I'm here.
+R01:S02:T014 | Emily | I really appreciate that. I don't know what I'd do without you.
+R01:S03:T001 | Emily | I just don't know how to deal with seeing her again. It's like everything I thought I had moved on from comes rushing back.
+R01:S03:T002 | James | I can see how that would be really hard. You don't have to face her right away if you're not ready.
+R01:S03:T003 | Emily | I know, but it's just so frustrating. I feel like I'm stuck in the past, and I can't seem to let go.
+R01:S03:T004 | James | It's not easy, but it's important to understand why you're avoiding her. Is it because of what happened, or because of how you're feeling now?
+R01:S03:T005 | Emily | It's both, honestly. I still feel hurt from what happened, and I don't want to relive that pain.
+R01:S03:T006 | James | That makes sense. You're not alone in feeling that way. It's okay to take time to process things.
+R01:S03:T007 | Emily | I just don't want to be reminded of how things fell apart. It's like every time I see her, I feel like I'm back to square one.
+R01:S03:T008 | James | I can see how that would be really tough. But maybe talking about it can help you feel less trapped by those memories.
+R01:S03:T009 | Emily | I guess I've been avoiding dealing with it. I just want to move on, but I don't know how.
+R01:S03:T010 | James | It's not about moving on quickly. It's about finding a way to heal at your own pace. I'm here to help you through that.
+R01:S03:T011 | Emily | Thank you, James. I didn't realize how much I needed someone to talk to about this.
+R01:S03:T012 | James | You're not the only one who's ever felt this way. It's okay to feel stuck, but it's also okay to take small steps forward.
+R01:S03:T013 | Emily | I'll try. I think I've been holding on to too much, and it's time to let some of it go.
+R01:S03:T014 | James | That's a brave step, Emily. You're doing the right thing by facing it, even if it's hard.

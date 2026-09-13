@@ -1,0 +1,110 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "decision_boundary"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-53226:P01:T001 | Liam | Mentor, I can't believe it! Everything is starting to fall into place exactly as I planned!
+cc-train-episode-53226:P01:T002 | Elena | That's great news, Mentee! What do you think contributed most to your success?
+cc-train-episode-53226:P01:T003 | Liam | Well, I think it was a combination of things. First, I made sure to set clear goals and create a detailed plan to achieve them. Then, I put in a lot of hard work and even some extra time to make sure everything was executed perfectly.
+cc-train-episode-53226:P01:T004 | Elena | That's impressive! It sounds like you've really learned a lot from our past conversations about effective goal setting and time management.
+cc-train-episode-53226:P01:T005 | Liam | Definitely! I can't thank you enough for all of your guidance and support along the way.
+cc-train-episode-53226:P01:T006 | Elena | You're more than welcome, Mentee. It's always rewarding to see my mentees succeed and achieve their goals. So what's next on your list?
+cc-train-episode-53226:P01:T007 | Liam | Well, I'm thinking bigger now. I want to take on some more challenging projects and start expanding my network to build more connections.
+cc-train-episode-53226:P01:T008 | Elena | I like the sound of that! Remember, always stay focused on your priorities and don't forget to take care of yourself along the way.
+cc-train-episode-53226:P01:T009 | Liam | Thanks, Mentor. I'll keep that in mind.
+cc-train-episode-53226:P02:T001 | Liam | Hey Mentor, how's it going?
+cc-train-episode-53226:P02:T002 | Elena | I'm doing well, thanks for asking. How are things with you?
+cc-train-episode-53226:P02:T003 | Liam | Things are great actually. I have some business to take care of today. I'm meeting with my accountant to go over my taxes for the year.
+cc-train-episode-53226:P02:T004 | Elena | That's great news! How did your year go financially?
+cc-train-episode-53226:P02:T005 | Liam | It went well, thanks for asking. I'm actually getting a refund this year.
+cc-train-episode-53226:P02:T006 | Elena | That's fantastic! It's always good to get some money back. Have you thought about what you'll do with your refund?
+cc-train-episode-53226:P02:T007 | Liam | I have a few ideas in mind. I've been wanting to invest in some new equipment for my business, so this refund will come in handy.
+cc-train-episode-53226:P02:T008 | Elena | That sounds like a smart idea. It's always good to invest in your business and make improvements. Have you made a plan for how you'll use the refund?
+cc-train-episode-53226:P02:T009 | Liam | Yes, I've been working on a budget and I think I'll be able to afford the new equipment and still have some leftover for savings.
+cc-train-episode-53226:P02:T010 | Elena | That's great to hear. It's important to have a plan and make smart decisions with your money. It sounds like you're on the right track.
+cc-train-episode-53226:P02:T011 | Liam | Thank you, I really appreciate your guidance and support.
+cc-train-episode-53226:P02:T012 | Elena | Of course, that's what I'm here for. Is there anything else you need help with?
+cc-train-episode-53226:P02:T013 | Liam | Not right now, but I'll definitely reach out if I have any questions or concerns. Thanks again, Mentor.
+cc-train-episode-53226:P02:T014 | Elena | You're welcome, Mentee. Keep up the good work and don't hesitate to ask for help whenever you need it.
+cc-train-episode-53226:P03:T001 | Liam | Mentor, I'm really having so much fun with my business. I love the feeling of freedom and control it gives me.
+cc-train-episode-53226:P03:T002 | Elena | That's great to hear, Mentee. I'm happy that you're enjoying this journey. What specifically is it that you love about it?
+cc-train-episode-53226:P03:T003 | Liam | I love the feeling of the wind in my hair and the sun on my face. It's so liberating!
+cc-train-episode-53226:P03:T004 | Elena | That's a great way to describe it. I also think it's important to acknowledge that you are really good at what you do. Your hard work and dedication are paying off.
+cc-train-episode-53226:P03:T005 | Liam | Yes, I am proud of what I have accomplished so far. But I don't want to get complacent. I want to keep pushing myself and see where this takes me.
+cc-train-episode-53226:P03:T006 | Elena | That's a great attitude, Mentee. It's important to keep setting new goals and striving for more. Just like you did with your taxes, you can set targets for your business and work towards achieving them.
+cc-train-episode-53226:P03:T007 | Liam | Yes, I agree. I am so glad that I met you and that you have been guiding me all along. I wouldn't have been able to do this without you.
+cc-train-episode-53226:P03:T008 | Elena | It's been my pleasure, Mentee. Seeing you grow and achieve your dreams is the greatest reward for me. Let's keep working together and see where this journey takes us!
+cc-train-episode-53226:P04:T001 | Liam | I can't believe what happened today. I still have adrenaline rushing through my body.
+cc-train-episode-53226:P04:T002 | Elena | What happened? You seem shaken up.
+cc-train-episode-53226:P04:T003 | Liam | I was with my mentor when an attacker came up from behind and tried to harm her. But I pushed him away and saved her!
+cc-train-episode-53226:P04:T004 | Elena | Oh my goodness, Mentee! You are so brave. Are you and your mentor okay?
+cc-train-episode-53226:P04:T005 | Liam | We are both okay, thankfully. The attacker ran off, but it was definitely a scary experience.
+cc-train-episode-53226:P04:T006 | Elena | I'm so proud of you, Mentee. Your quick thinking and bravery saved your mentor's life. You are a true hero.
+cc-train-episode-53226:P04:T007 | Liam | Thank you, Mentor. It's just like you always said, I need to be aware of my surroundings and ready for anything.
+cc-train-episode-53226:P04:T008 | Elena | Yes, and all those times we spent practicing self-defense and situational awareness paid off. This is a reminder to always be prepared and vigilant.
+cc-train-episode-53226:P04:T009 | Liam | Absolutely, I know I will never forget this experience. But it also reminds me of how much I have grown since we first started working together.
+cc-train-episode-53226:P04:T010 | Elena | I couldn't agree more, Mentee. You have come so far and I'm honored to have been a part of your journey.
+cc-train-episode-53226:P05:T001 | Liam | Hey Mentor, I checked out a few books from the library. I really want to start reading more often.
+cc-train-episode-53226:P05:T002 | Elena | That's great, Mentee. Reading is an excellent hobby to have. What kind of books did you get?
+cc-train-episode-53226:P05:T003 | Liam | I got a few mystery novels and a self-help book. I figured I could switch between the two depending on my mood.
+cc-train-episode-53226:P05:T004 | Elena | That sounds like a great idea. Reading is a great way to not only entertain yourself but also to learn new things. Have you started reading any of them yet?
+cc-train-episode-53226:P05:T005 | Liam | Yes, I started reading the mystery novel yesterday. I couldn't put it down! I realized that reading was just what I needed to unwind and relax after a long day at work.
+cc-train-episode-53226:P05:T006 | Elena | I'm so happy to hear that, Mentee. It's important to have hobbies that you enjoy and that help you de-stress. Remember how we talked about keeping a work-life balance?
+cc-train-episode-53226:P05:T007 | Liam | Yes, I remember. That's why I decided to try reading in the first place, to help me disconnect from work and technology.
+cc-train-episode-53226:P05:T008 | Elena | Exactly! I'm glad to see that you're taking steps to prioritize your mental health. It's important to keep doing things that make you happy and fulfilled.
+cc-train-episode-53226:P05:T009 | Liam | Thanks for always being there to guide me, Mentor. I'm so grateful for your advice and support.
+cc-train-episode-53226:P05:T010 | Elena | Of course, Mentee. You have come a long way, and I am proud of all that you have achieved. Keep up the good work!
+R01:S01:T001 | Liam | Mentor, I'm still feeling a bit shaken from what happened today, but I know I was ready because of our training.
+R01:S01:T002 | Elena | I'm glad you're safe, Mentee. That was a real test of your skills, and I'm proud of how you handled it.
+R01:S01:T003 | Liam | I just want to make sure this never happens again. I think we should take some extra precautions.
+R01:S01:T004 | Elena | Absolutely. I was just thinking about that. Have you considered installing a security system at my place?
+R01:S01:T005 | Liam | That's a good idea. I can look into some systems and even set up a few cameras for you.
+R01:S01:T006 | Elena | I appreciate that. It would give me peace of mind, knowing I'm protected.
+R01:S01:T007 | Liam | I also think we should schedule a refresher session for self-defense. It's been a while, and I want to stay sharp.
+R01:S01:T008 | Elena | I agree. Let's set that up for next week. I'll make sure to block out the time.
+R01:S01:T009 | Liam | Thanks, Mentor. I feel more confident now, but I know I can always improve.
+R01:S01:T010 | Elena | That's the right mindset. Safety is a priority, and we're taking the necessary steps to ensure it.
+R01:S01:T011 | Liam | I'll start researching security systems today and let you know what I find.
+R01:S01:T012 | Elena | Perfect. And don't forget to take some time for yourself after the incident. You've been through a lot.
+R01:S01:T013 | Liam | I will, I promise. I'm just glad I could help you today.
+R01:S01:T014 | Elena | You did more than help—you saved my life. I'm so grateful for your courage and quick thinking.
+R01:S02:T001 | Liam | Hey Mentor, I've been thinking about the future of my business, and I want to take it to the next level.
+R01:S02:T002 | Elena | That's exciting to hear, Mentee. What's on your mind?
+R01:S02:T003 | Liam | I'm considering expanding my business to a new city within the next year. It's a big step, but I feel ready.
+R01:S02:T004 | Elena | That's a bold move, and I think it's exactly the kind of growth we talked about. What city are you thinking of?
+R01:S02:T005 | Liam | I've been looking at a few options, but I'm leaning toward a city with a growing market for what I do.
+R01:S02:T006 | Elena | That's a smart approach. You're not just jumping in—you're researching and planning.
+R01:S02:T007 | Liam | I want to make sure I don't rush into this. I need to build a solid foundation first.
+R01:S02:T008 | Elena | Exactly. Take it step by step. Start with a market analysis, then build a local team if needed.
+R01:S02:T009 | Liam | I'll start by creating a business plan for the new location and reach out to some contacts there.
+R01:S02:T010 | Elena | That's the way to go. You've got the drive and the skills. I'm here to help whenever you need.
+R01:S02:T011 | Liam | Thanks, Mentor. I wouldn't have the confidence to take this step without your support.
+R01:S02:T012 | Elena | You've earned that confidence. I'm proud of how far you've come and even more excited for where you're going.
+R01:S02:T013 | Liam | I'm going to start working on the expansion plan this week. I'll keep you updated on my progress.
+R01:S02:T014 | Elena | I look forward to hearing about it. Keep your eyes open, and don't hesitate to ask for advice along the way.
+R01:S03:T001 | Liam | Mentor, I've been working on a budget for my tax refund. I want to make sure I use it wisely.
+R01:S03:T002 | Elena | That's a responsible move, Mentee. Let me see what you've got planned.
+R01:S03:T003 | Liam | I plan to invest in some new equipment for the business and save the rest for emergencies.
+R01:S03:T004 | Elena | That's a solid start. But I think you could optimize the allocation a bit more.
+R01:S03:T005 | Liam | How so? I thought splitting it evenly would be the safest bet.
+R01:S03:T006 | Elena | It's good to have savings, but I'd suggest allocating a larger portion to the equipment first. It will generate more long-term value.
+R01:S03:T007 | Liam | That makes sense. I didn't think about the return on investment for the equipment.
+R01:S03:T008 | Elena | Exactly. If you can afford the equipment upfront, it might be better to prioritize that over saving the same amount.
+R01:S03:T009 | Liam | I'll adjust the numbers. Maybe I can set aside 70% for the equipment and 30% for savings.
+R01:S03:T010 | Elena | That's a great balance. It shows you're thinking strategically about your business and your future.
+R01:S03:T011 | Liam | Thanks for the feedback. I'll update the budget and send it to you for a final review.
+R01:S03:T012 | Elena | I'll be happy to look it over. Just make sure to include the cost of installation and maintenance for the equipment.
+R01:S03:T013 | Liam | I will. I want this to be as thorough as possible.
+R01:S03:T014 | Elena | You're doing great, Mentee. I'm confident this budget will help you grow your business even more.
+R01:S03:T015 | Liam | I've added the installation and maintenance costs to the equipment section, and I've adjusted the percentages as we discussed.
+R01:S03:T016 | Elena | Excellent, Mentee. I see the changes now, and they look well-considered. This budget is ready to go.
+R01:S03:T017 | Liam | Thank you, Mentor. I feel much more confident about this plan now.
+R01:S03:T018 | Elena | You're welcome. Remember, this is just the beginning. As your business grows, revisit and adjust your budget regularly.
+R01:S03:T019 | Liam | I definitely will. I appreciate your guidance on this.

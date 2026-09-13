@@ -1,0 +1,138 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-78203:P01:T001 | Emily | Hey, James! It's been a while. How have you been?
+2 | cc-train-episode-78203:P01:T002 | James | Good to see you too, Emily. I've been well, thanks. I heard you gave away your car to charity the other day.
+3 | cc-train-episode-78203:P01:T003 | Emily | Yes, I did. I just didn't feel safe driving anymore and thought it was best to donate it to a good cause.
+4 | cc-train-episode-78203:P01:T004 | James | That's very responsible of you. But how are you getting by without a car?
+5 | cc-train-episode-78203:P01:T005 | Emily | It's been a bit of an adjustment, but luckily I live close to work and can walk or take public transportation. Plus, it's better for the environment too.
+6 | cc-train-episode-78203:P01:T006 | James | That's a good point. I've been considering getting an electric car myself to reduce my carbon footprint.
+7 | cc-train-episode-78203:P01:T007 | Emily | That's a great idea. I remember you were interested in environmental issues when we took that environmental science class together.
+8 | cc-train-episode-78203:P01:T008 | James | Yes, that class was eye-opening. It made me realize how important it is for us to make small changes in our daily lives to help the planet.
+9 | cc-train-episode-78203:P01:T009 | Emily | Absolutely. And even small changes can make a big difference in the long run.
+10 | cc-train-episode-78203:P01:T010 | James | I completely agree. It's inspiring to see people like you taking responsible actions towards sustainability.
+11 | cc-train-episode-78203:P02:T001 | Emily | Hey, did you hear about what happened to me yesterday?
+12 | cc-train-episode-78203:P02:T002 | James | No, what happened?
+13 | cc-train-episode-78203:P02:T003 | Emily | I got banned from work for coming in late too many times.
+14 | cc-train-episode-78203:P02:T004 | James | Oh no, that's not good news. Have you talked to your manager to see if there's anything you can do to fix the situation?
+15 | cc-train-episode-78203:P02:T005 | Emily | Yeah, I did. But they said they had to enforce the rules and that I'll have to wait for a certain amount of time before I can come back.
+16 | cc-train-episode-78203:P02:T006 | James | I'm sorry to hear that. Is there anything else you can do in the meantime?
+17 | cc-train-episode-78203:P02:T007 | Emily | Not really. I need the money to support my family, so this is a big blow to me.
+18 | cc-train-episode-78203:P02:T008 | James | I understand how you feel. But maybe you can look for other job opportunities while you wait to be reinstated at your current job.
+19 | cc-train-episode-78203:P02:T009 | Emily | That's a good idea. Although, it's not going to be easy to find a job that pays me as much as this one.
+20 | cc-train-episode-78203:P02:T010 | James | Maybe you can also try asking for help from family and friends until you're able to get back on your feet?
+21 | cc-train-episode-78203:P02:T011 | Emily | Yeah, I guess that's an option too. Thanks for being so kind and understanding, it means a lot to me.
+22 | cc-train-episode-78203:P02:T012 | James | Of course, anytime. We all go through rough patches in life, but remember that this is only temporary and things will get better eventually.
+23 | cc-train-episode-78203:P03:T001 | Emily | Hey, can I talk to you for a minute?
+24 | cc-train-episode-78203:P03:T002 | James | Sure, what's up?
+25 | cc-train-episode-78203:P03:T003 | Emily | I wanted to speak up for myself about something. I know I've been quiet about it in the past, but I don't want to be afraid anymore.
+26 | cc-train-episode-78203:P03:T004 | James | Of course, go ahead and tell me what's on your mind.
+27 | cc-train-episode-78203:P03:T005 | Emily | Well, I feel like I've been unfairly treated at work. I was banned from work for coming in late, but I really need the money to support my family. It's been really stressful and I feel like I'm not being given a fair chance.
+28 | cc-train-episode-78203:P03:T006 | James | I'm sorry to hear that. Have you tried talking to our boss or HR about it?
+29 | cc-train-episode-78203:P03:T007 | Emily | I haven't yet, but I think it's time I do. I just don't want to cause any trouble or appear incompetent.
+30 | cc-train-episode-78203:P03:T008 | James | I understand, but you deserve to be heard and given a fair chance. If you need any help or support, let me know.
+31 | cc-train-episode-78203:P03:T009 | Emily | Thanks, I appreciate it. It's been really hard for me to speak up, but I feel like it's the only way for me to make a change.
+32 | cc-train-episode-78203:P03:T010 | James | I think that's really brave of you. It takes a lot of courage to stand up for yourself. And remember, if you need any advice or a listening ear, I'm here for you.
+33 | cc-train-episode-78203:P03:T011 | Emily | Thank you, that means a lot to me. And speaking of standing up for myself, I think giving away my car to charity was one of the best decisions I've ever made. It made me feel more responsible and empowered.
+34 | cc-train-episode-78203:P03:T012 | James | That's great to hear! I'm glad it worked out for you. It takes a lot of courage to make big changes like that.
+35 | cc-train-episode-78203:P04:T001 | Emily | I can't believe the police would do that to me. I know I'm innocent, but they planted evidence to make it look like I'm a criminal.
+36 | cc-train-episode-78203:P04:T002 | James | That sounds really difficult. Have you talked to a lawyer about it?
+37 | cc-train-episode-78203:P04:T003 | Emily | Yes, but I don't trust anyone. I feel like everyone is out to get me.
+38 | cc-train-episode-78203:P04:T004 | James | I understand that you feel that way, but maybe it would help to have someone on your side who knows the law.
+39 | cc-train-episode-78203:P04:T005 | Emily | I don't know. I just feel like the system is against me.
+40 | cc-train-episode-78203:P04:T006 | James | I can see why you might feel that way. Remember when you spoke up for yourself at work? It took a lot of courage, but it was the right thing to do.
+41 | cc-train-episode-78203:P04:T007 | Emily | You're right. Maybe I need to start speaking up for myself again.
+42 | cc-train-episode-78203:P04:T008 | James | It's worth a shot. And maybe you can find some support and resources to help you deal with this situation.
+43 | cc-train-episode-78203:P04:T009 | Emily | Yeah, that's a good idea. Thank you for talking to me.
+44 | cc-train-episode-78203:P05:T001 | Emily | Hey, check these out! I made some earrings over the weekend.
+45 | cc-train-episode-78203:P05:T002 | James | Wow, those are really nice! You made them yourself?
+46 | cc-train-episode-78203:P05:T003 | Emily | Yeah, I had some spare copper wire and beads lying around, so I thought I'd try my hand at making jewelry.
+47 | cc-train-episode-78203:P05:T004 | James | That's really creative! Have you made any other pieces?
+48 | cc-train-episode-78203:P05:T005 | Emily | No, this was my first attempt. But I think I might try making a necklace next.
+49 | cc-train-episode-78203:P05:T006 | James | That's a great idea. I've always admired people who can make their own jewelry.
+50 | cc-train-episode-78203:P05:T007 | Emily | Thanks! It was actually pretty easy once I got the hang of it.
+51 | cc-train-episode-78203:P05:T008 | James | It sounds like a fun hobby to have. Maybe you could even sell some of the pieces you make.
+52 | cc-train-episode-78203:P05:T009 | Emily | Hm, I never thought about that. But it could be a good way to earn some extra cash.
+53 | cc-train-episode-78203:P05:T010 | James | Definitely! And speaking of cash, have you had any luck getting your work ban lifted yet?
+54 | cc-train-episode-78203:P05:T011 | Emily | Not yet. I'm still waiting to hear back from the higher-ups. It's frustrating because I really need the money to support my family.
+55 | cc-train-episode-78203:P05:T012 | James | Yeah, I can imagine. I hope everything works out for you soon.
+56 | cc-train-episode-78203:P05:T013 | Emily | Thanks, me too. I just hate feeling so helpless in this situation.
+57 | cc-train-episode-78203:P05:T014 | James | I understand. But hey, at least you had some fun making these earrings and can maybe even make some money from them. That's something positive to focus on for now, right? 
+58 | cc-train-episode-78203:P05:T015 | Emily | Yeah, you're right. It's nice to have a creative outlet and potential source of income. Thanks for reminding me to stay positive.
+59 | R01:S01:T001 | Emily | Hey, James! I just finished a new pair of earrings. I thought you'd like to see them.
+60 | R01:S01:T002 | James | That's amazing, Emily! They look really unique. You made them yourself?
+61 | R01:S01:T003 | Emily | Yeah, I used some old copper wire and beads I had around. It was actually easier than I expected.
+62 | R01:S01:T004 | James | I'm impressed. You've got a real talent for this. I remember when we talked about sustainability, and I thought it was cool that you're reusing materials.
+63 | R01:S01:T005 | Emily | Thanks, I really appreciate that. I was thinking about making a few more pieces and maybe selling them online.
+64 | R01:S01:T006 | James | That's a great idea. I've got a few friends who run online shops and might be interested in carrying your work.
+65 | R01:S01:T007 | Emily | You think so? I wasn't sure if anyone would want to buy handmade stuff like this.
+66 | R01:S01:T008 | James | I'm sure they would. You're creative, and people love that. Let me reach out to them and see if they'd be open to collaborating.
+67 | R01:S01:T009 | Emily | That would be so helpful, James. I just need a little push to get started.
+68 | R01:S01:T010 | James | You've got my support. I'll set up a few contacts and maybe even help you design a small collection to showcase.
+69 | R01:S01:T011 | Emily | I'd really like that. I was thinking of making a necklace next, but I wasn't sure how to start.
+70 | R01:S01:T012 | James | Let's plan it out together. I can help you with ideas and even take some photos for your online listings.
+71 | R01:S01:T013 | Emily | You're too kind. I just hope I can make this work while I wait for my job situation to get resolved.
+72 | R01:S01:T014 | James | You're doing the right thing, Emily. I'll make sure to help you get this off the ground. Let's get started soon.
+73 | R01:S02:T001 | Emily | James, I've been thinking about what you said. I need to take some action to fix my work ban situation.
+74 | R01:S02:T002 | James | That's the best way to go. What have you been considering doing?
+75 | R01:S02:T003 | Emily | I was going to talk to HR, but I was scared of how it would go. I don't want to seem like I'm challenging the rules.
+76 | R01:S02:T004 | James | You're not challenging the rules—you're asking for clarity and a fair chance. That's not something to be afraid of.
+77 | R01:S02:T005 | Emily | I guess you're right. I've been feeling like I'm not being heard at all. It's hard to stay positive when I can't even go to work.
+78 | R01:S02:T006 | James | I know. But you're not alone in this. I can help you prepare for the meeting if you want.
+79 | R01:S02:T007 | Emily | That would be really helpful. I just don't know what to say or how to present my case.
+80 | R01:S02:T008 | James | Let's go over it. You can explain that you're committed to your job and that the lateness was due to personal circumstances, not a lack of dedication.
+81 | R01:S02:T009 | Emily | I can do that. I just hope they listen. I need this job to support my family.
+82 | R01:S02:T010 | James | They should listen. You've always been a hard worker. I'll help you draft a message or even go with you if you'd like.
+83 | R01:S02:T011 | Emily | That would make me feel so much better. I'm going to schedule a meeting with HR this week.
+84 | R01:S02:T012 | James | Good. I'll be there with you. Let's make sure they understand your side of the story.
+85 | R01:S02:T013 | Emily | Thanks, James. I really don't know what I'd do without your support.
+86 | R01:S02:T014 | James | You're not alone, Emily. We'll get through this together.
+87 | R01:S03:T001 | Emily | James, I've been working on a few more earrings. I think I'm ready to start a small collection.
+88 | R01:S03:T002 | James | That's fantastic, Emily! I've been thinking about how to help you market this. I can set up a simple online portfolio for you.
+89 | R01:S03:T003 | Emily | You really mean that? I wasn't sure if I could do this without some guidance.
+90 | R01:S03:T004 | James | Of course. I'll even help you with some basic SEO and social media tips to get your work noticed.
+91 | R01:S03:T005 | Emily | I'd love that. I was thinking of making a few different styles and selling them on Etsy or something like that.
+92 | R01:S03:T006 | James | Etsy is a great platform. I can help you set up a shop and maybe even connect you with some local buyers who might be interested.
+93 | R01:S03:T007 | Emily | That would be so helpful. I just need to get started, and I think this is the way to go.
+94 | R01:S03:T008 | James | Then let's get to it. I'll help you design a few pieces and take some professional photos for your listings.
+95 | R01:S03:T009 | Emily | I'm going to try making a few more pairs this weekend. I think I can come up with a few different designs.
+96 | R01:S03:T010 | James | That's the spirit. I'll be here to help you every step of the way. You're not just making jewelry—you're building a brand.
+97 | R01:S03:T011 | Emily | I hadn't thought of it like that. Maybe this could be more than just a temporary income source.
+98 | R01:S03:T012 | James | Exactly. You've got the creativity and the drive. I'm confident this will take off.
+99 | R01:S03:T013 | Emily | Thank you, James. I feel like I can actually do this now. I'm excited to see where it goes.
+100 | R01:S03:T014 | James | I'm excited for you too, Emily. This is just the beginning.
+Return JSON only.

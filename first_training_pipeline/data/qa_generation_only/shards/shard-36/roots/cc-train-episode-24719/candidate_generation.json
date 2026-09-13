@@ -1,0 +1,2438 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-24719-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-24719:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-24719:P03:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-24719:P04:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?\ncc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.\ncc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.\ncc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.\ncc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.\ncc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.\ncc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.\ncc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.\ncc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?\ncc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.\ncc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.\ncc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.\ncc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.\ncc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.\ncc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.\ncc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.\ncc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.\ncc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.\ncc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.\ncc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.\ncc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.\ncc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?\ncc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.\ncc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.\ncc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.\ncc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.\ncc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.\ncc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.\ncc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.\ncc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.\ncc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.\ncc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?\ncc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.\ncc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.\ncc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.\ncc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!\ncc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.\ncc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.\ncc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.\ncc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.\ncc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.\ncc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.\ncc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?\ncc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.\ncc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.\ncc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.\ncc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.\ncc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?\ncc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.\ncc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.\ncc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.\ncc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.\ncc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.\ncc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.\ncc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.\ncc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.\ncc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.\ncc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.\ncc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.\ncc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.\nR01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.\nR01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.\nR01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.\nR01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.\nR01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.\nR01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.\nR01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.\nR01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.\nR01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.\nR01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.\nR01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.\nR01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.\nR01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.\nR01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.\nR01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.\nR01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.\nR01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.\nR01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.\nR01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?\nR01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.\nR01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.\nR01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.\nR01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.\nR01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.\nR01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.\nR01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.\nR01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.\nR01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!\nR01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?\nR01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.\nR01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.\nR01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.\nR01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.\nR01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.\nR01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.\nR01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.\nR01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.\nR01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.\nR01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.\nR01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.\nR01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.\nR01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.",
+      "prompt_sha256": "3618792547347d136be3c4dba521a19426674e98d56bd2db2d5183290070b945",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason James feels motivated to work out again?",
+          "options": {
+            "A": "Emily's encouragement and support",
+            "B": "He wants to feel more energetic for his job",
+            "C": "He is trying to prove he is not lazy",
+            "D": "He wants to be more organized"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-24719:P03:T008"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes how Emily's behavior affects James's motivation?",
+          "options": {
+            "A": "She makes him feel judged for his lack of motivation",
+            "B": "She encourages him to be more active and disciplined",
+            "C": "She makes him feel lazy and unmotivated",
+            "D": "She ignores his fitness goals"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-24719:P03:T008"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Emily supports James in maintaining his motivation and workload sustainability?",
+          "options": {
+            "A": "She reminds him of their childhood friendship",
+            "B": "She encourages him to work out regularly",
+            "C": "She helps him with his new manager responsibilities",
+            "D": "She forgives him for calling himself lazy and stupid",
+            "E": "She invites him to a yoga class"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T010",
+            "R01:S01:T006",
+            "cc-train-episode-24719:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-24719:P03:T008",
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P04:T009",
+              "cc-train-episode-24719:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they appear in the dialogue, based on the timeline of Emily's promotion and related discussions.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she applied for the manager position and got the job.",
+            "I2": "James encourages Emily to stay active and mentions he needs to get back into working out.",
+            "I3": "Emily expresses nervousness about managing a team for the first time.",
+            "I4": "James offers to help Emily with her new manager responsibilities."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T001",
+            "cc-train-episode-24719:P04:T003",
+            "R01:S01:T006",
+            "cc-train-episode-24719:P04:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-24719:P03:T008"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P04:T009",
+              "cc-train-episode-24719:P04:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-24719-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?\ncc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.\ncc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.\ncc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.\ncc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.\ncc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.\ncc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.\ncc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.\ncc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?\ncc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.\ncc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.\ncc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.\ncc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.\ncc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.\ncc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.\ncc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.\ncc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.\ncc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.\ncc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.\ncc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.\ncc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.\ncc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?\ncc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.\ncc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.\ncc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.\ncc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.\ncc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.\ncc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.\ncc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.\ncc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.\ncc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.\ncc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?\ncc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.\ncc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.\ncc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.\ncc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!\ncc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.\ncc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.\ncc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.\ncc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.\ncc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.\ncc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.\ncc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?\ncc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.\ncc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.\ncc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.\ncc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.\ncc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?\ncc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.\ncc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.\ncc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.\ncc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.\ncc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.\ncc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.\ncc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.\ncc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.\ncc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.\ncc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.\ncc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.\ncc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.\nR01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.\nR01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.\nR01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.\nR01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.\nR01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.\nR01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.\nR01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.\nR01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.\nR01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.\nR01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.\nR01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.\nR01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.\nR01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.\nR01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.\nR01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.\nR01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.\nR01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.\nR01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.\nR01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?\nR01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.\nR01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.\nR01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.\nR01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.\nR01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.\nR01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.\nR01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.\nR01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.\nR01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!\nR01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?\nR01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.\nR01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.\nR01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.\nR01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.\nR01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.\nR01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.\nR01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.\nR01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.\nR01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.\nR01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.\nR01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.\nR01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.\nR01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.",
+      "prompt_sha256": "3d31ff5cac7e011b92479b85221edb4ef1b6b3160bb44877c2c1af7b72615376",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "candidate_count_mismatch:single_choice:2:4",
+        "candidate_total_mismatch:6:8"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels confident about James's support in her new role?",
+          "options": {
+            "A": "Because James has always been a good listener and supportive friend.",
+            "B": "Because James is also trying to get back into shape and needs her motivation.",
+            "C": "Because James is a former coworker and knows the store well.",
+            "D": "Because James is planning a dinner party to celebrate her promotion."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S01:T013",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S01:T013",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "friendship and support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily mentions for staying motivated with her workouts?",
+          "options": {
+            "A": "To stay centered and energized.",
+            "B": "To help her manage her new job responsibilities.",
+            "C": "To prove that she is not lazy or stupid.",
+            "D": "To maintain a healthy lifestyle."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S03:T008",
+            "R01:S04:T009",
+            "R01:S04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T008",
+              "R01:S04:T009",
+              "R01:S04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "workout motivation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for being excited about her new manager role?",
+          "options": {
+            "A": "She will have a higher salary.",
+            "B": "She will be able to work out more often.",
+            "C": "She will be able to hire and promote coworkers.",
+            "D": "She will be able to lead a team.",
+            "E": "She will be able to spend more time with James."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T005",
+            "R01:S01:T007",
+            "R01:S04:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T005",
+              "R01:S01:T007",
+              "R01:S04:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "new job responsibilities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things James says or does to support Emily in her new role?",
+          "options": {
+            "A": "He offers to mentor her through the transition.",
+            "B": "He suggests she try a yoga class.",
+            "C": "He offers to help with team meetings.",
+            "D": "He encourages her to be herself and not worry about being perfect.",
+            "E": "He plans a dinner party to celebrate her promotion."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T010",
+            "R01:S03:T003",
+            "R01:S03:T009",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S01:T010",
+              "R01:S03:T003",
+              "R01:S03:T009",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "support mechanisms",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, from earliest to latest.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is nervous about managing people for the first time.",
+            "I2": "James suggests a yoga class to Emily.",
+            "I3": "Emily invites James to join her in the yoga class.",
+            "I4": "Lena mentions the yoga class and its schedule."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S02:T005",
+            "R01:S02:T006",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S02:T005",
+              "R01:S02:T006",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue, from earliest to latest.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is always here for James.",
+            "I2": "James says he is glad she forgave him for calling himself lazy and stupid.",
+            "I3": "Emily mentions she is nervous about managing people for the first time.",
+            "I4": "James says he will help her with team meetings."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S04:T012",
+            "R01:S01:T003",
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S04:T012",
+              "R01:S01:T003",
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 1
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 3,
+        "missing_minimums": {
+          "single_choice": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-24719-free_exploration-repair-I001",
+    "repair_of": "cc-train-episode-24719-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?\ncc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.\ncc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.\ncc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.\ncc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.\ncc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.\ncc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.\ncc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.\ncc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?\ncc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.\ncc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.\ncc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.\ncc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.\ncc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.\ncc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.\ncc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.\ncc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.\ncc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.\ncc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.\ncc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.\ncc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.\ncc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?\ncc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.\ncc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.\ncc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.\ncc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.\ncc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.\ncc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.\ncc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.\ncc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.\ncc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.\ncc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?\ncc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.\ncc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.\ncc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.\ncc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!\ncc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.\ncc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.\ncc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.\ncc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.\ncc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.\ncc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.\ncc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?\ncc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.\ncc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.\ncc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.\ncc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.\ncc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?\ncc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.\ncc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.\ncc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.\ncc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.\ncc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.\ncc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.\ncc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.\ncc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.\ncc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.\ncc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.\ncc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.\ncc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.\nR01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.\nR01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.\nR01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.\nR01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.\nR01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.\nR01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.\nR01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.\nR01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.\nR01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.\nR01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.\nR01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.\nR01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.\nR01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.\nR01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.\nR01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.\nR01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.\nR01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.\nR01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.\nR01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?\nR01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.\nR01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.\nR01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.\nR01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.\nR01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.\nR01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.\nR01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.\nR01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.\nR01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!\nR01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?\nR01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.\nR01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.\nR01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.\nR01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.\nR01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.\nR01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.\nR01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.\nR01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.\nR01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.\nR01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.\nR01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.\nR01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.\nR01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.\nREPAIR THIS FREE-EXPLORATION BATCH TO EXACT COUNTS AND STRUCTURAL SCHEMA. Do not add semantic contract requirements.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"What is the main reason Emily feels confident about James's support in her new role?\", \"options\": {\"A\": \"Because James has always been a good listener and supportive friend.\", \"B\": \"Because James is also trying to get back into shape and needs her motivation.\", \"C\": \"Because James is a former coworker and knows the store well.\", \"D\": \"Because James is planning a dinner party to celebrate her promotion.\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"R01:S01:T005\", \"R01:S01:T013\", \"R01:S03:T009\"], \"evidence_groups\": {\"evidence\": [\"R01:S01:T005\", \"R01:S01:T013\", \"R01:S03:T009\"]}, \"reasoning_groups_used\": [\"state_transition\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"friendship and support\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"single_choice\", \"question\": \"Which of the following is NOT a reason Emily mentions for staying motivated with her workouts?\", \"options\": {\"A\": \"To stay centered and energized.\", \"B\": \"To help her manage her new job responsibilities.\", \"C\": \"To prove that she is not lazy or stupid.\", \"D\": \"To maintain a healthy lifestyle.\"}, \"correct_option\": \"C\", \"gold\": [\"C\"], \"evidence_refs\": [\"R01:S03:T008\", \"R01:S04:T009\", \"R01:S04:T011\"], \"evidence_groups\": {\"evidence\": [\"R01:S03:T008\", \"R01:S04:T009\", \"R01:S04:T011\"]}, \"reasoning_groups_used\": [\"state_transition\"], \"hypothesized_reasoning_type\": \"decision\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"workout motivation\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"Which of the following are reasons Emily gives for being excited about her new manager role?\", \"options\": {\"A\": \"She will have a higher salary.\", \"B\": \"She will be able to work out more often.\", \"C\": \"She will be able to hire and promote coworkers.\", \"D\": \"She will be able to lead a team.\", \"E\": \"She will be able to spend more time with James.\"}, \"correct_option\": \"A,C,D\", \"gold\": [\"A\", \"C\", \"D\"], \"evidence_refs\": [\"R01:S01:T001\", \"R01:S01:T005\", \"R01:S01:T007\", \"R01:S04:T005\"], \"evidence_groups\": {\"evidence\": [\"R01:S01:T001\", \"R01:S01:T005\", \"R01:S01:T007\", \"R01:S04:T005\"]}, \"reasoning_groups_used\": [\"state_transition\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"new job responsibilities\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"Which of the following are things James says or does to support Emily in her new role?\", \"options\": {\"A\": \"He offers to mentor her through the transition.\", \"B\": \"He suggests she try a yoga class.\", \"C\": \"He offers to help with team meetings.\", \"D\": \"He encourages her to be herself and not worry about being perfect.\", \"E\": \"He plans a dinner party to celebrate her promotion.\"}, \"correct_option\": \"A,C,D,E\", \"gold\": [\"A\", \"C\", \"D\", \"E\"], \"evidence_refs\": [\"R01:S01:T004\", \"R01:S01:T010\", \"R01:S03:T003\", \"R01:S03:T009\", \"R01:S03:T011\"], \"evidence_groups\": {\"evidence\": [\"R01:S01:T004\", \"R01:S01:T010\", \"R01:S03:T003\", \"R01:S03:T009\", \"R01:S03:T011\"]}, \"reasoning_groups_used\": [\"state_transition\"], \"hypothesized_reasoning_type\": \"causal\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"support mechanisms\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Order the following events in the sequence they occurred in the dialogue, from earliest to latest.\", \"options\": {\"I1\": \"Emily mentions she is nervous about managing people for the first time.\", \"I2\": \"James suggests a yoga class to Emily.\", \"I3\": \"Emily invites James to join her in the yoga class.\", \"I4\": \"Lena mentions the yoga class and its schedule.\"}, \"correct_order\": [\"I1\", \"I2\", \"I4\", \"I3\"], \"gold\": [\"I1\", \"I2\", \"I4\", \"I3\"], \"evidence_refs\": [\"R01:S01:T001\", \"R01:S02:T005\", \"R01:S02:T006\", \"R01:S02:T011\"], \"evidence_groups\": {\"evidence\": [\"R01:S01:T001\", \"R01:S02:T005\", \"R01:S02:T006\", \"R01:S02:T011\"]}, \"reasoning_groups_used\": [\"state_transition\"], \"hypothesized_reasoning_type\": \"temporal\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"event sequence\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Order the following statements in the sequence they occurred in the dialogue, from earliest to latest.\", \"options\": {\"I1\": \"Emily mentions she is always here for James.\", \"I2\": \"James says he is glad she forgave him for calling himself lazy and stupid.\", \"I3\": \"Emily mentions she is nervous about managing people for the first time.\", \"I4\": \"James says he will help her with team meetings.\"}, \"correct_order\": [\"I1\", \"I2\", \"I3\", \"I4\"], \"gold\": [\"I1\", \"I2\", \"I3\", \"I4\"], \"evidence_refs\": [\"R01:S01:T001\", \"R01:S04:T012\", \"R01:S01:T003\", \"R01:S01:T004\"], \"evidence_groups\": {\"evidence\": [\"R01:S01:T001\", \"R01:S04:T012\", \"R01:S01:T003\", \"R01:S01:T004\"]}, \"reasoning_groups_used\": [\"state_transition\"], \"hypothesized_reasoning_type\": \"temporal\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"event sequence\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "faeaa2e9d94f513eea6c4b2309fb4fb33f8957a6b981bc5913266624ea2ae4b1",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "candidate_count_mismatch:single_choice:2:4",
+        "candidate_total_mismatch:6:8"
+      ],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason James mentions for feeling confident about Emily's ability to manage a team?",
+          "options": {
+            "A": "Because she is organized and responsible.",
+            "B": "Because she has a higher salary now.",
+            "C": "Because she is a good listener and supportive friend.",
+            "D": "Because she used to build forts in the backyard."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S03:T009",
+            "R01:S05:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T002",
+              "R01:S03:T009",
+              "R01:S05:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "management confidence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily gives for being motivated to work out?",
+          "options": {
+            "A": "To stay centered and energized.",
+            "B": "To prove she is not lazy or stupid.",
+            "C": "To maintain a healthy lifestyle.",
+            "D": "To help her manage her new job responsibilities."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T008",
+            "R01:S04:T009",
+            "R01:S04:T011",
+            "R01:S05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T008",
+              "R01:S04:T009",
+              "R01:S04:T011",
+              "R01:S05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "workout motivation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things James does or says to support Emily in her new role?",
+          "options": {
+            "A": "He offers to mentor her through the transition.",
+            "B": "He suggests she try a yoga class.",
+            "C": "He offers to help with team meetings.",
+            "D": "He encourages her to be herself and not worry about being perfect.",
+            "E": "He plans a dinner party to celebrate her promotion."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T010",
+            "R01:S03:T003",
+            "R01:S03:T009",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S01:T010",
+              "R01:S03:T003",
+              "R01:S03:T009",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "support mechanisms",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for being excited about her new manager role?",
+          "options": {
+            "A": "She will have a higher salary.",
+            "B": "She will be able to work out more often.",
+            "C": "She will be able to hire and promote coworkers.",
+            "D": "She will be able to lead a team.",
+            "E": "She will be able to spend more time with James."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S04:T005",
+            "R01:S05:T001",
+            "R01:S05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S04:T005",
+              "R01:S05:T001",
+              "R01:S05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "new job responsibilities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, from earliest to latest.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is nervous about managing people for the first time.",
+            "I2": "Lena mentions the yoga class and its schedule.",
+            "I3": "Emily invites James to join her in the yoga class.",
+            "I4": "James suggests a yoga class to Emily."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S02:T005",
+            "R01:S02:T006",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S02:T005",
+              "R01:S02:T006",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue, from earliest to latest.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is always here for James.",
+            "I2": "James says he is glad she forgave him for calling himself lazy and stupid.",
+            "I3": "Emily mentions she is nervous about managing people for the first time.",
+            "I4": "James says he will help her with team meetings."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S04:T012",
+            "R01:S01:T003",
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S04:T012",
+              "R01:S01:T003",
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_candidate_count": 2,
+        "invalid_candidate_count": 4,
+        "missing_minimums": {
+          "single_choice": 2
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "367a23dfe01dece9014e4001a3c6eb93eb1d69297ad0f62e1e75e0da60b88187"
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-24719-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"friendship resilience\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-24719:P02:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-24719:P02:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-24719:P02:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"friendship resilience\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?\ncc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.\ncc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.\ncc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.\ncc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.\ncc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.\ncc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.\ncc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.\ncc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?\ncc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.\ncc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.\ncc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.\ncc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.\ncc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.\ncc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.\ncc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.\ncc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.\ncc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.\ncc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.\ncc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.\ncc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.\ncc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?\ncc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.\ncc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.\ncc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.\ncc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.\ncc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.\ncc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.\ncc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.\ncc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.\ncc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.\ncc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?\ncc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.\ncc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.\ncc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.\ncc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!\ncc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.\ncc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.\ncc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.\ncc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.\ncc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.\ncc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.\ncc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?\ncc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.\ncc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.\ncc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.\ncc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.\ncc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?\ncc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.\ncc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.\ncc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.\ncc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.\ncc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.\ncc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.\ncc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.\ncc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.\ncc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.\ncc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.\ncc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.\ncc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.\nR01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.\nR01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.\nR01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.\nR01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.\nR01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.\nR01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.\nR01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.\nR01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.\nR01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.\nR01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.\nR01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.\nR01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.\nR01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.\nR01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.\nR01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.\nR01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.\nR01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.\nR01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.\nR01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?\nR01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.\nR01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.\nR01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.\nR01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.\nR01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.\nR01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.\nR01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.\nR01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.\nR01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!\nR01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?\nR01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.\nR01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.\nR01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.\nR01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.\nR01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.\nR01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.\nR01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.\nR01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.\nR01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.\nR01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.\nR01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.\nR01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.\nR01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.",
+      "prompt_sha256": "06abfba6f2fc63be5b42225c453b588fd365f159e0111967794c63665967a55d",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a key factor that contributes to Emily and James's friendship resilience?",
+          "options": {
+            "A": "They have a history of supporting each other through personal struggles.",
+            "B": "They both enjoy working out and staying active.",
+            "C": "They have a shared interest in gardening.",
+            "D": "They both work at the same store."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P02:T001",
+            "cc-train-episode-24719:P02:T007",
+            "cc-train-episode-24719:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P02:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P02:T007",
+              "cc-train-episode-24719:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship resilience",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a direct result of James's self-criticism in the conversation?",
+          "options": {
+            "A": "Emily feels more motivated to work out.",
+            "B": "Emily reassures James of her continued support.",
+            "C": "James decides to move to a new neighborhood.",
+            "D": "James is promoted to manager."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P02:T001",
+            "cc-train-episode-24719:P02:T007",
+            "cc-train-episode-24719:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P02:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P02:T007",
+              "cc-train-episode-24719:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship resilience",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following demonstrate friendship resilience between Emily and James?",
+          "options": {
+            "A": "Emily reassures James that she forgave him for calling himself lazy and stupid.",
+            "B": "James encourages Emily to take on the manager role and supports her through it.",
+            "C": "They reminisce about their childhood and past experiences.",
+            "D": "They both enjoy yoga and strength training.",
+            "E": "Emily invites James to join her in a new yoga class."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P02:T001",
+            "cc-train-episode-24719:P02:T007",
+            "cc-train-episode-24719:P04:T011",
+            "R01:S01:T002",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P02:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P02:T007",
+              "cc-train-episode-24719:P04:T011",
+              "R01:S01:T002",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship resilience",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements to reflect the causal chain of friendship resilience between Emily and James.",
+          "options": {},
+          "items": {
+            "I1": "James calls himself lazy and stupid.",
+            "I2": "Emily reassures James that she forgave him and supports him.",
+            "I3": "James acknowledges that he was being hard on himself and never meant to bring Emily down.",
+            "I4": "Emily and James reaffirm their friendship and commitment to supporting each other."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P02:T001",
+            "cc-train-episode-24719:P02:T004",
+            "cc-train-episode-24719:P02:T007",
+            "cc-train-episode-24719:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-24719:P02:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-24719:P02:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-24719:P02:T007",
+              "cc-train-episode-24719:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship resilience",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-24719-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?\ncc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.\ncc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.\ncc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.\ncc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.\ncc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.\ncc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.\ncc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.\ncc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?\ncc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.\ncc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.\ncc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.\ncc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.\ncc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.\ncc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.\ncc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.\ncc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.\ncc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.\ncc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.\ncc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.\ncc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.\ncc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?\ncc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.\ncc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.\ncc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.\ncc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.\ncc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.\ncc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.\ncc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.\ncc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.\ncc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.\ncc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?\ncc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.\ncc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.\ncc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.\ncc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!\ncc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.\ncc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.\ncc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.\ncc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.\ncc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.\ncc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.\ncc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?\ncc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.\ncc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.\ncc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.\ncc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.\ncc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?\ncc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.\ncc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.\ncc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.\ncc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.\ncc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.\ncc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.\ncc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.\ncc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.\ncc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.\ncc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.\ncc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.\ncc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.\nR01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.\nR01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.\nR01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.\nR01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.\nR01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.\nR01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.\nR01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.\nR01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.\nR01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.\nR01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.\nR01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.\nR01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.\nR01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.\nR01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.\nR01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.\nR01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.\nR01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.\nR01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.\nR01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?\nR01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.\nR01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.\nR01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.\nR01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.\nR01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.\nR01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.\nR01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.\nR01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.\nR01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!\nR01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?\nR01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.\nR01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.\nR01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.\nR01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.\nR01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.\nR01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.\nR01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.\nR01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.\nR01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.\nR01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.\nR01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.\nR01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.\nR01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.",
+      "prompt_sha256": "d1623a46ad25188030aa8e9b76880f7e21ca54da10c358f47ccf2e078c220775",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason James mentions he is glad Emily forgave him for calling himself lazy and stupid?",
+          "options": {
+            "A": "Because he wants to be more supportive of her new role as a manager.",
+            "B": "Because he feels guilty about hurting her feelings.",
+            "C": "Because he realized he was being too hard on himself.",
+            "D": "Because he wants to improve his own self-image."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P04:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's self-perception and apology",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a reason Emily gives for staying committed to her workout routine?",
+          "options": {
+            "A": "Because she wants to be more approachable at work.",
+            "B": "Because she wants to feel more confident in her new role.",
+            "C": "Because it helps her stay centered and energized.",
+            "D": "Because James asked her to keep it up."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's motivation for workouts",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most direct cause of Emily's nervousness about her new manager role?",
+          "options": {
+            "A": "She is worried about being too strict.",
+            "B": "She is concerned about not being approachable.",
+            "C": "She has never managed a team before.",
+            "D": "She is afraid of not being able to balance her personal life."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P04:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's lack of management experience",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason James says he is confident Emily will be a great manager?",
+          "options": {
+            "A": "Because she is always there for him.",
+            "B": "Because she is organized and responsible.",
+            "C": "Because she has a lot of free time now.",
+            "D": "Because she is the most popular person at the store."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P04:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P04:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's perception of Emily's qualities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for being supportive of James?",
+          "options": {
+            "A": "Because they are best friends.",
+            "B": "Because she wants to help him get back into shape.",
+            "C": "Because she knows he didn't mean to hurt her.",
+            "D": "Because she wants to prove he is not lazy.",
+            "E": "Because she values his friendship and wants to support him."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P02:T007",
+            "cc-train-episode-24719:P04:T011",
+            "cc-train-episode-24719:P05:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P02:T007",
+              "cc-train-episode-24719:P04:T011",
+              "cc-train-episode-24719:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal|decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's reasons for supporting James",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily and James have done together in the past?",
+          "options": {
+            "A": "Built a fort in the backyard.",
+            "B": "Worked out together.",
+            "C": "Planned a weekend trip.",
+            "D": "Taken yoga classes.",
+            "E": "Played during recess."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P02:T008",
+            "cc-train-episode-24719:P04:T011",
+            "cc-train-episode-24719:P01:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P02:T008",
+              "cc-train-episode-24719:P04:T011",
+              "cc-train-episode-24719:P01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal|causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Shared activities between Emily and James",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is nervous about managing people for the first time.",
+            "I2": "James encourages her to be herself and not worry about being perfect.",
+            "I3": "Emily invites Lena to a yoga class.",
+            "I4": "James suggests a dinner party to celebrate Emily's promotion."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T010",
+            "R01:S02:T011",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T010",
+              "R01:S02:T011",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she is always here for James.",
+            "I2": "James says he is glad Emily forgave him for calling himself lazy and stupid.",
+            "I3": "Emily mentions she applied for the manager position and got the job.",
+            "I4": "James suggests a dinner party to celebrate Emily's promotion."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P01:T005",
+            "cc-train-episode-24719:P04:T012",
+            "cc-train-episode-24719:P04:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P01:T005",
+              "cc-train-episode-24719:P04:T012",
+              "cc-train-episode-24719:P04:T001",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of statements in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-24719-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"leadership confidence\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"R01:S01:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T006\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T013\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"leadership confidence\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?\ncc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.\ncc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.\ncc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.\ncc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.\ncc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.\ncc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.\ncc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.\ncc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?\ncc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.\ncc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.\ncc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.\ncc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.\ncc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.\ncc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.\ncc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.\ncc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.\ncc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.\ncc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.\ncc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.\ncc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.\ncc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?\ncc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.\ncc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.\ncc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.\ncc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.\ncc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.\ncc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.\ncc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.\ncc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.\ncc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.\ncc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?\ncc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.\ncc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.\ncc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.\ncc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!\ncc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.\ncc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.\ncc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.\ncc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.\ncc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.\ncc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.\ncc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?\ncc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.\ncc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.\ncc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.\ncc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.\ncc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?\ncc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.\ncc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.\ncc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.\ncc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.\ncc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.\ncc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.\ncc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.\ncc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.\ncc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.\ncc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.\ncc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.\ncc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.\nR01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.\nR01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.\nR01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.\nR01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.\nR01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.\nR01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.\nR01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.\nR01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.\nR01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.\nR01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.\nR01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.\nR01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.\nR01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.\nR01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.\nR01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.\nR01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.\nR01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.\nR01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.\nR01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?\nR01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.\nR01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.\nR01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.\nR01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.\nR01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.\nR01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.\nR01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.\nR01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.\nR01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!\nR01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?\nR01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.\nR01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.\nR01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.\nR01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.\nR01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.\nR01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.\nR01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.\nR01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.\nR01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.\nR01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.\nR01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.\nR01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.\nR01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.",
+      "prompt_sha256": "1566c9a53e4f31e0d1778edf420d35c8013c752337e1c9f4b79b635a71aed1ee",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels confident about James's support in her new role as manager?",
+          "options": {
+            "A": "James has always been a good listener and supportive friend.",
+            "B": "James is more physically active now and can help with team morale.",
+            "C": "James has a lot of experience in leadership roles.",
+            "D": "James is the one who encouraged her to apply for the position."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T005",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "leadership confidence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best reflects how James's confidence in Emily is demonstrated in the conversation?",
+          "options": {
+            "A": "James says he's confident she'll be a great leader.",
+            "B": "James admits he's been struggling with his own motivation.",
+            "C": "James mentions he's been working out more recently.",
+            "D": "James reminds Emily of their childhood friendship."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S01:T012",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ],
+            "after_state": [
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "leadership confidence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following statements show that James has confidence in Emily's leadership abilities?",
+          "options": {
+            "A": "You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand.",
+            "B": "I need to start getting back into working out. You always inspire me to stay active.",
+            "C": "You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.",
+            "D": "You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations.",
+            "E": "You're going to do great, and we'll make sure this dinner is a night to remember."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S01:T008",
+            "R01:S03:T010",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002",
+              "R01:S01:T008"
+            ],
+            "after_state": [
+              "R01:S03:T010",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "leadership confidence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they appear in the dialogue, based on how they reflect James's confidence in Emily's leadership abilities.",
+          "options": {},
+          "items": {
+            "I1": "You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand.",
+            "I2": "You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.",
+            "I3": "You're going to do great, and we'll make sure this dinner is a night to remember.",
+            "I4": "You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S01:T008",
+            "R01:S02:T004",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002",
+              "R01:S01:T008"
+            ],
+            "after_state": [
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "leadership confidence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-24719-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-24719:P01:T001 | Emily | Hey, do you remember when we first met in second grade?\ncc-train-episode-24719:P01:T002 | James | Of course, we've been best friends ever since.\ncc-train-episode-24719:P01:T003 | Emily | Yeah, and I feel lucky to have you as my best friend.\ncc-train-episode-24719:P01:T004 | James | Thanks, I feel the same way.\ncc-train-episode-24719:P01:T005 | Emily | You know, I'm always here for you whenever you need someone to talk to.\ncc-train-episode-24719:P01:T006 | James | I know, and I appreciate that. You know all of my secrets.\ncc-train-episode-24719:P01:T007 | Emily | That's because we're best friends. We trust each other.\ncc-train-episode-24719:P01:T008 | James | Yeah, and I'm glad we've remained close all these years.\ncc-train-episode-24719:P01:T009 | Emily | Me too. Remember when we used to play together during recess?\ncc-train-episode-24719:P01:T010 | James | Yeah, we always had a lot of fun. We should do that again sometime.\ncc-train-episode-24719:P01:T011 | Emily | Definitely. We should also plan a weekend trip soon.\ncc-train-episode-24719:P01:T012 | James | That's a great idea. We could go camping or something.\ncc-train-episode-24719:P01:T013 | Emily | Yeah, and we could make s'mores and tell each other stories like we used to.\ncc-train-episode-24719:P01:T014 | James | It sounds like a plan. I can't wait.\ncc-train-episode-24719:P02:T001 | Emily | Hey, can we talk for a moment? I overheard you say that you're lazy and stupid, and it kind of upset me.\ncc-train-episode-24719:P02:T002 | James | Oh, I didn't realize you heard that. I didn't mean it as a judgment against myself or anyone else.\ncc-train-episode-24719:P02:T003 | Emily | I know you didn't mean it in that way, but I still feel hurt. I always thought of you as intelligent and hardworking, and hearing you talk about yourself like that makes me wonder if you feel the same way about me.\ncc-train-episode-24719:P02:T004 | James | No, no, no! Of course, I don't think that about you. You're one of the smartest people I know. I just feel like sometimes I don't live up to my own expectations, and it can get me down.\ncc-train-episode-24719:P02:T005 | Emily | I understand that feeling. I've felt that way plenty of times too. But I want you to know that I'll always be there for you, even when you don't feel your best.\ncc-train-episode-24719:P02:T006 | James | Thanks. That means a lot. You've always been there for me since we were kids, and it's nice to know that hasn't changed.\ncc-train-episode-24719:P02:T007 | Emily | Of course not. We're best friends, remember? We've been through thick and thin together.\ncc-train-episode-24719:P02:T008 | James | Yeah, we have. Speaking of that, do you remember when we were in third grade and we tried to build that fort in your backyard?\ncc-train-episode-24719:P02:T009 | Emily | Oh, yeah! We spent hours gathering sticks and leaves, and we didn't get very far. Good times.\ncc-train-episode-24719:P02:T010 | James | Definitely. It's nice to reminisce about the old days sometimes.\ncc-train-episode-24719:P02:T011 | Emily | Agreed. But back to what we were talking about earlier. I just want you to remember that you're not lazy or stupid. You're a great person with plenty of talents, even if you don't always see them yourself.\ncc-train-episode-24719:P02:T012 | James | Thank you for saying that. I'll try to remember it going forward. And thanks for being such a good friend to me.\ncc-train-episode-24719:P02:T013 | Emily | Anytime, bud. That's what friends are for.\ncc-train-episode-24719:P03:T001 | Emily | I've really been enjoying my workouts lately. It feels good to be taking care of my health and making progress.\ncc-train-episode-24719:P03:T002 | James | That's great to hear! I haven't been working out as much as I should be. I always feel too tired or busy to fit it in.\ncc-train-episode-24719:P03:T003 | Emily | Yeah, I used to feel that way too. But once I started making it a priority and scheduling it into my week, it became a habit.\ncc-train-episode-24719:P03:T004 | James | I guess I just need to find a routine that works for me. I don't want to keep feeling lazy and unmotivated.\ncc-train-episode-24719:P03:T005 | Emily | Hey, don't be too hard on yourself. Remember when you thought I was judging you for calling yourself lazy and stupid?\ncc-train-episode-24719:P03:T006 | James | (laughs) Yeah, I remember. You definitely proved me wrong about that.\ncc-train-episode-24719:P03:T007 | Emily | Well, you can prove yourself wrong too. Start small and build up from there. Maybe we can even work out together sometime.\ncc-train-episode-24719:P03:T008 | James | That sounds like a good idea. Thanks for the encouragement, Emily. You always know how to motivate me.\ncc-train-episode-24719:P04:T001 | Emily | , guess what? I applied for the manager position at the store, and I got the job!\ncc-train-episode-24719:P04:T002 | James | Whoa, congrats! You'll be great at it.\ncc-train-episode-24719:P04:T003 | Emily | I'm a little nervous, to be honest. I've never managed a team before.\ncc-train-episode-24719:P04:T004 | James | Don't worry about it. You're organized, responsible, and you know the store inside and out. You'll do great.\ncc-train-episode-24719:P04:T005 | Emily | Thanks, I hope so. It'll be nice to have a higher salary and more responsibilities. Plus, I'll be able to hire some of my coworkers and promote them to higher positions.\ncc-train-episode-24719:P04:T006 | James | That's true. It'll be cool to have some familiar faces around as your employees.\ncc-train-episode-24719:P04:T007 | Emily | Yeah, exactly. And it's nice to know that my hard work and dedication to the job paid off.\ncc-train-episode-24719:P04:T008 | James | Speaking of dedication, did you keep up with your workout routine?\ncc-train-episode-24719:P04:T009 | Emily | Yep, I still work out three times a week. It's been helping me stay centered and energized, especially with this new job.\ncc-train-episode-24719:P04:T010 | James | Awesome, I need to start getting back into working out. You always inspire me to stay active.\ncc-train-episode-24719:P04:T011 | Emily | Thanks, I'm always here to motivate you. And hey, speaking of being lazy and stupid, I forgave you for saying that a while back. It hurt my feelings, but I know you didn't mean it.\ncc-train-episode-24719:P04:T012 | James | I'm glad you forgave me. I was being hard on myself and never meant to bring you down with me.\ncc-train-episode-24719:P04:T013 | Emily | It's all good, we all have our off days. That's why we're here for each other, right?\ncc-train-episode-24719:P04:T014 | James | Absolutely, you're always there for me and I'm always here for you. That's what best friends are for.\ncc-train-episode-24719:P05:T001 | Emily | I really try to be considerate when I'm talking to others. It's important to let them express their opinions and not interrupt.\ncc-train-episode-24719:P05:T002 | James | Yeah, I've noticed that about you. You always listen to what I have to say and don't judge me for my thoughts.\ncc-train-episode-24719:P05:T003 | Emily | That's what friends are for, right? We should support each other, not tear each other down.\ncc-train-episode-24719:P05:T004 | James | Speaking of tearing each other down, I'm sorry about that time I said I was lazy and stupid. I didn't mean to make you think I was judging you.\ncc-train-episode-24719:P05:T005 | Emily | It's okay, I understand. We all have our own struggles and sometimes we say things we don't mean.\ncc-train-episode-24719:P05:T006 | James | And I'm really impressed with your dedication to working out. It takes a lot of discipline to exercise regularly like that.\ncc-train-episode-24719:P05:T007 | Emily | Thanks! It's been a challenge, but I feel so much better when I take care of my body.\ncc-train-episode-24719:P05:T008 | James | And congratulations on getting promoted to manager! I knew you had what it takes to lead a team.\ncc-train-episode-24719:P05:T009 | Emily | Thank you! It's been a big adjustment, but I'm enjoying the challenge.\ncc-train-episode-24719:P05:T010 | James | You're really going places, Emily. I'm proud to be your friend.\ncc-train-episode-24719:P05:T011 | Emily | Aw, thank you! And I'm always here for you if you ever need me.\nR01:S01:T001 | Emily | Hey James, I've been thinking a lot about this new manager role. It's exciting, but I'm a little nervous about managing people for the first time.\nR01:S01:T002 | James | You've got this, Emily. You're organized, responsible, and you know the store like the back of your hand. I'm confident you'll be a great leader.\nR01:S01:T003 | Emily | Thanks, I really appreciate that. But I'm not sure how to handle the team dynamics or how to delegate tasks effectively.\nR01:S01:T004 | James | Well, I'm happy to help. I can sit in on some of your meetings or help you come up with strategies for managing the staff.\nR01:S01:T005 | Emily | That would be amazing. I was hoping you'd be willing to mentor me through this transition. I know I can rely on your advice.\nR01:S01:T006 | James | Of course. I've always looked up to you, and I want to see you succeed. Let's start with a few practice scenarios so you can get comfortable with the process.\nR01:S01:T007 | Emily | I'd love that. I'm still figuring out how to balance my new responsibilities with my personal life, but I'm up for the challenge.\nR01:S01:T008 | James | You're already doing great by staying on top of your workouts. That discipline will help you stay focused in your new role.\nR01:S01:T009 | Emily | I know. It's been a real anchor for me. But I'm worried about being too strict or not being approachable enough.\nR01:S01:T010 | James | You don't have to be perfect. Just be yourself, and people will respect you. I'll help you find that balance.\nR01:S01:T011 | Emily | Thanks, I really needed to hear that. I'm going to start by setting up a meeting with the team next week to get to know them better.\nR01:S01:T012 | James | That's a solid first step. I can help you draft some talking points or even sit in on the meeting if you want.\nR01:S01:T013 | Emily | I'd really appreciate that. It's reassuring to know I have someone like you in my corner.\nR01:S01:T014 | James | You always have had someone like me. Let's make sure this new chapter is just as successful as the last ones.\nR01:S02:T001 | Emily | Hey, I just walked by the new house on Maple Street and saw someone gardening. I thought I'd say hello and maybe ask if they needed help.\nR01:S02:T002 | Lena | Oh, hi! I'm Lena, the new neighbor. I'm just trying to get my garden started. It's a bit of a mess, but I'm learning as I go.\nR01:S02:T003 | Emily | That's understandable. I'm trying to keep up with my own routine, but I'm always open to new ideas or challenges.\nR01:S02:T004 | Lena | You're into fitness? That's great! I actually heard there's a new yoga class at the community center. It's pretty beginner-friendly, and I've been going there myself.\nR01:S02:T005 | Emily | Yoga? I've been doing strength training mostly, but I'm always looking for ways to mix things up. What time does it start?\nR01:S02:T006 | Lena | It's every Tuesday and Thursday at 6:30 PM. The instructor is super encouraging, and the class is small enough that you can ask questions without feeling awkward.\nR01:S02:T007 | Emily | That sounds perfect. I'll definitely check it out. I need to stay balanced, especially with the new job.\nR01:S02:T008 | Lena | I can give you the details or even walk you there if you'd like. It's just a few blocks from your place.\nR01:S02:T009 | Emily | That would be so helpful, Lena. I'm always up for trying something new, especially if it's close to home.\nR01:S02:T010 | Lena | Great! I'm glad you're open to it. It's nice to meet someone who's so driven and positive. I hope you enjoy it.\nR01:S02:T011 | Emily | Thanks, I'm looking forward to it. I might even invite James to join me sometime. He's been trying to get back into shape too.\nR01:S02:T012 | Lena | That's a good idea. It might be more fun with a friend. I can tell you more about the class if you want.\nR01:S02:T013 | Emily | Please do. I'm always happy to learn more about new ways to stay active and healthy.\nR01:S02:T014 | Lena | I'll send you the flyer and the instructor's contact info. Let me know when you're ready to give it a try!\nR01:S03:T001 | James | Hey, I was thinking—since you're officially a manager now, we should celebrate. How about a dinner party at your place next weekend?\nR01:S03:T002 | Emily | That sounds like a great idea. I'd love to have a small gathering with some of the coworkers who've supported me through this promotion.\nR01:S03:T003 | James | Perfect. I can help you invite them and even handle the cooking. You've earned this, and it's the least I can do.\nR01:S03:T004 | Emily | You don't have to cook, but I'd love to have you there. It's been a while since we've had a real hangout, and I want to make this special.\nR01:S03:T005 | James | I'm in. Let me know who you want to invite, and I'll handle the details. Maybe we can even have some of the old team members come too.\nR01:S03:T006 | Emily | That would be nice. It's a way to bring everyone together and show them how much I value their support.\nR01:S03:T007 | James | Exactly. We can have a mix of old and new friends. I'll make a list of people and send out the invites this afternoon.\nR01:S03:T008 | Emily | Thanks, James. I know I can count on you to make this happen. It means a lot to me.\nR01:S03:T009 | James | You're my best friend, Emily. I'm always here for you, whether it's for work or for fun.\nR01:S03:T010 | Emily | I'm so lucky to have you. This new role is going to be a lot, but I feel ready with your support.\nR01:S03:T011 | James | You're going to do great, and we'll make sure this dinner is a night to remember. Let's set the date for Saturday the 21st.\nR01:S03:T012 | Emily | Saturday the 21st sounds perfect. I'll let the team know and make sure we have enough space for everyone.\nR01:S03:T013 | James | I'll bring the drinks and some of my favorite dishes. You just need to make sure the place is ready and the music is on.\nR01:S03:T014 | Emily | Deal. I can't wait to see everyone and have a real celebration with you, James.",
+      "prompt_sha256": "59a79b21af41511bef004b730b850e621140dcaac181480027d70e53b0043d2f",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels confident about James's support in her new role?",
+          "options": {
+            "A": "Because James has always been a good listener and supportive friend.",
+            "B": "Because James is also trying to get back into shape.",
+            "C": "Because James is planning a dinner party for her.",
+            "D": "Because James used to be lazy and stupid."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P01:T002",
+            "cc-train-episode-24719:P02:T006",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P01:T002",
+              "cc-train-episode-24719:P02:T006",
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship and support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily gives for staying active?",
+          "options": {
+            "A": "To stay centered and energized.",
+            "B": "To help her manage her new job responsibilities.",
+            "C": "To feel better about herself.",
+            "D": "To help James feel better about himself."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T008",
+            "R01:S01:T007",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T008",
+              "R01:S01:T007",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for staying active",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary purpose of the dinner party James suggests?",
+          "options": {
+            "A": "To help Emily get back into shape.",
+            "B": "To celebrate her new job and show appreciation for her coworkers.",
+            "C": "To remind Emily of their childhood memories.",
+            "D": "To help James feel more motivated."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T002",
+            "R01:S03:T006",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T002",
+              "R01:S03:T006",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "purpose of the dinner party",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way James supports Emily in her new role?",
+          "options": {
+            "A": "He offers to mentor her.",
+            "B": "He helps her with team dynamics.",
+            "C": "He helps her plan a celebration.",
+            "D": "He encourages her to try yoga."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T006",
+            "R01:S03:T001",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T006",
+              "R01:S03:T001",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "ways James supports Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons James gives for being supportive of Emily?",
+          "options": {
+            "A": "Because they've been best friends since second grade.",
+            "B": "Because he wants to help her with her workouts.",
+            "C": "Because he believes in her leadership abilities.",
+            "D": "Because he wants to remind her of their childhood memories.",
+            "E": "Because he wants to show appreciation for her coworkers."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P01:T002",
+            "R01:S01:T002",
+            "R01:S03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P01:T002",
+              "R01:S01:T002",
+              "R01:S03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily mentions that help her stay motivated?",
+          "options": {
+            "A": "Her workouts.",
+            "B": "Her new salary.",
+            "C": "Her friendship with James.",
+            "D": "Her coworkers' support.",
+            "E": "Her childhood memories."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S01:T013",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S01:T013",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sources of motivation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her new manager role and expresses nervousness.",
+            "I2": "James suggests a dinner party to celebrate her promotion.",
+            "I3": "Emily invites Lena to a yoga class.",
+            "I4": "James offers to help Emily with her new responsibilities."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T006",
+            "R01:S03:T001",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T006",
+              "R01:S03:T001",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's always been there for James.",
+            "I2": "James mentions he feels too tired to work out.",
+            "I3": "Emily mentions she's been doing workouts regularly.",
+            "I4": "James says he's glad Emily forgave him for calling himself lazy."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-24719:P03:T002",
+            "R01:S01:T008",
+            "R01:S01:T013",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-24719:P03:T002",
+              "R01:S01:T008",
+              "R01:S01:T013",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

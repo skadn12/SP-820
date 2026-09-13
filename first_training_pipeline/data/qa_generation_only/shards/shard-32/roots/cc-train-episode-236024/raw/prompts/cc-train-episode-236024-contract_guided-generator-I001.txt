@@ -1,0 +1,144 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-236024:P01:T012"
+    ],
+    "trigger": [
+      "cc-train-episode-236024:P03:T008"
+    ],
+    "after_state": [
+      "cc-train-episode-236024:P04:T005"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-236024:P01:T001 | Emily | Hey, James! I came to your room to return this book I borrowed last week.
+cc-train-episode-236024:P01:T002 | James | Oh, thanks for returning it. Did you enjoy reading it?
+cc-train-episode-236024:P01:T003 | Emily | Yeah, it was great. I couldn't put it down. But... (pauses)
+cc-train-episode-236024:P01:T004 | James | But what?
+cc-train-episode-236024:P01:T005 | Emily | I noticed something when I came in. I saw a picture of me on your nightstand.
+cc-train-episode-236024:P01:T006 | James | (laughs nervously) Oh, that. Yeah, I guess I forgot to put it away.
+cc-train-episode-236024:P01:T007 | Emily | It's fine, don't worry about it. But why do you have it there in the first place?
+cc-train-episode-236024:P01:T008 | James | Well, I guess I just like having it there as a reminder of our friendship.
+cc-train-episode-236024:P01:T009 | Emily | Aww, that's sweet. But I hope you're not developing any weird crush on me or anything.
+cc-train-episode-236024:P01:T010 | James | (laughs again) No way, don't worry about that. You're just a good friend to me.
+cc-train-episode-236024:P01:T011 | Emily | Good to hear. Anyway, I should get going. Thanks for borrowing me the book.
+cc-train-episode-236024:P01:T012 | James | No problem, see you later!
+cc-train-episode-236024:P02:T001 | Emily | Hey, have you heard about the new political petition going around? I just signed it and it felt really empowering!
+cc-train-episode-236024:P02:T002 | James | Oh wow, that sounds interesting. What is the petition for?
+cc-train-episode-236024:P02:T003 | Emily | It's basically advocating for more funding towards community programs and services. The more I learn about local politics, the more I want to get involved and make a difference.
+cc-train-episode-236024:P02:T004 | James | That's really inspiring, Emily. Have you thought about attending local politics meetings to learn more?
+cc-train-episode-236024:P02:T005 | Emily | Actually, I've already been going to a few meetings and it's been really eye-opening. In fact, I'm seriously considering running for office.
+cc-train-episode-236024:P02:T006 | James | Running for office, huh? That's a big step. But I can see you being a great politician and making a positive impact in the community.
+cc-train-episode-236024:P02:T007 | Emily | Thanks, James. I really want to make a change and help those in need. You know, it's funny to look back at how I used to think politics was boring and unimportant.
+cc-train-episode-236024:P02:T008 | James | Yeah, it's amazing how our perspectives can change when we start learning about important issues and the impact they have on our community.
+cc-train-episode-236024:P02:T009 | Emily | It's definitely been an eye-opening experience. I'm just glad I have supportive neighbors like you to encourage me along the way.
+cc-train-episode-236024:P02:T010 | James | Of course, Emily. We're all in this together. And who knows, maybe one day you'll be able to make changes that benefit both of us.
+cc-train-episode-236024:P02:T011 | Emily | That's exactly what I'm hoping for. I want to make a difference and help improve our community for everyone.
+cc-train-episode-236024:P03:T001 | Emily | Hey, can we talk?
+cc-train-episode-236024:P03:T002 | James | Sure, what's up?
+cc-train-episode-236024:P03:T003 | Emily | I just wanted to apologize for how I acted the other day. I realize now that I overreacted, and I'm sorry.
+cc-train-episode-236024:P03:T004 | James | Thank you for apologizing. I appreciate it.
+cc-train-episode-236024:P03:T005 | Emily | Of course. I really value our friendship and I don't want something silly like that to get in the way.
+cc-train-episode-236024:P03:T006 | James | I feel the same way. We've been through so much together.
+cc-train-episode-236024:P03:T007 | Emily | Yeah, remember when I came to your room and saw that picture of me on your nightstand? I couldn't believe it.
+cc-train-episode-236024:P03:T008 | James | Haha, yeah. I wanted a little reminder of our friendship.
+cc-train-episode-236024:P03:T009 | Emily | And do you remember when I started getting involved in local politics?
+cc-train-episode-236024:P03:T010 | James | Yes, I do. You were really passionate about it.
+cc-train-episode-236024:P03:T011 | Emily | Well, I still am. I've been working hard towards my goal of making a difference in our community.
+cc-train-episode-236024:P03:T012 | James | That's amazing. I know you'll do great things.
+cc-train-episode-236024:P03:T013 | Emily | Thanks, and speaking of doing great things, I think we've come to a resolution about our disagreement. I'm glad we were able to talk things out and work through it.
+cc-train-episode-236024:P03:T014 | James | Me too. I don't want anything to come between us.
+cc-train-episode-236024:P04:T001 | Emily | I just don't know what to do about my neighbors. They keep threatening me and it's really getting to me.
+cc-train-episode-236024:P04:T002 | James | That's really concerning. Have you tried talking to them about why they're doing this?
+cc-train-episode-236024:P04:T003 | Emily | I tried once, but they just laughed in my face and continued to make threats.
+cc-train-episode-236024:P04:T004 | James | That's not acceptable behavior. Have you thought about getting the police involved?
+cc-train-episode-236024:P04:T005 | Emily | I don't want to cause any trouble or make things worse. But I also don't want to live in fear anymore.
+cc-train-episode-236024:P04:T006 | James | I understand your hesitation, but your safety is important. Maybe we can go down to the police station together and talk to someone about your options.
+cc-train-episode-236024:P04:T007 | Emily | That would be great. Thank you for your support.
+cc-train-episode-236024:P04:T008 | James | Of course, we're neighbors and we should look out for each other. Speaking of which, I'm glad we were able to resolve our disagreement from a few years ago.
+cc-train-episode-236024:P04:T009 | Emily | Yes, me too. It's important to work through misunderstandings and come to a resolution.
+cc-train-episode-236024:P04:T010 | James | Absolutely. And speaking of working towards something, how's your goal of becoming a politician going?
+cc-train-episode-236024:P04:T011 | Emily | It's going well, actually. I've been attending local politics meetings and learning more about how to make a difference in my community.
+cc-train-episode-236024:P04:T012 | James | That's fantastic to hear. I know you'll make a great politician and bring positive change to our neighborhood.
+cc-train-episode-236024:P05:T001 | Emily | Thanks for coming by, it's been a while since we last talked.
+cc-train-episode-236024:P05:T002 | James | No problem, what's been new?
+cc-train-episode-236024:P05:T003 | Emily | Well, I started my own business a few months back.
+cc-train-episode-236024:P05:T004 | James | That's amazing! Congratulations!
+cc-train-episode-236024:P05:T005 | Emily | Thank you, I feel like I finally have some control over my life.
+cc-train-episode-236024:P05:T006 | James | I can imagine. What kind of business is it?
+cc-train-episode-236024:P05:T007 | Emily | It's a marketing agency. I've been able to use the skills I learned in my previous job to help other small businesses grow.
+cc-train-episode-236024:P05:T008 | James | That's really impressive, you must be busy.
+cc-train-episode-236024:P05:T009 | Emily | I am, but I'm also enjoying the freedom that comes with being my own boss. It's been great.
+cc-train-episode-236024:P05:T010 | James | I'm happy for you. You deserve success after all the hard work you've put in.
+cc-train-episode-236024:P05:T011 | Emily | Thanks. It hasn't been easy, but I'm proud of what I've accomplished.
+cc-train-episode-236024:P05:T012 | James | Speaking of accomplishment, remember when you told me you wanted to become a politician?
+cc-train-episode-236024:P05:T013 | Emily | Yes, I do. It's still something I think about from time to time.
+cc-train-episode-236024:P05:T014 | James | Do you still attend local politics meetings?
+cc-train-episode-236024:P05:T015 | Emily | Not as much as I used to, but I still try to stay involved in my community.
+cc-train-episode-236024:P05:T016 | James | That's good. It's important to stay informed about the issues that affect us.
+cc-train-episode-236024:P05:T017 | Emily | Absolutely. And hey, do you remember that time we had a disagreement and we were able to work things out?
+cc-train-episode-236024:P05:T018 | James | I do. It showed me that communication really is key.
+cc-train-episode-236024:P05:T019 | Emily | I agree. Speaking of communication, I've been having some issues with my neighbors recently.
+cc-train-episode-236024:P05:T020 | James | What's going on?
+cc-train-episode-236024:P05:T021 | Emily | They keep making threats and it's making me feel really uncomfortable. I don't know what to do.
+cc-train-episode-236024:P05:T022 | James | That's not okay. You should talk to the authorities if you feel like your safety is being threatened.
+cc-train-episode-236024:P05:T023 | Emily | Yeah, I've been thinking about it. Hopefully it won't come to that, but I appreciate your advice.
+cc-train-episode-236024:P05:T024 | James | Of course. You can always come to me if you need anything.
+cc-train-episode-236024:P05:T025 | Emily | Thanks, I appreciate that. And thanks for coming by to catch up. It's always good to see you.
+cc-train-episode-236024:P05:T026 | James | Anytime. Congrats again on your business. Keep up the good work.
+R01:S01:T001 | Emily | Hey James, I was thinking... we should make sure we keep in touch more regularly. I don't want anything to come between us again.
+R01:S01:T002 | James | That sounds like a good idea. I'd like that too. Maybe we could meet up every week?
+R01:S01:T003 | Emily | Weekly? That works for me. It would be nice to have a consistent way to check in and keep our bond strong.
+R01:S01:T004 | James | I'm all for it. We've been through a lot, and I think it's important to stay connected.
+R01:S01:T005 | Emily | I agree. It's not just about the big stuff, you know? Even small conversations can help keep things on track.
+R01:S01:T006 | James | Absolutely. I'm glad we were able to talk things out and move past that. It's a relief.
+R01:S01:T007 | Emily | Yeah, I feel the same. I really appreciate how you handled everything and how understanding you've been.
+R01:S01:T008 | James | You're a great friend, Emily. I'm just happy we're still on good terms.
+R01:S01:T009 | Emily | Thanks, James. I don't take that for granted. Speaking of which, I've been thinking about how we can make these check-ins more meaningful.
+R01:S01:T010 | James | Like what? Maybe we could talk about our goals or just share what's been going on in our lives?
+R01:S01:T011 | Emily | Exactly. I think it would help us stay grounded and remind us of why we're friends in the first place.
+R01:S01:T012 | James | I like that. It's a way to keep our friendship alive and growing.
+R01:S01:T013 | Emily | So, starting next week, we'll meet every Sunday at the same time. How does that sound?
+R01:S01:T014 | James | Sounds perfect. I'll make sure to be there. Thanks for thinking of this, Emily.
+R01:S02:T001 | Emily | James, I was just thinking about that picture you had of me on your nightstand. It's kind of sweet, actually.
+R01:S02:T002 | James | Yeah, I like having it there. It reminds me of how much I value our friendship.
+R01:S02:T003 | Emily | I know. But I was wondering—what if we did something more permanent to remember all the good times we've had together?
+R01:S02:T004 | James | Like what? A scrapbook or something?
+R01:S02:T005 | Emily | Exactly. A shared memory book. We could write down our favorite moments, inside jokes, and even the awkward ones.
+R01:S02:T006 | James | That would be awesome. I'd love to look back on all the times we've laughed and supported each other.
+R01:S02:T007 | Emily | I think it would be a great way to preserve our friendship. Plus, it could be fun to revisit old memories.
+R01:S02:T008 | James | I'm in. I can start gathering some photos and notes from our past conversations.
+R01:S02:T009 | Emily | That's perfect. I can bring some of my own stuff next time we meet. Let's start this week.
+R01:S02:T010 | James | Sure, I'll get the first few pages ready. Maybe we can add a new entry every Sunday during our check-ins.
+R01:S02:T011 | Emily | That's a great plan. I can't wait to see what we come up with.
+R01:S02:T012 | James | Me too. It's going to be a fun project. I think it'll help us stay close, even when life gets busy.
+R01:S02:T013 | Emily | I hope so. I think it's important to document the good parts of our lives, not just the bad ones.
+R01:S02:T014 | James | Agreed. Let's get started on this memory book. It's going to be a nice reminder of how far we've come.
+R01:S03:T001 | Emily | James, I've been thinking a lot about what I want to do with my time and energy. I think I'm ready to take the next step in my political journey.
+R01:S03:T002 | James | Oh wow, that's huge. What are you thinking of doing next?
+R01:S03:T003 | Emily | I've decided to officially register as a candidate for the local council. It's something I've been working toward for a while now.
+R01:S03:T004 | James | That's incredible, Emily. I knew you had the passion and drive for this. You're going to make a real difference.
+R01:S03:T005 | Emily | Thanks, James. I really do want to help improve our community and make things better for everyone.
+R01:S03:T006 | James | I can't wait to see what you accomplish. You've got the people's support, and I'm proud of you for taking this step.
+R01:S03:T007 | Emily | I appreciate that. I'm going to need all the support I can get, especially with the way things are going with my neighbors.
+R01:S03:T008 | James | I'm here for you. If you need help with campaign ideas or just someone to bounce things off of, I'm your guy.
+R01:S03:T009 | Emily | That means a lot. I was actually thinking of asking you to help me come up with some outreach strategies.
+R01:S03:T010 | James | Sure, I'd be happy to. I know a few people who might be interested in volunteering or spreading the word.
+R01:S03:T011 | Emily | Perfect. I'm going to start gathering signatures and setting up a campaign office in the next few weeks.
+R01:S03:T012 | James | I'm going to help you with that. It's time someone like you took the lead and made real change.
+R01:S03:T013 | Emily | I'm going to make sure I do this right. I want to be someone people can trust and rely on.
+R01:S03:T014 | James | You already are, Emily. I'm just glad I get to be a part of this journey with you.

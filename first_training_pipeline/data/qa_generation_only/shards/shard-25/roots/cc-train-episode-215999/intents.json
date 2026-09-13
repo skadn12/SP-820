@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-215999:P01:T001 | Emily | Can you imagine what could've happened if I hadn't stopped that runaway train in time?\n2 | cc-train-episode-215999:P01:T002 | James | You acted quickly and bravely. That was quite the heroic effort.\n3 | cc-train-episode-215999:P01:T003 | Emily | It was scary to see the train careening down the tracks, but I knew I had to do something to prevent a terrible tragedy.\n4 | cc-train-episode-215999:P01:T004 | James | It's a good thing you were there. The passengers onboard the train must've been terrified.\n5 | cc-train-episode-215999:P01:T005 | Emily | Yeah, I could see the fear in their eyes. But once I managed to stop the train, they all breathed a sigh of relief.\n6 | cc-train-episode-215999:P01:T006 | James | You definitely saved the day. You should be proud of yourself.\n7 | cc-train-episode-215999:P01:T007 | Emily | Thanks, I am. It's moments like these that make me grateful for the skills and training I have.\n8 | cc-train-episode-215999:P01:T008 | James | Speaking of skills, do you remember the time we had that first aid training in class?\n9 | cc-train-episode-215999:P01:T009 | Emily | Oh yeah, I remember that. It was really helpful to learn about basic emergency response.\n10 | cc-train-episode-215999:P01:T010 | James | I agree. It's important to be prepared for any situation, whether it's a medical emergency or something like stopping a runaway train.\n11 | cc-train-episode-215999:P01:T011 | Emily | Definitely. Who knows when our skills and training might come in handy again.\n12 | cc-train-episode-215999:P02:T001 | Emily | Hey, have you noticed how humid it's been lately?\n13 | cc-train-episode-215999:P02:T002 | James | Yeah, it's been crazy! My hair can't handle it. \n14 | cc-train-episode-215999:P02:T003 | Emily | I know, right? I feel like I'm constantly frizzy and out of control.\n15 | cc-train-episode-215999:P02:T004 | James | Same here. I've been trying all kinds of different products, but nothing seems to work.\n16 | cc-train-episode-215999:P02:T005 | Emily | Ugh, I feel your pain. Remember that time we had to stop that runaway train? I was so sweaty and gross afterwards.\n17 | cc-train-episode-215999:P02:T006 | James | (laughs) Oh my gosh, yes! I can't even imagine how sweaty you must have been. But we saved lives, so it was worth it.\n18 | cc-train-episode-215999:P02:T007 | Emily | Definitely. And hey, at least we can commiserate about the weather now.\n19 | cc-train-episode-215999:P02:T008 | James | (smiling) Absolutely. Misery loves company, right?\n20 | cc-train-episode-215999:P03:T001 | Emily | Hey, it's good to see you. Thanks for coming over.\n21 | cc-train-episode-215999:P03:T002 | James | No problem, I'm happy to be here. So, what do you want to play?\n22 | cc-train-episode-215999:P03:T003 | Emily | How about we play some cards? I have a deck of cards right here.\n23 | cc-train-episode-215999:P03:T004 | James | Sure, I'm down for that. I haven't played cards in a while.\n24 | cc-train-episode-215999:P03:T005 | Emily | Great, let's get started. Do you know any good games to play?\n25 | cc-train-episode-215999:P03:T006 | James | Yeah, I know a few. Have you ever played Go Fish?\n26 | cc-train-episode-215999:P03:T007 | Emily | Of course, I used to play it all the time with my family when I was younger.\n27 | cc-train-episode-215999:P03:T008 | James | Alright, let's start with that then. So, how have you been doing?\n28 | cc-train-episode-215999:P03:T009 | Emily | I've been feeling a bit lonely lately, which is why I invited you over. I thought it would be nice to have some company.\n29 | cc-train-episode-215999:P03:T010 | James | I'm glad you invited me. It's always good to hang out with friends. We should do this more often.\n30 | cc-train-episode-215999:P03:T011 | Emily | Yeah, I would like that. Maybe next time we could have a movie night or something.\n31 | cc-train-episode-215999:P03:T012 | James | That sounds like a great idea. Speaking of movies, have you watched anything good recently?\n32 | cc-train-episode-215999:P03:T013 | Emily | Actually, I watched a really good action movie the other day. It reminded me of that time when I stopped the runaway train.\n33 | cc-train-episode-215999:P03:T014 | James | Oh yeah, I remember you telling me about that. You were a total hero.\n34 | cc-train-episode-215999:P03:T015 | Emily | Haha, thanks. It feels good to know that I was able to help someone in need.\n35 | cc-train-episode-215999:P03:T016 | James | Well, you're always a helpful and kind person. That's why I'm happy to call you my friend.\n36 | cc-train-episode-215999:P04:T001 | Emily | , have you ever been to our local library?\n37 | cc-train-episode-215999:P04:T002 | James | Yeah, I've been there a few times. But I mostly use the university library.\n38 | cc-train-episode-215999:P04:T003 | Emily | Oh, I see. Well, I love it there. They have so many interesting books to read and events to attend.\n39 | cc-train-episode-215999:P04:T004 | James | What kind of events?\n40 | cc-train-episode-215999:P04:T005 | Emily | They have book clubs, writer's workshops, and even activities for kids.\n41 | cc-train-episode-215999:P04:T006 | James | That sounds great. Maybe I should check it out more often.\n42 | cc-train-episode-215999:P04:T007 | Emily | Definitely give it a try. It's a great way to meet new people and learn new things.\n43 | cc-train-episode-215999:P04:T008 | James | You know, now that you mention it, I remember you talking about volunteering there before. How was that like?\n44 | cc-train-episode-215999:P04:T009 | Emily | It was really fun. I got to help organize a few events and even design some posters for them.\n45 | cc-train-episode-215999:P04:T010 | James | That sounds like a great way to give back to the community. I might consider volunteering there too.\n46 | cc-train-episode-215999:P04:T011 | Emily | That's a great idea! Let me know if you decide to do it. We could even volunteer together.\n47 | cc-train-episode-215999:P05:T001 | Emily |  Sorry, I gotta run. I don't want to be late for the next class.\n48 | cc-train-episode-215999:P05:T002 | James |  No worries, man. Have a good one!\n49 | cc-train-episode-215999:P05:T003 | Emily |  I swear, this school gets bigger every year. I feel like I'm running a marathon just to get to class.\n50 | cc-train-episode-215999:P05:T004 | James |  Yeah, it can be a bit of a pain sometimes. But hey, at least we get to exercise, right?\n51 | cc-train-episode-215999:P05:T005 | Emily |  Ha, I guess you're right. I should probably take advantage of it more often.\n52 | cc-train-episode-215999:P05:T006 | Emily |  Phew, made it. Thanks for being understanding.\n53 | cc-train-episode-215999:P05:T007 | James |  Of course, man. And hey, don't sweat it. We all have those days where we need to run to make it to class.\n54 | cc-train-episode-215999:P05:T008 | Emily |  Speaking of sweating, did you notice how humid it's been lately?\n55 | cc-train-episode-215999:P05:T009 | James |  Oh yeah, it's been brutal. My hair has been a frizzy mess.\n56 | cc-train-episode-215999:P05:T010 | Emily |  Same here. But I guess it's better than dealing with freezing cold temperatures, right?\n57 | cc-train-episode-215999:P05:T011 | James |  I don't know, I think I prefer cold weather over this humidity. But at least we can agree that we're both ready for some more comfortable temperatures.\n58 | R01:S01:T001 | Emily | Hey James, I was thinking—maybe we should go to another first aid training session. It's been a while, and I feel like it's something we could both benefit from.\n59 | R01:S01:T002 | James | That's actually a great idea. I remember how useful that one was in class. It's amazing how much you can learn in those sessions.\n60 | R01:S01:T003 | Emily | Yeah, I think it's important to stay prepared. You never know when you might need to help someone, like that time with the train.\n61 | R01:S01:T004 | James | Right, that was intense. I'm glad you were there. I think we should look up the next session and sign up for it.\n62 | R01:S01:T005 | Emily | Agreed. I'll check the schedule online and let you know when we can go.\n63 | R01:S01:T006 | James | Sounds good. I'll keep an eye out for dates too. I bet it'll be a good refresher.\n64 | R01:S01:T007 | Emily | I hope so. It's not just about the skills, but also about being ready for any kind of situation.\n65 | R01:S01:T008 | James | Absolutely. I'm up for it. I think we should make it a priority.\n66 | R01:S01:T009 | Emily | I'm glad you're on board. It's always better to have someone to practice with.\n67 | R01:S01:T010 | James | Definitely. I can't wait to learn more and maybe even teach someone else one day.\n68 | R01:S01:T011 | Emily | That's the spirit. I think we should sign up this week before the dates fill up.\n69 | R01:S01:T012 | James | I'm with you. Let's do it. I'll help you find the best session for both of us.\n70 | R01:S01:T013 | Emily | Thanks, James. I really appreciate you being there for me, both in training and in real life.\n71 | R01:S01:T014 | James | You're welcome, Emily. I'm always here for you. Let's make this a new tradition.\n72 | R01:S01:T015 | Emily | I found a session next Friday. Let me know if that works for you, and I can sign us up right away.\n73 | R01:S01:T016 | James | Perfect, Friday works for me. I'll help you with the registration. Let's make sure we're both on the same page.\n74 | R01:S01:T017 | Emily | Thanks, James. I'm excited to brush up on my skills and maybe even learn something new.\n75 | R01:S02:T001 | Emily | James, I was just thinking about that action movie I watched. It kind of made me feel like I was back on that train track, you know?\n76 | R01:S02:T002 | James | Oh yeah, that one was wild. I remember you saying it reminded you of the incident. It's cool that you can still feel that adrenaline.\n77 | R01:S02:T003 | Emily | Exactly. I think it's a good reminder of how important it is to stay alert and ready for anything.\n78 | R01:S02:T004 | James | I agree. Maybe we should watch another one together sometime. It could be a fun way to keep that kind of mindset sharp.\n79 | R01:S02:T005 | Emily | That sounds like a plan. I'd love to. I think we could even have a little discussion about the scenes and how they relate to real-life emergencies.\n80 | R01:S02:T006 | James | I'm in. I'll bring some popcorn and we can have our own movie night with a twist.\n81 | R01:S02:T007 | Emily | Perfect. I'll pick the next one and let you know when we can set it up.\n82 | R01:S02:T008 | James | Awesome. I'm looking forward to it. It'll be a good way to relax and bond over something we both enjoy.\n83 | R01:S02:T009 | Emily | I think it'll be great. Plus, it's a chance to talk about how we can stay ready for emergencies, just like in the movies.\n84 | R01:S02:T010 | James | Totally. I think we should make it a regular thing. Maybe every few weeks?\n85 | R01:S02:T011 | Emily | That's a good idea. It'll keep us connected and remind us of the importance of being prepared.\n86 | R01:S02:T012 | James | I'm on board. Let's make it happen. I'll even suggest some movies I think you'd like.\n87 | R01:S02:T013 | Emily | Thanks, James. I really value our time together. It's not just about the movies, but about the conversations we have.\n88 | R01:S02:T014 | James | You're right. I'm glad we can do this. It's always good to have someone to share these moments with.\n89 | R01:S02:T015 | Emily | I picked a movie called 'The Last Stand'—it's got some intense scenes that might remind us of the train incident.\n90 | R01:S02:T016 | James | That sounds awesome. I'll set up the projector and bring the snacks. Let's make it a weekly thing.\n91 | R01:S02:T017 | Emily | Deal. I'll make sure to have some drinks ready. Can't wait for our movie night!\n92 | R01:S03:T001 | Emily | James, I was just thinking about how much I appreciate our friendship. It's not every day you get to have someone like you in your life.\n93 | R01:S03:T002 | James | I feel the same way, Emily. You're always there for me, and I'm glad I can be here for you too.\n94 | R01:S03:T003 | Emily | It's been a while since we've had time to just hang out, and I think it's important to keep that going.\n95 | R01:S03:T004 | James | I totally agree. We should make more time for each other, even if it's just for a movie night or a card game.\n96 | R01:S03:T005 | Emily | Yeah, I'd love that. It's been nice to talk and laugh with you, especially after all the crazy stuff that's happened lately.\n97 | R01:S03:T006 | James | I'm happy to be your friend. I think we should plan to meet more often, maybe even once a week if we can.\n98 | R01:S03:T007 | Emily | That sounds perfect. I've been feeling a bit lonely, and it's really nice to have someone to share these moments with.\n99 | R01:S03:T008 | James | I'm glad I could help with that. I think we should make it a point to spend more quality time together.\n100 | R01:S03:T009 | Emily | Absolutely. I think it's important to stay connected, especially with everything going on in our lives.\n101 | R01:S03:T010 | James | I couldn't agree more. I'll make sure to block off time in my calendar so we can meet up regularly.\n102 | R01:S03:T011 | Emily | That's so thoughtful of you. I really value that. I think we should start with a movie night this week.\n103 | R01:S03:T012 | James | I'm in. I'll pick the movie and let you know when we can set it up.\n104 | R01:S03:T013 | Emily | Thanks, James. I think our friendship is one of the best things about this whole experience.\n105 | R01:S03:T014 | James | You're right. I'm really glad we're friends. Let's keep making memories like the train incident and the action movies.\n106 | R01:S03:T015 | Emily | I've added Friday nights to my calendar. Let's start with that and see how it goes.\n107 | R01:S03:T016 | James | I've done the same. I'll send you a reminder the day before. I'm looking forward to it.\n108 | R01:S03:T017 | Emily | That's so sweet of you, James. I think this is going to be really good for us.\nReturn JSON only.",
+    "prompt_sha256": "619edfe709764cb3ce118dc6c04461b2e7811854c978769ae679064baa21ec23",
+    "dialogue_turn_count": 108,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-215999:P02:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-215999:P03:T012"
+          ],
+          "after_state": [
+            "cc-train-episode-215999:P04:T007"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-215999:P01:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-215999:P01:T003"
+          ],
+          "after_state": [
+            "cc-train-episode-215999:P01:T005"
+          ]
+        },
+        "discriminative_variable": "emotional response to danger",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          1,
+          3,
+          5
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S01:T001"
+          ],
+          "trigger": [
+            "R01:S01:T004"
+          ],
+          "after_state": [
+            "R01:S01:T005"
+          ]
+        },
+        "discriminative_variable": "commitment to training",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          58,
+          61,
+          62
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

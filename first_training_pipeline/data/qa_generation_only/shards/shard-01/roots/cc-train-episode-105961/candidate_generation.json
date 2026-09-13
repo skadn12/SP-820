@@ -1,0 +1,2183 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-105961-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-105961:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-105961:P03:T010\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-105961:P04:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.",
+      "prompt_sha256": "2dbbeb783b3f1194320f293b979164880a5dfda9c1d378d4177964960d681707",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emma wanted to talk to Sarah according to the conversation?",
+          "options": {
+            "A": "To discuss her family tree and ancestors",
+            "B": "To share her feelings about her life and seek support",
+            "C": "To ask for help with making new friends at school",
+            "D": "To talk about Liam's famous cousin"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P02:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P02:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What does Liam's mention of his family tree and the vase suggest about his emotional state before the conversation?",
+          "options": {
+            "A": "He was feeling confident and secure in his friendships",
+            "B": "He was feeling isolated and unsure about his place in the school",
+            "C": "He was excited about making new friends",
+            "D": "He was focused on his academic workload"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P05:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P05:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Emma and Liam's relationship has evolved over time?",
+          "options": {
+            "A": "Emma helped Liam with his family history research",
+            "B": "Liam felt more confident about making new friends after Emma supported him",
+            "C": "Emma replaced Liam's broken vase as a gesture of friendship",
+            "D": "Liam shared stories about his ancestors with Emma",
+            "E": "Emma and Liam started a new project to preserve Liam's great-grandmother's stories"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P02:T003",
+            "cc-train-episode-105961:P05:T006",
+            "cc-train-episode-105961:P04:T003",
+            "cc-train-episode-105961:P04:T008",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P02:T003",
+              "cc-train-episode-105961:P04:T003",
+              "R01:S01:T013"
+            ],
+            "after_state": [
+              "cc-train-episode-105961:P04:T008",
+              "cc-train-episode-105961:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the conversation, based on the evidence provided.",
+          "options": {},
+          "items": {
+            "I1": "Emma wanted to talk to Sarah about her life",
+            "I2": "Emma replaced Liam's broken vase",
+            "I3": "Liam mentioned being related to Liam Neeson",
+            "I4": "Liam felt nervous about making new friends"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P02:T003",
+            "cc-train-episode-105961:P04:T003",
+            "cc-train-episode-105961:P02:T011",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P02:T003",
+              "cc-train-episode-105961:P04:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-105961:P02:T011",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-105961-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.",
+      "prompt_sha256": "e5cc064c61bfde6368f5af4b30bb0abec4c7688e5ea5d258971e2d6317a8802c",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "TimeoutError:The read operation timed out",
+        "candidate_top_level_schema"
+      ],
+      "candidates": [],
+      "type_counts": {},
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {},
+        "valid_candidate_count": 0,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-105961-free_exploration-repair-I001",
+    "repair_of": "cc-train-episode-105961-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.\nREPAIR THIS FREE-EXPLORATION BATCH TO EXACT COUNTS AND STRUCTURAL SCHEMA. Do not add semantic contract requirements.\n{}",
+      "prompt_sha256": "560ccd1c39d86210e600e403e1bf9ab908174615daf0d628d072858b80ae5f55",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emma do after Liam's vase broke?",
+          "options": {
+            "A": "She got him a new vase to make up for it.",
+            "B": "She asked him about his family tree.",
+            "C": "She invited him to play with her kids.",
+            "D": "She told him about her own ancestors."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P04:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "action taken after an event",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Why did Emma want to talk to Sarah?",
+          "options": {
+            "A": "She needed advice on her friendship with Liam.",
+            "B": "She needed someone to talk to about her life.",
+            "C": "She wanted to find out about Liam's family tree.",
+            "D": "She wanted to ask Sarah about her kids."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason for seeking support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Liam say about his great-grandmother's vases?",
+          "options": {
+            "A": "They were passed down through generations and had sentimental value.",
+            "B": "They were all broken and needed to be replaced.",
+            "C": "They were only used for decoration and had no history.",
+            "D": "They were from the United States and not Ireland."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P04:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "family heirloom significance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Liam give Emma as a token of appreciation?",
+          "options": {
+            "A": "A new vase from his great-grandmother's collection.",
+            "B": "A photo of his great-grandmother with the vase.",
+            "C": "A piece from his great-grandmother's vase collection.",
+            "D": "A story about his family tree."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "gift given as a symbol of friendship",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emma gave for wanting to talk to Sarah?",
+          "options": {
+            "A": "She needed someone to talk to about her life.",
+            "B": "She wanted to find out about Liam's family tree.",
+            "C": "She needed advice on how to make friends.",
+            "D": "She wanted to share stories about Liam's ancestors.",
+            "E": "She felt like she needed someone she trusted."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T003",
+            "cc-train-episode-105961:P05:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T003",
+              "cc-train-episode-105961:P05:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "reasons for seeking support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What did Liam say about his relationship with Emma?",
+          "options": {
+            "A": "He said she helped him when he was going through a tough time.",
+            "B": "He said she was the only person he trusted.",
+            "C": "He said she was his best friend.",
+            "D": "He said she was distantly related to Liam Neeson.",
+            "E": "He said she was important to his family."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T006",
+            "cc-train-episode-105961:P05:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T006",
+              "cc-train-episode-105961:P05:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "friendship dynamics",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emma asks Liam for Sarah's number.",
+            "I2": "Liam gives Emma a token from his great-grandmother's vase collection.",
+            "I3": "Emma and Liam talk about Liam's family tree and ancestors.",
+            "I4": "Emma and Liam sit with new students at lunch."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T001",
+            "cc-train-episode-105961:P03:T001",
+            "cc-train-episode-105961:P05:T001",
+            "cc-train-episode-105961:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T001",
+              "cc-train-episode-105961:P03:T001",
+              "cc-train-episode-105961:P05:T001",
+              "cc-train-episode-105961:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emma says she feels like she needs someone to talk to.",
+            "I2": "Liam says he's related to Liam Neeson.",
+            "I3": "Emma says she's curious about Liam's family tree.",
+            "I4": "Liam says he's glad Emma has someone she trusts."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T005",
+            "cc-train-episode-105961:P02:T004",
+            "cc-train-episode-105961:P02:T011",
+            "cc-train-episode-105961:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T005",
+              "cc-train-episode-105961:P02:T004",
+              "cc-train-episode-105961:P02:T011",
+              "cc-train-episode-105961:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 1,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "01a1138f93512a088e6e1e6b945b4e375f3cf34547703c5c75efafb093adedfc"
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-105961-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"friendship reconciliation\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-105961:P04:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-105961:P04:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-105961:P04:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"friendship reconciliation\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.",
+      "prompt_sha256": "62fd04a59a08d3fcf2f6bee592ba4d7910b0457653a8ff32a56c43a478138fb3",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emma wanted to talk to Sarah?",
+          "options": {
+            "A": "To share some interesting family history stories",
+            "B": "To discuss her feelings and need for support",
+            "C": "To ask for Liam's phone number",
+            "D": "To talk about Liam's ancestors from Ireland"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T003",
+            "cc-train-episode-105961:P02:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What did Emma do to reconcile with Liam after breaking his vase?",
+          "options": {
+            "A": "She gave him a new vase",
+            "B": "She invited him to sit with new students",
+            "C": "She asked him about his family tree",
+            "D": "She gave him a token from his great-grandmother's vase collection"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T003"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "cc-train-episode-105961:P04:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following actions helped strengthen Emma and Liam's friendship?",
+          "options": {
+            "A": "Emma gave Liam a new vase after the accident",
+            "B": "Liam shared stories about his family tree",
+            "C": "Emma helped Liam feel more comfortable around new people",
+            "D": "Liam gave Emma a token from his great-grandmother's vase collection",
+            "E": "They discussed the origins of the Irish vases"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T003",
+            "cc-train-episode-105961:P04:T008",
+            "cc-train-episode-105961:P05:T010",
+            "R01:S03:T001",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P04:T008",
+              "cc-train-episode-105961:P05:T010"
+            ],
+            "after_state": [
+              "R01:S03:T001",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the context of Emma and Liam's friendship reconciliation.",
+          "options": {},
+          "items": {
+            "I1": "Emma felt bad about breaking Liam's vase",
+            "I2": "Emma replaced the broken vase with a new one",
+            "I3": "Liam gave Emma a token from his great-grandmother's vase collection",
+            "I4": "Emma and Liam discussed their family history and shared stories"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T001",
+            "cc-train-episode-105961:P04:T003",
+            "R01:S01:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P04:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P04:T003"
+            ],
+            "after_state": [
+              "R01:S01:T001",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "friendship reconciliation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-105961-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.",
+      "prompt_sha256": "e76e6e2bc580d81b899e736099d96967d00e56cb7acc30b15a88ff0ea583685b",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [
+        "TimeoutError:The read operation timed out",
+        "candidate_top_level_schema"
+      ],
+      "candidates": [],
+      "type_counts": {},
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {},
+        "valid_candidate_count": 0,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-105961-free_exploration-repair-I002",
+    "repair_of": "cc-train-episode-105961-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.\nREPAIR THIS FREE-EXPLORATION BATCH TO EXACT COUNTS AND STRUCTURAL SCHEMA. Do not add semantic contract requirements.\n{}",
+      "prompt_sha256": "aee13d4a7f2bfacb261f1d27256d9d69538640593a043dac8d40a259009b169f",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emma wanted to talk to Sarah?",
+          "options": {
+            "A": "She needed advice about her life.",
+            "B": "She wanted to share her family history.",
+            "C": "She was curious about Sarah's background.",
+            "D": "She wanted to make up for breaking Liam's vase."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reason for talking to Sarah",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Why did Liam feel awkward at the school?",
+          "options": {
+            "A": "He didn't know how to make friends.",
+            "B": "He felt like nobody liked him.",
+            "C": "He was shy about his family history.",
+            "D": "He was nervous about the new vase."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P05:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Liam's feelings at school",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emma do after Liam's vase broke?",
+          "options": {
+            "A": "She gave him a new vase.",
+            "B": "She looked up his family tree.",
+            "C": "She invited him to lunch.",
+            "D": "She asked him about his kids."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P04:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emma's response to the broken vase",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Liam give Emma as a token of appreciation?",
+          "options": {
+            "A": "A new vase.",
+            "B": "A family photo.",
+            "C": "A piece from his great-grandmother's vase collection.",
+            "D": "A story about his ancestors."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Liam's gift to Emma",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emma gave for wanting to spend time with Liam's children?",
+          "options": {
+            "A": "She wanted to help them grow.",
+            "B": "She felt unsure about kids at first.",
+            "C": "She wanted to make friends with new students.",
+            "D": "She wanted to learn about Liam's family history.",
+            "E": "She wanted to connect with Liam's heritage."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P03:T003",
+            "cc-train-episode-105961:P03:T004",
+            "cc-train-episode-105961:P03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P03:T003",
+              "cc-train-episode-105961:P03:T004",
+              "cc-train-episode-105961:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal|temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "reasons for spending time with Liam's children",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Liam and Emma discussed during their conversation?",
+          "options": {
+            "A": "Liam's family tree and ancestors.",
+            "B": "Emma's feelings about her life.",
+            "C": "Liam's new job.",
+            "D": "The broken vase and its replacement.",
+            "E": "Making new friends at school."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T003",
+            "cc-train-episode-105961:P04:T001",
+            "cc-train-episode-105961:P04:T003",
+            "cc-train-episode-105961:P05:T001",
+            "cc-train-episode-105961:P05:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T003",
+              "cc-train-episode-105961:P04:T001",
+              "cc-train-episode-105961:P04:T003",
+              "cc-train-episode-105961:P05:T001",
+              "cc-train-episode-105961:P05:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "causal|multi-hop",
+          "intent_reference": "I002",
+          "discriminative_variable": "topics discussed between Emma and Liam",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emma breaks Liam's vase.",
+            "I2": "Emma replaces the vase with a new one.",
+            "I3": "Liam shares his family tree with Emma.",
+            "I4": "Emma and Liam plan to sit with new students at lunch."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T001",
+            "cc-train-episode-105961:P04:T003",
+            "cc-train-episode-105961:P02:T007",
+            "cc-train-episode-105961:P05:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P04:T001",
+              "cc-train-episode-105961:P04:T003",
+              "cc-train-episode-105961:P02:T007",
+              "cc-train-episode-105961:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emma says she needs to talk to Sarah.",
+            "I2": "Liam gives Emma a token from his family's vase collection.",
+            "I3": "Emma and Liam plan to sit with new students at lunch.",
+            "I4": "Liam shares that he is related to Liam Neeson."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T001",
+            "cc-train-episode-105961:P05:T009",
+            "cc-train-episode-105961:P05:T001",
+            "cc-train-episode-105961:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T001",
+              "cc-train-episode-105961:P05:T009",
+              "cc-train-episode-105961:P05:T001",
+              "cc-train-episode-105961:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "c1bc80eef8cf297b92287d6a6cf440dc0a46b934ed77ee604989ecc65a22c45d"
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-105961-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"social integration\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-105961:P05:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-105961:P05:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-105961:P05:T010\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"social integration\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.",
+      "prompt_sha256": "99149ba8ef19cc295e284659dcec97e3454e27f3cb26c734c2dbf636d420fa62",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Liam feels more confident about making new friends?",
+          "options": {
+            "A": "Because Emma reminded him of their past friendship and how they supported each other.",
+            "B": "Because he found out he is related to a famous actor.",
+            "C": "Because he learned about the significance of his great-grandmother's vases.",
+            "D": "Because he is nervous about being judged by others."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P05:T010",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P05:T002",
+              "cc-train-episode-105961:P05:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P05:T006",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents how Emma and Liam's friendship has helped Liam with social integration?",
+          "options": {
+            "A": "They both share a mutual interest in history and family stories.",
+            "B": "They both enjoy playing with Liam's children.",
+            "C": "They both have a shared experience of feeling lonely at school.",
+            "D": "They both have a common hobby of collecting vases."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P05:T001",
+            "cc-train-episode-105961:P05:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P05:T001",
+              "cc-train-episode-105961:P05:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P05:T006",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Emma and Liam have supported each other socially?",
+          "options": {
+            "A": "Emma helped Liam feel less alone at school by offering to make friends together.",
+            "B": "Liam gave Emma a token from his family's vase collection as a gesture of friendship.",
+            "C": "They both enjoy researching family history and sharing stories.",
+            "D": "Emma replaced Liam's broken vase to show she cared about him.",
+            "E": "They both have a mutual interest in playing with Liam's children."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P05:T006",
+            "R01:S03:T003",
+            "R01:S01:T004",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P05:T002",
+              "cc-train-episode-105961:P05:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P05:T006",
+              "R01:S02:T007"
+            ],
+            "after_state": [
+              "R01:S03:T003",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the context of Liam's social integration.",
+          "options": {},
+          "items": {
+            "I1": "Liam feels shy and alone at school.",
+            "I2": "Emma encourages Liam to make friends and sit with new students.",
+            "I3": "Liam shares stories about his family history with new students.",
+            "I4": "Liam gives Emma a token from his family's vase collection as a gesture of friendship."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P05:T001",
+            "R01:S02:T001",
+            "R01:S02:T013",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-105961:P05:T001",
+              "cc-train-episode-105961:P05:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-105961:P05:T006",
+              "R01:S02:T001"
+            ],
+            "after_state": [
+              "R01:S02:T013",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "social integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-105961-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-105961:P01:T001 | Emma | Hey, do you have Sarah's number by any chance?\ncc-train-episode-105961:P01:T002 | Liam | Sure, why do you need it?\ncc-train-episode-105961:P01:T003 | Emma | I really need to talk to her about what's going on in my life. She's the only person I really trust.\ncc-train-episode-105961:P01:T004 | Liam | Of course, here's her number. I hope everything's okay.\ncc-train-episode-105961:P01:T005 | Emma | Thanks so much. I just feel like I need someone to talk to.\ncc-train-episode-105961:P01:T006 | Liam | I know the feeling. I remember when I was going through a tough time and you were there for me.\ncc-train-episode-105961:P01:T007 | Emma | Yeah, that's what friends are for, right? To be there for each other.\ncc-train-episode-105961:P01:T008 | Liam | Absolutely. I'm glad you have someone you trust to talk to. Remember, I'm also here if you ever need someone to talk to.\ncc-train-episode-105961:P01:T009 | Emma | Thank you, I really appreciate it. Friends like you make everything easier.\ncc-train-episode-105961:P02:T001 | Emma | Hey, do you have a phone number I can borrow? I want to call Sarah.\ncc-train-episode-105961:P02:T002 | Liam | Sure thing. Who's Sarah?\ncc-train-episode-105961:P02:T003 | Emma | She's my best friend. I need to talk to her about some things going on in my life. \ncc-train-episode-105961:P02:T004 | Emma | Hey, have you ever traced your family tree?\ncc-train-episode-105961:P02:T005 | Liam | Yeah, I have. Why do you ask?\ncc-train-episode-105961:P02:T006 | Emma | I'm just curious. Where are your ancestors from?\ncc-train-episode-105961:P02:T007 | Liam | They're from Ireland. My great-grandparents on my dad's side immigrated to the U.S. in the early 1900s.\ncc-train-episode-105961:P02:T008 | Emma | That's really cool. Did you find out anything interesting?\ncc-train-episode-105961:P02:T009 | Liam | Actually, yeah. I found out that I'm distantly related to a famous actor.\ncc-train-episode-105961:P02:T010 | Emma | Woah, really? Who?\ncc-train-episode-105961:P02:T011 | Liam | Liam Neeson. He's my third cousin twice removed or something like that.\ncc-train-episode-105961:P02:T012 | Emma | That's amazing! You have to tell me more about your family history sometime.\ncc-train-episode-105961:P03:T001 | Emma | I really enjoy spending time with your children, they're such great kids.\ncc-train-episode-105961:P03:T002 | Liam | That's so nice to hear, they really like spending time with you too.\ncc-train-episode-105961:P03:T003 | Emma | It's been such a great change for me. I used to be so unsure about kids, but I feel like spending time with them has been really good for me.\ncc-train-episode-105961:P03:T004 | Liam | I'm glad to hear that. It's important to have people in their lives that can help them grow and develop.\ncc-train-episode-105961:P03:T005 | Emma | Speaking of growth, I was curious about your family tree. Did you know your ancestors came from Ireland?\ncc-train-episode-105961:P03:T006 | Liam | Yeah, I actually did some research on it a few years back. It was really interesting to learn about my family history.\ncc-train-episode-105961:P03:T007 | Emma | That's so cool. And I also found out that you're related to a famous actor, is that true?\ncc-train-episode-105961:P03:T008 | Liam | Yes, actually. He's my cousin on my mother's side. We don't see each other often, but it's always exciting when we do.\ncc-train-episode-105961:P03:T009 | Emma | Wow, that's amazing. It's always so interesting to learn about people's backgrounds and family histories.\ncc-train-episode-105961:P03:T010 | Liam | Definitely. It's a great way to connect with others and understand them better.\ncc-train-episode-105961:P04:T001 | Emma | I felt really bad when your vase broke, Liam. I know how much it meant to you.\ncc-train-episode-105961:P04:T002 | Liam | Yeah, it was a shame. But accidents happen.\ncc-train-episode-105961:P04:T003 | Emma | Still, I wanted to make it up to you. So, I went out and got you a new vase.\ncc-train-episode-105961:P04:T004 | Liam | What? You didn't have to do that, Emma.\ncc-train-episode-105961:P04:T005 | Emma | I know I didn't have to. But I wanted to. I want to make things right between us because I value our friendship.\ncc-train-episode-105961:P04:T006 | Liam | That's really kind of you, Emma. Thank you so much.\ncc-train-episode-105961:P04:T007 | Emma | No problem, Liam. Besides, I know how much that old vase meant to you, and I wanted to see you happy again.\ncc-train-episode-105961:P04:T008 | Liam | I appreciate it. And you know, this actually reminds me of when we talked about my family tree. My great-grandmother used to have a collection of Irish vases, which was passed down from her grandmother.\ncc-train-episode-105961:P04:T009 | Emma | Wow, that's so interesting. I didn't know that about your family. By the way, how are your kids doing?\ncc-train-episode-105961:P04:T010 | Liam | Oh, they're doing great. In fact, my youngest keeps asking when you're going to come play with him again.\ncc-train-episode-105961:P04:T011 | Emma | Haha, that's adorable. I had so much fun playing with them last time.\ncc-train-episode-105961:P04:T012 | Liam | I'm glad you did. And you know, it means a lot to me that you enjoy spending time with my family. It's nice to have someone who cares about them as much as I do.\ncc-train-episode-105961:P04:T013 | Emma | Of course, Liam. Your family is important to you, which makes them important to me too.\ncc-train-episode-105961:P05:T001 | Liam | , I have to tell you something. I'm feeling super shy and alone at this school.\ncc-train-episode-105961:P05:T002 | Emma | Oh no, that's terrible! I'm so sorry to hear that. Is there anything I can do to help?\ncc-train-episode-105961:P05:T003 | Liam | I don't know. I just feel like nobody really likes me here.\ncc-train-episode-105961:P05:T004 | Emma | Well, I like you! And I'm sure if people got to know you, they would like you too. Maybe we could try to make friends together?\ncc-train-episode-105961:P05:T005 | Liam | That would be really nice. I just feel so awkward and uncomfortable around new people.\ncc-train-episode-105961:P05:T006 | Emma | I totally understand. I moved here when I was younger and I felt the same way at first. But I promise, it gets easier. And I'll be here to support you every step of the way.\ncc-train-episode-105961:P05:T007 | Liam | Thank you,. That means a lot to me.\ncc-train-episode-105961:P05:T008 | Emma | Of course! Hey, remember a couple of years ago when we met and became friends? We were in the same boat then, but we became inseparable.\ncc-train-episode-105961:P05:T009 | Liam | Yeah, I remember that! You helped me so much back then too.\ncc-train-episode-105961:P05:T010 | Emma | That's what friends are for, right? So let's start by sitting with some new people at lunch tomorrow. And maybe we can invite them to hang out with us afterschool too.\ncc-train-episode-105961:P05:T011 | Liam | That sounds like a great idea! And maybe we can even introduce them to my ancestors from Ireland. You know, the ones you looked up on your phone.\ncc-train-episode-105961:P05:T012 | Emma | Haha, yeah! And we can also teach them some games to play with my kids. Remember how you used to not be sure about them, but now you love playing with them?\ncc-train-episode-105961:P05:T013 | Liam | I still can't believe I broke that one vase of mine though. But you were so sweet to replace it.\ncc-train-episode-105961:P05:T014 | Emma | Aw, it was no problem. I just wanted you to be happy again. And now, let's go make some new friends together!\nR01:S01:T001 | Emma | Hey, Liam, I was thinking about your family tree again. Do you have more stories about your great-grandmother's Irish vases?\nR01:S01:T002 | Liam | Oh, yeah. There's one story I remember clearly. My great-grandmother used to tell me how she found one of those vases in an old trunk in her attic. It was covered in dust, but when she cleaned it, the colors were still vibrant.\nR01:S01:T003 | Emma | That sounds like a beautiful memory. What did she say about the vase's significance?\nR01:S01:T004 | Liam | She said it was a wedding gift from her parents, and it had been passed down through the generations. It was a symbol of family and heritage for her.\nR01:S01:T005 | Emma | Wow, that's really meaningful. I bet it's full of history and stories. I'd love to hear more about it.\nR01:S01:T006 | Liam | I can tell you more if you want. I even have a photo of her with the vase in her living room. It was her favorite piece.\nR01:S01:T007 | Emma | That would be amazing to see. I think it would be really cool if we looked up more about the vases' origins together. Maybe even find out where they were made in Ireland.\nR01:S01:T008 | Liam | You're right, that could be fun. I never thought about it like that. I'd love to do that with you.\nR01:S01:T009 | Emma | Great! I think it would help us get to know each other even better. I mean, we already know so much about your family, but there's more to uncover.\nR01:S01:T010 | Liam | Yeah, I guess there is. I never really thought about how much my family history could connect us to the past. It's kind of humbling.\nR01:S01:T011 | Emma | It's also a way to honor your great-grandmother and her traditions. I think that's really special.\nR01:S01:T012 | Liam | I agree. She was a strong woman, and I think her stories are worth remembering. I'll bring the photo over sometime this week.\nR01:S01:T013 | Emma | That would be perfect. I can't wait to see it. Maybe we can even write down some of the stories she told you and preserve them.\nR01:S01:T014 | Liam | That's a great idea. I'd love that. I think it would make her happy to know her stories are being remembered.\nR01:S02:T001 | Emma | Hey, Liam, are you ready for lunch? I think we should go ahead and sit with the new students like we planned.\nR01:S02:T002 | Liam | Yeah, I'm a little nervous, but I'm ready. I owe it to you, Emma.\nR01:S02:T003 | Emma | You don't owe me anything. I'm just glad we're doing this together. Let's go.\nR01:S02:T004 | Liam | Okay, let's head over. I hope they're not too weird.\nR01:S02:T005 | Emma | They might be, but that's what makes it fun. We can just be ourselves and see what happens.\nR01:S02:T006 | Liam | You're right. I'll try to be more open. I just hope I don't say something stupid.\nR01:S02:T007 | Emma | You won't. You're a great guy, Liam. Just be you.\nR01:S02:T008 | Liam | Thanks, Emma. I feel a little better already. Let's go find them.\nR01:S02:T009 | Emma | Hey, guys! This is Liam, and he's going to be joining us today. He's really into history and family stories, so I thought you might like that.\nR01:S02:T010 | Student 1 | Oh, cool! I'm into history too. Are you related to that Liam Neeson guy?\nR01:S02:T011 | Liam | Yeah, I'm distantly related to him. He's my third cousin twice removed or something like that.\nR01:S02:T012 | Student 2 | That's wild! I didn't know you had such an interesting background. What else have you found out about your family?\nR01:S02:T013 | Liam | Well, my great-grandmother had a collection of Irish vases, and she used to tell me stories about them. Emma and I were just talking about looking into their origins.\nR01:S02:T014 | Student 1 | That sounds awesome. I'd love to hear more about that. Maybe you can tell us some stories at lunch?\nR01:S03:T001 | Liam | Emma, I wanted to give you something. It's from my great-grandmother's vase collection. I think it's a token she used to keep with her.\nR01:S03:T002 | Emma | Oh, Liam, that's so sweet of you. I'm really touched that you're giving me something from your family.\nR01:S03:T003 | Liam | It's a way of saying thank you. For the new vase, and for being there for me all these years.\nR01:S03:T004 | Emma | You're very welcome. I'm glad I could help. This token is such a meaningful gesture.\nR01:S03:T005 | Liam | I hope it reminds you of our friendship and the bond we've built over the years.\nR01:S03:T006 | Emma | It will. I'll keep it right beside the new vase you gave me. It's like a little piece of your family history now.\nR01:S03:T007 | Liam | That's exactly what I wanted. I think it's important to keep those connections alive, even through small things like this.\nR01:S03:T008 | Emma | I completely agree. It's amazing how something like a token can carry so much meaning and history.\nR01:S03:T009 | Liam | Yeah, and I think it's a nice way to show that I forgive you for the broken vase. It was a tough moment, but I know we've moved past it.\nR01:S03:T010 | Emma | I'm so grateful for that, Liam. I never wanted to hurt you, and I'm glad we can still be friends.\nR01:S03:T011 | Liam | We are. And I think this token will be a reminder of how far we've come. It's not just about the vase, it's about us.\nR01:S03:T012 | Emma | That's a beautiful way to look at it. I'm really honored to be part of your family's story now.\nR01:S03:T013 | Liam | You're part of it, Emma. I think that's something we should always remember.\nR01:S03:T014 | Emma | I will. And I promise to keep helping you with your family history and anything else you need.",
+      "prompt_sha256": "abef8d4c51155885e74275557c6a323071f5a3ee23664ca1765ecc1042bbce94",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary reason Emma wanted to talk to Sarah?",
+          "options": {
+            "A": "To discuss her feelings about Liam's family history",
+            "B": "To share news about Liam's famous cousin",
+            "C": "To talk about her life and feelings of loneliness",
+            "D": "To ask for help with her own family tree"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T003",
+            "cc-train-episode-105961:P02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T003",
+              "cc-train-episode-105961:P02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason_for_calling_sarah",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Liam say about the significance of the vase from his great-grandmother?",
+          "options": {
+            "A": "It was a gift from his parents",
+            "B": "It was a symbol of family and heritage",
+            "C": "It was used for storing family heirlooms",
+            "D": "It was a common household item in Ireland"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T008",
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P04:T008",
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "vase_significance",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Liam say about his feelings regarding the broken vase?",
+          "options": {
+            "A": "He was angry and wanted to end the friendship",
+            "B": "He was indifferent and didn't care",
+            "C": "He was grateful for Emma's gesture of replacing it",
+            "D": "He was upset but didn't want to talk about it"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P04:T006",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P04:T006",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "response_to_broken_vase",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emma suggest doing with Liam's family history?",
+          "options": {
+            "A": "Sell the vases for profit",
+            "B": "Write down the stories and preserve them",
+            "C": "Ignore it and focus on the present",
+            "D": "Use it to make new friends at school"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T013",
+            "R01:S03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T013",
+              "R01:S03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "suggestion_for_family_history",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emma gave for wanting to help Liam with his family history?",
+          "options": {
+            "A": "To learn more about Liam's ancestors",
+            "B": "To help him feel more connected to his heritage",
+            "C": "To find out if he is related to Liam Neeson",
+            "D": "To preserve Liam's great-grandmother's stories",
+            "E": "To help him make new friends at school"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S01:T009",
+            "R01:S03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S01:T009",
+              "R01:S03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons_for_helping_with_family_history",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Liam say about his family tree?",
+          "options": {
+            "A": "He found out he was related to a famous actor",
+            "B": "He traced his family tree back to the 1900s",
+            "C": "He found out his great-grandmother had a collection of Irish vases",
+            "D": "He was not interested in learning about it",
+            "E": "He found out his ancestors were from Ireland"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P02:T009",
+            "cc-train-episode-105961:P04:T008",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P02:T009",
+              "cc-train-episode-105961:P04:T008",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I003",
+          "discriminative_variable": "family_tree_details",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emma asks Liam for Sarah's number",
+            "I2": "Emma gives Liam a new vase after the old one breaks",
+            "I3": "Emma and Liam talk about Liam's family tree and ancestors",
+            "I4": "Emma and Liam plan to sit with new students at lunch"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-105961:P01:T001",
+            "cc-train-episode-105961:P04:T003",
+            "R01:S01:T001",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-105961:P01:T001",
+              "cc-train-episode-105961:P04:T003",
+              "R01:S01:T001",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event_ordering",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emma says she wants to make things right between them",
+            "I2": "Liam says he's related to Liam Neeson",
+            "I3": "Emma mentions Liam's great-grandmother's vase collection",
+            "I4": "Liam says he's feeling shy and alone at school"
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S03:T005",
+            "R01:S03:T009",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T001",
+              "R01:S03:T005",
+              "R01:S03:T009",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "statement_ordering",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

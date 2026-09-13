@@ -1,0 +1,93 @@
+{
+  "candidates": [
+    {
+      "question_type": "single_choice",
+      "question": "What movie did Emily mention buying to watch tonight in the initial conversation?",
+      "options": {
+        "A": "The Hunger Games",
+        "B": "A Star is Born",
+        "C": "Interstellar",
+        "D": "The Matrix"
+      },
+      "correct_option": "A",
+      "gold": ["A"],
+      "evidence_refs": ["cc-train-episode-63323:P01:T001", "cc-train-episode-63323:P04:T003"],
+      "evidence_groups": {
+        "before_state": ["cc-train-episode-63323:P01:T001"],
+        "trigger": ["cc-train-episode-63323:P04:T001"]
+      },
+      "reasoning_groups_used": ["before_state", "trigger"],
+      "intent_reference": "I003",
+      "discriminative_variable": "shared entertainment preferences",
+      "hypothesized_reasoning_type": "causal",
+      "distractor_strategy": "same_topic_wrong_relation"
+    },
+    {
+      "question_type": "single_choice",
+      "question": "Which of the following movies did James mention watching recently?",
+      "options": {
+        "A": "The Hunger Games",
+        "B": "A Star is Born",
+        "C": "Interstellar",
+        "D": "The Dark Knight"
+      },
+      "correct_option": "B",
+      "gold": ["B"],
+      "evidence_refs": ["cc-train-episode-63323:P01:T006", "cc-train-episode-63323:P04:T008"],
+      "evidence_groups": {
+        "before_state": ["cc-train-episode-63323:P01:T006"],
+        "trigger": ["cc-train-episode-63323:P04:T008"]
+      },
+      "reasoning_groups_used": ["before_state", "trigger"],
+      "intent_reference": "I003",
+      "discriminative_variable": "shared entertainment preferences",
+      "hypothesized_reasoning_type": "causal",
+      "distractor_strategy": "same_topic_wrong_relation"
+    },
+    {
+      "question_type": "multi_select",
+      "question": "Which of the following movies did Emily and James discuss as something they might enjoy together?",
+      "options": {
+        "A": "The Hunger Games",
+        "B": "A Star is Born",
+        "C": "Interstellar",
+        "D": "The Dark Knight",
+        "E": "The Matrix"
+      },
+      "correct_option": "A,C",
+      "gold": ["A", "C"],
+      "evidence_refs": ["cc-train-episode-63323:P01:T003", "cc-train-episode-63323:P04:T003", "R01:S03:T003", "R01:S03:T015"],
+      "evidence_groups": {
+        "before_state": ["cc-train-episode-63323:P01:T003", "cc-train-episode-63323:P04:T003"],
+        "after_state": ["R01:S03:T003", "R01:S03:T015"]
+      },
+      "reasoning_groups_used": ["before_state", "after_state"],
+      "intent_reference": "I003",
+      "discriminative_variable": "shared entertainment preferences",
+      "hypothesized_reasoning_type": "causal",
+      "distractor_strategy": "same_topic_wrong_relation"
+    },
+    {
+      "question_type": "ordering",
+      "question": "Order the following events based on the timeline of their shared entertainment preferences discussion.",
+      "items": {
+        "I1": "Emily mentions buying 'The Hunger Games' to watch.",
+        "I2": "James mentions watching 'A Star is Born' recently.",
+        "I3": "They plan to watch 'Interstellar' next week.",
+        "I4": "They talk about building a model spaceship together."
+      },
+      "gold": ["I1", "I2", "I4", "I3"],
+      "evidence_refs": ["cc-train-episode-63323:P01:T001", "cc-train-episode-63323:P01:T006", "R01:S02:T001", "R01:S03:T003"],
+      "evidence_groups": {
+        "before_state": ["cc-train-episode-63323:P01:T001", "cc-train-episode-63323:P01:T006"],
+        "after_state": ["R01:S03:T003"],
+        "trigger": ["R01:S02:T001"]
+      },
+      "reasoning_groups_used": ["before_state", "trigger", "after_state"],
+      "intent_reference": "I003",
+      "discriminative_variable": "shared entertainment preferences",
+      "hypothesized_reasoning_type": "causal",
+      "distractor_strategy": "same_topic_wrong_relation"
+    }
+  ]
+}

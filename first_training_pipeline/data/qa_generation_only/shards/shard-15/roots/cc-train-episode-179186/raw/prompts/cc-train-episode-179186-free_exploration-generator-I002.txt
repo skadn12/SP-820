@@ -1,0 +1,114 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I002", "intent_type": "causal_chain"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I002", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-179186:P01:T001 | Emily | Hey, have you heard about the new animal shelter that just opened up down the street? I was thinking we could volunteer there together.
+cc-train-episode-179186:P01:T002 | James | That's a great idea! I love animals and I've been looking for more ways to get involved in the community.
+cc-train-episode-179186:P01:T003 | Emily | Me too. Remember last year when we helped clean up the local park? That was really fun.
+cc-train-episode-179186:P01:T004 | James | Yeah, it was. I think it's important to give back to the community and help out wherever we can.
+cc-train-episode-179186:P01:T005 | Emily | Absolutely. Speaking of animals, have you ever gone on a wildlife tour?
+cc-train-episode-179186:P01:T006 | James | No, I haven't. But that sounds like an amazing experience. Have you gone on one before?
+cc-train-episode-179186:P01:T007 | Emily | Yes, I went on a safari in Africa a few years ago. It was incredible to see all the animals in their natural habitat.
+cc-train-episode-179186:P01:T008 | James | Wow, that does sound amazing. I've always wanted to go on a trip like that.
+cc-train-episode-179186:P01:T009 | Emily | Maybe we can plan a trip like that together someday. But for now, let's focus on volunteering at the animal shelter.
+cc-train-episode-179186:P02:T001 | Emily | You know, I've always wanted to be a writer. It's been a dream of mine since I was a little girl.
+cc-train-episode-179186:P02:T002 | James | Really? That's so cool! What kind of writing do you want to do?
+cc-train-episode-179186:P02:T003 | Emily | Mostly fiction. I have so many stories in my head that I want to share with the world.
+cc-train-episode-179186:P02:T004 | James | Well, why don't you start writing them down? That's the first step!
+cc-train-episode-179186:P02:T005 | Emily | You're right. I think I'm going to start working on a short story tonight.
+cc-train-episode-179186:P02:T006 | James | That's great! And you can always show it to me for feedback. I love reading other people's work.
+cc-train-episode-179186:P02:T007 | Emily | Thanks, that means a lot. I'm excited to see where this takes me.
+cc-train-episode-179186:P02:T008 | James | It's always great to pursue your passions. Who knows, maybe one day you'll be a published author and I'll be able to say "I knew her when..." 
+cc-train-episode-179186:P02:T009 | Emily | Haha, that would be amazing. And speaking of trying new things, have you heard about that new restaurant that opened up on Main Street? I heard their burgers are to die for. 
+cc-train-episode-179186:P02:T010 | James | Oh yeah, I saw some pictures on Instagram. We should definitely check it out soon. But let's make sure to bring our dogs on another walk this weekend too. The weather is supposed to be perfect. 
+cc-train-episode-179186:P02:T011 | Emily | Sounds like a plan. I love spending time with my furry little buddy.
+cc-train-episode-179186:P03:T001 | Emily | Hi James, do you have a minute to chat? I could use a piece of advice.
+cc-train-episode-179186:P03:T002 | James | Of course, what's on your mind?
+cc-train-episode-179186:P03:T003 | Emily | Well, I've been working on my writing lately, but I'm feeling a bit stuck. I'm not sure what direction to take my story in.
+cc-train-episode-179186:P03:T004 | James | Hmm, that's tough. Have you tried brainstorming?
+cc-train-episode-179186:P03:T005 | Emily | Yes, but I still feel like I'm hitting a wall. I don't know how to push past it.
+cc-train-episode-179186:P03:T006 | James | Have you considered taking a break and coming back to it with fresh eyes?
+cc-train-episode-179186:P03:T007 | Emily | I have, but I'm worried that if I take too much time off, I'll lose my momentum.
+cc-train-episode-179186:P03:T008 | James | That's understandable. Maybe you could try using writing prompts or reading other writers' work for inspiration?
+cc-train-episode-179186:P03:T009 | Emily | That's a good idea. I haven't tried that yet. Thanks, James. You always know just what to say to make me feel better.
+cc-train-episode-179186:P03:T010 | James | Anytime, Emily. We all need a little support sometimes.
+cc-train-episode-179186:P04:T001 | Emily | Hey, James. Can I talk to you about something that happened to me yesterday?
+cc-train-episode-179186:P04:T002 | James | Of course, what's up?
+cc-train-episode-179186:P04:T003 | Emily | Well, I was walking home from the store when a dog attacked me. It bit me on the leg and I had to go to the hospital.
+cc-train-episode-179186:P04:T004 | James | Oh no, are you okay? What happened to the dog?
+cc-train-episode-179186:P04:T005 | Emily | I'm alright, but I had to get some stitches. The dog's owner apologized and offered to pay my medical bills, but I've decided to sue them. I don't want this to happen to anyone else.
+cc-train-episode-179186:P04:T006 | James | I understand why you would want to do that. You have to do what's best for you and your safety.
+cc-train-episode-179186:P04:T007 | Emily | It's just frustrating because I love animals and nature, but this experience has made me hesitant to even go outside for a walk.
+cc-train-episode-179186:P04:T008 | James | I can see why it would be scary. But don't let one bad experience stop you from enjoying the things you love. Maybe there are some precautions you could take when going on walks, like carrying pepper spray or avoiding certain areas. 
+cc-train-episode-179186:P04:T009 | Emily | That's a good idea. I just don't want to live in fear.
+cc-train-episode-179186:P04:T010 | James | Of course not. But it's always good to be prepared and take care of yourself. Remember when we used to go on walks together all the time?
+cc-train-episode-179186:P04:T011 | Emily | Yeah, those were good times.
+cc-train-episode-179186:P04:T012 | James | We can still do that, just take some extra precautionary measures. And who knows, maybe being outside in nature will help you heal from this experience and give you some inspiration for your writing.
+cc-train-episode-179186:P04:T013 | Emily | You always know how to make me see the positive side of things. Thank you, James.
+cc-train-episode-179186:P05:T001 | Emily | I don't understand, I expected a different answer.
+cc-train-episode-179186:P05:T002 | James | What did you expect?
+cc-train-episode-179186:P05:T003 | Emily | I asked my boss for a raise, but he said no. I thought for sure he would increase my salary.
+cc-train-episode-179186:P05:T004 | James | Have you been taking on more responsibility at work?
+cc-train-episode-179186:P05:T005 | Emily | Yes, I've been doing more than what's required of me.
+cc-train-episode-179186:P05:T006 | James | Maybe you should ask your boss for specific goals you can work towards in order to get a raise in the future.
+cc-train-episode-179186:P05:T007 | Emily | That's a good idea, thanks for the advice.
+cc-train-episode-179186:P05:T008 | James | Of course. Speaking of advice, how's your writing going? Last time we talked, you mentioned your dreams of becoming a writer.
+cc-train-episode-179186:P05:T009 | Emily | It's going well! I've been writing every day and making progress towards my goals.
+cc-train-episode-179186:P05:T010 | James | That's great to hear. Keep it up!
+cc-train-episode-179186:P05:T011 | Emily | I will. Hey, speaking of keeping things up, have you heard anything about the lawsuit I filed against that dog's owner? It's been a few weeks now.
+cc-train-episode-179186:P05:T012 | James | No, I haven't heard anything. But I hope you're doing okay after that attack.
+cc-train-episode-179186:P05:T013 | Emily | Yeah, it was pretty scary, but I'm healing. Thanks for asking.
+R01:S01:T001 | Emily | Hey James, I just got a text from the restaurant on Main Street. They said we can come in anytime this weekend for a free appetizer if we're among the first ten customers.
+R01:S01:T002 | James | That's awesome! We should definitely go early then. I'm still excited about trying those burgers.
+R01:S01:T003 | Emily | I agree. I'll bring my dog, Max, and you can bring yours, right? We can walk them before the meal.
+R01:S01:T004 | James | Sure, I'll bring Luna. I've been training her to stay calm in crowds, so I think she'll be fine.
+R01:S01:T005 | Emily | Great. I just hope the walk doesn't take too long. I don't want to be late for the appetizer.
+R01:S01:T006 | James | We can leave early enough to get there by ten. I'll even bring a map of the safest route for the dogs.
+R01:S01:T007 | Emily | Thanks, James. I really appreciate your help with this. It's been a while since I've felt this excited about something.
+R01:S01:T008 | James | You're welcome. I'm glad we can do this. It's good to have someone to share these experiences with.
+R01:S01:T009 | Emily | So, what time should we meet? I can't wait to see how the restaurant is.
+R01:S01:T010 | James | How about 9:30 AM? That should give us enough time to walk the dogs and get there before the rush.
+R01:S01:T011 | Emily | Sounds perfect. I'll set a reminder on my phone. Oh, and I heard the shelter is looking for volunteers this weekend too. Maybe we can do both things in one day?
+R01:S01:T012 | James | That might be a bit much, but I'm up for it. Let's see how the walk and restaurant go first.
+R01:S01:T013 | Emily | Okay, let's stick with the plan. I'll bring the dogs, and we'll take them on the walk first. Then we'll head to the restaurant.
+R01:S01:T014 | James | Deal. I'll bring the treats for the dogs and maybe a book to read while we wait for the appetizer.
+R01:S01:T015 | Emily | We made it! Max and Luna had a great time on the walk, and we got there just before ten. The appetizer was amazing, and the burgers are even better than I imagined.
+R01:S01:T016 | James | I'm glad we got there on time. Max looked like he was having a blast, and Luna even stayed calm the whole way. The burgers are definitely worth the wait.
+R01:S01:T017 | Emily | I know, right? I think we should come back here again. Maybe next weekend?
+R01:S01:T018 | James | Absolutely. I'll make sure to bring more treats for the dogs and maybe a new book to read while we wait.
+R01:S02:T001 | Emily | James, I tried the writing prompt you suggested. It was about a character who loses their way in the forest and finds a hidden village. I think I can turn that into a chapter for my story.
+R01:S02:T002 | James | That's a cool idea. What's the character's name? Maybe we can discuss it more later.
+R01:S02:T003 | Emily | I haven't decided yet. I'm still working on the outline. But I feel like I'm getting somewhere now.
+R01:S02:T004 | James | That's exactly what I wanted to hear. Keep going, and I'll be here to help whenever you need.
+R01:S02:T005 | Emily | Thanks, I really needed that. I was starting to doubt if I could ever get back into the swing of things.
+R01:S02:T006 | James | You're doing great, Emily. I remember how passionate you were about this. Don't let one setback define your progress.
+R01:S02:T007 | Emily | You're right. I'm going to write this chapter tonight. I think it'll help me find my direction again.
+R01:S02:T008 | James | I'm sure it will. And if you ever want to read it out loud, I'm always here to listen.
+R01:S02:T009 | Emily | I might do that. It helps me see the flow better. Speaking of, have you heard anything about the lawsuit I filed?
+R01:S02:T010 | James | Not much, but I hope it's going well. I know it was a tough decision, but I think you're doing the right thing.
+R01:S02:T011 | Emily | I think so too. It's not just about me anymore. I want to make sure others don't have to go through this.
+R01:S02:T012 | James | That's a noble cause. I'm proud of you for standing up for yourself and others.
+R01:S02:T013 | Emily | Thanks, James. I wouldn't be able to do this without your support. I feel more confident now than I did before.
+R01:S02:T014 | James | That's all I wanted. Keep writing, keep pushing, and keep being brave. You're doing amazing.
+R01:S02:T015 | Emily | I finished the chapter tonight, James. It's about the character discovering the village and meeting the villagers. I think it's a solid start.
+R01:S02:T016 | James | That's fantastic, Emily. I can't wait to hear it. Let me know when you want to read it out loud.
+R01:S02:T017 | Emily | I'll let you know. It felt good to write it, and I'm more confident now about where the story is going.
+R01:S02:T018 | James | I knew you'd get back into it. Keep going, and I'm here to support you every step of the way.
+R01:S03:T001 | Emily | Hey James, I found this amazing wildlife tour in Kenya. It includes safari drives and visits to national parks.
+R01:S03:T002 | James | That sounds incredible, Emily! Have you checked the dates and availability?
+R01:S03:T003 | Emily | I did, and there's a spot open next month. The itinerary starts in Nairobi and goes to Maasai Mara and Amboseli.
+R01:S03:T004 | James | I'm in! Let me look up the booking details. Do you want to split the costs or pay together?
+R01:S03:T005 | Emily | Let's pay together. It'll be easier to manage everything as a group.
+R01:S03:T006 | James | Okay, I'll handle the payment. I just need your email to confirm the booking.
+R01:S03:T007 | Emily | Sure, it's emily@example.com. Thanks for doing this, James.
+R01:S03:T008 | James | No problem! I'll send you the confirmation and the itinerary once it's all set.
+R01:S03:T009 | Emily | Great, I can't wait to see the details. This is going to be an unforgettable trip!
+R01:S03:T010 | James | Absolutely, Emily. I'm already excited!

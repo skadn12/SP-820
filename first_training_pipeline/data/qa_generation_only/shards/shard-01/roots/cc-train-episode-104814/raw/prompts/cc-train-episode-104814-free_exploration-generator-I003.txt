@@ -1,0 +1,106 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "decision_boundary"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-104814:P01:T001 | Emily | Hey there, James. How's it going?
+cc-train-episode-104814:P01:T002 | James | Hey, Emily. I'm doing okay. How about you?
+cc-train-episode-104814:P01:T003 | Emily | Well, I've been feeling a lot of pressure lately.
+cc-train-episode-104814:P01:T004 | James | Pressure? What do you mean?
+cc-train-episode-104814:P01:T005 | Emily | I had to cut back on my production to meet market requirements, but now I'm feeling pressured to produce more at a lower cost while still maintaining quality.
+cc-train-episode-104814:P01:T006 | James | That sounds tough. Have you thought about ways to increase your production while still maintaining quality?
+cc-train-episode-104814:P01:T007 | Emily | Yeah, I've been trying to streamline my processes and automate some of my tasks, but it's still a struggle.
+cc-train-episode-104814:P01:T008 | James | I can imagine. But you're not alone. A lot of businesses are feeling the same pressure to cut costs.
+cc-train-episode-104814:P01:T009 | Emily | Yeah, I know. It's just hard to balance all of the demands.
+cc-train-episode-104814:P01:T010 | James | Of course. But don't forget to take care of yourself and your workers. You don't want to sacrifice quality or safety just to increase production.
+cc-train-episode-104814:P01:T011 | Emily | That's a good point. I'll do my best to find a balance.
+cc-train-episode-104814:P01:T012 | James | I know you will. Remember when we talked about this before and you were able to come up with some creative solutions? Maybe you can build on those ideas.
+cc-train-episode-104814:P01:T013 | Emily | That's a good idea. Thanks for the reminder.
+cc-train-episode-104814:P01:T014 | James | Anytime. We're here to support each other as neighbors.
+cc-train-episode-104814:P02:T001 | Emily | I have to say, I'm really happy with my decision to stay at home and spend more time with my family.
+cc-train-episode-104814:P02:T002 | James | That's great to hear! How has it been going?
+cc-train-episode-104814:P02:T003 | Emily | It's been really nice. I feel like I'm getting to know my kids better, and I've been able to take care of some things around the house that I never had time for before.
+cc-train-episode-104814:P02:T004 | James | That sounds like a great opportunity. Are you still feeling pressure to produce more at work?
+cc-train-episode-104814:P02:T005 | Emily | Yeah, unfortunately. The market demands are still high, and I have to find a way to meet them while keeping the quality standards up.
+cc-train-episode-104814:P02:T006 | James | That does sound stressful. Maybe some of the skills you're learning at home will help you multitask better at work?
+cc-train-episode-104814:P02:T007 | Emily | That's a good point. I've definitely been finding myself more organized and efficient since I started staying at home. Hopefully I can transfer those skills to work as well.
+cc-train-episode-104814:P02:T008 | James | It sounds like things are going well, overall. Just remember to take care of yourself and not to let the work pressure overwhelm you.
+cc-train-episode-104814:P02:T009 | Emily | Thank you, I appreciate that. It's a fine balance, but I think I can manage it.
+cc-train-episode-104814:P03:T001 | Emily | I always pack the same thing for lunch. Peanut butter and jelly sandwich, an apple, and milk. It's a simple but satisfying meal.
+cc-train-episode-104814:P03:T002 | James | That sounds like a great lunch! Do you ever get tired of eating the same thing?
+cc-train-episode-104814:P03:T003 | Emily | Not really. It's easy to prepare, and I know I'm getting a balanced meal.
+cc-train-episode-104814:P03:T004 | James | I wish I could be that organized. I usually just grab whatever I can find in the fridge before I run out the door.
+cc-train-episode-104814:P03:T005 | Emily | I used to be like that, but then I found that I would end up eating junk food and feeling gross by the end of the day. Plus, packing my lunch saves me a lot of money.
+cc-train-episode-104814:P03:T006 | James | That's true. I usually end up buying fast food, which is definitely not healthy or budget-friendly. 
+cc-train-episode-104814:P03:T007 | Emily | It's all about finding what works best for you. Speaking of which, do you remember when we talked about how I had to cut back at work to meet market requirements?
+cc-train-episode-104814:P03:T008 | James | Oh yes, that must have been stressful. How are things going now?
+cc-train-episode-104814:P03:T009 | Emily | It's been challenging, but I'm learning how to balance quality with efficiency. And the good news is that I've been able to spend more time with my family. That's why I decided to stay at home instead of looking for a new job.
+cc-train-episode-104814:P03:T010 | James | That's wonderful! It's great that you're able to prioritize your family while still managing work. 
+cc-train-episode-104814:P03:T011 | Emily | Yes, it's all about finding that balance. And packing my lunch is just one small part of it.
+cc-train-episode-104814:P04:T001 | Emily | I hope my car can make it to my friend's house today. The engine has been acting up lately.
+cc-train-episode-104814:P04:T002 | James | Have you thought about getting it checked out by a mechanic?
+cc-train-episode-104814:P04:T003 | Emily | I have, but I am trying to cut back on expenses. You know, the whole market pressure thing.
+cc-train-episode-104814:P04:T004 | James | Ah, right. I remember you mentioning that before. It's tough to balance quality, quantity, and cost.
+cc-train-episode-104814:P04:T005 | Emily | Exactly. That's why I pack my lunch every day to save money. It's just a simple peanut butter and jelly sandwich, but it's nutritious and tasty.
+cc-train-episode-104814:P04:T006 | James | That's a good idea. It's also nice that you get to spend more time with your family by staying at home.
+cc-train-episode-104814:P04:T007 | Emily | Yes, I really enjoy it. Speaking of which, I'm on my way to my friend's house today. I hope my car holds up.
+cc-train-episode-104814:P04:T008 | James | If you ever need a ride, just let me know. We're neighbors, after all.
+cc-train-episode-104814:P05:T001 | Emily | Aw, this kitten is so cute! I can't believe how soft its fur is.
+cc-train-episode-104814:P05:T002 | James | Yeah, it's adorable. Where did you find it?
+cc-train-episode-104814:P05:T003 | Emily | It was wandering around in our back yard, and I think it's part of a stray litter.
+cc-train-episode-104814:P05:T004 | James | That's sad. Have you thought about taking it in?
+cc-train-episode-104814:P05:T005 | Emily | I'm not sure my family is ready for another pet, and we already have a dog.
+cc-train-episode-104814:P05:T006 | James | Understandable. Well, if you need any help finding a home for it, I might have a friend who's interested.
+cc-train-episode-104814:P05:T007 | Emily | That would be great. I would hate to leave it out here on its own.
+cc-train-episode-104814:P05:T008 | James | Speaking of pets, did I tell you about the time my cat got stuck in the tree? It took us hours to get him down.
+cc-train-episode-104814:P05:T009 | Emily | No, you didn't! What ended up happening?
+cc-train-episode-104814:P05:T010 | James | We had to call the fire department, and they used a ladder to get him down. He was not happy about it.
+R01:S01:T001 | Emily | James, I think I need to take some concrete steps to tackle this production pressure. I was thinking of scheduling a team meeting to go over possible strategies.
+R01:S01:T002 | James | That sounds like a solid move. I'd be happy to help you prepare a presentation for the meeting. What would you like to cover?
+R01:S01:T003 | Emily | I want to review our current processes, identify where we're losing time, and explore ways to streamline without compromising quality. Maybe we can look into some automation tools again.
+R01:S01:T004 | James | Absolutely. I can help you gather some data on how automation might work for your specific setup. Have you set a date for the meeting yet?
+R01:S01:T005 | Emily | I was thinking next Tuesday. It's been a while since we've had a proper team discussion, and I think it's time we revisit some of the ideas we had before.
+R01:S01:T006 | James | Tuesday it is. I'll make sure to bring some examples of how other small businesses have used automation effectively. You're not alone in this, Emily.
+R01:S01:T007 | Emily | Thanks, James. I really appreciate your support. I'll let the team know the meeting is set for Tuesday and send out the agenda in advance.
+R01:S01:T008 | James | That's a good plan. Let me know if you need anything else before the meeting. I'm here to help.
+R01:S01:T009 | Emily | I will. I'm also going to reach out to a few suppliers to see if we can negotiate better rates without sacrificing quality. Maybe that will help with the cost side of things.
+R01:S01:T010 | James | That's a smart approach. If you need help with that, I can introduce you to someone I know who's good at negotiating with suppliers.
+R01:S01:T011 | Emily | You're too kind. I'll take you up on that offer if I need it. I just want to make sure we're all on the same page and that the team feels supported.
+R01:S01:T012 | James | You're doing great, Emily. It's clear you're thinking through the problem and not just reacting to it. I'm confident the meeting will be productive.
+R01:S01:T013 | Emily | I hope so too. I'm going to make sure I'm prepared and that I bring up the idea of using past creative solutions we've discussed. It might help us find a better path forward.
+R01:S01:T014 | James | That's exactly what I meant earlier. You're already on the right track. Let's make sure the team feels the same way.
+R01:S02:T001 | Emily | James, I've been thinking a lot about what you said the other day. You were right—this pressure is getting to me, and I haven't taken a real break in weeks.
+R01:S02:T002 | James | I'm glad you're listening. When was the last time you took time off? It's important to step back and recharge, especially when the workload is this heavy.
+R01:S02:T003 | Emily | Honestly, I can't remember. I just keep pushing through, thinking I can handle it. But I'm starting to feel the strain, both physically and mentally.
+R01:S02:T004 | James | That's a sign you need to slow down. You can't keep going at this pace forever. What if you take a day off next week? Just for yourself, to clear your head and come back refreshed.
+R01:S02:T005 | Emily | I... I haven't considered that. It might be hard to step away, but I think I need it. I'll talk to my manager about it and see if I can get the day off approved.
+R01:S02:T006 | James | You should. And if they push back, tell them it's not just about you—it's about the quality of the work and the long-term health of the business.
+R01:S02:T007 | Emily | I'll make sure to frame it that way. I'm going to schedule a day off for Friday. I need to take a break and focus on myself for a while.
+R01:S02:T008 | James | Friday it is. I hope that day gives you the clarity and energy you need to tackle everything with a fresh perspective.
+R01:S02:T009 | Emily | I hope so too. I've been feeling like I'm running on empty, and I think a break will help me reset and be more productive when I return.
+R01:S02:T010 | James | That's exactly what you need. And if you ever feel like you're slipping back into that cycle, just reach out. I'm here to help.
+R01:S02:T011 | Emily | Thank you, James. I really needed to hear that. I'll make sure to take that day off and come back with a better mindset.
+R01:S02:T012 | James | You're welcome. I'm proud of you for taking this step. It's not easy to say no to work, but it's necessary for your well-being and the business's success.
+R01:S02:T013 | Emily | I know. I've been trying to balance everything, but I think I've been neglecting the most important part—myself. I'll make sure to prioritize that now.
+R01:S02:T014 | James | That's the spirit. Take care of yourself, and don't hesitate to lean on your team or me when you need support.
+R01:S03:T001 | Emily | I finally got the automated system installed in the workshop. It's been a bit of a process, but I think it's going to make a real difference.
+R01:S03:T002 | James | That's great news! I hope the setup went smoothly. How does it feel to have it in place?
+R01:S03:T003 | Emily | It feels like a weight has been lifted off my shoulders. I've been running tests all morning, and the results are promising.
+R01:S03:T004 | James | What kind of results are you seeing? I'm curious how much time it's saving you.
+R01:S03:T005 | Emily | The first test batch took about 40% less time than the manual process. And the quality hasn't dropped at all. That's a huge win.
+R01:S03:T006 | James | That's impressive. I knew you'd find a way to make it work. What's the next step now that the system is running?
+R01:S03:T007 | Emily | I'm going to run a few more test batches to make sure it's consistent. Then I'll share the results with the team and start rolling it out in stages.
+R01:S03:T008 | James | That's a smart approach. You're not rushing into it, which is good. I'm sure the team will be supportive once they see the improvements.
+R01:S03:T009 | Emily | I hope so. I've been a bit nervous about the transition, but the test results have given me more confidence. I think this could really help us meet the market demands without burning out.
+R01:S03:T010 | James | You're doing the right thing by testing first. It's better to be cautious than to make a mistake that could cost more in the long run.
+R01:S03:T011 | Emily | Exactly. I've also been thinking about how the skills I've gained from staying home—like being more organized—might help me manage the new system better.
+R01:S03:T012 | James | That's a great insight. It shows how your personal life is actually helping your business. That's not something everyone realizes.
+R01:S03:T013 | Emily | I didn't either, but I'm starting to see the connection. I feel more in control now, and that's a big shift for me.
+R01:S03:T014 | James | That's exactly what I wanted to hear. You're not just surviving the pressure—you're thriving because of it.

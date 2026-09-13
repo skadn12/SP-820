@@ -1,0 +1,108 @@
+{
+  "report_version": "memory_context_fusion_v1_1_pilot",
+  "method_changes": {
+    "event_bucket_is_only_selectable_candidate_source": true,
+    "person_recent_event_can_create_candidate": false,
+    "person_fact_categories": [
+      "identity_facts",
+      "relationship_facts",
+      "preference_facts",
+      "trait_facts"
+    ],
+    "supporting_sources_preserved_to_planner": true,
+    "state_authority": "memorax_unverified",
+    "transcript_event_verifier_calls": 0,
+    "new_llm_stage_added": false
+  },
+  "zero_api_replay": {
+    "episode_count": 5,
+    "event_candidates_before": 30,
+    "event_candidates_after": 24,
+    "standalone_person_recent_event_before": 6,
+    "standalone_person_recent_event_after": 0,
+    "duplicate_selectable_event_keys_after": 0,
+    "duplicate_looking_event_pairs_audit_only": 1,
+    "related_people_materialized": 38,
+    "relationship_facts_materialized": 27,
+    "supporting_sources_preserved": "5/5",
+    "planner_packets_present": "5/5",
+    "participant_permission_violations": 0,
+    "successful_41625_shadow_validation": true,
+    "api_calls": 0
+  },
+  "fresh_pilot": {
+    "episode_count": 3,
+    "pipeline_success_count": 0,
+    "planner_contract_pass_count": 1,
+    "gate_reached_count": 1,
+    "realizer_call_count": 0,
+    "child_add_count": 0,
+    "total_llm_requests": 4,
+    "total_llm_tokens": 18896,
+    "event_verifier_calls": 0,
+    "retries": 0,
+    "episodes": [
+      {
+        "episode": "61555",
+        "status": "failed",
+        "failure_stage": "planner_continuation",
+        "candidate_count": 3,
+        "planner_calls": 1,
+        "gate_calls": 0,
+        "realizer_calls": 0,
+        "child_add_calls": 0,
+        "llm_tokens": 3774,
+        "errors": [
+          "new_development_candidate_1_participants",
+          "new_development_candidate_2_participant_not_declared"
+        ],
+        "diagnosis": "Planner produced one single-speaker scene and one scene using undeclared user/Therapist names."
+      },
+      {
+        "episode": "146700",
+        "status": "failed",
+        "failure_stage": "planner_continuation",
+        "candidate_count": 3,
+        "planner_calls": 1,
+        "gate_calls": 0,
+        "realizer_calls": 0,
+        "child_add_calls": 0,
+        "llm_tokens": 3158,
+        "errors": [
+          "continuation_1_participant_not_declared"
+        ],
+        "diagnosis": "Planner copied translated Memory aliases (同事A/上司) instead of canonical Parent speaker names (Co-workers A/B)."
+      },
+      {
+        "episode": "34406",
+        "status": "failed",
+        "failure_stage": "semantic_continuation_gate",
+        "candidate_count": 6,
+        "planner_calls": 1,
+        "gate_calls": 1,
+        "realizer_calls": 0,
+        "child_add_calls": 0,
+        "llm_tokens": 11964,
+        "planner_contract_valid": true,
+        "gate_coverage": "3/3",
+        "gate_pass_count": 2,
+        "gate_reject_count": 1,
+        "errors": [
+          "all_candidates_rejected:ND01"
+        ],
+        "diagnosis": "The only ND01 candidate was rejected as already realized; the frozen all-candidates-rejected policy stopped before Realizer."
+      }
+    ]
+  },
+  "conclusion": {
+    "memory_context_fusion_mechanical_contract_supported": true,
+    "fresh_r1_pipeline_supported": false,
+    "primary_remaining_failures": [
+      "planner participant canonicalization and minimum-speaker compliance",
+      "semantic gate handling of a new development that overlaps a planned movie-night thread"
+    ],
+    "no_additional_live_run": true,
+    "no_retry": true,
+    "qa_solver_r2_r3_training": false
+  }
+}

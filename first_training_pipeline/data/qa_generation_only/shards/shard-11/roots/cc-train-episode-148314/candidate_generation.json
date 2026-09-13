@@ -1,0 +1,2180 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-148314-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-148314:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-148314:P03:T010\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-148314:P04:T006\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-148314:P01:T001 | Emily | Hey there, how's it going?\ncc-train-episode-148314:P01:T002 | David | Pretty good, how about you?\ncc-train-episode-148314:P01:T003 | Emily | I'm doing well. I've really enjoyed getting involved in the community here in Shepherdstown.\ncc-train-episode-148314:P01:T004 | David | That's great to hear. What have you been doing to get involved?\ncc-train-episode-148314:P01:T005 | Emily | I've been volunteering with local organizations and attending town events. It's been fun to meet new people and learn more about the area.\ncc-train-episode-148314:P01:T006 | David | Have you found anything that you particularly enjoy doing?\ncc-train-episode-148314:P01:T007 | Emily | Well, I've started playing in a local pickup basketball game on Sundays. It's been a great way to get some exercise and meet new people.\ncc-train-episode-148314:P01:T008 | David | That sounds like fun. And I heard you started dating one of the local girls?\ncc-train-episode-148314:P01:T009 | Emily | Yes, I did. I've been seeing Sarah for a few months now and it's been going really well.\ncc-train-episode-148314:P01:T010 | David | That's great. I think it's important to have someone local to show you around and introduce you to new things.\ncc-train-episode-148314:P01:T011 | Emily | Definitely. It's been a huge help having someone who knows the area so well. Plus, Sarah's just a great person to spend time with.\ncc-train-episode-148314:P01:T012 | David | Well, I'm glad you're settling in so well. Let me know if you need anything or have any questions about the town.\ncc-train-episode-148314:P02:T001 | Emily | I have to say, living in this warmer climate has been a game-changer for me. I don't miss the cold weather of Shepherdstown one bit.\ncc-train-episode-148314:P02:T002 | David | I'm glad to hear that. But I have to admit, I do miss having you around as a neighbor.\ncc-train-episode-148314:P02:T003 | Emily | I miss being there too, but this new place just suits me better. I've been able to do so much more outdoors without having to worry about the weather.\ncc-train-episode-148314:P02:T004 | David | That's understandable. But you were really involved in the community back in Shepherdstown. Have you been able to find a similar sense of community here?\ncc-train-episode-148314:P02:T005 | Emily | It's definitely different, but I have met some great people and gotten involved in some local organizations. It's not quite the same as my time in Shepherdstown, but I still feel connected to my community.\ncc-train-episode-148314:P02:T006 | David | That's great to hear. And what about Sarah? Is she with you in this new place?\ncc-train-episode-148314:P02:T007 | Emily | No, unfortunately not. Sarah and I went our separate ways a while back. But I still keep in touch with some of our mutual friends from Shepherdstown.\ncc-train-episode-148314:P02:T008 | David | I'm sorry to hear that. But it sounds like you're doing well overall. And who knows, maybe you'll find a new partner in this warm climate.\ncc-train-episode-148314:P02:T009 | Emily | Who knows indeed! I'm just taking it one day at a time and enjoying this new chapter in my life.\ncc-train-episode-148314:P03:T001 | Emily | Hi there! It's great to see you today.\ncc-train-episode-148314:P03:T002 | David | Hey, Emily! How are you doing?\ncc-train-episode-148314:P03:T003 | Emily | I'm actually doing really well. I'm in a warm place now, and I feel so much better here. The weather is not a problem for me anymore.\ncc-train-episode-148314:P03:T004 | David | That's great to hear! Where are you staying now?\ncc-train-episode-148314:P03:T005 | Emily | I'm in Florida with my sister. It's so nice here, and I'm really enjoying my time.\ncc-train-episode-148314:P03:T006 | David | I'm so glad you found a place where you can be comfortable. You always seem to adjust well no matter where you are.\ncc-train-episode-148314:P03:T007 | Emily | Well, I try to make the best of any situation. That's just something I've always done. I remember when I first moved to Shepherdstown, it didn't take me long to make friends and feel like I was a part of the community.\ncc-train-episode-148314:P03:T008 | David | Yes, I remember that. You became a real townie when you started dating Sarah.\ncc-train-episode-148314:P03:T009 | Emily | Haha, yeah. That was definitely a contributing factor. But I always felt like I belonged there, even before I met her.\ncc-train-episode-148314:P03:T010 | David | You definitely have a way of making people feel included and welcome. I always appreciated that about you.\ncc-train-episode-148314:P03:T011 | Emily | Aw, thanks. That means a lot to me. I just think it's important to treat others the way you would want to be treated.\ncc-train-episode-148314:P03:T012 | David | And you always seem to know the right thing to say in any situation.\ncc-train-episode-148314:P03:T013 | Emily | I don't know about that, but I do my best. I just want to help people and make their lives a little bit easier.\ncc-train-episode-148314:P03:T014 | David | Well, you certainly have a gift for it. I'm glad we're friends.\ncc-train-episode-148314:P03:T015 | Emily | Me too, David. It's always nice to chat with you.\ncc-train-episode-148314:P04:T001 | Emily | I can't believe how heavy this rain is! I'm getting soaked.\ncc-train-episode-148314:P04:T002 | David | Yeah, it's really coming down out there. Are you almost home?\ncc-train-episode-148314:P04:T003 | Emily | Not quite, I still have a few more blocks to go. But I just want to get inside and dry off.\ncc-train-episode-148314:P04:T004 | David | I don't blame you. Do you remember when we had that torrential downpour a few years ago? The streets were completely flooded.\ncc-train-episode-148314:P04:T005 | Emily | Oh yeah, I remember that. My basement flooded and I had to spend hours cleaning it up.\ncc-train-episode-148314:P04:T006 | David | That was a rough one. But at least you're not dealing with the cold and snow anymore, right?\ncc-train-episode-148314:P04:T007 | Emily | That's for sure. I'm so glad I decided to move to a warmer climate. I don't miss scraping ice off my car every morning.\ncc-train-episode-148314:P04:T008 | David | I bet not. But you know, I always admired how wise you were even back when we were neighbors in Shepherdstown. You had a way of putting things in perspective.\ncc-train-episode-148314:P04:T009 | Emily | Thank you, that means a lot. I just try to approach life with a positive attitude and be there for others when they need it.\ncc-train-episode-148314:P04:T010 | David | You definitely succeed at that. Speaking of which, do you need me to walk you home in this deluge?\ncc-train-episode-148314:P04:T011 | Emily | No, I'll be okay. But thanks for the offer. I'll see you around.\ncc-train-episode-148314:P05:T001 | Emily | I'm so excited! I finally got my big break and I'm going to perform at the Opera!\ncc-train-episode-148314:P05:T002 | David | That's amazing! Congratulations! What are you going to perform?\ncc-train-episode-148314:P05:T003 | Emily | I'm going to sing and dance. I've been practicing for years and this is finally my chance to show off my talent.\ncc-train-episode-148314:P05:T004 | David | I'm sure you're going to be amazing. I remember when we used to sing together in the rain.\ncc-train-episode-148314:P05:T005 | Emily | Oh yeah, I remember that! That was so much fun, even though we got drenched.\ncc-train-episode-148314:P05:T006 | David | You always have had a talent for making the best out of a bad situation. I remember when it was pouring rain and you were still walking home, determined to make it.\ncc-train-episode-148314:P05:T007 | Emily | Yeah, I don't let a little rain stop me. I have to keep pushing forward and never give up.\ncc-train-episode-148314:P05:T008 | David | And that's why you're going to be a successful artist. You have the talent, the drive, and the determination to go all the way.\ncc-train-episode-148314:P05:T009 | Emily | Thank you for your kind words. I hope this performance at the Opera leads to more opportunities in the future.\ncc-train-episode-148314:P05:T010 | David | I have no doubt that it will. You're destined for greatness!\nR01:S01:T001 | David | So, Emily, since you've moved to Florida, I was wondering how you're keeping up with the community spirit you had back in Shepherdstown.\nR01:S01:T002 | Emily | Honestly, it's been a bit of an adjustment, but I've found ways to stay connected. I still keep in touch with some of our mutual friends from Shepherdstown.\nR01:S01:T003 | David | That's good to hear. I always thought you had a real way of making Shepherdstown feel like home, even when you were just starting out.\nR01:S01:T004 | Emily | Yeah, I think Sarah really helped with that. She showed me around and introduced me to people who made me feel like I belonged.\nR01:S01:T005 | David | I remember that. You became a real townie once you started dating her. It was like you were one of us overnight.\nR01:S01:T006 | Emily | Exactly. She was the bridge between me and the community. I still miss her, but I miss the town even more.\nR01:S01:T007 | David | I can see how that would be true. But I'm glad you're still involved in local events and organizations. That must help keep you grounded.\nR01:S01:T008 | Emily | It does. I've joined a few groups here, and I even started volunteering at a community center. It's not the same as Shepherdstown, but it's close.\nR01:S01:T009 | David | That's great. It sounds like you're finding your own version of that connection, even if it's not exactly the same as before.\nR01:S01:T010 | Emily | I think that's the key. I'm not trying to recreate the past, just build something new that feels meaningful.\nR01:S01:T011 | David | You've always had a way of adapting and making the most of things. I'm sure you're doing just that here.\nR01:S01:T012 | Emily | Thanks, David. I try to carry that mindset with me wherever I go. It helps me stay positive and open to new experiences.\nR01:S01:T013 | David | And I think that's why you're so well-liked, even in a new place. People can sense that about you.\nR01:S01:T014 | Emily | I hope so. I just want to be part of something bigger than myself, even if it's not Shepherdstown anymore.\nR01:S02:T001 | David | You know, Emily, I've always thought that your time with Sarah was more than just a relationship. It was like she helped you find your place in this town.\nR01:S02:T002 | Emily | I think you're right about that. She was the one who really pushed me to get involved and meet people. Without her, I might not have felt that connection as quickly.\nR01:S02:T003 | David | That's a really insightful way to put it. It's not just about the person, but about the experiences and the people you meet through them.\nR01:S02:T004 | Emily | Exactly. Even though we're not together anymore, the memories and the friendships we built through that time still shape who I am today.\nR01:S02:T005 | David | And that's what makes you such a valuable part of Shepherdstown's story. You brought a lot of energy and warmth to the community.\nR01:S02:T006 | Emily | I hope I did. I always felt like I was just passing through at first, but Sarah helped me feel like I was part of the fabric of the town.\nR01:S02:T007 | David | She definitely did. And I think that experience with her made you more open to new people and new opportunities, even after you left.\nR01:S02:T008 | Emily | I think that's true. I still use the lessons I learned from her and the people we met to guide me in my new life.\nR01:S02:T009 | David | That's the kind of resilience and growth I've always admired in you. It's not just about where you are, but how you carry the past with you.\nR01:S02:T010 | Emily | I try to do that. I don't think I could have made it through the cold winters or the challenges of moving without that kind of support.\nR01:S02:T011 | David | And I think that's why you're doing so well now. You've got that foundation from your time with Sarah.\nR01:S02:T012 | Emily | I do. I'm not sure I'd be here without her. She was more than just a partner; she was a friend and a guide.\nR01:S02:T013 | David | That's a beautiful way to look at it. I'm glad you've found a way to honor that connection, even from afar.\nR01:S02:T014 | Emily | Me too, David. I think that's what makes life worth living—carrying the good parts of the past into the future.\nR01:S03:T001 | Emily | Hey, David! I've got some exciting news. I finally got my big break—I'm going to perform at the Opera!\nR01:S03:T002 | David | That's incredible, Emily! I'm so proud of you. What are you going to perform?\nR01:S03:T003 | Emily | I'm going to sing and dance. It's been years of practice, and this is the moment I've been waiting for.\nR01:S03:T004 | David | You've worked so hard for this. I remember when we used to sing in the rain, and I always knew you had the talent to make it big.\nR01:S03:T005 | Emily | That was a fun memory, wasn't it? I don't think I'd have ever been brave enough to sing in the rain if I hadn't met Sarah first.\nR01:S03:T006 | David | That's a great point. You've always had that kind of courage. I think this is just the beginning for you.\nR01:S03:T007 | Emily | I hope so. I'm trying to take this as a sign that I'm on the right path. I want to keep growing and sharing my art with more people.\nR01:S03:T008 | David | You're going to do just that. I can't wait to see you on that stage. It's going to be something special.\nR01:S03:T009 | Emily | Thanks, David. I was hoping you'd be the first person I told. I'd love for you to come to the performance.\nR01:S03:T010 | David | Of course I will. I wouldn't miss it for the world. You've earned this, and I want to be there to support you.\nR01:S03:T011 | Emily | That means so much to me. I know I can count on you to be in the audience, cheering me on.\nR01:S03:T012 | David | You can. I've always believed in you, even when you were just walking home in the rain, determined to make it through.\nR01:S03:T013 | Emily | I remember that. I think that determination is what's gotten me here. I'm not going to let anything stop me now.\nR01:S03:T014 | David | That's the attitude I've always admired in you. You're going to shine, Emily. I can't wait to see it.",
+      "prompt_sha256": "4df0af8aebe0a9795c7b91e5db51ac723b8337e9ae5254e362de24e4d734a860",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was a key factor in Emily's ability to feel connected to Shepherdstown's community?",
+          "options": {
+            "A": "Her determination to walk home in the rain",
+            "B": "Her move to a warmer climate",
+            "C": "Her involvement in local organizations and events",
+            "D": "Her sister's support in Florida"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T005",
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P01:T011",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T005",
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P01:T011"
+            ],
+            "after_state": [
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following contributed to Emily's sense of belonging in Shepherdstown?",
+          "options": {
+            "A": "Volunteering with local organizations",
+            "B": "Dating Sarah",
+            "C": "Enjoying the warm climate",
+            "D": "Attending town events",
+            "E": "Her sister's support in Florida"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T005",
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P01:T009",
+            "R01:S02:T002",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T005",
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P01:T009",
+              "R01:S02:T002",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the timeline of Emily's experience in Shepherdstown and her transition to Florida.",
+          "options": {},
+          "items": {
+            "I1": "Emily started dating Sarah",
+            "I2": "Emily moved to Florida",
+            "I3": "Emily began volunteering and attending town events",
+            "I4": "Emily and David sang in the rain"
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T005",
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P05:T005",
+            "R01:S02:T001",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T005",
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P05:T005"
+            ],
+            "trigger": [
+              "R01:S02:T001"
+            ],
+            "after_state": [
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily felt she could adapt to new places and situations?",
+          "options": {
+            "A": "Her positive attitude and willingness to help others",
+            "B": "Her move to a warmer climate",
+            "C": "Her experience with Sarah",
+            "D": "Her success at the Opera"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T011",
+            "R01:S01:T012",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T011",
+              "R01:S01:T012"
+            ],
+            "after_state": [
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-148314-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-148314:P01:T001 | Emily | Hey there, how's it going?\ncc-train-episode-148314:P01:T002 | David | Pretty good, how about you?\ncc-train-episode-148314:P01:T003 | Emily | I'm doing well. I've really enjoyed getting involved in the community here in Shepherdstown.\ncc-train-episode-148314:P01:T004 | David | That's great to hear. What have you been doing to get involved?\ncc-train-episode-148314:P01:T005 | Emily | I've been volunteering with local organizations and attending town events. It's been fun to meet new people and learn more about the area.\ncc-train-episode-148314:P01:T006 | David | Have you found anything that you particularly enjoy doing?\ncc-train-episode-148314:P01:T007 | Emily | Well, I've started playing in a local pickup basketball game on Sundays. It's been a great way to get some exercise and meet new people.\ncc-train-episode-148314:P01:T008 | David | That sounds like fun. And I heard you started dating one of the local girls?\ncc-train-episode-148314:P01:T009 | Emily | Yes, I did. I've been seeing Sarah for a few months now and it's been going really well.\ncc-train-episode-148314:P01:T010 | David | That's great. I think it's important to have someone local to show you around and introduce you to new things.\ncc-train-episode-148314:P01:T011 | Emily | Definitely. It's been a huge help having someone who knows the area so well. Plus, Sarah's just a great person to spend time with.\ncc-train-episode-148314:P01:T012 | David | Well, I'm glad you're settling in so well. Let me know if you need anything or have any questions about the town.\ncc-train-episode-148314:P02:T001 | Emily | I have to say, living in this warmer climate has been a game-changer for me. I don't miss the cold weather of Shepherdstown one bit.\ncc-train-episode-148314:P02:T002 | David | I'm glad to hear that. But I have to admit, I do miss having you around as a neighbor.\ncc-train-episode-148314:P02:T003 | Emily | I miss being there too, but this new place just suits me better. I've been able to do so much more outdoors without having to worry about the weather.\ncc-train-episode-148314:P02:T004 | David | That's understandable. But you were really involved in the community back in Shepherdstown. Have you been able to find a similar sense of community here?\ncc-train-episode-148314:P02:T005 | Emily | It's definitely different, but I have met some great people and gotten involved in some local organizations. It's not quite the same as my time in Shepherdstown, but I still feel connected to my community.\ncc-train-episode-148314:P02:T006 | David | That's great to hear. And what about Sarah? Is she with you in this new place?\ncc-train-episode-148314:P02:T007 | Emily | No, unfortunately not. Sarah and I went our separate ways a while back. But I still keep in touch with some of our mutual friends from Shepherdstown.\ncc-train-episode-148314:P02:T008 | David | I'm sorry to hear that. But it sounds like you're doing well overall. And who knows, maybe you'll find a new partner in this warm climate.\ncc-train-episode-148314:P02:T009 | Emily | Who knows indeed! I'm just taking it one day at a time and enjoying this new chapter in my life.\ncc-train-episode-148314:P03:T001 | Emily | Hi there! It's great to see you today.\ncc-train-episode-148314:P03:T002 | David | Hey, Emily! How are you doing?\ncc-train-episode-148314:P03:T003 | Emily | I'm actually doing really well. I'm in a warm place now, and I feel so much better here. The weather is not a problem for me anymore.\ncc-train-episode-148314:P03:T004 | David | That's great to hear! Where are you staying now?\ncc-train-episode-148314:P03:T005 | Emily | I'm in Florida with my sister. It's so nice here, and I'm really enjoying my time.\ncc-train-episode-148314:P03:T006 | David | I'm so glad you found a place where you can be comfortable. You always seem to adjust well no matter where you are.\ncc-train-episode-148314:P03:T007 | Emily | Well, I try to make the best of any situation. That's just something I've always done. I remember when I first moved to Shepherdstown, it didn't take me long to make friends and feel like I was a part of the community.\ncc-train-episode-148314:P03:T008 | David | Yes, I remember that. You became a real townie when you started dating Sarah.\ncc-train-episode-148314:P03:T009 | Emily | Haha, yeah. That was definitely a contributing factor. But I always felt like I belonged there, even before I met her.\ncc-train-episode-148314:P03:T010 | David | You definitely have a way of making people feel included and welcome. I always appreciated that about you.\ncc-train-episode-148314:P03:T011 | Emily | Aw, thanks. That means a lot to me. I just think it's important to treat others the way you would want to be treated.\ncc-train-episode-148314:P03:T012 | David | And you always seem to know the right thing to say in any situation.\ncc-train-episode-148314:P03:T013 | Emily | I don't know about that, but I do my best. I just want to help people and make their lives a little bit easier.\ncc-train-episode-148314:P03:T014 | David | Well, you certainly have a gift for it. I'm glad we're friends.\ncc-train-episode-148314:P03:T015 | Emily | Me too, David. It's always nice to chat with you.\ncc-train-episode-148314:P04:T001 | Emily | I can't believe how heavy this rain is! I'm getting soaked.\ncc-train-episode-148314:P04:T002 | David | Yeah, it's really coming down out there. Are you almost home?\ncc-train-episode-148314:P04:T003 | Emily | Not quite, I still have a few more blocks to go. But I just want to get inside and dry off.\ncc-train-episode-148314:P04:T004 | David | I don't blame you. Do you remember when we had that torrential downpour a few years ago? The streets were completely flooded.\ncc-train-episode-148314:P04:T005 | Emily | Oh yeah, I remember that. My basement flooded and I had to spend hours cleaning it up.\ncc-train-episode-148314:P04:T006 | David | That was a rough one. But at least you're not dealing with the cold and snow anymore, right?\ncc-train-episode-148314:P04:T007 | Emily | That's for sure. I'm so glad I decided to move to a warmer climate. I don't miss scraping ice off my car every morning.\ncc-train-episode-148314:P04:T008 | David | I bet not. But you know, I always admired how wise you were even back when we were neighbors in Shepherdstown. You had a way of putting things in perspective.\ncc-train-episode-148314:P04:T009 | Emily | Thank you, that means a lot. I just try to approach life with a positive attitude and be there for others when they need it.\ncc-train-episode-148314:P04:T010 | David | You definitely succeed at that. Speaking of which, do you need me to walk you home in this deluge?\ncc-train-episode-148314:P04:T011 | Emily | No, I'll be okay. But thanks for the offer. I'll see you around.\ncc-train-episode-148314:P05:T001 | Emily | I'm so excited! I finally got my big break and I'm going to perform at the Opera!\ncc-train-episode-148314:P05:T002 | David | That's amazing! Congratulations! What are you going to perform?\ncc-train-episode-148314:P05:T003 | Emily | I'm going to sing and dance. I've been practicing for years and this is finally my chance to show off my talent.\ncc-train-episode-148314:P05:T004 | David | I'm sure you're going to be amazing. I remember when we used to sing together in the rain.\ncc-train-episode-148314:P05:T005 | Emily | Oh yeah, I remember that! That was so much fun, even though we got drenched.\ncc-train-episode-148314:P05:T006 | David | You always have had a talent for making the best out of a bad situation. I remember when it was pouring rain and you were still walking home, determined to make it.\ncc-train-episode-148314:P05:T007 | Emily | Yeah, I don't let a little rain stop me. I have to keep pushing forward and never give up.\ncc-train-episode-148314:P05:T008 | David | And that's why you're going to be a successful artist. You have the talent, the drive, and the determination to go all the way.\ncc-train-episode-148314:P05:T009 | Emily | Thank you for your kind words. I hope this performance at the Opera leads to more opportunities in the future.\ncc-train-episode-148314:P05:T010 | David | I have no doubt that it will. You're destined for greatness!\nR01:S01:T001 | David | So, Emily, since you've moved to Florida, I was wondering how you're keeping up with the community spirit you had back in Shepherdstown.\nR01:S01:T002 | Emily | Honestly, it's been a bit of an adjustment, but I've found ways to stay connected. I still keep in touch with some of our mutual friends from Shepherdstown.\nR01:S01:T003 | David | That's good to hear. I always thought you had a real way of making Shepherdstown feel like home, even when you were just starting out.\nR01:S01:T004 | Emily | Yeah, I think Sarah really helped with that. She showed me around and introduced me to people who made me feel like I belonged.\nR01:S01:T005 | David | I remember that. You became a real townie once you started dating her. It was like you were one of us overnight.\nR01:S01:T006 | Emily | Exactly. She was the bridge between me and the community. I still miss her, but I miss the town even more.\nR01:S01:T007 | David | I can see how that would be true. But I'm glad you're still involved in local events and organizations. That must help keep you grounded.\nR01:S01:T008 | Emily | It does. I've joined a few groups here, and I even started volunteering at a community center. It's not the same as Shepherdstown, but it's close.\nR01:S01:T009 | David | That's great. It sounds like you're finding your own version of that connection, even if it's not exactly the same as before.\nR01:S01:T010 | Emily | I think that's the key. I'm not trying to recreate the past, just build something new that feels meaningful.\nR01:S01:T011 | David | You've always had a way of adapting and making the most of things. I'm sure you're doing just that here.\nR01:S01:T012 | Emily | Thanks, David. I try to carry that mindset with me wherever I go. It helps me stay positive and open to new experiences.\nR01:S01:T013 | David | And I think that's why you're so well-liked, even in a new place. People can sense that about you.\nR01:S01:T014 | Emily | I hope so. I just want to be part of something bigger than myself, even if it's not Shepherdstown anymore.\nR01:S02:T001 | David | You know, Emily, I've always thought that your time with Sarah was more than just a relationship. It was like she helped you find your place in this town.\nR01:S02:T002 | Emily | I think you're right about that. She was the one who really pushed me to get involved and meet people. Without her, I might not have felt that connection as quickly.\nR01:S02:T003 | David | That's a really insightful way to put it. It's not just about the person, but about the experiences and the people you meet through them.\nR01:S02:T004 | Emily | Exactly. Even though we're not together anymore, the memories and the friendships we built through that time still shape who I am today.\nR01:S02:T005 | David | And that's what makes you such a valuable part of Shepherdstown's story. You brought a lot of energy and warmth to the community.\nR01:S02:T006 | Emily | I hope I did. I always felt like I was just passing through at first, but Sarah helped me feel like I was part of the fabric of the town.\nR01:S02:T007 | David | She definitely did. And I think that experience with her made you more open to new people and new opportunities, even after you left.\nR01:S02:T008 | Emily | I think that's true. I still use the lessons I learned from her and the people we met to guide me in my new life.\nR01:S02:T009 | David | That's the kind of resilience and growth I've always admired in you. It's not just about where you are, but how you carry the past with you.\nR01:S02:T010 | Emily | I try to do that. I don't think I could have made it through the cold winters or the challenges of moving without that kind of support.\nR01:S02:T011 | David | And I think that's why you're doing so well now. You've got that foundation from your time with Sarah.\nR01:S02:T012 | Emily | I do. I'm not sure I'd be here without her. She was more than just a partner; she was a friend and a guide.\nR01:S02:T013 | David | That's a beautiful way to look at it. I'm glad you've found a way to honor that connection, even from afar.\nR01:S02:T014 | Emily | Me too, David. I think that's what makes life worth living—carrying the good parts of the past into the future.\nR01:S03:T001 | Emily | Hey, David! I've got some exciting news. I finally got my big break—I'm going to perform at the Opera!\nR01:S03:T002 | David | That's incredible, Emily! I'm so proud of you. What are you going to perform?\nR01:S03:T003 | Emily | I'm going to sing and dance. It's been years of practice, and this is the moment I've been waiting for.\nR01:S03:T004 | David | You've worked so hard for this. I remember when we used to sing in the rain, and I always knew you had the talent to make it big.\nR01:S03:T005 | Emily | That was a fun memory, wasn't it? I don't think I'd have ever been brave enough to sing in the rain if I hadn't met Sarah first.\nR01:S03:T006 | David | That's a great point. You've always had that kind of courage. I think this is just the beginning for you.\nR01:S03:T007 | Emily | I hope so. I'm trying to take this as a sign that I'm on the right path. I want to keep growing and sharing my art with more people.\nR01:S03:T008 | David | You're going to do just that. I can't wait to see you on that stage. It's going to be something special.\nR01:S03:T009 | Emily | Thanks, David. I was hoping you'd be the first person I told. I'd love for you to come to the performance.\nR01:S03:T010 | David | Of course I will. I wouldn't miss it for the world. You've earned this, and I want to be there to support you.\nR01:S03:T011 | Emily | That means so much to me. I know I can count on you to be in the audience, cheering me on.\nR01:S03:T012 | David | You can. I've always believed in you, even when you were just walking home in the rain, determined to make it through.\nR01:S03:T013 | Emily | I remember that. I think that determination is what's gotten me here. I'm not going to let anything stop me now.\nR01:S03:T014 | David | That's the attitude I've always admired in you. You're going to shine, Emily. I can't wait to see it.",
+      "prompt_sha256": "01b9c0987b1cc1694d71e2d858cd17b9b8237fcbc5004b07fb30925ff5540a64",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary reason Emily felt she belonged in Shepherdstown?",
+          "options": {
+            "A": "She started dating Sarah and became more involved in the community.",
+            "B": "She moved there with her sister and had a support system.",
+            "C": "She was invited to join local organizations by David.",
+            "D": "She had a natural talent for singing and dancing."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P03:T007",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P03:T007",
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sarah's role in Emily's integration into Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes how Emily's move to Florida affected her sense of community?",
+          "options": {
+            "A": "She felt completely disconnected and missed Shepherdstown.",
+            "B": "She found a similar sense of community through local organizations.",
+            "C": "She was unable to find any local groups and felt isolated.",
+            "D": "She only stayed connected through her old friends from Shepherdstown."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T008",
+            "R01:S01:T010",
+            "cc-train-episode-148314:P02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T008",
+              "R01:S01:T010",
+              "cc-train-episode-148314:P02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's current community involvement in Florida",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What factors contributed to Emily's sense of belonging in Shepherdstown?",
+          "options": {
+            "A": "She started dating Sarah.",
+            "B": "She joined local organizations.",
+            "C": "She had a talent for singing and dancing.",
+            "D": "She was invited to town events by David.",
+            "E": "She had a positive attitude and made friends easily."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P01:T005",
+            "R01:S02:T002",
+            "R01:S01:T004",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P01:T005",
+              "R01:S02:T002",
+              "R01:S01:T004",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's integration into Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as reasons Emily enjoys her new place?",
+          "options": {
+            "A": "The warm climate.",
+            "B": "She is closer to her sister.",
+            "C": "She can be outdoors more easily.",
+            "D": "She has a new partner.",
+            "E": "She has found new local organizations to join."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T001",
+            "cc-train-episode-148314:P03:T003",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T001",
+              "cc-train-episode-148314:P03:T003",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's reasons for liking her new location",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Emily's life, based on the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily started dating Sarah.",
+            "I2": "Emily moved to Florida.",
+            "I3": "Emily performed at the Opera.",
+            "I4": "Emily and Sarah broke up."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T009",
+            "cc-train-episode-148314:P02:T001",
+            "R01:S03:T001",
+            "cc-train-episode-148314:P02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T009",
+              "cc-train-episode-148314:P02:T001",
+              "R01:S03:T001",
+              "cc-train-episode-148314:P02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events in Emily's life",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentioned she was seeing Sarah.",
+            "I2": "Emily said she had to spend hours cleaning up after a flood.",
+            "I3": "Emily said she was going to perform at the Opera.",
+            "I4": "Emily said she was in a warm place now."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T009",
+            "cc-train-episode-148314:P04:T005",
+            "cc-train-episode-148314:P03:T003",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T009",
+              "cc-train-episode-148314:P04:T005",
+              "cc-train-episode-148314:P03:T003",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Dialogue sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily decided to move to a warmer climate?",
+          "options": {
+            "A": "To escape the cold winters of Shepherdstown.",
+            "B": "To be closer to her sister.",
+            "C": "To find a new partner.",
+            "D": "To pursue a career in the arts."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T001",
+            "cc-train-episode-148314:P04:T007",
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T001",
+              "cc-train-episode-148314:P04:T007",
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's motivation for moving",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT mentioned as a way Emily has stayed connected to Shepherdstown?",
+          "options": {
+            "A": "Keeping in touch with mutual friends.",
+            "B": "Volunteering at a community center in Florida.",
+            "C": "Attending town events.",
+            "D": "Participating in local organizations."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T007",
+            "cc-train-episode-148314:P01:T005",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T007",
+              "cc-train-episode-148314:P01:T005",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's methods of staying connected to Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-148314-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"community integration\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-148314:P02:T007\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T005\"\n    ],\n    \"after_state\": [\n      \"R01:S02:T004\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"community integration\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-148314:P01:T001 | Emily | Hey there, how's it going?\ncc-train-episode-148314:P01:T002 | David | Pretty good, how about you?\ncc-train-episode-148314:P01:T003 | Emily | I'm doing well. I've really enjoyed getting involved in the community here in Shepherdstown.\ncc-train-episode-148314:P01:T004 | David | That's great to hear. What have you been doing to get involved?\ncc-train-episode-148314:P01:T005 | Emily | I've been volunteering with local organizations and attending town events. It's been fun to meet new people and learn more about the area.\ncc-train-episode-148314:P01:T006 | David | Have you found anything that you particularly enjoy doing?\ncc-train-episode-148314:P01:T007 | Emily | Well, I've started playing in a local pickup basketball game on Sundays. It's been a great way to get some exercise and meet new people.\ncc-train-episode-148314:P01:T008 | David | That sounds like fun. And I heard you started dating one of the local girls?\ncc-train-episode-148314:P01:T009 | Emily | Yes, I did. I've been seeing Sarah for a few months now and it's been going really well.\ncc-train-episode-148314:P01:T010 | David | That's great. I think it's important to have someone local to show you around and introduce you to new things.\ncc-train-episode-148314:P01:T011 | Emily | Definitely. It's been a huge help having someone who knows the area so well. Plus, Sarah's just a great person to spend time with.\ncc-train-episode-148314:P01:T012 | David | Well, I'm glad you're settling in so well. Let me know if you need anything or have any questions about the town.\ncc-train-episode-148314:P02:T001 | Emily | I have to say, living in this warmer climate has been a game-changer for me. I don't miss the cold weather of Shepherdstown one bit.\ncc-train-episode-148314:P02:T002 | David | I'm glad to hear that. But I have to admit, I do miss having you around as a neighbor.\ncc-train-episode-148314:P02:T003 | Emily | I miss being there too, but this new place just suits me better. I've been able to do so much more outdoors without having to worry about the weather.\ncc-train-episode-148314:P02:T004 | David | That's understandable. But you were really involved in the community back in Shepherdstown. Have you been able to find a similar sense of community here?\ncc-train-episode-148314:P02:T005 | Emily | It's definitely different, but I have met some great people and gotten involved in some local organizations. It's not quite the same as my time in Shepherdstown, but I still feel connected to my community.\ncc-train-episode-148314:P02:T006 | David | That's great to hear. And what about Sarah? Is she with you in this new place?\ncc-train-episode-148314:P02:T007 | Emily | No, unfortunately not. Sarah and I went our separate ways a while back. But I still keep in touch with some of our mutual friends from Shepherdstown.\ncc-train-episode-148314:P02:T008 | David | I'm sorry to hear that. But it sounds like you're doing well overall. And who knows, maybe you'll find a new partner in this warm climate.\ncc-train-episode-148314:P02:T009 | Emily | Who knows indeed! I'm just taking it one day at a time and enjoying this new chapter in my life.\ncc-train-episode-148314:P03:T001 | Emily | Hi there! It's great to see you today.\ncc-train-episode-148314:P03:T002 | David | Hey, Emily! How are you doing?\ncc-train-episode-148314:P03:T003 | Emily | I'm actually doing really well. I'm in a warm place now, and I feel so much better here. The weather is not a problem for me anymore.\ncc-train-episode-148314:P03:T004 | David | That's great to hear! Where are you staying now?\ncc-train-episode-148314:P03:T005 | Emily | I'm in Florida with my sister. It's so nice here, and I'm really enjoying my time.\ncc-train-episode-148314:P03:T006 | David | I'm so glad you found a place where you can be comfortable. You always seem to adjust well no matter where you are.\ncc-train-episode-148314:P03:T007 | Emily | Well, I try to make the best of any situation. That's just something I've always done. I remember when I first moved to Shepherdstown, it didn't take me long to make friends and feel like I was a part of the community.\ncc-train-episode-148314:P03:T008 | David | Yes, I remember that. You became a real townie when you started dating Sarah.\ncc-train-episode-148314:P03:T009 | Emily | Haha, yeah. That was definitely a contributing factor. But I always felt like I belonged there, even before I met her.\ncc-train-episode-148314:P03:T010 | David | You definitely have a way of making people feel included and welcome. I always appreciated that about you.\ncc-train-episode-148314:P03:T011 | Emily | Aw, thanks. That means a lot to me. I just think it's important to treat others the way you would want to be treated.\ncc-train-episode-148314:P03:T012 | David | And you always seem to know the right thing to say in any situation.\ncc-train-episode-148314:P03:T013 | Emily | I don't know about that, but I do my best. I just want to help people and make their lives a little bit easier.\ncc-train-episode-148314:P03:T014 | David | Well, you certainly have a gift for it. I'm glad we're friends.\ncc-train-episode-148314:P03:T015 | Emily | Me too, David. It's always nice to chat with you.\ncc-train-episode-148314:P04:T001 | Emily | I can't believe how heavy this rain is! I'm getting soaked.\ncc-train-episode-148314:P04:T002 | David | Yeah, it's really coming down out there. Are you almost home?\ncc-train-episode-148314:P04:T003 | Emily | Not quite, I still have a few more blocks to go. But I just want to get inside and dry off.\ncc-train-episode-148314:P04:T004 | David | I don't blame you. Do you remember when we had that torrential downpour a few years ago? The streets were completely flooded.\ncc-train-episode-148314:P04:T005 | Emily | Oh yeah, I remember that. My basement flooded and I had to spend hours cleaning it up.\ncc-train-episode-148314:P04:T006 | David | That was a rough one. But at least you're not dealing with the cold and snow anymore, right?\ncc-train-episode-148314:P04:T007 | Emily | That's for sure. I'm so glad I decided to move to a warmer climate. I don't miss scraping ice off my car every morning.\ncc-train-episode-148314:P04:T008 | David | I bet not. But you know, I always admired how wise you were even back when we were neighbors in Shepherdstown. You had a way of putting things in perspective.\ncc-train-episode-148314:P04:T009 | Emily | Thank you, that means a lot. I just try to approach life with a positive attitude and be there for others when they need it.\ncc-train-episode-148314:P04:T010 | David | You definitely succeed at that. Speaking of which, do you need me to walk you home in this deluge?\ncc-train-episode-148314:P04:T011 | Emily | No, I'll be okay. But thanks for the offer. I'll see you around.\ncc-train-episode-148314:P05:T001 | Emily | I'm so excited! I finally got my big break and I'm going to perform at the Opera!\ncc-train-episode-148314:P05:T002 | David | That's amazing! Congratulations! What are you going to perform?\ncc-train-episode-148314:P05:T003 | Emily | I'm going to sing and dance. I've been practicing for years and this is finally my chance to show off my talent.\ncc-train-episode-148314:P05:T004 | David | I'm sure you're going to be amazing. I remember when we used to sing together in the rain.\ncc-train-episode-148314:P05:T005 | Emily | Oh yeah, I remember that! That was so much fun, even though we got drenched.\ncc-train-episode-148314:P05:T006 | David | You always have had a talent for making the best out of a bad situation. I remember when it was pouring rain and you were still walking home, determined to make it.\ncc-train-episode-148314:P05:T007 | Emily | Yeah, I don't let a little rain stop me. I have to keep pushing forward and never give up.\ncc-train-episode-148314:P05:T008 | David | And that's why you're going to be a successful artist. You have the talent, the drive, and the determination to go all the way.\ncc-train-episode-148314:P05:T009 | Emily | Thank you for your kind words. I hope this performance at the Opera leads to more opportunities in the future.\ncc-train-episode-148314:P05:T010 | David | I have no doubt that it will. You're destined for greatness!\nR01:S01:T001 | David | So, Emily, since you've moved to Florida, I was wondering how you're keeping up with the community spirit you had back in Shepherdstown.\nR01:S01:T002 | Emily | Honestly, it's been a bit of an adjustment, but I've found ways to stay connected. I still keep in touch with some of our mutual friends from Shepherdstown.\nR01:S01:T003 | David | That's good to hear. I always thought you had a real way of making Shepherdstown feel like home, even when you were just starting out.\nR01:S01:T004 | Emily | Yeah, I think Sarah really helped with that. She showed me around and introduced me to people who made me feel like I belonged.\nR01:S01:T005 | David | I remember that. You became a real townie once you started dating her. It was like you were one of us overnight.\nR01:S01:T006 | Emily | Exactly. She was the bridge between me and the community. I still miss her, but I miss the town even more.\nR01:S01:T007 | David | I can see how that would be true. But I'm glad you're still involved in local events and organizations. That must help keep you grounded.\nR01:S01:T008 | Emily | It does. I've joined a few groups here, and I even started volunteering at a community center. It's not the same as Shepherdstown, but it's close.\nR01:S01:T009 | David | That's great. It sounds like you're finding your own version of that connection, even if it's not exactly the same as before.\nR01:S01:T010 | Emily | I think that's the key. I'm not trying to recreate the past, just build something new that feels meaningful.\nR01:S01:T011 | David | You've always had a way of adapting and making the most of things. I'm sure you're doing just that here.\nR01:S01:T012 | Emily | Thanks, David. I try to carry that mindset with me wherever I go. It helps me stay positive and open to new experiences.\nR01:S01:T013 | David | And I think that's why you're so well-liked, even in a new place. People can sense that about you.\nR01:S01:T014 | Emily | I hope so. I just want to be part of something bigger than myself, even if it's not Shepherdstown anymore.\nR01:S02:T001 | David | You know, Emily, I've always thought that your time with Sarah was more than just a relationship. It was like she helped you find your place in this town.\nR01:S02:T002 | Emily | I think you're right about that. She was the one who really pushed me to get involved and meet people. Without her, I might not have felt that connection as quickly.\nR01:S02:T003 | David | That's a really insightful way to put it. It's not just about the person, but about the experiences and the people you meet through them.\nR01:S02:T004 | Emily | Exactly. Even though we're not together anymore, the memories and the friendships we built through that time still shape who I am today.\nR01:S02:T005 | David | And that's what makes you such a valuable part of Shepherdstown's story. You brought a lot of energy and warmth to the community.\nR01:S02:T006 | Emily | I hope I did. I always felt like I was just passing through at first, but Sarah helped me feel like I was part of the fabric of the town.\nR01:S02:T007 | David | She definitely did. And I think that experience with her made you more open to new people and new opportunities, even after you left.\nR01:S02:T008 | Emily | I think that's true. I still use the lessons I learned from her and the people we met to guide me in my new life.\nR01:S02:T009 | David | That's the kind of resilience and growth I've always admired in you. It's not just about where you are, but how you carry the past with you.\nR01:S02:T010 | Emily | I try to do that. I don't think I could have made it through the cold winters or the challenges of moving without that kind of support.\nR01:S02:T011 | David | And I think that's why you're doing so well now. You've got that foundation from your time with Sarah.\nR01:S02:T012 | Emily | I do. I'm not sure I'd be here without her. She was more than just a partner; she was a friend and a guide.\nR01:S02:T013 | David | That's a beautiful way to look at it. I'm glad you've found a way to honor that connection, even from afar.\nR01:S02:T014 | Emily | Me too, David. I think that's what makes life worth living—carrying the good parts of the past into the future.\nR01:S03:T001 | Emily | Hey, David! I've got some exciting news. I finally got my big break—I'm going to perform at the Opera!\nR01:S03:T002 | David | That's incredible, Emily! I'm so proud of you. What are you going to perform?\nR01:S03:T003 | Emily | I'm going to sing and dance. It's been years of practice, and this is the moment I've been waiting for.\nR01:S03:T004 | David | You've worked so hard for this. I remember when we used to sing in the rain, and I always knew you had the talent to make it big.\nR01:S03:T005 | Emily | That was a fun memory, wasn't it? I don't think I'd have ever been brave enough to sing in the rain if I hadn't met Sarah first.\nR01:S03:T006 | David | That's a great point. You've always had that kind of courage. I think this is just the beginning for you.\nR01:S03:T007 | Emily | I hope so. I'm trying to take this as a sign that I'm on the right path. I want to keep growing and sharing my art with more people.\nR01:S03:T008 | David | You're going to do just that. I can't wait to see you on that stage. It's going to be something special.\nR01:S03:T009 | Emily | Thanks, David. I was hoping you'd be the first person I told. I'd love for you to come to the performance.\nR01:S03:T010 | David | Of course I will. I wouldn't miss it for the world. You've earned this, and I want to be there to support you.\nR01:S03:T011 | Emily | That means so much to me. I know I can count on you to be in the audience, cheering me on.\nR01:S03:T012 | David | You can. I've always believed in you, even when you were just walking home in the rain, determined to make it through.\nR01:S03:T013 | Emily | I remember that. I think that determination is what's gotten me here. I'm not going to let anything stop me now.\nR01:S03:T014 | David | That's the attitude I've always admired in you. You're going to shine, Emily. I can't wait to see it.",
+      "prompt_sha256": "b06fd3e5293f7a69bca7d02920f2e1110b31d9bc3d157c99e4c3a2cd6ce60305",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was a key factor in Emily feeling integrated into Shepherdstown's community?",
+          "options": {
+            "A": "Volunteering with local organizations and attending town events",
+            "B": "Moving to a warmer climate",
+            "C": "Her job at the Opera",
+            "D": "Her relationship with David"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T005",
+            "R01:S01:T004",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T007"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "community integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following contributed to Emily's sense of community integration in Shepherdstown?",
+          "options": {
+            "A": "Volunteering with local organizations",
+            "B": "Dating Sarah",
+            "C": "Moving to Florida",
+            "D": "Attending town events",
+            "E": "Performing at the Opera"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T005",
+            "R01:S01:T004",
+            "R01:S02:T002",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T007",
+              "R01:S01:T008"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "community integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's life in Shepherdstown.",
+          "options": {},
+          "items": {
+            "I1": "Emily started dating Sarah",
+            "I2": "Emily began volunteering with local organizations",
+            "I3": "Emily felt like she belonged in Shepherdstown",
+            "I4": "Emily performed at the Opera"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T009",
+            "cc-train-episode-148314:P01:T005",
+            "R01:S01:T006",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T007",
+              "R01:S01:T006"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "community integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents the causal chain that led to Emily's community integration in Shepherdstown?",
+          "options": {
+            "A": "Moving to Shepherdstown directly led to her community integration.",
+            "B": "Her relationship with Sarah led to her attending town events and volunteering.",
+            "C": "Her performance at the Opera led to her feeling connected to the community.",
+            "D": "Her determination to walk in the rain led to her dating Sarah."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T009",
+            "R01:S01:T004",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T007"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "community integration",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-148314-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-148314:P01:T001 | Emily | Hey there, how's it going?\ncc-train-episode-148314:P01:T002 | David | Pretty good, how about you?\ncc-train-episode-148314:P01:T003 | Emily | I'm doing well. I've really enjoyed getting involved in the community here in Shepherdstown.\ncc-train-episode-148314:P01:T004 | David | That's great to hear. What have you been doing to get involved?\ncc-train-episode-148314:P01:T005 | Emily | I've been volunteering with local organizations and attending town events. It's been fun to meet new people and learn more about the area.\ncc-train-episode-148314:P01:T006 | David | Have you found anything that you particularly enjoy doing?\ncc-train-episode-148314:P01:T007 | Emily | Well, I've started playing in a local pickup basketball game on Sundays. It's been a great way to get some exercise and meet new people.\ncc-train-episode-148314:P01:T008 | David | That sounds like fun. And I heard you started dating one of the local girls?\ncc-train-episode-148314:P01:T009 | Emily | Yes, I did. I've been seeing Sarah for a few months now and it's been going really well.\ncc-train-episode-148314:P01:T010 | David | That's great. I think it's important to have someone local to show you around and introduce you to new things.\ncc-train-episode-148314:P01:T011 | Emily | Definitely. It's been a huge help having someone who knows the area so well. Plus, Sarah's just a great person to spend time with.\ncc-train-episode-148314:P01:T012 | David | Well, I'm glad you're settling in so well. Let me know if you need anything or have any questions about the town.\ncc-train-episode-148314:P02:T001 | Emily | I have to say, living in this warmer climate has been a game-changer for me. I don't miss the cold weather of Shepherdstown one bit.\ncc-train-episode-148314:P02:T002 | David | I'm glad to hear that. But I have to admit, I do miss having you around as a neighbor.\ncc-train-episode-148314:P02:T003 | Emily | I miss being there too, but this new place just suits me better. I've been able to do so much more outdoors without having to worry about the weather.\ncc-train-episode-148314:P02:T004 | David | That's understandable. But you were really involved in the community back in Shepherdstown. Have you been able to find a similar sense of community here?\ncc-train-episode-148314:P02:T005 | Emily | It's definitely different, but I have met some great people and gotten involved in some local organizations. It's not quite the same as my time in Shepherdstown, but I still feel connected to my community.\ncc-train-episode-148314:P02:T006 | David | That's great to hear. And what about Sarah? Is she with you in this new place?\ncc-train-episode-148314:P02:T007 | Emily | No, unfortunately not. Sarah and I went our separate ways a while back. But I still keep in touch with some of our mutual friends from Shepherdstown.\ncc-train-episode-148314:P02:T008 | David | I'm sorry to hear that. But it sounds like you're doing well overall. And who knows, maybe you'll find a new partner in this warm climate.\ncc-train-episode-148314:P02:T009 | Emily | Who knows indeed! I'm just taking it one day at a time and enjoying this new chapter in my life.\ncc-train-episode-148314:P03:T001 | Emily | Hi there! It's great to see you today.\ncc-train-episode-148314:P03:T002 | David | Hey, Emily! How are you doing?\ncc-train-episode-148314:P03:T003 | Emily | I'm actually doing really well. I'm in a warm place now, and I feel so much better here. The weather is not a problem for me anymore.\ncc-train-episode-148314:P03:T004 | David | That's great to hear! Where are you staying now?\ncc-train-episode-148314:P03:T005 | Emily | I'm in Florida with my sister. It's so nice here, and I'm really enjoying my time.\ncc-train-episode-148314:P03:T006 | David | I'm so glad you found a place where you can be comfortable. You always seem to adjust well no matter where you are.\ncc-train-episode-148314:P03:T007 | Emily | Well, I try to make the best of any situation. That's just something I've always done. I remember when I first moved to Shepherdstown, it didn't take me long to make friends and feel like I was a part of the community.\ncc-train-episode-148314:P03:T008 | David | Yes, I remember that. You became a real townie when you started dating Sarah.\ncc-train-episode-148314:P03:T009 | Emily | Haha, yeah. That was definitely a contributing factor. But I always felt like I belonged there, even before I met her.\ncc-train-episode-148314:P03:T010 | David | You definitely have a way of making people feel included and welcome. I always appreciated that about you.\ncc-train-episode-148314:P03:T011 | Emily | Aw, thanks. That means a lot to me. I just think it's important to treat others the way you would want to be treated.\ncc-train-episode-148314:P03:T012 | David | And you always seem to know the right thing to say in any situation.\ncc-train-episode-148314:P03:T013 | Emily | I don't know about that, but I do my best. I just want to help people and make their lives a little bit easier.\ncc-train-episode-148314:P03:T014 | David | Well, you certainly have a gift for it. I'm glad we're friends.\ncc-train-episode-148314:P03:T015 | Emily | Me too, David. It's always nice to chat with you.\ncc-train-episode-148314:P04:T001 | Emily | I can't believe how heavy this rain is! I'm getting soaked.\ncc-train-episode-148314:P04:T002 | David | Yeah, it's really coming down out there. Are you almost home?\ncc-train-episode-148314:P04:T003 | Emily | Not quite, I still have a few more blocks to go. But I just want to get inside and dry off.\ncc-train-episode-148314:P04:T004 | David | I don't blame you. Do you remember when we had that torrential downpour a few years ago? The streets were completely flooded.\ncc-train-episode-148314:P04:T005 | Emily | Oh yeah, I remember that. My basement flooded and I had to spend hours cleaning it up.\ncc-train-episode-148314:P04:T006 | David | That was a rough one. But at least you're not dealing with the cold and snow anymore, right?\ncc-train-episode-148314:P04:T007 | Emily | That's for sure. I'm so glad I decided to move to a warmer climate. I don't miss scraping ice off my car every morning.\ncc-train-episode-148314:P04:T008 | David | I bet not. But you know, I always admired how wise you were even back when we were neighbors in Shepherdstown. You had a way of putting things in perspective.\ncc-train-episode-148314:P04:T009 | Emily | Thank you, that means a lot. I just try to approach life with a positive attitude and be there for others when they need it.\ncc-train-episode-148314:P04:T010 | David | You definitely succeed at that. Speaking of which, do you need me to walk you home in this deluge?\ncc-train-episode-148314:P04:T011 | Emily | No, I'll be okay. But thanks for the offer. I'll see you around.\ncc-train-episode-148314:P05:T001 | Emily | I'm so excited! I finally got my big break and I'm going to perform at the Opera!\ncc-train-episode-148314:P05:T002 | David | That's amazing! Congratulations! What are you going to perform?\ncc-train-episode-148314:P05:T003 | Emily | I'm going to sing and dance. I've been practicing for years and this is finally my chance to show off my talent.\ncc-train-episode-148314:P05:T004 | David | I'm sure you're going to be amazing. I remember when we used to sing together in the rain.\ncc-train-episode-148314:P05:T005 | Emily | Oh yeah, I remember that! That was so much fun, even though we got drenched.\ncc-train-episode-148314:P05:T006 | David | You always have had a talent for making the best out of a bad situation. I remember when it was pouring rain and you were still walking home, determined to make it.\ncc-train-episode-148314:P05:T007 | Emily | Yeah, I don't let a little rain stop me. I have to keep pushing forward and never give up.\ncc-train-episode-148314:P05:T008 | David | And that's why you're going to be a successful artist. You have the talent, the drive, and the determination to go all the way.\ncc-train-episode-148314:P05:T009 | Emily | Thank you for your kind words. I hope this performance at the Opera leads to more opportunities in the future.\ncc-train-episode-148314:P05:T010 | David | I have no doubt that it will. You're destined for greatness!\nR01:S01:T001 | David | So, Emily, since you've moved to Florida, I was wondering how you're keeping up with the community spirit you had back in Shepherdstown.\nR01:S01:T002 | Emily | Honestly, it's been a bit of an adjustment, but I've found ways to stay connected. I still keep in touch with some of our mutual friends from Shepherdstown.\nR01:S01:T003 | David | That's good to hear. I always thought you had a real way of making Shepherdstown feel like home, even when you were just starting out.\nR01:S01:T004 | Emily | Yeah, I think Sarah really helped with that. She showed me around and introduced me to people who made me feel like I belonged.\nR01:S01:T005 | David | I remember that. You became a real townie once you started dating her. It was like you were one of us overnight.\nR01:S01:T006 | Emily | Exactly. She was the bridge between me and the community. I still miss her, but I miss the town even more.\nR01:S01:T007 | David | I can see how that would be true. But I'm glad you're still involved in local events and organizations. That must help keep you grounded.\nR01:S01:T008 | Emily | It does. I've joined a few groups here, and I even started volunteering at a community center. It's not the same as Shepherdstown, but it's close.\nR01:S01:T009 | David | That's great. It sounds like you're finding your own version of that connection, even if it's not exactly the same as before.\nR01:S01:T010 | Emily | I think that's the key. I'm not trying to recreate the past, just build something new that feels meaningful.\nR01:S01:T011 | David | You've always had a way of adapting and making the most of things. I'm sure you're doing just that here.\nR01:S01:T012 | Emily | Thanks, David. I try to carry that mindset with me wherever I go. It helps me stay positive and open to new experiences.\nR01:S01:T013 | David | And I think that's why you're so well-liked, even in a new place. People can sense that about you.\nR01:S01:T014 | Emily | I hope so. I just want to be part of something bigger than myself, even if it's not Shepherdstown anymore.\nR01:S02:T001 | David | You know, Emily, I've always thought that your time with Sarah was more than just a relationship. It was like she helped you find your place in this town.\nR01:S02:T002 | Emily | I think you're right about that. She was the one who really pushed me to get involved and meet people. Without her, I might not have felt that connection as quickly.\nR01:S02:T003 | David | That's a really insightful way to put it. It's not just about the person, but about the experiences and the people you meet through them.\nR01:S02:T004 | Emily | Exactly. Even though we're not together anymore, the memories and the friendships we built through that time still shape who I am today.\nR01:S02:T005 | David | And that's what makes you such a valuable part of Shepherdstown's story. You brought a lot of energy and warmth to the community.\nR01:S02:T006 | Emily | I hope I did. I always felt like I was just passing through at first, but Sarah helped me feel like I was part of the fabric of the town.\nR01:S02:T007 | David | She definitely did. And I think that experience with her made you more open to new people and new opportunities, even after you left.\nR01:S02:T008 | Emily | I think that's true. I still use the lessons I learned from her and the people we met to guide me in my new life.\nR01:S02:T009 | David | That's the kind of resilience and growth I've always admired in you. It's not just about where you are, but how you carry the past with you.\nR01:S02:T010 | Emily | I try to do that. I don't think I could have made it through the cold winters or the challenges of moving without that kind of support.\nR01:S02:T011 | David | And I think that's why you're doing so well now. You've got that foundation from your time with Sarah.\nR01:S02:T012 | Emily | I do. I'm not sure I'd be here without her. She was more than just a partner; she was a friend and a guide.\nR01:S02:T013 | David | That's a beautiful way to look at it. I'm glad you've found a way to honor that connection, even from afar.\nR01:S02:T014 | Emily | Me too, David. I think that's what makes life worth living—carrying the good parts of the past into the future.\nR01:S03:T001 | Emily | Hey, David! I've got some exciting news. I finally got my big break—I'm going to perform at the Opera!\nR01:S03:T002 | David | That's incredible, Emily! I'm so proud of you. What are you going to perform?\nR01:S03:T003 | Emily | I'm going to sing and dance. It's been years of practice, and this is the moment I've been waiting for.\nR01:S03:T004 | David | You've worked so hard for this. I remember when we used to sing in the rain, and I always knew you had the talent to make it big.\nR01:S03:T005 | Emily | That was a fun memory, wasn't it? I don't think I'd have ever been brave enough to sing in the rain if I hadn't met Sarah first.\nR01:S03:T006 | David | That's a great point. You've always had that kind of courage. I think this is just the beginning for you.\nR01:S03:T007 | Emily | I hope so. I'm trying to take this as a sign that I'm on the right path. I want to keep growing and sharing my art with more people.\nR01:S03:T008 | David | You're going to do just that. I can't wait to see you on that stage. It's going to be something special.\nR01:S03:T009 | Emily | Thanks, David. I was hoping you'd be the first person I told. I'd love for you to come to the performance.\nR01:S03:T010 | David | Of course I will. I wouldn't miss it for the world. You've earned this, and I want to be there to support you.\nR01:S03:T011 | Emily | That means so much to me. I know I can count on you to be in the audience, cheering me on.\nR01:S03:T012 | David | You can. I've always believed in you, even when you were just walking home in the rain, determined to make it through.\nR01:S03:T013 | Emily | I remember that. I think that determination is what's gotten me here. I'm not going to let anything stop me now.\nR01:S03:T014 | David | That's the attitude I've always admired in you. You're going to shine, Emily. I can't wait to see it.",
+      "prompt_sha256": "902fc4ee03b8d501b143f19f1ac5efae94b6e5af15287c3e006804f696227b4c",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was a key factor in Emily feeling connected to Shepherdstown?",
+          "options": {
+            "A": "Volunteering with local organizations",
+            "B": "Playing pickup basketball on Sundays",
+            "C": "Dating Sarah",
+            "D": "Moving to a warmer climate"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P03:T007",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P03:T007",
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sarah's role in Emily's connection to Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best explains why Emily feels she can adapt to new places?",
+          "options": {
+            "A": "She has a strong sense of community wherever she goes",
+            "B": "She has a positive attitude and is open to new experiences",
+            "C": "She always finds a new partner to help her settle in",
+            "D": "She avoids bad weather at all costs"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P03:T012",
+            "R01:S01:T012",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P03:T012",
+              "R01:S01:T012",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's mindset and attitude toward change",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are some of the ways Emily has stayed connected to Shepherdstown after moving?",
+          "options": {
+            "A": "She still keeps in touch with mutual friends",
+            "B": "She continues to volunteer in local organizations",
+            "C": "She performs at the Opera in Florida",
+            "D": "She visits Shepherdstown regularly",
+            "E": "She reflects on past experiences and relationships"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T007",
+            "R01:S01:T002",
+            "R01:S02:T004",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T007",
+              "R01:S01:T002",
+              "R01:S02:T004",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal|temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's methods of maintaining connection to Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Emily's past experiences have influenced her current life?",
+          "options": {
+            "A": "She still keeps in touch with friends from Shepherdstown",
+            "B": "She continues to volunteer in her new community",
+            "C": "She is now a professional opera performer",
+            "D": "She learned to be resilient and determined through her time in Shepherdstown",
+            "E": "She moved to a warmer climate to avoid the cold"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T007",
+            "R01:S01:T008",
+            "R01:S02:T008",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T007",
+              "R01:S01:T008",
+              "R01:S02:T008",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal|decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "Influence of past experiences on current behavior",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the events in the sequence they occurred in Emily's life, from earliest to latest.",
+          "options": {},
+          "items": {
+            "I1": "Emily started dating Sarah",
+            "I2": "Emily moved to a warmer climate",
+            "I3": "Emily performed at the Opera",
+            "I4": "Emily and Sarah went their separate ways"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T009",
+            "cc-train-episode-148314:P02:T001",
+            "R01:S03:T001",
+            "cc-train-episode-148314:P02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T009",
+              "cc-train-episode-148314:P02:T001",
+              "R01:S03:T001",
+              "cc-train-episode-148314:P02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal|causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events in Emily's life",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following based on how they contributed to Emily's sense of belonging in Shepherdstown.",
+          "options": {},
+          "items": {
+            "I1": "She started dating Sarah",
+            "I2": "She volunteered with local organizations",
+            "I3": "She attended town events",
+            "I4": "She moved to Florida"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P01:T005",
+            "cc-train-episode-148314:P01:T008",
+            "cc-train-episode-148314:P02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P01:T005",
+              "cc-train-episode-148314:P01:T008",
+              "cc-train-episode-148314:P02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal|temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events contributing to belonging",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily decided to move to a warmer climate?",
+          "options": {
+            "A": "To avoid the cold and snow of Shepherdstown",
+            "B": "To find a new partner",
+            "C": "To pursue a career in the arts",
+            "D": "To get away from her old life"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T003",
+            "cc-train-episode-148314:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T003",
+              "cc-train-episode-148314:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal|decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "Reason for moving to a warmer climate",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes how Emily's relationship with Sarah impacted her life?",
+          "options": {
+            "A": "It helped her find a new career path",
+            "B": "It helped her feel connected to Shepherdstown",
+            "C": "It led her to move to Florida",
+            "D": "It made her more cautious about new relationships"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "R01:S02:T002",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "R01:S02:T002",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal|decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "Impact of Sarah on Emily's sense of community",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-148314-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"resilience and determination\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-148314:P04:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-148314:P05:T004\"\n    ],\n    \"after_state\": [\n      \"R01:S03:T013\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"resilience and determination\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-148314:P01:T001 | Emily | Hey there, how's it going?\ncc-train-episode-148314:P01:T002 | David | Pretty good, how about you?\ncc-train-episode-148314:P01:T003 | Emily | I'm doing well. I've really enjoyed getting involved in the community here in Shepherdstown.\ncc-train-episode-148314:P01:T004 | David | That's great to hear. What have you been doing to get involved?\ncc-train-episode-148314:P01:T005 | Emily | I've been volunteering with local organizations and attending town events. It's been fun to meet new people and learn more about the area.\ncc-train-episode-148314:P01:T006 | David | Have you found anything that you particularly enjoy doing?\ncc-train-episode-148314:P01:T007 | Emily | Well, I've started playing in a local pickup basketball game on Sundays. It's been a great way to get some exercise and meet new people.\ncc-train-episode-148314:P01:T008 | David | That sounds like fun. And I heard you started dating one of the local girls?\ncc-train-episode-148314:P01:T009 | Emily | Yes, I did. I've been seeing Sarah for a few months now and it's been going really well.\ncc-train-episode-148314:P01:T010 | David | That's great. I think it's important to have someone local to show you around and introduce you to new things.\ncc-train-episode-148314:P01:T011 | Emily | Definitely. It's been a huge help having someone who knows the area so well. Plus, Sarah's just a great person to spend time with.\ncc-train-episode-148314:P01:T012 | David | Well, I'm glad you're settling in so well. Let me know if you need anything or have any questions about the town.\ncc-train-episode-148314:P02:T001 | Emily | I have to say, living in this warmer climate has been a game-changer for me. I don't miss the cold weather of Shepherdstown one bit.\ncc-train-episode-148314:P02:T002 | David | I'm glad to hear that. But I have to admit, I do miss having you around as a neighbor.\ncc-train-episode-148314:P02:T003 | Emily | I miss being there too, but this new place just suits me better. I've been able to do so much more outdoors without having to worry about the weather.\ncc-train-episode-148314:P02:T004 | David | That's understandable. But you were really involved in the community back in Shepherdstown. Have you been able to find a similar sense of community here?\ncc-train-episode-148314:P02:T005 | Emily | It's definitely different, but I have met some great people and gotten involved in some local organizations. It's not quite the same as my time in Shepherdstown, but I still feel connected to my community.\ncc-train-episode-148314:P02:T006 | David | That's great to hear. And what about Sarah? Is she with you in this new place?\ncc-train-episode-148314:P02:T007 | Emily | No, unfortunately not. Sarah and I went our separate ways a while back. But I still keep in touch with some of our mutual friends from Shepherdstown.\ncc-train-episode-148314:P02:T008 | David | I'm sorry to hear that. But it sounds like you're doing well overall. And who knows, maybe you'll find a new partner in this warm climate.\ncc-train-episode-148314:P02:T009 | Emily | Who knows indeed! I'm just taking it one day at a time and enjoying this new chapter in my life.\ncc-train-episode-148314:P03:T001 | Emily | Hi there! It's great to see you today.\ncc-train-episode-148314:P03:T002 | David | Hey, Emily! How are you doing?\ncc-train-episode-148314:P03:T003 | Emily | I'm actually doing really well. I'm in a warm place now, and I feel so much better here. The weather is not a problem for me anymore.\ncc-train-episode-148314:P03:T004 | David | That's great to hear! Where are you staying now?\ncc-train-episode-148314:P03:T005 | Emily | I'm in Florida with my sister. It's so nice here, and I'm really enjoying my time.\ncc-train-episode-148314:P03:T006 | David | I'm so glad you found a place where you can be comfortable. You always seem to adjust well no matter where you are.\ncc-train-episode-148314:P03:T007 | Emily | Well, I try to make the best of any situation. That's just something I've always done. I remember when I first moved to Shepherdstown, it didn't take me long to make friends and feel like I was a part of the community.\ncc-train-episode-148314:P03:T008 | David | Yes, I remember that. You became a real townie when you started dating Sarah.\ncc-train-episode-148314:P03:T009 | Emily | Haha, yeah. That was definitely a contributing factor. But I always felt like I belonged there, even before I met her.\ncc-train-episode-148314:P03:T010 | David | You definitely have a way of making people feel included and welcome. I always appreciated that about you.\ncc-train-episode-148314:P03:T011 | Emily | Aw, thanks. That means a lot to me. I just think it's important to treat others the way you would want to be treated.\ncc-train-episode-148314:P03:T012 | David | And you always seem to know the right thing to say in any situation.\ncc-train-episode-148314:P03:T013 | Emily | I don't know about that, but I do my best. I just want to help people and make their lives a little bit easier.\ncc-train-episode-148314:P03:T014 | David | Well, you certainly have a gift for it. I'm glad we're friends.\ncc-train-episode-148314:P03:T015 | Emily | Me too, David. It's always nice to chat with you.\ncc-train-episode-148314:P04:T001 | Emily | I can't believe how heavy this rain is! I'm getting soaked.\ncc-train-episode-148314:P04:T002 | David | Yeah, it's really coming down out there. Are you almost home?\ncc-train-episode-148314:P04:T003 | Emily | Not quite, I still have a few more blocks to go. But I just want to get inside and dry off.\ncc-train-episode-148314:P04:T004 | David | I don't blame you. Do you remember when we had that torrential downpour a few years ago? The streets were completely flooded.\ncc-train-episode-148314:P04:T005 | Emily | Oh yeah, I remember that. My basement flooded and I had to spend hours cleaning it up.\ncc-train-episode-148314:P04:T006 | David | That was a rough one. But at least you're not dealing with the cold and snow anymore, right?\ncc-train-episode-148314:P04:T007 | Emily | That's for sure. I'm so glad I decided to move to a warmer climate. I don't miss scraping ice off my car every morning.\ncc-train-episode-148314:P04:T008 | David | I bet not. But you know, I always admired how wise you were even back when we were neighbors in Shepherdstown. You had a way of putting things in perspective.\ncc-train-episode-148314:P04:T009 | Emily | Thank you, that means a lot. I just try to approach life with a positive attitude and be there for others when they need it.\ncc-train-episode-148314:P04:T010 | David | You definitely succeed at that. Speaking of which, do you need me to walk you home in this deluge?\ncc-train-episode-148314:P04:T011 | Emily | No, I'll be okay. But thanks for the offer. I'll see you around.\ncc-train-episode-148314:P05:T001 | Emily | I'm so excited! I finally got my big break and I'm going to perform at the Opera!\ncc-train-episode-148314:P05:T002 | David | That's amazing! Congratulations! What are you going to perform?\ncc-train-episode-148314:P05:T003 | Emily | I'm going to sing and dance. I've been practicing for years and this is finally my chance to show off my talent.\ncc-train-episode-148314:P05:T004 | David | I'm sure you're going to be amazing. I remember when we used to sing together in the rain.\ncc-train-episode-148314:P05:T005 | Emily | Oh yeah, I remember that! That was so much fun, even though we got drenched.\ncc-train-episode-148314:P05:T006 | David | You always have had a talent for making the best out of a bad situation. I remember when it was pouring rain and you were still walking home, determined to make it.\ncc-train-episode-148314:P05:T007 | Emily | Yeah, I don't let a little rain stop me. I have to keep pushing forward and never give up.\ncc-train-episode-148314:P05:T008 | David | And that's why you're going to be a successful artist. You have the talent, the drive, and the determination to go all the way.\ncc-train-episode-148314:P05:T009 | Emily | Thank you for your kind words. I hope this performance at the Opera leads to more opportunities in the future.\ncc-train-episode-148314:P05:T010 | David | I have no doubt that it will. You're destined for greatness!\nR01:S01:T001 | David | So, Emily, since you've moved to Florida, I was wondering how you're keeping up with the community spirit you had back in Shepherdstown.\nR01:S01:T002 | Emily | Honestly, it's been a bit of an adjustment, but I've found ways to stay connected. I still keep in touch with some of our mutual friends from Shepherdstown.\nR01:S01:T003 | David | That's good to hear. I always thought you had a real way of making Shepherdstown feel like home, even when you were just starting out.\nR01:S01:T004 | Emily | Yeah, I think Sarah really helped with that. She showed me around and introduced me to people who made me feel like I belonged.\nR01:S01:T005 | David | I remember that. You became a real townie once you started dating her. It was like you were one of us overnight.\nR01:S01:T006 | Emily | Exactly. She was the bridge between me and the community. I still miss her, but I miss the town even more.\nR01:S01:T007 | David | I can see how that would be true. But I'm glad you're still involved in local events and organizations. That must help keep you grounded.\nR01:S01:T008 | Emily | It does. I've joined a few groups here, and I even started volunteering at a community center. It's not the same as Shepherdstown, but it's close.\nR01:S01:T009 | David | That's great. It sounds like you're finding your own version of that connection, even if it's not exactly the same as before.\nR01:S01:T010 | Emily | I think that's the key. I'm not trying to recreate the past, just build something new that feels meaningful.\nR01:S01:T011 | David | You've always had a way of adapting and making the most of things. I'm sure you're doing just that here.\nR01:S01:T012 | Emily | Thanks, David. I try to carry that mindset with me wherever I go. It helps me stay positive and open to new experiences.\nR01:S01:T013 | David | And I think that's why you're so well-liked, even in a new place. People can sense that about you.\nR01:S01:T014 | Emily | I hope so. I just want to be part of something bigger than myself, even if it's not Shepherdstown anymore.\nR01:S02:T001 | David | You know, Emily, I've always thought that your time with Sarah was more than just a relationship. It was like she helped you find your place in this town.\nR01:S02:T002 | Emily | I think you're right about that. She was the one who really pushed me to get involved and meet people. Without her, I might not have felt that connection as quickly.\nR01:S02:T003 | David | That's a really insightful way to put it. It's not just about the person, but about the experiences and the people you meet through them.\nR01:S02:T004 | Emily | Exactly. Even though we're not together anymore, the memories and the friendships we built through that time still shape who I am today.\nR01:S02:T005 | David | And that's what makes you such a valuable part of Shepherdstown's story. You brought a lot of energy and warmth to the community.\nR01:S02:T006 | Emily | I hope I did. I always felt like I was just passing through at first, but Sarah helped me feel like I was part of the fabric of the town.\nR01:S02:T007 | David | She definitely did. And I think that experience with her made you more open to new people and new opportunities, even after you left.\nR01:S02:T008 | Emily | I think that's true. I still use the lessons I learned from her and the people we met to guide me in my new life.\nR01:S02:T009 | David | That's the kind of resilience and growth I've always admired in you. It's not just about where you are, but how you carry the past with you.\nR01:S02:T010 | Emily | I try to do that. I don't think I could have made it through the cold winters or the challenges of moving without that kind of support.\nR01:S02:T011 | David | And I think that's why you're doing so well now. You've got that foundation from your time with Sarah.\nR01:S02:T012 | Emily | I do. I'm not sure I'd be here without her. She was more than just a partner; she was a friend and a guide.\nR01:S02:T013 | David | That's a beautiful way to look at it. I'm glad you've found a way to honor that connection, even from afar.\nR01:S02:T014 | Emily | Me too, David. I think that's what makes life worth living—carrying the good parts of the past into the future.\nR01:S03:T001 | Emily | Hey, David! I've got some exciting news. I finally got my big break—I'm going to perform at the Opera!\nR01:S03:T002 | David | That's incredible, Emily! I'm so proud of you. What are you going to perform?\nR01:S03:T003 | Emily | I'm going to sing and dance. It's been years of practice, and this is the moment I've been waiting for.\nR01:S03:T004 | David | You've worked so hard for this. I remember when we used to sing in the rain, and I always knew you had the talent to make it big.\nR01:S03:T005 | Emily | That was a fun memory, wasn't it? I don't think I'd have ever been brave enough to sing in the rain if I hadn't met Sarah first.\nR01:S03:T006 | David | That's a great point. You've always had that kind of courage. I think this is just the beginning for you.\nR01:S03:T007 | Emily | I hope so. I'm trying to take this as a sign that I'm on the right path. I want to keep growing and sharing my art with more people.\nR01:S03:T008 | David | You're going to do just that. I can't wait to see you on that stage. It's going to be something special.\nR01:S03:T009 | Emily | Thanks, David. I was hoping you'd be the first person I told. I'd love for you to come to the performance.\nR01:S03:T010 | David | Of course I will. I wouldn't miss it for the world. You've earned this, and I want to be there to support you.\nR01:S03:T011 | Emily | That means so much to me. I know I can count on you to be in the audience, cheering me on.\nR01:S03:T012 | David | You can. I've always believed in you, even when you were just walking home in the rain, determined to make it through.\nR01:S03:T013 | Emily | I remember that. I think that determination is what's gotten me here. I'm not going to let anything stop me now.\nR01:S03:T014 | David | That's the attitude I've always admired in you. You're going to shine, Emily. I can't wait to see it.",
+      "prompt_sha256": "220a8ff7f60d8cb2892e0ea3b912f1f739168acaaf41876ecc5b89cad9c5db6e",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What helped Emily feel like she belonged in Shepherdstown?",
+          "options": {
+            "A": "Volunteering with local organizations",
+            "B": "Her positive attitude and determination",
+            "C": "The warm climate she moved to",
+            "D": "Her sister's support in Florida"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P05:T007",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P04:T001",
+              "cc-train-episode-148314:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-148314:P05:T004"
+            ],
+            "after_state": [
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resilience and determination",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Emily has shown resilience and determination in her life?",
+          "options": {
+            "A": "She continued to walk home in the rain despite being soaked",
+            "B": "She moved to a warmer climate to escape the cold winters",
+            "C": "She started dating Sarah and became more involved in the community",
+            "D": "She performed at the Opera after years of practice",
+            "E": "She kept in touch with friends from Shepherdstown even after moving away"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P04:T001",
+            "cc-train-episode-148314:P05:T007",
+            "R01:S01:T004",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P04:T001",
+              "cc-train-episode-148314:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-148314:P05:T004"
+            ],
+            "after_state": [
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resilience and determination",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's life, based on the conversation.",
+          "options": {},
+          "items": {
+            "I1": "Emily moved to a warmer climate",
+            "I2": "Emily started dating Sarah",
+            "I3": "Emily performed at the Opera",
+            "I4": "Emily and Sarah went their separate ways"
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T009",
+            "cc-train-episode-148314:P03:T001",
+            "cc-train-episode-148314:P02:T007",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T009",
+              "cc-train-episode-148314:P02:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-148314:P05:T004"
+            ],
+            "after_state": [
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resilience and determination",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily felt she belonged in Shepherdstown?",
+          "options": {
+            "A": "She was born there",
+            "B": "She had a strong sense of community from the start",
+            "C": "She met Sarah and became more involved",
+            "D": "She was invited to town events by David"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-148314:P01:T009",
+              "cc-train-episode-148314:P02:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-148314:P05:T004"
+            ],
+            "after_state": [
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "resilience and determination",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-148314-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"temporal_evolution\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-148314:P01:T001 | Emily | Hey there, how's it going?\ncc-train-episode-148314:P01:T002 | David | Pretty good, how about you?\ncc-train-episode-148314:P01:T003 | Emily | I'm doing well. I've really enjoyed getting involved in the community here in Shepherdstown.\ncc-train-episode-148314:P01:T004 | David | That's great to hear. What have you been doing to get involved?\ncc-train-episode-148314:P01:T005 | Emily | I've been volunteering with local organizations and attending town events. It's been fun to meet new people and learn more about the area.\ncc-train-episode-148314:P01:T006 | David | Have you found anything that you particularly enjoy doing?\ncc-train-episode-148314:P01:T007 | Emily | Well, I've started playing in a local pickup basketball game on Sundays. It's been a great way to get some exercise and meet new people.\ncc-train-episode-148314:P01:T008 | David | That sounds like fun. And I heard you started dating one of the local girls?\ncc-train-episode-148314:P01:T009 | Emily | Yes, I did. I've been seeing Sarah for a few months now and it's been going really well.\ncc-train-episode-148314:P01:T010 | David | That's great. I think it's important to have someone local to show you around and introduce you to new things.\ncc-train-episode-148314:P01:T011 | Emily | Definitely. It's been a huge help having someone who knows the area so well. Plus, Sarah's just a great person to spend time with.\ncc-train-episode-148314:P01:T012 | David | Well, I'm glad you're settling in so well. Let me know if you need anything or have any questions about the town.\ncc-train-episode-148314:P02:T001 | Emily | I have to say, living in this warmer climate has been a game-changer for me. I don't miss the cold weather of Shepherdstown one bit.\ncc-train-episode-148314:P02:T002 | David | I'm glad to hear that. But I have to admit, I do miss having you around as a neighbor.\ncc-train-episode-148314:P02:T003 | Emily | I miss being there too, but this new place just suits me better. I've been able to do so much more outdoors without having to worry about the weather.\ncc-train-episode-148314:P02:T004 | David | That's understandable. But you were really involved in the community back in Shepherdstown. Have you been able to find a similar sense of community here?\ncc-train-episode-148314:P02:T005 | Emily | It's definitely different, but I have met some great people and gotten involved in some local organizations. It's not quite the same as my time in Shepherdstown, but I still feel connected to my community.\ncc-train-episode-148314:P02:T006 | David | That's great to hear. And what about Sarah? Is she with you in this new place?\ncc-train-episode-148314:P02:T007 | Emily | No, unfortunately not. Sarah and I went our separate ways a while back. But I still keep in touch with some of our mutual friends from Shepherdstown.\ncc-train-episode-148314:P02:T008 | David | I'm sorry to hear that. But it sounds like you're doing well overall. And who knows, maybe you'll find a new partner in this warm climate.\ncc-train-episode-148314:P02:T009 | Emily | Who knows indeed! I'm just taking it one day at a time and enjoying this new chapter in my life.\ncc-train-episode-148314:P03:T001 | Emily | Hi there! It's great to see you today.\ncc-train-episode-148314:P03:T002 | David | Hey, Emily! How are you doing?\ncc-train-episode-148314:P03:T003 | Emily | I'm actually doing really well. I'm in a warm place now, and I feel so much better here. The weather is not a problem for me anymore.\ncc-train-episode-148314:P03:T004 | David | That's great to hear! Where are you staying now?\ncc-train-episode-148314:P03:T005 | Emily | I'm in Florida with my sister. It's so nice here, and I'm really enjoying my time.\ncc-train-episode-148314:P03:T006 | David | I'm so glad you found a place where you can be comfortable. You always seem to adjust well no matter where you are.\ncc-train-episode-148314:P03:T007 | Emily | Well, I try to make the best of any situation. That's just something I've always done. I remember when I first moved to Shepherdstown, it didn't take me long to make friends and feel like I was a part of the community.\ncc-train-episode-148314:P03:T008 | David | Yes, I remember that. You became a real townie when you started dating Sarah.\ncc-train-episode-148314:P03:T009 | Emily | Haha, yeah. That was definitely a contributing factor. But I always felt like I belonged there, even before I met her.\ncc-train-episode-148314:P03:T010 | David | You definitely have a way of making people feel included and welcome. I always appreciated that about you.\ncc-train-episode-148314:P03:T011 | Emily | Aw, thanks. That means a lot to me. I just think it's important to treat others the way you would want to be treated.\ncc-train-episode-148314:P03:T012 | David | And you always seem to know the right thing to say in any situation.\ncc-train-episode-148314:P03:T013 | Emily | I don't know about that, but I do my best. I just want to help people and make their lives a little bit easier.\ncc-train-episode-148314:P03:T014 | David | Well, you certainly have a gift for it. I'm glad we're friends.\ncc-train-episode-148314:P03:T015 | Emily | Me too, David. It's always nice to chat with you.\ncc-train-episode-148314:P04:T001 | Emily | I can't believe how heavy this rain is! I'm getting soaked.\ncc-train-episode-148314:P04:T002 | David | Yeah, it's really coming down out there. Are you almost home?\ncc-train-episode-148314:P04:T003 | Emily | Not quite, I still have a few more blocks to go. But I just want to get inside and dry off.\ncc-train-episode-148314:P04:T004 | David | I don't blame you. Do you remember when we had that torrential downpour a few years ago? The streets were completely flooded.\ncc-train-episode-148314:P04:T005 | Emily | Oh yeah, I remember that. My basement flooded and I had to spend hours cleaning it up.\ncc-train-episode-148314:P04:T006 | David | That was a rough one. But at least you're not dealing with the cold and snow anymore, right?\ncc-train-episode-148314:P04:T007 | Emily | That's for sure. I'm so glad I decided to move to a warmer climate. I don't miss scraping ice off my car every morning.\ncc-train-episode-148314:P04:T008 | David | I bet not. But you know, I always admired how wise you were even back when we were neighbors in Shepherdstown. You had a way of putting things in perspective.\ncc-train-episode-148314:P04:T009 | Emily | Thank you, that means a lot. I just try to approach life with a positive attitude and be there for others when they need it.\ncc-train-episode-148314:P04:T010 | David | You definitely succeed at that. Speaking of which, do you need me to walk you home in this deluge?\ncc-train-episode-148314:P04:T011 | Emily | No, I'll be okay. But thanks for the offer. I'll see you around.\ncc-train-episode-148314:P05:T001 | Emily | I'm so excited! I finally got my big break and I'm going to perform at the Opera!\ncc-train-episode-148314:P05:T002 | David | That's amazing! Congratulations! What are you going to perform?\ncc-train-episode-148314:P05:T003 | Emily | I'm going to sing and dance. I've been practicing for years and this is finally my chance to show off my talent.\ncc-train-episode-148314:P05:T004 | David | I'm sure you're going to be amazing. I remember when we used to sing together in the rain.\ncc-train-episode-148314:P05:T005 | Emily | Oh yeah, I remember that! That was so much fun, even though we got drenched.\ncc-train-episode-148314:P05:T006 | David | You always have had a talent for making the best out of a bad situation. I remember when it was pouring rain and you were still walking home, determined to make it.\ncc-train-episode-148314:P05:T007 | Emily | Yeah, I don't let a little rain stop me. I have to keep pushing forward and never give up.\ncc-train-episode-148314:P05:T008 | David | And that's why you're going to be a successful artist. You have the talent, the drive, and the determination to go all the way.\ncc-train-episode-148314:P05:T009 | Emily | Thank you for your kind words. I hope this performance at the Opera leads to more opportunities in the future.\ncc-train-episode-148314:P05:T010 | David | I have no doubt that it will. You're destined for greatness!\nR01:S01:T001 | David | So, Emily, since you've moved to Florida, I was wondering how you're keeping up with the community spirit you had back in Shepherdstown.\nR01:S01:T002 | Emily | Honestly, it's been a bit of an adjustment, but I've found ways to stay connected. I still keep in touch with some of our mutual friends from Shepherdstown.\nR01:S01:T003 | David | That's good to hear. I always thought you had a real way of making Shepherdstown feel like home, even when you were just starting out.\nR01:S01:T004 | Emily | Yeah, I think Sarah really helped with that. She showed me around and introduced me to people who made me feel like I belonged.\nR01:S01:T005 | David | I remember that. You became a real townie once you started dating her. It was like you were one of us overnight.\nR01:S01:T006 | Emily | Exactly. She was the bridge between me and the community. I still miss her, but I miss the town even more.\nR01:S01:T007 | David | I can see how that would be true. But I'm glad you're still involved in local events and organizations. That must help keep you grounded.\nR01:S01:T008 | Emily | It does. I've joined a few groups here, and I even started volunteering at a community center. It's not the same as Shepherdstown, but it's close.\nR01:S01:T009 | David | That's great. It sounds like you're finding your own version of that connection, even if it's not exactly the same as before.\nR01:S01:T010 | Emily | I think that's the key. I'm not trying to recreate the past, just build something new that feels meaningful.\nR01:S01:T011 | David | You've always had a way of adapting and making the most of things. I'm sure you're doing just that here.\nR01:S01:T012 | Emily | Thanks, David. I try to carry that mindset with me wherever I go. It helps me stay positive and open to new experiences.\nR01:S01:T013 | David | And I think that's why you're so well-liked, even in a new place. People can sense that about you.\nR01:S01:T014 | Emily | I hope so. I just want to be part of something bigger than myself, even if it's not Shepherdstown anymore.\nR01:S02:T001 | David | You know, Emily, I've always thought that your time with Sarah was more than just a relationship. It was like she helped you find your place in this town.\nR01:S02:T002 | Emily | I think you're right about that. She was the one who really pushed me to get involved and meet people. Without her, I might not have felt that connection as quickly.\nR01:S02:T003 | David | That's a really insightful way to put it. It's not just about the person, but about the experiences and the people you meet through them.\nR01:S02:T004 | Emily | Exactly. Even though we're not together anymore, the memories and the friendships we built through that time still shape who I am today.\nR01:S02:T005 | David | And that's what makes you such a valuable part of Shepherdstown's story. You brought a lot of energy and warmth to the community.\nR01:S02:T006 | Emily | I hope I did. I always felt like I was just passing through at first, but Sarah helped me feel like I was part of the fabric of the town.\nR01:S02:T007 | David | She definitely did. And I think that experience with her made you more open to new people and new opportunities, even after you left.\nR01:S02:T008 | Emily | I think that's true. I still use the lessons I learned from her and the people we met to guide me in my new life.\nR01:S02:T009 | David | That's the kind of resilience and growth I've always admired in you. It's not just about where you are, but how you carry the past with you.\nR01:S02:T010 | Emily | I try to do that. I don't think I could have made it through the cold winters or the challenges of moving without that kind of support.\nR01:S02:T011 | David | And I think that's why you're doing so well now. You've got that foundation from your time with Sarah.\nR01:S02:T012 | Emily | I do. I'm not sure I'd be here without her. She was more than just a partner; she was a friend and a guide.\nR01:S02:T013 | David | That's a beautiful way to look at it. I'm glad you've found a way to honor that connection, even from afar.\nR01:S02:T014 | Emily | Me too, David. I think that's what makes life worth living—carrying the good parts of the past into the future.\nR01:S03:T001 | Emily | Hey, David! I've got some exciting news. I finally got my big break—I'm going to perform at the Opera!\nR01:S03:T002 | David | That's incredible, Emily! I'm so proud of you. What are you going to perform?\nR01:S03:T003 | Emily | I'm going to sing and dance. It's been years of practice, and this is the moment I've been waiting for.\nR01:S03:T004 | David | You've worked so hard for this. I remember when we used to sing in the rain, and I always knew you had the talent to make it big.\nR01:S03:T005 | Emily | That was a fun memory, wasn't it? I don't think I'd have ever been brave enough to sing in the rain if I hadn't met Sarah first.\nR01:S03:T006 | David | That's a great point. You've always had that kind of courage. I think this is just the beginning for you.\nR01:S03:T007 | Emily | I hope so. I'm trying to take this as a sign that I'm on the right path. I want to keep growing and sharing my art with more people.\nR01:S03:T008 | David | You're going to do just that. I can't wait to see you on that stage. It's going to be something special.\nR01:S03:T009 | Emily | Thanks, David. I was hoping you'd be the first person I told. I'd love for you to come to the performance.\nR01:S03:T010 | David | Of course I will. I wouldn't miss it for the world. You've earned this, and I want to be there to support you.\nR01:S03:T011 | Emily | That means so much to me. I know I can count on you to be in the audience, cheering me on.\nR01:S03:T012 | David | You can. I've always believed in you, even when you were just walking home in the rain, determined to make it through.\nR01:S03:T013 | Emily | I remember that. I think that determination is what's gotten me here. I'm not going to let anything stop me now.\nR01:S03:T014 | David | That's the attitude I've always admired in you. You're going to shine, Emily. I can't wait to see it.",
+      "prompt_sha256": "a68bbe4e1e6f633dfffc9d421e3e7ea769092339637c73a60a80dda3c4a66d1d",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was a key factor that helped Emily feel connected to Shepherdstown?",
+          "options": {
+            "A": "Volunteering with local organizations",
+            "B": "Playing pickup basketball on Sundays",
+            "C": "Dating Sarah",
+            "D": "Moving to a warmer climate"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Sarah's role in Emily's connection to Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What event in Shepherdstown had a significant impact on Emily's sense of belonging?",
+          "options": {
+            "A": "The torrential downpour that flooded her basement",
+            "B": "Her first performance at the Opera",
+            "C": "Playing pickup basketball on Sundays",
+            "D": "Meeting Sarah"
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Sarah's influence on Emily's integration into Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say was the reason she decided to move to a warmer climate?",
+          "options": {
+            "A": "To avoid the cold and snow",
+            "B": "To find a new partner",
+            "C": "To get involved in the community",
+            "D": "To perform at the Opera"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T007",
+            "cc-train-episode-148314:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T007",
+              "cc-train-episode-148314:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's motivation for moving",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did David say about Emily's ability to adapt and find community in new places?",
+          "options": {
+            "A": "He said she was destined for greatness",
+            "B": "He said she had a way of making people feel included",
+            "C": "He said she was a real townie",
+            "D": "He said she was a successful artist"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P03:T013",
+            "cc-train-episode-148314:P05:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P03:T013",
+              "cc-train-episode-148314:P05:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "David's perception of Emily's adaptability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did Emily do to stay connected to Shepherdstown after moving?",
+          "options": {
+            "A": "She joined local organizations in Florida",
+            "B": "She kept in touch with mutual friends from Shepherdstown",
+            "C": "She started dating Sarah again",
+            "D": "She performed at the Opera",
+            "E": "She volunteered at a community center"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P02:T007",
+            "cc-train-episode-148314:P02:T008",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P02:T007",
+              "cc-train-episode-148314:P02:T008",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's actions to maintain connection to Shepherdstown",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as ways Emily has adapted to new environments?",
+          "options": {
+            "A": "She sings in the rain",
+            "B": "She keeps a positive attitude",
+            "C": "She avoids cold weather",
+            "D": "She volunteers in the community",
+            "E": "She performs at the Opera"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P04:T005",
+            "R01:S01:T012",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P04:T005",
+              "R01:S01:T012",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's adaptation strategies across different locations",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the timeline of Emily's life in Shepherdstown and after: (I1) Emily starts dating Sarah, (I2) Emily moves to Florida, (I3) Emily performs at the Opera, (I4) Emily volunteers in Shepherdstown",
+          "options": {},
+          "items": {
+            "I1": "Emily starts dating Sarah",
+            "I2": "Emily moves to Florida",
+            "I3": "Emily performs at the Opera",
+            "I4": "Emily volunteers in Shepherdstown"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T009",
+            "cc-train-episode-148314:P02:T005",
+            "R01:S03:T001",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T009",
+              "cc-train-episode-148314:P02:T005",
+              "R01:S03:T001",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Sequence of events in Emily's life",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the timeline of Emily's life in Shepherdstown and after: (I1) Emily starts volunteering, (I2) Emily moves to Florida, (I3) Emily meets Sarah, (I4) Emily performs at the Opera",
+          "options": {},
+          "items": {
+            "I1": "Emily starts volunteering",
+            "I2": "Emily moves to Florida",
+            "I3": "Emily meets Sarah",
+            "I4": "Emily performs at the Opera"
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-148314:P01:T007",
+            "cc-train-episode-148314:P01:T005",
+            "cc-train-episode-148314:P02:T005",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-148314:P01:T007",
+              "cc-train-episode-148314:P01:T005",
+              "cc-train-episode-148314:P02:T005",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Sequence of events in Emily's life",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 3
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

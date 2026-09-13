@@ -1,0 +1,119 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-214456:P02:T003"
+    ],
+    "trigger": [
+      "cc-train-episode-214456:P04:T002"
+    ],
+    "after_state": [
+      "cc-train-episode-214456:P05:T002"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-214456:P01:T001 | Iris | Hi Malcolm. I wanted to update you on my work project. 
+cc-train-episode-214456:P01:T002 | Malcolm | Sure, how's it going?
+cc-train-episode-214456:P01:T003 | Iris | It's going well, but I had to file a report on how I plan to become familiar with the task since I was assigned to something outside of my expertise.
+cc-train-episode-214456:P01:T004 | Malcolm | That sounds like a great idea. What steps are you planning to take to get familiar with the task?
+cc-train-episode-214456:P01:T005 | Iris | Well, I did some research on the topic to get a basic understanding. Then, I reached out to some colleagues who have experience in this area and scheduled meetings with them to learn more.
+cc-train-episode-214456:P01:T006 | Malcolm | That's a good approach. It's always helpful to learn from others who have experience. Is there anything else you need help with?
+cc-train-episode-214456:P01:T007 | Iris | Not at the moment, but thank you for asking. I feel confident that I can successfully complete the task with the plan I have in place.
+cc-train-episode-214456:P01:T008 | Malcolm | That's great to hear. Keep me updated on your progress and don't hesitate to reach out if you need any assistance. 
+cc-train-episode-214456:P01:T009 | Iris | Will do. Thanks, Malcolm.
+cc-train-episode-214456:P02:T001 | Malcolm | Good morning, class. Let's start with our discussion for today's topic. Has anyone seen Iris? I can't seem to find her.
+cc-train-episode-214456:P02:T002 | Iris | Sorry, Malcolm. I wasn't able to come to school today.
+cc-train-episode-214456:P02:T003 | Malcolm | Oh, that's alright. Is everything okay?
+cc-train-episode-214456:P02:T004 | Iris | Yes, everything's fine. I just had some personal matters to attend to.
+cc-train-episode-214456:P02:T005 | Malcolm | Okay, well, just make sure to catch up on what you missed. Now, going back to our topic from last time, have you made progress with your project at work?
+cc-train-episode-214456:P02:T006 | Iris | Yes, I have. I filed a report and outlined my plan to become familiar with the task and complete it successfully. It took some time, but I've been able to make some headway.
+cc-train-episode-214456:P02:T007 | Malcolm | That's great to hear. Remember to keep working hard and never hesitate to ask for help if you need it.
+cc-train-episode-214456:P02:T008 | Iris | I will definitely keep that in mind, Malcolm. Thank you for the advice. 
+cc-train-episode-214456:P02:T009 | Malcolm | You're welcome, Iris. Now, let's move forward with today's class discussion.
+cc-train-episode-214456:P03:T001 | Iris | Malcolm, I attended a talk yesterday and it was really informative. I learned a lot from it.
+cc-train-episode-214456:P03:T002 | Malcolm | That's great to hear, Iris. What was the topic of the talk?
+cc-train-episode-214456:P03:T003 | Iris | It was about leadership skills and how to improve them. I jumped at the opportunity to attend because I've always been interested in becoming a better leader.
+cc-train-episode-214456:P03:T004 | Malcolm | That's wonderful. What did you learn from the talk?
+cc-train-episode-214456:P03:T005 | Iris | The speaker talked about different leadership styles and how to communicate effectively with team members. I took a lot of notes and I feel like I have a better understanding of what it takes to be an effective leader now.
+cc-train-episode-214456:P03:T006 | Malcolm | That's fantastic, Iris. It sounds like you were really engaged and eager to learn during the talk.
+cc-train-episode-214456:P03:T007 | Iris | Definitely! I think it's important to always be learning and growing in our careers. It reminds me of when I was assigned a new project at work a few months ago and filed a report on my plan to become familiar with the task and complete it successfully.
+cc-train-episode-214456:P03:T008 | Malcolm | I remember that. It's great to see how eager you are to take on new challenges and learn from them.
+cc-train-episode-214456:P03:T009 | Iris | Thank you, Malcolm. And speaking of learning, unfortunately, I wasn't able to come to school yesterday because I wasn't feeling well.
+cc-train-episode-214456:P03:T010 | Malcolm | I hope you're feeling better now, Iris. Is there anything you missed that you need to catch up on?
+cc-train-episode-214456:P03:T011 | Iris | No, I don't think so. I made sure to review the class notes and materials online to make sure I didn't fall behind.
+cc-train-episode-214456:P04:T001 | Iris | Good morning, Malcolm. I'm sorry I'm a few minutes late. I was up late studying for my classes.
+cc-train-episode-214456:P04:T002 | Malcolm | No problem, Iris. I'm glad to see your dedication to your studies. How can I assist you today?
+cc-train-episode-214456:P04:T003 | Iris | I just wanted to update you on my progress. I've been taking extra classes to prepare for college, as well as studying every day. I'm confident that I will do well on my exams and get into a good school.
+cc-train-episode-214456:P04:T004 | Malcolm | That's great to hear, Iris. It's important to stay focused and motivated, especially when working towards a long-term goal. Have you considered applying for any scholarships or extracurricular programs to make yourself stand out to colleges?
+cc-train-episode-214456:P04:T005 | Iris | Yes, I have, actually. I've been researching different opportunities and have talked to my guidance counselor about them.
+cc-train-episode-214456:P04:T006 | Malcolm | Excellent. It's important to take advantage of any opportunities that can enhance your college application. Keep up the hard work, Iris. I have no doubt that you will achieve your goal.
+cc-train-episode-214456:P04:T007 | Iris | Thank you, Malcolm. I appreciate your support and guidance. By the way, speaking of opportunities, do you remember that talk I attended a few months ago?
+cc-train-episode-214456:P04:T008 | Malcolm | Yes, I do. You were very engaged and eager to learn. Did you apply any of what you learned to your studies?
+cc-train-episode-214456:P04:T009 | Iris | Definitely. I used some of the techniques the speaker suggested, and I was able to improve my test-taking skills. It's amazing how much of a difference little changes can make.
+cc-train-episode-214456:P04:T010 | Malcolm | That's wonderful, Iris. Learning is not just about acquiring knowledge, but also about applying that knowledge to make a positive impact. I'm proud of you for taking that initiative.
+cc-train-episode-214456:P04:T011 | Iris | Thank you again, Malcolm. I'll continue to work hard and strive for success.
+cc-train-episode-214456:P05:T001 | Iris | Hi, Malcolm.
+cc-train-episode-214456:P05:T002 | Malcolm | Hello, Iris. How are you doing?
+cc-train-episode-214456:P05:T003 | Iris | I'm doing better actually. I joined a support group last week, and it's been really helpful.
+cc-train-episode-214456:P05:T004 | Malcolm | That's great to hear. Can you tell me more about the support group?
+cc-train-episode-214456:P05:T005 | Iris | Sure! It's a group for people who are going through similar experiences as me. We talk about our feelings and share advice on how to cope with the challenges we face.
+cc-train-episode-214456:P05:T006 | Malcolm | That's wonderful. It's important to have a support system during tough times. How has it been helping you so far?
+cc-train-episode-214456:P05:T007 | Iris | It's been really comforting to know that I'm not alone. Hearing other people's stories and how they've overcome similar challenges has given me hope and motivation to keep pushing forward.
+cc-train-episode-214456:P05:T008 | Malcolm | I'm glad to hear that. It sounds like you're making progress in taking care of yourself. Remember, it's important to prioritize your mental health and well-being.
+cc-train-episode-214456:P05:T009 | Iris | I will. Thanks for always being supportive, Malcolm.
+cc-train-episode-214456:P05:T010 | Malcolm | Of course, that's what I'm here for. And if you ever need anything, don't hesitate to reach out.
+R01:S01:T001 | Iris | Hey Malcolm, I was thinking about how I can apply the communication techniques I learned from the leadership talk to my team project.
+R01:S01:T002 | Malcolm | That's a great idea, Iris. What kind of techniques are you considering?
+R01:S01:T003 | Iris | The speaker talked a lot about active listening and giving constructive feedback. I think those would really help me work better with my team.
+R01:S01:T004 | Malcolm | Active listening and constructive feedback are essential. Have you had a chance to practice them yet?
+R01:S01:T005 | Iris | Not exactly, but I've been trying to be more present during meetings and ask more thoughtful questions.
+R01:S01:T006 | Malcolm | That's a solid start. Why don't you take the lead in the next team meeting and try implementing those techniques?
+R01:S01:T007 | Iris | I'd be happy to. I think it would be a good opportunity to put what I learned into practice.
+R01:S01:T008 | Malcolm | Perfect. How about you set the date for the meeting and let me know when you're ready to go over it?
+R01:S01:T009 | Iris | Sure, I'll let you know by Friday. I want to make sure I'm fully prepared.
+R01:S01:T010 | Malcolm | That sounds reasonable. I'm confident you'll do well, Iris. Just remember to stay open-minded and patient with your team.
+R01:S01:T011 | Iris | I will. I'm excited to try this out and see how it goes.
+R01:S01:T012 | Malcolm | I'm proud of you for taking initiative. Let me know if you need any help setting up the meeting or preparing your notes.
+R01:S01:T013 | Iris | Thanks, Malcolm. I'll definitely reach out if I need anything. I think this will help me grow as a leader.
+R01:S01:T014 | Malcolm | Absolutely. Keep up the great work, and I'll be here to support you every step of the way.
+R01:S02:T001 | Iris | Hi, Elena. I'm Iris, the new neighbor. I just wanted to introduce myself and maybe share something I learned recently.
+R01:S02:T002 | Elena | Oh, nice to meet you, Iris. I've been meaning to talk to you too. What did you learn?
+R01:S02:T003 | Iris | I attended a talk on leadership skills, and it was really eye-opening. One of the things that stuck with me was the importance of active listening in team settings.
+R01:S02:T004 | Elena | Active listening? That sounds useful. How does it work exactly?
+R01:S02:T005 | Iris | Well, the speaker said it's about fully focusing on the person speaking, not just waiting to respond. It helps build trust and understanding.
+R01:S02:T006 | Elena | That makes sense. I've noticed that sometimes people don't listen properly, and it causes misunderstandings.
+R01:S02:T007 | Iris | Exactly. I've been trying to use it in my work meetings, and it's made a big difference in how my team communicates.
+R01:S02:T008 | Elena | I'd love to hear more. Maybe you could help me with that too? I work with a lot of people, and I could use some better communication skills.
+R01:S02:T009 | Iris | Of course! I'd be happy to help. It's something I'm still learning myself, but I think we can both benefit from it.
+R01:S02:T010 | Elena | That's really kind of you, Iris. I'm glad we're neighbors now. I feel like I've got a good resource in you.
+R01:S02:T011 | Iris | I'm glad to be of help. Maybe we can meet up sometime and go over some examples or practice it together.
+R01:S02:T012 | Elena | That would be great. I'm free most afternoons. Let me know when you're available.
+R01:S02:T013 | Iris | I'll send you a message this week. I think it could be a good way for us to both improve our communication skills.
+R01:S02:T014 | Elena | Looking forward to it. Thanks again for the introduction and the tip, Iris.
+R01:S03:T001 | Malcolm | Iris, I was thinking about how you've been interested in leadership techniques. Why don't we try a mock scenario to help you practice?
+R01:S03:T002 | Iris | That sounds like a good idea. How would that work?
+R01:S03:T003 | Malcolm | We can simulate a team meeting where you take on a leadership role. I'll play a team member, and you can try using active listening and feedback methods.
+R01:S03:T004 | Iris | I'd be up for that. I think it would help me get more comfortable with leading.
+R01:S03:T005 | Malcolm | Perfect. Let's set it up for next week. I'll bring some notes on the scenario and what I expect from you.
+R01:S03:T006 | Iris | That sounds good. I'll make sure to review the techniques I learned from the talk before we do it.
+R01:S03:T007 | Malcolm | I'm sure you'll be ready. Just remember, the goal is to practice, not to perform. We can take it at your pace.
+R01:S03:T008 | Iris | Thanks for being so encouraging, Malcolm. I feel like I can really learn from this.
+R01:S03:T009 | Malcolm | You're welcome. I've seen how much you've grown, and I want to help you keep moving forward.
+R01:S03:T010 | Iris | I appreciate that. I'm going to take this seriously and try to apply everything I can.
+R01:S03:T011 | Malcolm | That's the attitude I like to see. I'll be here to guide you through the process.
+R01:S03:T012 | Iris | I'm looking forward to it. I think this will be a great step in my leadership journey.
+R01:S03:T013 | Malcolm | I'm confident it will be. Just remember, leadership is about growth, not perfection. You're doing great so far.
+R01:S03:T014 | Iris | Thank you, Malcolm. I'll see you next week for the mock scenario.

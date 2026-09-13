@@ -1,0 +1,113 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I001", "intent_type": "state_transition"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I001", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-122711:P01:T001 | Emily | Hey! Did you hear about the big storm that's supposed to hit soon?
+cc-train-episode-122711:P01:T002 | James | Yeah, I've heard. Are you worried about it?
+cc-train-episode-122711:P01:T003 | Emily | Kind of. That's why I've decided to cut short my trip and head back home.
+cc-train-episode-122711:P01:T004 | James | That's a wise decision. You wouldn't want to be stranded in a strange place during the storm.
+cc-train-episode-122711:P01:T005 | Emily | Exactly! I'd rather be safe at home.
+cc-train-episode-122711:P01:T006 | James | Have you checked the weather forecast before starting your trip?
+cc-train-episode-122711:P01:T007 | Emily | Yes, I have. But the storm wasn't expected to be this bad.
+cc-train-episode-122711:P01:T008 | James | It's always better to be cautious in situations like these.
+cc-train-episode-122711:P01:T009 | Emily | Indeed. You never know how bad it could get.
+cc-train-episode-122711:P01:T010 | James | I remember the last time we had a severe storm. It caused a lot of damage and power outages.
+cc-train-episode-122711:P01:T011 | Emily | Yeah, it's always better to stay indoors during such times.
+cc-train-episode-122711:P01:T012 | James | I agree. Let's hope that the storm passes quickly without causing much damage.
+cc-train-episode-122711:P02:T001 | Emily | Hey, what's bothering you? Is something wrong?
+cc-train-episode-122711:P02:T002 | James | Yeah, I'm failing my math class and I'm worried I'm going to fail the whole semester.
+cc-train-episode-122711:P02:T003 | Emily | Oh no, that's not good. Have you talked to your teacher and asked for extra help?
+cc-train-episode-122711:P02:T004 | James | I have, but I just can't seem to understand the material.
+cc-train-episode-122711:P02:T005 | Emily | Maybe you could try getting a tutor or joining a study group. Sometimes hearing explanations from a different perspective can help.
+cc-train-episode-122711:P02:T006 | James | That's a good idea. I'll look into that. Thanks for your advice.
+cc-train-episode-122711:P02:T007 | Emily | Of course, anytime. Remember when we had to study for that tough science test? We formed a study group and it really helped us all understand the material better.
+cc-train-episode-122711:P02:T008 | James | Yeah, I remember that. Maybe I can talk to some classmates and start a math study group.
+cc-train-episode-122711:P02:T009 | Emily | That sounds like a great plan. Don't be afraid to ask for help when you need it, that's what friends are for!
+cc-train-episode-122711:P03:T001 | Emily | I always try to do my part in making the world a better place.
+cc-train-episode-122711:P03:T002 | James | That's really admirable of you. What kind of things do you do to help out?
+cc-train-episode-122711:P03:T003 | Emily | Well, for example, I always offer to help carry groceries for the elderly woman who lives next door. And every night I help my little sister with her homework.
+cc-train-episode-122711:P03:T004 | James | That's so kind of you. It's great that you're willing to help out in any way you can.
+cc-train-episode-122711:P03:T005 | Emily | I just think it's important to lend a helping hand whenever possible.
+cc-train-episode-122711:P03:T006 | James | I completely agree. Speaking of helping, do you remember when I told you about my math class troubles a couple of years ago?
+cc-train-episode-122711:P03:T007 | Emily | Yes, I remember. Did everything work out for you in that class?
+cc-train-episode-122711:P03:T008 | James | It did, thanks to your advice on how to improve my grades. I started studying more regularly and seeking extra help from my teacher. It really made a difference.
+cc-train-episode-122711:P03:T009 | Emily | I'm glad to hear that! It just goes to show that sometimes a little bit of extra effort and support can go a long way.
+cc-train-episode-122711:P04:T001 | Emily | You know, I've been practicing my archery recently.
+cc-train-episode-122711:P04:T002 | James | That's interesting. How did you first get interested in that?
+cc-train-episode-122711:P04:T003 | Emily | I don't know, I guess I just always thought it was a cool skill to have. Plus, it's a good way to relieve stress.
+cc-train-episode-122711:P04:T004 | James | Have you competed in any tournaments?
+cc-train-episode-122711:P04:T005 | Emily | Not yet, I want to get some more practice in first. But maybe someday.
+cc-train-episode-122711:P04:T006 | James | It sounds like you have a natural talent for it.
+cc-train-episode-122711:P04:T007 | Emily | Thanks, I hope so. I just feel really proud of myself when I hit the bullseye.
+cc-train-episode-122711:P04:T008 | James | I know what you mean. It's always satisfying to see your hard work pay off.
+cc-train-episode-122711:P04:T009 | Emily | Speaking of hard work, how's your math class going? Did you try any of the study techniques I suggested?
+cc-train-episode-122711:P04:T010 | James | Yeah, I tried them and they actually helped a lot. I feel much more confident in my abilities now.
+cc-train-episode-122711:P04:T011 | Emily | That's great to hear! Keep up the good work. And you know, if you ever need help again, don't hesitate to ask. Helping others is important to me, just like how I enjoy helping carry groceries for the elderly woman next door.
+cc-train-episode-122711:P04:T012 | James | That's really kind of you. It's clear that you value making a positive impact on other people's lives.
+cc-train-episode-122711:P04:T013 | Emily | Definitely. And I feel like practicing archery is just another way for me to improve myself and be the best version of myself that I can be.
+cc-train-episode-122711:P05:T001 | Emily | I was so excited to fly solo again last weekend! The feeling of being up in the sky all by myself is indescribable.
+cc-train-episode-122711:P05:T002 | James | That's amazing! How did it feel to be completely in control of the plane?
+cc-train-episode-122711:P05:T003 | Emily | It was empowering, to say the least. But it also requires a lot of responsibility. You have to constantly be aware of your surroundings and make sure you're making the right decisions.
+cc-train-episode-122711:P05:T004 | James | I bet. It sounds like flying takes a lot of dedication and hard work.
+cc-train-episode-122711:P05:T005 | Emily | Definitely. But I'm willing to do whatever it takes to become a pilot someday.
+cc-train-episode-122711:P05:T006 | James | That's great to hear. Speaking of hard work, how's your math class going?
+cc-train-episode-122711:P05:T007 | Emily | It's going well, thanks for asking. I took your advice and started doing extra practice problems every night, and it's really been helping.
+cc-train-episode-122711:P05:T008 | James | That's fantastic! I'm so glad I could help.
+cc-train-episode-122711:P05:T009 | Emily | And on top of that, I've been helping my little sister with her math homework too. It's a win-win situation!
+cc-train-episode-122711:P05:T010 | James | That's so generous of you. Speaking of being generous, how's your neighbor doing? Have you helped her carry groceries lately?
+cc-train-episode-122711:P05:T011 | Emily | Yes, I have! She's doing well and always appreciates the help. It feels good to do something kind for someone else.
+cc-train-episode-122711:P05:T012 | James | It definitely does. And speaking of feeling good, how did it feel to hit the target with your bow and arrow last time we talked?
+cc-train-episode-122711:P05:T013 | Emily | It was an amazing feeling! I had been practicing for so long, and finally hitting the target's center was a huge accomplishment.
+cc-train-episode-122711:P05:T014 | James | I can imagine. It's always gratifying to see all your hard work pay off. And speaking of hard work, what's your next step in becoming a pilot? Are you taking any classes or lessons?
+cc-train-episode-122711:P05:T015 | Emily | Yes, I'm actually starting ground school next month. It'll be a lot of work, but I'm excited to learn all about aviation and the mechanics of flying.
+cc-train-episode-122711:P05:T016 | James | That's so exciting! I can't wait to see where your passion takes you.
+R01:S01:T001 | Emily | Hey James, I've been thinking a lot about archery lately, and I actually signed up for my first tournament next month.
+R01:S01:T002 | James | Wow, that's awesome! I knew you had the talent for it, but this is a big step.
+R01:S01:T003 | Emily | Thanks! I've been practicing almost every day, and I feel like I'm finally getting the hang of it.
+R01:S01:T004 | James | I can't wait to see you compete. You've worked so hard, and I believe in you.
+R01:S01:T005 | Emily | I hope I do well. The tournament is in a few weeks, so I need to keep pushing myself.
+R01:S01:T006 | James | You've got this. What's the format of the tournament? Are you doing target shooting or something else?
+R01:S01:T007 | Emily | It's a standard competition with multiple rounds of target shooting. The goal is to hit the bullseye as consistently as possible.
+R01:S01:T008 | James | That sounds challenging, but I know you're up for it. Have you set a personal goal for yourself?
+R01:S01:T009 | Emily | Yeah, I want to at least make it to the final round. That would be a huge confidence boost for me.
+R01:S01:T010 | James | That's a great goal. I'm sure you'll achieve it. What do you think you need to work on the most before the event?
+R01:S01:T011 | Emily | I think my consistency is the biggest issue. I can hit the bullseye sometimes, but I need to be more reliable.
+R01:S01:T012 | James | Maybe you could set up a routine with specific practice times and track your progress. That might help with consistency.
+R01:S01:T013 | Emily | That's a good idea. I'll start tracking my scores and focus on improving my technique each day.
+R01:S01:T014 | James | You're going to do great, Emily. I'm proud of you for taking this step.
+R01:S02:T001 | Emily | James, I just wanted to tell you about my solo flight last weekend. It was one of the most exhilarating experiences of my life.
+R01:S02:T002 | James | That sounds incredible. What made it so special?
+R01:S02:T003 | Emily | Well, being in control of the plane from takeoff to landing was empowering. It felt like I was really living my dream.
+R01:S02:T004 | James | I can imagine. How long was the flight? Did you fly anywhere in particular?
+R01:S02:T005 | Emily | It was about two hours, and I flew out to the nearby lake. It was peaceful up there, just me and the sky.
+R01:S02:T006 | James | That's amazing. I bet you felt a lot of responsibility during the flight, right?
+R01:S02:T007 | Emily | Absolutely. I had to be constantly aware of everything—weather, altitude, navigation. It's not just about the thrill.
+R01:S02:T008 | James | No, it's definitely about the dedication and skill. How did you handle the pressure?
+R01:S02:T009 | Emily | I focused on my training and trusted my instincts. It was a bit nerve-wracking, but I made it through.
+R01:S02:T010 | James | That's incredible. I'm so impressed with how far you've come in your training.
+R01:S02:T011 | Emily | Thanks, James. It's been a lot of work, but I feel more confident than ever about my pilot training.
+R01:S02:T012 | James | I can see that. You're really taking this seriously, and it's paying off.
+R01:S02:T013 | Emily | I just want to make sure I'm ready for the real thing. Every flight is a step closer to that goal.
+R01:S02:T014 | James | You're on the right track, Emily. I can't wait to hear more about your flying adventures.
+R01:S03:T001 | Emily | James, I got my ground school materials today. I thought I'd show them to you since you've been so supportive.
+R01:S03:T002 | James | That's great! Let me take a look. I'm happy to help if you need it.
+R01:S03:T003 | Emily | Thanks, I really appreciate that. The materials are pretty dense, but I'm excited to dive into them.
+R01:S03:T004 | James | I can see that. Ground school is the foundation, right? It's going to be a lot of theory and technical stuff.
+R01:S03:T005 | Emily | Exactly. I'm going to start reviewing the first set of materials this week. I want to be prepared for when the real lessons begin.
+R01:S03:T006 | James | That's smart. I bet you'll be one of the top students in your class. Let me know if you want to go over anything together.
+R01:S03:T007 | Emily | I will. I think I'll need some help with the aerodynamics section. It's been a while since I studied physics.
+R01:S03:T008 | James | No problem. I can help you with that. I remember some of the basics from high school.
+R01:S03:T009 | Emily | You're a lifesaver. I'm going to start going through the content tonight after I finish my homework.
+R01:S03:T010 | James | That's a solid plan. You're already showing the kind of discipline it takes to be a pilot.
+R01:S03:T011 | Emily | I'm trying my best. This is just the beginning, but I'm ready for the challenge.
+R01:S03:T012 | James | You're going to do amazing, Emily. I'm really proud of you for taking this step.
+R01:S03:T013 | Emily | Thanks, James. I wouldn't be here without your encouragement and support.
+R01:S03:T014 | James | Anytime. I'm here for you, and I can't wait to see you take off as a pilot.

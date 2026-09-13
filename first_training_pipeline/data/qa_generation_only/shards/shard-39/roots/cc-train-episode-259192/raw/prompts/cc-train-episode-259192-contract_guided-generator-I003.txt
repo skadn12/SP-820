@@ -1,0 +1,119 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "risk perception",
+  "required_evidence_groups": {
+    "before_state": [
+      "R01:S01:T001"
+    ],
+    "trigger": [
+      "R01:S01:T006"
+    ],
+    "after_state": [
+      "R01:S02:T014"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "risk perception", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-259192:P01:T001 | Emily | Hi, Teacher. How are you today?
+cc-train-episode-259192:P01:T002 | David | I'm doing well, thank you. How about you?
+cc-train-episode-259192:P01:T003 | Emily | I'm good, thanks. I just wanted to ask you something about my teaching job.
+cc-train-episode-259192:P01:T004 | David | Sure, what's on your mind?
+cc-train-episode-259192:P01:T005 | Emily | Well, I feel like I could be doing more to engage my students. Do you have any ideas on how to make my classes more interesting?
+cc-train-episode-259192:P01:T006 | David | That's a great question. One thing you could do is incorporate more interactive activities into your lessons. For example, you could have your students work in pairs or small groups to complete a task or solve a problem. Additionally, you could try incorporating multimedia elements into your lessons, such as videos or audio recordings.
+cc-train-episode-259192:P01:T007 | Emily | Those are great suggestions! Thanks, Teacher. I'm also trying to improve my Italian skills, do you have any tips?
+cc-train-episode-259192:P01:T008 | David | Of course! One thing I would recommend is immersing yourself in the language as much as possible. You could try watching Italian movies or TV shows, listening to Italian music, or even reading Italian news articles. Additionally, it's always helpful to practice speaking with native Italian speakers if possible.
+cc-train-episode-259192:P01:T009 | Emily | Thanks so much for the advice. I really appreciate it.
+cc-train-episode-259192:P01:T010 | David | No problem, happy to help. Is there anything else you want to talk about today?
+cc-train-episode-259192:P01:T011 | Emily | No, that's all for now. Thanks again, Teacher!
+cc-train-episode-259192:P01:T012 | David | You're welcome, take care.
+cc-train-episode-259192:P02:T001 | Emily | Have you ever felt the sensation of falling, Teacher?
+cc-train-episode-259192:P02:T002 | David | Well, I've been on some rollercoasters that simulate that feeling, but I've never actually jumped off a cliff.
+cc-train-episode-259192:P02:T003 | Emily | I did it once. It was terrifying but also exhilarating.
+cc-train-episode-259192:P02:T004 | David | That sounds incredibly dangerous. Why would you do something like that?
+cc-train-episode-259192:P02:T005 | Emily | I wanted to experience something new and exciting. Plus, I knew I could trust my equipment and the people I was with.
+cc-train-episode-259192:P02:T006 | David | I understand wanting to try new things, but you have to be careful. A lot of extreme activities can be very risky.
+cc-train-episode-259192:P02:T007 | Emily | I know, and I certainly wouldn't recommend that anyone just go jump off a cliff. But it was still an incredible experience.
+cc-train-episode-259192:P02:T008 | David | Well, I'm glad you made it out okay. It's definitely important to find excitement and adventure in life, but safety should always come first.
+cc-train-episode-259192:P02:T009 | Emily | Definitely. Speaking of adventure, have you ever traveled somewhere really unique or off the beaten path?
+cc-train-episode-259192:P02:T010 | David | Actually, I once went on a backpacking trip through some remote villages in the mountains of Nepal. It was a beautiful and challenging experience.
+cc-train-episode-259192:P03:T001 | Emily | Hey, Teacher. I had a crazy experience yesterday. I was reading a book about philosophy when suddenly, I heard a loud noise outside. I went to investigate, and I saw that a tree had fallen on my car.
+cc-train-episode-259192:P03:T002 | David | Oh no, that's terrible! Is your car okay? 
+cc-train-episode-259192:P03:T003 | Emily | No, it's completely totaled. It's such bad luck. 
+cc-train-episode-259192:P03:T004 | David | It's unfortunate indeed. But remember, sometimes what appears to be bad luck can actually be a blessing in disguise. Perhaps this is an opportunity for you to try out a new mode of transportation.
+cc-train-episode-259192:P03:T005 | Emily | I never thought of it that way. Maybe it is time for me to switch things up. 
+cc-train-episode-259192:P03:T006 | David | Yes, sometimes life presents us with unforeseen circumstances that can completely change our plans. It's important to be adaptable and open to change. 
+cc-train-episode-259192:P03:T007 | Emily | That's definitely something to keep in mind. It reminds me of the time I wanted to experience the sensation of falling, so I jumped off a cliff. 
+cc-train-episode-259192:P03:T008 | David | Whoa, hold on. That's dangerous and not something I would advise. 
+cc-train-episode-259192:P03:T009 | Emily | I know, I realize that now. But the rush of the wind and the feeling of falling through the air were unforgettable. It made me reevaluate my sense of adventure and my appreciation for life. 
+cc-train-episode-259192:P03:T010 | David | That's an interesting perspective. While I don't condone taking unnecessary risks like that, I understand how it can give you a new perspective on life. 
+cc-train-episode-259192:P03:T011 | Emily | Exactly, it's all about finding new experiences and seeking out opportunities for growth. Just like this unfortunate incident with my car may lead me to a positive change in my transportation habits. 
+cc-train-episode-259192:P03:T012 | David | Yes, life is full of surprises, and it's up to us to make the most of them. Keep that positive attitude, and who knows what opportunities may arise.
+cc-train-episode-259192:P04:T001 | Emily |  thinks Teacher is a winner because Student likes how determined Teacher is. Student also admires how hardworking Teacher is and believes that she has what it takes to succeed.
+cc-train-episode-259192:P04:T002 | David | Thank you for your kind words,. I appreciate your support and encouragement. It's always nice to know that someone believes in you.
+cc-train-episode-259192:P04:T003 | Emily | Of course! I see how much effort you put into everything you do, and I admire that. I think it takes a lot of determination to keep going even when things get tough.
+cc-train-episode-259192:P04:T004 | David | Yes, it definitely does. There have been times when I've wanted to give up, but I know that the only way to succeed is to keep trying. That's something I try to instill in my students as well.
+cc-train-episode-259192:P04:T005 | Emily | That's a great attitude to have. Speaking of teaching, I've been really enjoying teaching English as a Second Language these past few years. It's always satisfying to see my students improve their language skills.
+cc-train-episode-259192:P04:T006 | David | I can imagine! It's always rewarding to be able to help others and watch them grow. Speaking of growth, have you made any progress in learning Italian since we last talked?
+cc-train-episode-259192:P04:T007 | Emily | Yes, I have! I've been practicing every day and I feel like I'm starting to get the hang of it. It's a beautiful language and I'm excited to keep learning.
+cc-train-episode-259192:P04:T008 | David | That's great to hear! Keep up the good work,. I have no doubt that you will continue to excel in everything you do.
+cc-train-episode-259192:P05:T001 | Emily |  I don't know what to do. My best friend is moving away, and I'm really sad.
+cc-train-episode-259192:P05:T002 | David |  I'm sorry to hear that,. Losing a close friend can be tough.
+cc-train-episode-259192:P05:T003 | Emily |  Yeah, we've been friends since we were kids. I don't know how I'll make new friends now.
+cc-train-episode-259192:P05:T004 | David |  Making new friends can be daunting, but remember that you're good at languages and have experience teaching ESL. Use that to your advantage and try to connect with people who speak different languages.
+cc-train-episode-259192:P05:T005 | Emily |  That's a good idea. I've always found that learning about someone's culture and language helps me connect with them.
+cc-train-episode-259192:P05:T006 | David |  Exactly. And remember, you've also shown determination and hard work in the past. Apply those qualities to making new friends and building relationships.
+cc-train-episode-259192:P05:T007 | Emily |  You're right. I need to stay positive and put myself out there. Thanks, Teacher. You always know how to make me feel better.
+cc-train-episode-259192:P05:T008 | David |  It's my pleasure,. I believe in you, and I know you'll make new friends and continue to thrive.
+R01:S01:T001 | Emily | Hey, Teacher. I just got an invitation to speak at the local adventure club meeting. I was wondering if I should go.
+R01:S01:T002 | David | That sounds exciting. What would you be talking about?
+R01:S01:T003 | Emily | I was thinking of sharing my experience from when I jumped off a cliff. It was terrifying, but also exhilarating.
+R01:S01:T004 | David | I remember you telling me about that. It's amazing how such experiences can change your perspective.
+R01:S01:T005 | Emily | Yeah, it made me rethink what I consider adventurous and how I value life now.
+R01:S01:T006 | David | That's a powerful realization. But I'm still concerned about the risks involved in those kinds of activities.
+R01:S01:T007 | Emily | I know, and I wouldn't recommend it to anyone else. It was a one-time thing, and I'm glad I made it out okay.
+R01:S01:T008 | David | I'm glad to hear that. If you're going to share your story, are you comfortable with the idea of others asking you about it?
+R01:S01:T009 | Emily | Honestly, I think I can handle it. I've reflected a lot on it, and I believe it's important to learn from it.
+R01:S01:T010 | David | That's a mature approach. If you're ready, I think your story could inspire others to think about the balance between risk and reward.
+R01:S01:T011 | Emily | I appreciate that. I just hope I can share it in a way that's both honest and helpful.
+R01:S01:T012 | David | You will. You have a way of making even the most intense experiences feel meaningful.
+R01:S01:T013 | Emily | Thanks, Teacher. I think I'm ready to go ahead with it. I'll let you know how it goes.
+R01:S01:T014 | David | I look forward to hearing about it. And if you ever need advice on how to frame your story, I'm here for you.
+R01:S02:T001 | Emily | Teacher, I've been thinking about what you said about extreme activities. I still love the thrill, but I want to be safer about it.
+R01:S02:T002 | David | That's a great attitude. I know you're not looking to take unnecessary risks, but you still want to feel alive and challenged.
+R01:S02:T003 | Emily | Exactly. I need something that gives me that same rush without the danger.
+R01:S02:T004 | David | What if you tried rock climbing? It's a fantastic way to experience adventure and challenge yourself physically.
+R01:S02:T005 | Emily | Rock climbing? I've never done that before. Is it really that safe?
+R01:S02:T006 | David | It can be, as long as you're with trained professionals and use proper equipment. You can still feel the rush of being high up and pushing your limits.
+R01:S02:T007 | Emily | That does sound more appealing. I like the idea of being in control of the risk.
+R01:S02:T008 | David | Exactly. You can choose your difficulty level and have a guide with you the whole time. It's a way to stay adventurous without the same level of danger.
+R01:S02:T009 | Emily | I hadn't considered that. It might be a good way to channel my need for excitement into something more constructive.
+R01:S02:T010 | David | That's the spirit. Adventure doesn't have to be reckless. It can be thoughtful and rewarding.
+R01:S02:T011 | Emily | I think I'll give it a shot. Maybe I can find a local climbing gym or a guided outdoor session.
+R01:S02:T012 | David | I'd recommend starting with a guided session. It's a great way to learn the basics and build confidence.
+R01:S02:T013 | Emily | Thanks for the suggestion, Teacher. I'll definitely look into it.
+R01:S02:T014 | David | You're welcome. I'm proud of you for being open to change and still seeking adventure in a safer way.
+R01:S03:T001 | Emily | Teacher, I've been practicing Italian every day, but I really miss the chance to speak it with someone who actually uses it in their daily life.
+R01:S03:T002 | David | I understand. It's one thing to learn the language, but another to use it in real conversations.
+R01:S03:T003 | Emily | Yes, I feel like I'm getting the basics, but I want to improve my fluency and confidence.
+R01:S03:T004 | David | Well, I know someone who might be perfect for that. Marco is a native Italian speaker and he's always looking for language exchange partners.
+R01:S03:T005 | Emily | Marco? I haven't met him yet. What's he like?
+R01:S03:T006 | David | He's a friendly guy, and he's been living in our city for a few years now. He's also into adventure sports, which I think you might have something in common with.
+R01:S03:T007 | Emily | That's a nice coincidence. I'd love to meet him and practice with someone who's actually fluent.
+R01:S03:T008 | David | I'll set up a meeting for you two. Marco's been eager to connect with someone who's passionate about learning.
+R01:S03:T009 | Emily | That's so kind of you. I'm really grateful for the help with both my teaching and my language skills.
+R01:S03:T010 | David | You're very welcome. I think you'll find Marco to be a great conversation partner and a good friend.
+R01:S03:T011 | Marco | Hi, Emily. I heard you're into learning Italian and have a passion for adventure. That's pretty cool.
+R01:S03:T012 | Emily | Hi, Marco. I'm glad to meet you. I've been trying to improve my Italian, and I'm always up for new experiences.
+R01:S03:T013 | Marco | I'd be happy to help you out. Maybe we can start with some casual conversations and then move into more structured practice.
+R01:S03:T014 | Emily | That sounds perfect. I'm excited to start practicing with you.

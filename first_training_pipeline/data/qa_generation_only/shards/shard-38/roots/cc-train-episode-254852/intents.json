@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-254852:P01:T001 | Jamie | Hey buddy, are you ready to build that wall today?\n2 | cc-train-episode-254852:P01:T002 | Robin | Yeah, I've been thinking about it for a while, but I just haven't had the time.\n3 | cc-train-episode-254852:P01:T003 | Jamie | No problem, I'm happy to help out. What do we need to get started?\n4 | cc-train-episode-254852:P01:T004 | Robin | Well, we'll need to get some cement and bricks from the hardware store.\n5 | cc-train-episode-254852:P01:T005 | Jamie | Alright, I can go pick those up while you get things ready here.\n6 | cc-train-episode-254852:P01:T006 | Robin | Thanks, that would be a big help. You know, I don't think I could have done this without you.\n7 | cc-train-episode-254852:P01:T007 | Jamie | Hey, that's what friends are for. Remember when you helped me paint my house last summer?\n8 | cc-train-episode-254852:P01:T008 | Robin | Yeah, and your patio looks great with those new chairs you got.\n9 | cc-train-episode-254852:P01:T009 | Jamie | Thanks, you have a good eye for design. Maybe after we finish this wall, we can work on your backyard next.\n10 | cc-train-episode-254852:P01:T010 | Robin | That sounds like a plan. You're the best, neighbor.\n11 | cc-train-episode-254852:P01:T011 | Jamie | No, you're the best. Let's get started on that wall.\n12 | cc-train-episode-254852:P02:T001 | Jamie | Can you believe we're finally in Bali? I've been dreaming of catching these waves for months!\n13 | cc-train-episode-254852:P02:T002 | Robin | Yeah, it's pretty nice here. I'm excited to just kick back and relax on the beach.\n14 | cc-train-episode-254852:P02:T003 | Jamie | I'm glad you came with me. I know surfing isn't really your thing.\n15 | cc-train-episode-254852:P02:T004 | Robin | Well, I figured the least I could do is get a nice tan while you're out there in the water.\n16 | cc-train-episode-254852:P02:T005 | Jamie | Haha, fair enough. I'm just hoping the waves are good today.\n17 | cc-train-episode-254852:P02:T006 | Robin | Hey, speaking of things we've been meaning to do, how's that wall coming along?\n18 | cc-train-episode-254852:P02:T007 | Jamie | Oh, I finished it last week. It wasn't too difficult, actually. I'm just happy I could help you out.\n19 | cc-train-episode-254852:P02:T008 | Robin | That's awesome, man. You really are the best Jamie guy could ask for.\n20 | cc-train-episode-254852:P02:T009 | Jamie | Thanks, man. And hey, if you ever need help with anything else, you know I'm always here for you.\n21 | cc-train-episode-254852:P02:T010 | Robin | I appreciate that. But right now, I think I'm gonna go grab a drink and enjoy this beautiful weather. You coming?\n22 | cc-train-episode-254852:P02:T011 | Jamie | Absolutely. Let's go.\n23 | cc-train-episode-254852:P03:T001 | Jamie | You know, Robin, I realized something recently. I never thought I would be able to make it in the city, but somehow I did it.\n24 | cc-train-episode-254852:P03:T002 | Robin | Really? I always thought you were capable of anything, Jamie.\n25 | cc-train-episode-254852:P03:T003 | Jamie | It was a tough challenge. There were so many obstacles that I had to overcome. But I persevered and finally achieved my goals.\n26 | cc-train-episode-254852:P03:T004 | Robin | That's amazing, Jamie. What kept you going when it got tough?\n27 | cc-train-episode-254852:P03:T005 | Jamie | Honestly, having your support helped a lot. Remember all those times when you helped me with my own obstacles? It motivated me to keep pushing forward.\n28 | cc-train-episode-254852:P03:T006 | Robin | Of course, Jamie. I will always be here for you. Do you think your success in the city has opened up new opportunities for you?\n29 | cc-train-episode-254852:P03:T007 | Jamie | Definitely. I've already been offered some exciting job opportunities that I never would have had if I hadn't taken on this challenge.\n30 | cc-train-episode-254852:P03:T008 | Robin | That's fantastic! And speaking of challenges, do you remember the time we went to Bali together? You wanted to surf and I wanted to tan.\n31 | cc-train-episode-254852:P03:T009 | Jamie | How could I forget? That was such a fun trip. We should plan another adventure soon.\n32 | cc-train-episode-254852:P04:T001 | Jamie | *takes a deep breath* I'm actually feeling pretty anxious today.\n33 | cc-train-episode-254852:P04:T002 | Robin | Oh no, what's going on?\n34 | cc-train-episode-254852:P04:T003 | Jamie | I don't know, it's just this feeling in my chest that won't go away.\n35 | cc-train-episode-254852:P04:T004 | Robin | Is there anything in particular that's bothering you?\n36 | cc-train-episode-254852:P04:T005 | Jamie | Not really, just a general sense of unease. Maybe it's just stress from work.\n37 | cc-train-episode-254852:P04:T006 | Robin | Well, you know I'm here if you need anything. And if work is getting too overwhelming, maybe it's time for a vacation.\n38 | cc-train-episode-254852:P04:T007 | Jamie | *smiling* Speaking of vacations, remember that trip we took to Bali?\n39 | cc-train-episode-254852:P04:T008 | Robin | Oh, how could I forget? You were surfing every day and I was lounging in the sun with my book.\n40 | cc-train-episode-254852:P04:T009 | Jamie | It was a great trip. I think we should plan another one soon.\n41 | cc-train-episode-254852:P04:T010 | Robin | Definitely. But in the meantime, let's focus on getting you to feel better. Have you tried meditating or doing some yoga?\n42 | cc-train-episode-254852:P04:T011 | Jamie | Not recently, but that's a good idea. I'll give it a try.\n43 | cc-train-episode-254852:P04:T012 | Robin | And remember, you don't have to go through this alone. We're friends for a reason.\n44 | cc-train-episode-254852:P04:T013 | Jamie | Thanks, I really appreciate it. You always know how to make me feel better.\n45 | cc-train-episode-254852:P04:T014 | Robin | It's what friends are for. And hey, speaking of overcoming challenges, remember when you broke through that city you never thought you could?\n46 | cc-train-episode-254852:P04:T015 | Jamie | *laughs* That was a tough one, but I'm glad I didn't give up. It taught me a lot about perseverance.\n47 | cc-train-episode-254852:P04:T016 | Robin | Exactly. You've got this, whatever it is that's making you anxious. You've overcome harder things before.\n48 | cc-train-episode-254852:P04:T017 | Jamie | *nodding* You're right. Thanks again for being such a great friend.\n49 | cc-train-episode-254852:P05:T001 | Jamie | Hey, I just went for a walk around the neighborhood.\n50 | cc-train-episode-254852:P05:T002 | Robin | Oh, how was it?\n51 | cc-train-episode-254852:P05:T003 | Jamie | It was nice. I saw some beautiful flowers and heard some birds singing.\n52 | cc-train-episode-254852:P05:T004 | Robin | That sounds lovely. Did you go far?\n53 | cc-train-episode-254852:P05:T005 | Jamie | I walked down the street and around the block. It's a nice way to clear my mind.\n54 | cc-train-episode-254852:P05:T006 | Robin | I should do that sometime, take a break from all the hustle and bustle.\n55 | cc-train-episode-254852:P05:T007 | Jamie | Yeah, it's really refreshing. Have you ever gone for walks around here?\n56 | cc-train-episode-254852:P05:T008 | Robin | Not really, but I should start. It's amazing how much we can miss when we're rushing around.\n57 | cc-train-episode-254852:P05:T009 | Jamie | Definitely. It's also a good way to get some exercise and fresh air.\n58 | cc-train-episode-254852:P05:T010 | Robin | Speaking of exercise, have you been surfing lately?\n59 | cc-train-episode-254852:P05:T011 | Jamie | Yeah, I went last weekend. The waves were amazing.\n60 | cc-train-episode-254852:P05:T012 | Robin | I'm jealous. I still need to work on my tan though.\n61 | cc-train-episode-254852:P05:T013 | Jamie | We should plan another trip to Bali soon. You can get your tan, and I can surf.\n62 | cc-train-episode-254852:P05:T014 | Robin | That sounds like a plan. Remember when we went to Bali last time? That was a great trip.\n63 | cc-train-episode-254852:P05:T015 | Jamie | Yeah, it was. And remember when you broke through your city challenges? That was an impressive achievement.\n64 | cc-train-episode-254852:P05:T016 | Robin | Thanks, I still can't believe I did it. But sometimes I still feel anxious, like you were talking about earlier.\n65 | cc-train-episode-254852:P05:T017 | Jamie | Yeah, I hear you. It's important to take a break and clear your mind sometimes. Maybe we can plan a walk together next time.\n66 | cc-train-episode-254852:P05:T018 | Robin | That sounds great. Thanks for always being there for me, neighbor.\n67 | cc-train-episode-254852:P05:T019 | Jamie | Of course, anytime. That's what friends and neighbors are for.\n68 | R01:S01:T001 | Jamie | Hey, I just got back from the hardware store. Here's the cement and bricks we needed for the wall.\n69 | R01:S01:T002 | Robin | Great! I was just about to call you to check if you were back. Thanks for getting this so quickly.\n70 | R01:S01:T003 | Jamie | No problem, I figured we should get started right away. Let me set up the bricks while you mix the cement.\n71 | R01:S01:T004 | Robin | Sure thing. I remember when we painted your house last summer, and I couldn't believe how fast you got that done.\n72 | R01:S01:T005 | Jamie | That was a lot of fun, actually. I think we made a good team back then. This wall should be no problem.\n73 | R01:S01:T006 | Robin | I still can't believe you got those chairs for your patio. They really transformed the space.\n74 | R01:S01:T007 | Jamie | They were a steal, and I'm glad you liked them. I'm just happy I could help you out with this wall now.\n75 | R01:S01:T008 | Robin | You're the best, Jamie. I don't know what I would have done without you.\n76 | R01:S01:T009 | Jamie | Come on, we're not done yet. Let's get this wall up before the sun goes down.\n77 | R01:S01:T010 | Robin | Alright, let's do it. I'll mix the cement, and you lay the bricks. We've got this.\n78 | R01:S01:T011 | Jamie | First brick down. This is going to be a solid wall, I can feel it.\n79 | R01:S01:T012 | Robin | Yeah, and I can already see the progress. You're really good at this, Jamie.\n80 | R01:S01:T013 | Jamie | Thanks, I've had a lot of practice. Remember when we built that fence for your garden last year?\n81 | R01:S01:T014 | Robin | How could I forget? That was a mess, but you made it look like a pro. This wall is going to be just as good.\n82 | R01:S02:T001 | Jamie | Hey, I was thinking—what if we go to Bali again in two weeks? I heard the surf season is picking up, and I'd love to catch some waves.\n83 | R01:S02:T002 | Robin | Two weeks? That's soon. Let me check my calendar... Yeah, I'm free that whole week. That sounds perfect.\n84 | R01:S02:T003 | Jamie | Awesome, I'll start booking the flights. I know a few places that have good surf conditions and nice beaches.\n85 | R01:S02:T004 | Robin | You always know the best spots. I'll just make sure I have time off from work. I can't wait to get some sun.\n86 | R01:S02:T005 | Jamie | I'm glad you're excited. I think we should plan to stay at the same resort we did last time. It was great.\n87 | R01:S02:T006 | Robin | Yeah, I remember the view from the balcony. It was like the whole ocean was ours. I'll message the resort and confirm availability.\n88 | R01:S02:T007 | Jamie | I'll handle the flights and accommodation. What about the rest of the trip? Any ideas for activities or places to visit?\n89 | R01:S02:T008 | Robin | I was thinking of checking out some local markets and maybe a cultural tour. I want to make the most of it this time.\n90 | R01:S02:T009 | Jamie | Cultural tours are a good idea. I can look up some options. Oh, and I found a surf instructor who's available for lessons during the trip.\n91 | R01:S02:T010 | Robin | That's awesome. I'll be ready with my sunscreen. I want to get that tan you always tease me about.\n92 | R01:S02:T011 | Jamie | You're going to love it. I'll make sure we have time for both the surf and the relaxation. This is going to be the best trip yet.\n93 | R01:S02:T012 | Robin | I can't wait. Two weeks from now, I'll be packing my beach gear and getting ready for some fun.\n94 | R01:S02:T013 | Jamie | I'll send you the details as soon as I have them. Let's make this a memorable trip, just like last time.\n95 | R01:S02:T014 | Robin | Deal. I'm already counting down the days. Thanks for making this happen, Jamie.\n96 | R01:S03:T001 | Jamie | Hey, I started meditating every morning like you suggested. It's been a few days now, and I actually feel more relaxed.\n97 | R01:S03:T002 | Robin | That's great to hear. How does it feel? I've been meaning to try it too, but I haven't had the time.\n98 | R01:S03:T003 | Jamie | It's really calming. I sit for ten minutes, breathe deeply, and just let my thoughts flow. It helps me start the day with a clear mind.\n99 | R01:S03:T004 | Robin | I wish I had that kind of discipline. Maybe I can join you sometime. I could use a break from all the stress at work.\n100 | R01:S03:T005 | Jamie | You should. I can show you how I do it. It's not too hard once you get into the rhythm.\n101 | R01:S03:T006 | Robin | I appreciate you being there for me, Jamie. I know I can always count on you to help me through tough times.\n102 | R01:S03:T007 | Jamie | That's what friends are for. I remember when you helped me with the wall, and now I'm helping you with this meditation thing.\n103 | R01:S03:T008 | Robin | You're right. We've always had each other's backs. I think I'll give it a try this week.\n104 | R01:S03:T009 | Jamie | I'll be here to guide you. It's not about being perfect, just about taking a few minutes for yourself.\n105 | R01:S03:T010 | Robin | I like that. I've been feeling a bit overwhelmed lately, but I think this could help. Thanks for the suggestion.\n106 | R01:S03:T011 | Jamie | No problem. I'm glad it's working for you. Maybe we can even do it together sometime, like a morning meditation session on the porch.\n107 | R01:S03:T012 | Robin | That sounds like a plan. I'll bring my coffee and you bring the calm. We'll be the best duo in Bali.\n108 | R01:S03:T013 | Jamie | Exactly. I think it's going to be a great way to start the day. I'm already looking forward to it.\n109 | R01:S03:T014 | Robin | Me too. I'll make sure I'm ready. Thanks again, Jamie. You're always there for me.\nReturn JSON only.",
+    "prompt_sha256": "706942020dfc56219f0ab8b5d4e91ac0c323fab7ebcf3a118584315ae14be43d",
+    "dialogue_turn_count": 109,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-254852:P02:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-254852:P03:T009"
+          ],
+          "after_state": [
+            "cc-train-episode-254852:P04:T011"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-254852:P03:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-254852:P03:T005"
+          ],
+          "after_state": [
+            "cc-train-episode-254852:P03:T007"
+          ]
+        },
+        "discriminative_variable": "friendship support",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          23,
+          27,
+          29
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S01:T001"
+          ],
+          "trigger": [
+            "R01:S01:T009"
+          ],
+          "after_state": [
+            "R01:S01:T011"
+          ]
+        },
+        "discriminative_variable": "project progress",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          68,
+          76,
+          78
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

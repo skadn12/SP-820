@@ -1,0 +1,111 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I003", "intent_type": "temporal_evolution"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I003", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-148314:P01:T001 | Emily | Hey there, how's it going?
+cc-train-episode-148314:P01:T002 | David | Pretty good, how about you?
+cc-train-episode-148314:P01:T003 | Emily | I'm doing well. I've really enjoyed getting involved in the community here in Shepherdstown.
+cc-train-episode-148314:P01:T004 | David | That's great to hear. What have you been doing to get involved?
+cc-train-episode-148314:P01:T005 | Emily | I've been volunteering with local organizations and attending town events. It's been fun to meet new people and learn more about the area.
+cc-train-episode-148314:P01:T006 | David | Have you found anything that you particularly enjoy doing?
+cc-train-episode-148314:P01:T007 | Emily | Well, I've started playing in a local pickup basketball game on Sundays. It's been a great way to get some exercise and meet new people.
+cc-train-episode-148314:P01:T008 | David | That sounds like fun. And I heard you started dating one of the local girls?
+cc-train-episode-148314:P01:T009 | Emily | Yes, I did. I've been seeing Sarah for a few months now and it's been going really well.
+cc-train-episode-148314:P01:T010 | David | That's great. I think it's important to have someone local to show you around and introduce you to new things.
+cc-train-episode-148314:P01:T011 | Emily | Definitely. It's been a huge help having someone who knows the area so well. Plus, Sarah's just a great person to spend time with.
+cc-train-episode-148314:P01:T012 | David | Well, I'm glad you're settling in so well. Let me know if you need anything or have any questions about the town.
+cc-train-episode-148314:P02:T001 | Emily | I have to say, living in this warmer climate has been a game-changer for me. I don't miss the cold weather of Shepherdstown one bit.
+cc-train-episode-148314:P02:T002 | David | I'm glad to hear that. But I have to admit, I do miss having you around as a neighbor.
+cc-train-episode-148314:P02:T003 | Emily | I miss being there too, but this new place just suits me better. I've been able to do so much more outdoors without having to worry about the weather.
+cc-train-episode-148314:P02:T004 | David | That's understandable. But you were really involved in the community back in Shepherdstown. Have you been able to find a similar sense of community here?
+cc-train-episode-148314:P02:T005 | Emily | It's definitely different, but I have met some great people and gotten involved in some local organizations. It's not quite the same as my time in Shepherdstown, but I still feel connected to my community.
+cc-train-episode-148314:P02:T006 | David | That's great to hear. And what about Sarah? Is she with you in this new place?
+cc-train-episode-148314:P02:T007 | Emily | No, unfortunately not. Sarah and I went our separate ways a while back. But I still keep in touch with some of our mutual friends from Shepherdstown.
+cc-train-episode-148314:P02:T008 | David | I'm sorry to hear that. But it sounds like you're doing well overall. And who knows, maybe you'll find a new partner in this warm climate.
+cc-train-episode-148314:P02:T009 | Emily | Who knows indeed! I'm just taking it one day at a time and enjoying this new chapter in my life.
+cc-train-episode-148314:P03:T001 | Emily | Hi there! It's great to see you today.
+cc-train-episode-148314:P03:T002 | David | Hey, Emily! How are you doing?
+cc-train-episode-148314:P03:T003 | Emily | I'm actually doing really well. I'm in a warm place now, and I feel so much better here. The weather is not a problem for me anymore.
+cc-train-episode-148314:P03:T004 | David | That's great to hear! Where are you staying now?
+cc-train-episode-148314:P03:T005 | Emily | I'm in Florida with my sister. It's so nice here, and I'm really enjoying my time.
+cc-train-episode-148314:P03:T006 | David | I'm so glad you found a place where you can be comfortable. You always seem to adjust well no matter where you are.
+cc-train-episode-148314:P03:T007 | Emily | Well, I try to make the best of any situation. That's just something I've always done. I remember when I first moved to Shepherdstown, it didn't take me long to make friends and feel like I was a part of the community.
+cc-train-episode-148314:P03:T008 | David | Yes, I remember that. You became a real townie when you started dating Sarah.
+cc-train-episode-148314:P03:T009 | Emily | Haha, yeah. That was definitely a contributing factor. But I always felt like I belonged there, even before I met her.
+cc-train-episode-148314:P03:T010 | David | You definitely have a way of making people feel included and welcome. I always appreciated that about you.
+cc-train-episode-148314:P03:T011 | Emily | Aw, thanks. That means a lot to me. I just think it's important to treat others the way you would want to be treated.
+cc-train-episode-148314:P03:T012 | David | And you always seem to know the right thing to say in any situation.
+cc-train-episode-148314:P03:T013 | Emily | I don't know about that, but I do my best. I just want to help people and make their lives a little bit easier.
+cc-train-episode-148314:P03:T014 | David | Well, you certainly have a gift for it. I'm glad we're friends.
+cc-train-episode-148314:P03:T015 | Emily | Me too, David. It's always nice to chat with you.
+cc-train-episode-148314:P04:T001 | Emily | I can't believe how heavy this rain is! I'm getting soaked.
+cc-train-episode-148314:P04:T002 | David | Yeah, it's really coming down out there. Are you almost home?
+cc-train-episode-148314:P04:T003 | Emily | Not quite, I still have a few more blocks to go. But I just want to get inside and dry off.
+cc-train-episode-148314:P04:T004 | David | I don't blame you. Do you remember when we had that torrential downpour a few years ago? The streets were completely flooded.
+cc-train-episode-148314:P04:T005 | Emily | Oh yeah, I remember that. My basement flooded and I had to spend hours cleaning it up.
+cc-train-episode-148314:P04:T006 | David | That was a rough one. But at least you're not dealing with the cold and snow anymore, right?
+cc-train-episode-148314:P04:T007 | Emily | That's for sure. I'm so glad I decided to move to a warmer climate. I don't miss scraping ice off my car every morning.
+cc-train-episode-148314:P04:T008 | David | I bet not. But you know, I always admired how wise you were even back when we were neighbors in Shepherdstown. You had a way of putting things in perspective.
+cc-train-episode-148314:P04:T009 | Emily | Thank you, that means a lot. I just try to approach life with a positive attitude and be there for others when they need it.
+cc-train-episode-148314:P04:T010 | David | You definitely succeed at that. Speaking of which, do you need me to walk you home in this deluge?
+cc-train-episode-148314:P04:T011 | Emily | No, I'll be okay. But thanks for the offer. I'll see you around.
+cc-train-episode-148314:P05:T001 | Emily | I'm so excited! I finally got my big break and I'm going to perform at the Opera!
+cc-train-episode-148314:P05:T002 | David | That's amazing! Congratulations! What are you going to perform?
+cc-train-episode-148314:P05:T003 | Emily | I'm going to sing and dance. I've been practicing for years and this is finally my chance to show off my talent.
+cc-train-episode-148314:P05:T004 | David | I'm sure you're going to be amazing. I remember when we used to sing together in the rain.
+cc-train-episode-148314:P05:T005 | Emily | Oh yeah, I remember that! That was so much fun, even though we got drenched.
+cc-train-episode-148314:P05:T006 | David | You always have had a talent for making the best out of a bad situation. I remember when it was pouring rain and you were still walking home, determined to make it.
+cc-train-episode-148314:P05:T007 | Emily | Yeah, I don't let a little rain stop me. I have to keep pushing forward and never give up.
+cc-train-episode-148314:P05:T008 | David | And that's why you're going to be a successful artist. You have the talent, the drive, and the determination to go all the way.
+cc-train-episode-148314:P05:T009 | Emily | Thank you for your kind words. I hope this performance at the Opera leads to more opportunities in the future.
+cc-train-episode-148314:P05:T010 | David | I have no doubt that it will. You're destined for greatness!
+R01:S01:T001 | David | So, Emily, since you've moved to Florida, I was wondering how you're keeping up with the community spirit you had back in Shepherdstown.
+R01:S01:T002 | Emily | Honestly, it's been a bit of an adjustment, but I've found ways to stay connected. I still keep in touch with some of our mutual friends from Shepherdstown.
+R01:S01:T003 | David | That's good to hear. I always thought you had a real way of making Shepherdstown feel like home, even when you were just starting out.
+R01:S01:T004 | Emily | Yeah, I think Sarah really helped with that. She showed me around and introduced me to people who made me feel like I belonged.
+R01:S01:T005 | David | I remember that. You became a real townie once you started dating her. It was like you were one of us overnight.
+R01:S01:T006 | Emily | Exactly. She was the bridge between me and the community. I still miss her, but I miss the town even more.
+R01:S01:T007 | David | I can see how that would be true. But I'm glad you're still involved in local events and organizations. That must help keep you grounded.
+R01:S01:T008 | Emily | It does. I've joined a few groups here, and I even started volunteering at a community center. It's not the same as Shepherdstown, but it's close.
+R01:S01:T009 | David | That's great. It sounds like you're finding your own version of that connection, even if it's not exactly the same as before.
+R01:S01:T010 | Emily | I think that's the key. I'm not trying to recreate the past, just build something new that feels meaningful.
+R01:S01:T011 | David | You've always had a way of adapting and making the most of things. I'm sure you're doing just that here.
+R01:S01:T012 | Emily | Thanks, David. I try to carry that mindset with me wherever I go. It helps me stay positive and open to new experiences.
+R01:S01:T013 | David | And I think that's why you're so well-liked, even in a new place. People can sense that about you.
+R01:S01:T014 | Emily | I hope so. I just want to be part of something bigger than myself, even if it's not Shepherdstown anymore.
+R01:S02:T001 | David | You know, Emily, I've always thought that your time with Sarah was more than just a relationship. It was like she helped you find your place in this town.
+R01:S02:T002 | Emily | I think you're right about that. She was the one who really pushed me to get involved and meet people. Without her, I might not have felt that connection as quickly.
+R01:S02:T003 | David | That's a really insightful way to put it. It's not just about the person, but about the experiences and the people you meet through them.
+R01:S02:T004 | Emily | Exactly. Even though we're not together anymore, the memories and the friendships we built through that time still shape who I am today.
+R01:S02:T005 | David | And that's what makes you such a valuable part of Shepherdstown's story. You brought a lot of energy and warmth to the community.
+R01:S02:T006 | Emily | I hope I did. I always felt like I was just passing through at first, but Sarah helped me feel like I was part of the fabric of the town.
+R01:S02:T007 | David | She definitely did. And I think that experience with her made you more open to new people and new opportunities, even after you left.
+R01:S02:T008 | Emily | I think that's true. I still use the lessons I learned from her and the people we met to guide me in my new life.
+R01:S02:T009 | David | That's the kind of resilience and growth I've always admired in you. It's not just about where you are, but how you carry the past with you.
+R01:S02:T010 | Emily | I try to do that. I don't think I could have made it through the cold winters or the challenges of moving without that kind of support.
+R01:S02:T011 | David | And I think that's why you're doing so well now. You've got that foundation from your time with Sarah.
+R01:S02:T012 | Emily | I do. I'm not sure I'd be here without her. She was more than just a partner; she was a friend and a guide.
+R01:S02:T013 | David | That's a beautiful way to look at it. I'm glad you've found a way to honor that connection, even from afar.
+R01:S02:T014 | Emily | Me too, David. I think that's what makes life worth living—carrying the good parts of the past into the future.
+R01:S03:T001 | Emily | Hey, David! I've got some exciting news. I finally got my big break—I'm going to perform at the Opera!
+R01:S03:T002 | David | That's incredible, Emily! I'm so proud of you. What are you going to perform?
+R01:S03:T003 | Emily | I'm going to sing and dance. It's been years of practice, and this is the moment I've been waiting for.
+R01:S03:T004 | David | You've worked so hard for this. I remember when we used to sing in the rain, and I always knew you had the talent to make it big.
+R01:S03:T005 | Emily | That was a fun memory, wasn't it? I don't think I'd have ever been brave enough to sing in the rain if I hadn't met Sarah first.
+R01:S03:T006 | David | That's a great point. You've always had that kind of courage. I think this is just the beginning for you.
+R01:S03:T007 | Emily | I hope so. I'm trying to take this as a sign that I'm on the right path. I want to keep growing and sharing my art with more people.
+R01:S03:T008 | David | You're going to do just that. I can't wait to see you on that stage. It's going to be something special.
+R01:S03:T009 | Emily | Thanks, David. I was hoping you'd be the first person I told. I'd love for you to come to the performance.
+R01:S03:T010 | David | Of course I will. I wouldn't miss it for the world. You've earned this, and I want to be there to support you.
+R01:S03:T011 | Emily | That means so much to me. I know I can count on you to be in the audience, cheering me on.
+R01:S03:T012 | David | You can. I've always believed in you, even when you were just walking home in the rain, determined to make it through.
+R01:S03:T013 | Emily | I remember that. I think that determination is what's gotten me here. I'm not going to let anything stop me now.
+R01:S03:T014 | David | That's the attitude I've always admired in you. You're going to shine, Emily. I can't wait to see it.

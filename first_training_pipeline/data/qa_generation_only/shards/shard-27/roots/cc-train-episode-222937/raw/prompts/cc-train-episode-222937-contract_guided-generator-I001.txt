@@ -1,0 +1,127 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-222937:P01:T012"
+    ],
+    "trigger": [
+      "cc-train-episode-222937:P03:T011"
+    ],
+    "after_state": [
+      "cc-train-episode-222937:P04:T010"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-222937:P01:T001 | Emily | Hey, have you seen my room recently?
+cc-train-episode-222937:P01:T002 | James | No, why?
+cc-train-episode-222937:P01:T003 | Emily | I just repainted it and I think it looks great!
+cc-train-episode-222937:P01:T004 | James | Really? What color did you choose?
+cc-train-episode-222937:P01:T005 | Emily | I went with a soft blue on the walls and added some white accents.
+cc-train-episode-222937:P01:T006 | James | That sounds nice, I bet it feels like a whole new space.
+cc-train-episode-222937:P01:T007 | Emily | It really does! I feel more relaxed just being in there now.
+cc-train-episode-222937:P01:T008 | James | That's great. I've been thinking about doing some redecorating too.
+cc-train-episode-222937:P01:T009 | Emily | Oh really? What are you planning to do?
+cc-train-episode-222937:P01:T010 | James | I was thinking of adding some new artwork and maybe changing up the furniture arrangement.
+cc-train-episode-222937:P01:T011 | Emily | Sounds like fun! Let me know if you need any help with it.
+cc-train-episode-222937:P01:T012 | James | Will do, thanks!
+cc-train-episode-222937:P02:T001 | Emily | I accidentally cut myself while cooking yesterday.
+cc-train-episode-222937:P02:T002 | James | Oh no, are you okay?
+cc-train-episode-222937:P02:T003 | Emily | Yes, I washed the cut with antiseptic and put a bandage on it.
+cc-train-episode-222937:P02:T004 | James | That's good to hear. I always keep first aid supplies handy just in case something like that happens.
+cc-train-episode-222937:P02:T005 | Emily | Yeah, it's always good to be prepared. Speaking of preparation, do you remember when I repainted my room a few years ago?
+cc-train-episode-222937:P02:T006 | James | Yes, I do. Your room looked amazing after you finished painting it a new color scheme.
+cc-train-episode-222937:P02:T007 | Emily | Thank you, I was really happy with the results. It just goes to show that a little bit of effort can really make a big difference in the way a space looks and feels.
+cc-train-episode-222937:P02:T008 | James | I completely agree. It's amazing how much a fresh coat of paint or some new decor can transform a room.
+cc-train-episode-222937:P03:T001 | Emily | I'm feeling really positive about this year. I have some big goals I want to achieve.
+cc-train-episode-222937:P03:T002 | James | That's great to hear. What kind of goals do you have in mind?
+cc-train-episode-222937:P03:T003 | Emily | Well, I want to start a small business on the side. I've always had a passion for selling vintage clothing, and I think it's time to turn that passion into a source of income.
+cc-train-episode-222937:P03:T004 | James | That's exciting! Have you researched the market and competition yet?
+cc-train-episode-222937:P03:T005 | Emily | Yes, I have. I know it won't be easy, but I'm willing to put in the effort. I've also been networking with some people who have experience in the industry.
+cc-train-episode-222937:P03:T006 | James | That's a smart move. It's always good to have people you can learn from and bounce ideas off of. I have no doubt that you'll be successful.
+cc-train-episode-222937:P03:T007 | Emily | Thank you for the confidence! I'm also going to continue working on my personal development. I want to learn new skills and hone the ones I already have.
+cc-train-episode-222937:P03:T008 | James | That's a great mindset to have. Learning and growing never stops, no matter how old we are. I remember when you repainted your room, and it looked amazing. You have a great eye for design.
+cc-train-episode-222937:P03:T009 | Emily | Yeah, that was a fun project. It's always nice to make your living space feel fresh and new. And speaking of fresh, remember when I cut myself and had to put a bandage on it?
+cc-train-episode-222937:P03:T010 | James | Oh yeah, I remember. You took good care of that cut and it healed nicely.
+cc-train-episode-222937:P03:T011 | Emily | It did! And that's the same attitude I'm taking towards my goals this year. I'm going to take the steps needed to achieve them and stay positive in the process.
+cc-train-episode-222937:P03:T012 | James | I have no doubt that you'll do just that. Keep that positive energy going and great things will happen for you.
+cc-train-episode-222937:P04:T001 | Emily | Hey, James, have you noticed something different about your behavior lately?
+cc-train-episode-222937:P04:T002 | James | What do you mean?
+cc-train-episode-222937:P04:T003 | Emily | Well, you've been keeping to yourself a lot and your grades have been slipping.
+cc-train-episode-222937:P04:T004 | James | Oh, yeah. I don't know, I just haven't been feeling like myself lately.
+cc-train-episode-222937:P04:T005 | Emily | Is there anything I can do to help?
+cc-train-episode-222937:P04:T006 | James | I don't know. I just feel really lost lately.
+cc-train-episode-222937:P04:T007 | Emily | Have you thought about talking to someone about it? Like a school counselor or a therapist?
+cc-train-episode-222937:P04:T008 | James | No, I haven't really considered that.
+cc-train-episode-222937:P04:T009 | Emily | It might be helpful to talk to someone about what you're going through. I know it can be scary to ask for help, but it could make a big difference.
+cc-train-episode-222937:P04:T010 | James | Yeah, maybe you're right. I'll think about it. Thanks for bringing it up.
+cc-train-episode-222937:P04:T011 | Emily | Of course, I'm here for you if you need anything. And remember, there's nothing wrong with asking for help.
+cc-train-episode-222937:P04:T012 | James | Thanks, Emily. You're a good friend.
+cc-train-episode-222937:P04:T013 | Emily | No problem, that's what neighbors are for. Remember when I was feeling down a few years ago and you helped me through it?
+cc-train-episode-222937:P04:T014 | James | Yeah, I remember.
+cc-train-episode-222937:P04:T015 | Emily | It's important to have someone to talk to when things get tough. So, if you ever need to vent or just talk things out, I'm here for you.
+cc-train-episode-222937:P04:T016 | James | Thanks, that means a lot. I'll keep that in mind.
+cc-train-episode-222937:P05:T001 | Emily | I feel hopeful about my crusade against drugs. I've been talking to students and handing out pamphlets.
+cc-train-episode-222937:P05:T002 | James | That's a great initiative, Emily. What motivated you to start this campaign?
+cc-train-episode-222937:P05:T003 | Emily | Well, I saw firsthand how drug addiction can ruin lives, and I wanted to do something to prevent it from happening to others.
+cc-train-episode-222937:P05:T004 | James | That's very noble of you, Emily. Have you received any support from the community?
+cc-train-episode-222937:P05:T005 | Emily | Yes, I called a town hall meeting and some community members came out to support me. It was great to see that people care.
+cc-train-episode-222937:P05:T006 | James | That's wonderful news, Emily. I hope your campaign will make a positive impact in our community.
+cc-train-episode-222937:P05:T007 | Emily | Thank you, James. I'm hoping to make a difference and help keep our community safe.
+cc-train-episode-222937:P05:T008 | James | I have no doubt that you will, Emily. Your determination and positive attitude will go a long way in achieving your goals.
+cc-train-episode-222937:P05:T009 | Emily | Thank you for your encouragement, James. I really appreciate it.
+cc-train-episode-222937:P05:T010 | James | Of course, Emily. We're all in this together and we need to support each other.
+R01:S01:T001 | Emily | Hey James, I was thinking about the redecorating project we talked about earlier. I’ve got some ideas about the artwork we could hang and how to rearrange the furniture.
+R01:S01:T002 | James | That’s awesome, Emily. I really appreciate you taking the time to think about it. I know you have a great eye for design.
+R01:S01:T003 | Emily | Thanks! I’ve been looking through some galleries online and found a few pieces that might work well with the soft blue walls.
+R01:S01:T004 | James | I’m glad you’re excited about it. I’ve been feeling a bit overwhelmed with the idea, but your help would make it so much easier.
+R01:S01:T005 | Emily | Of course, I’m happy to help. I just want to make sure we’re on the same page about what we’re aiming for.
+R01:S01:T006 | James | Yeah, let’s make it a cozy and modern look. I think we can do that together.
+R01:S01:T007 | Emily | I like that plan. I’ll bring some paint and tools over next weekend if that works for you.
+R01:S01:T008 | James | Next weekend sounds perfect. I’ll clear out some space and get the furniture ready to move.
+R01:S01:T009 | Emily | Great! I’ll also bring some samples of the artwork I found so we can pick the ones we like best.
+R01:S01:T010 | James | That’s thoughtful of you. I’m really looking forward to working on this with you.
+R01:S01:T011 | Emily | Me too! It’s going to be fun, and I think it’ll make your space feel even more like home.
+R01:S01:T012 | James | I hope so. I’ve been feeling a bit stuck lately, but this project might be just what I need to get back on track.
+R01:S01:T013 | Emily | I think it will. And if you ever need help with anything else, just let me know.
+R01:S01:T014 | James | Thanks, Emily. I really appreciate your support. Let’s get started next weekend!
+R01:S02:T001 | Emily | James, I was just thinking about the anti-drug campaign I started. It’s been going better than I expected, actually.
+R01:S02:T002 | James | That’s great to hear. I’ve been following your progress and I think it’s really important what you’re doing.
+R01:S02:T003 | Emily | I’m glad you think so. I’ve been talking to students and handing out pamphlets, and it’s been a good way to start the conversation.
+R01:S02:T004 | James | I remember how passionate you were about it. It’s inspiring to see you take such a stand.
+R01:S02:T005 | Emily | Thanks. I’ve also been reaching out to local community leaders, and they’ve been supportive too.
+R01:S02:T006 | James | That’s really encouraging. I’ve been thinking about how I can help more directly.
+R01:S02:T007 | Emily | Oh, that’s good to hear. I was wondering if you’d be interested in helping me distribute pamphlets at the high school next week.
+R01:S02:T008 | James | Absolutely, I’d be happy to help. I can even offer to set up a table in the cafeteria during lunch hour.
+R01:S02:T009 | Emily | That would be amazing! The students are more likely to listen to someone they know, and I think your presence would make a big difference.
+R01:S02:T010 | James | I’m in. I’ll let you know when I can commit to the time. It’s important to me that we make this campaign work.
+R01:S02:T011 | Emily | Thanks, James. I really appreciate you stepping up like this. It means a lot to me.
+R01:S02:T012 | James | You’re doing something really meaningful, Emily. I want to be part of it.
+R01:S02:T013 | Emily | I’m so glad you feel that way. Let’s make sure we have enough pamphlets and maybe some posters ready for the event.
+R01:S02:T014 | James | I’ll help with that too. I can even ask around if anyone else wants to join us.
+R01:S03:T001 | Emily | James, I’ve been working on my vintage clothing business, and I think I’m getting closer to launching it.
+R01:S03:T002 | James | That’s exciting! I remember how passionate you were about it. How’s the sample collection coming along?
+R01:S03:T003 | Emily | It’s almost done. I’ve been curating pieces from different eras and making sure they all have a cohesive look.
+R01:S03:T004 | James | That sounds like a lot of work. I’m proud of you for taking this step.
+R01:S03:T005 | Emily | Thanks. I’ve also been learning how to take better photos of the items for my online store.
+R01:S03:T006 | James | That’s a smart move. You’ll need high-quality images to attract buyers.
+R01:S03:T007 | Emily | Exactly. I’ve been practicing with my camera and even took some classes online to improve my skills.
+R01:S03:T008 | James | I can see you’re really serious about this. Have you thought about where you’ll sell the items?
+R01:S03:T009 | Emily | I’m planning to start with an online store, but I also want to partner with local boutiques to showcase the collection in person.
+R01:S03:T010 | James | That’s a great idea. I know a few boutique owners who might be interested. I can introduce you to them.
+R01:S03:T011 | Emily | That would be so helpful! I’ve been trying to network, but it’s easier with someone like you who already has connections.
+R01:S03:T012 | James | I’d be happy to help. It’s amazing how far you’ve come with this project. I think you’ll do great.
+R01:S03:T013 | Emily | I hope so. I’ve been treating this like the time I cut myself while cooking—taking the necessary steps and staying positive.
+R01:S03:T014 | James | That’s a good way to think about it. You’ve always had that determination, and I know this will be no different.

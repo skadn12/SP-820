@@ -1,0 +1,125 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-225575:P02:T003"
+    ],
+    "trigger": [
+      "cc-train-episode-225575:P04:T001"
+    ],
+    "after_state": [
+      "cc-train-episode-225575:P04:T012"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-225575:P01:T001 | Emily | Hey, have you seen this beautiful wooden box? I got it for John's birthday gift.
+cc-train-episode-225575:P01:T002 | James | Wow, that's so thoughtful of you. I'm sure he'll love it.
+cc-train-episode-225575:P01:T003 | Emily | Yeah, I know he loves handmade stuff and this box is intricately carved. Plus, it's small enough to carry around.
+cc-train-episode-225575:P01:T004 | James | That's perfect. I'm sure he'll cherish it forever. By the way, did you decide on what to get for Amy's wedding?
+cc-train-episode-225575:P01:T005 | Emily | Not yet. I'm still thinking about it, maybe some personalized gifts.
+cc-train-episode-225575:P01:T006 | James | I think that's a great idea. It's always better to go for something unique and personalized than just picking up something off the shelf.
+cc-train-episode-225575:P01:T007 | Emily | Yeah, I believe that too. It always shows how much you care when you put some thought and effort into a gift.
+cc-train-episode-225575:P01:T008 | James | Absolutely. I remember how happy I was when you gave me that beautiful painting on my last birthday.
+cc-train-episode-225575:P01:T009 | Emily | I'm glad you liked it. I think personalizing gifts and making them unique is the best way to make someone feel special.
+cc-train-episode-225575:P02:T001 | Emily | Hey, James! Guess what I did last night?
+cc-train-episode-225575:P02:T002 | James | What did you do?
+cc-train-episode-225575:P02:T003 | Emily | I spent the whole night studying English grammar and practicing conversation skills.
+cc-train-episode-225575:P02:T004 | James | That's impressive! What motivated you to do that?
+cc-train-episode-225575:P02:T005 | Emily | Well, I'm determined to become fluent in the language. I want to be able to speak it confidently and fluently.
+cc-train-episode-225575:P02:T006 | James | That's a great goal to have. Are you making any progress towards it?
+cc-train-episode-225575:P02:T007 | Emily | Yes, I review my progress often to ensure that I am making progress. I think I'm making good progress so far.
+cc-train-episode-225575:P02:T008 | James | That's excellent, Emily. Keep up the good work.
+cc-train-episode-225575:P02:T009 | Emily | Thanks, James. I'm really enjoying learning English and I think it's important to keep practicing.
+cc-train-episode-225575:P02:T010 | James | I agree. Speaking English fluently can open up a lot of opportunities for you.
+cc-train-episode-225575:P02:T011 | Emily | Absolutely. Speaking of opportunities, I'm hoping to use my English skills to study abroad someday.
+cc-train-episode-225575:P02:T012 | James | That would be amazing! Where would you like to go?
+cc-train-episode-225575:P02:T013 | Emily | I haven't decided yet, but I'm considering some English-speaking countries like the UK, Canada or Australia.
+cc-train-episode-225575:P02:T014 | James | Sounds like a great plan, Emily. I'm sure you'll achieve your goal of becoming fluent in English and studying abroad.
+cc-train-episode-225575:P03:T001 | Emily |  I went swimming yesterday, it was so refreshing.
+cc-train-episode-225575:P03:T002 | James |  Really? I'm not much of a swimmer myself, but I hear it's a great workout.
+cc-train-episode-225575:P03:T003 | Emily |  Oh, it definitely is. But for me, it's more about the feeling of being in the water. It's like all my stress just melts away.
+cc-train-episode-225575:P03:T004 | James |  That sounds amazing. I could use something like that right about now.
+cc-train-episode-225575:P03:T005 | Emily |  You should come with me sometime! We could make it a regular thing.
+cc-train-episode-225575:P03:T006 | James |  I might just take you up on that. It wouldn't hurt to add some exercise into my routine, and swimming sounds like a fun way to do it.
+cc-train-episode-225575:P03:T007 | Emily |  Definitely! Plus, it's a great way to beat the heat during these hot summer months.
+cc-train-episode-225575:P04:T001 | Emily | I can't spell out loud.
+cc-train-episode-225575:P04:T002 | James | What do you mean you can't spell out loud?
+cc-train-episode-225575:P04:T003 | Emily | I mean, when someone asks me to spell a word, I freeze up and can't do it out loud.
+cc-train-episode-225575:P04:T004 | James | Ah, I see. Have you tried practicing spelling words out loud to improve your skills?
+cc-train-episode-225575:P04:T005 | Emily | Yes, that's exactly what I've been doing. It's been helping me a lot.
+cc-train-episode-225575:P04:T006 | James | That's great to hear! How often do you practice?
+cc-train-episode-225575:P04:T007 | Emily | I try to practice every day for at least 30 minutes.
+cc-train-episode-225575:P04:T008 | James | That's a good amount of practice time. Do you find it easier now to spell out loud?
+cc-train-episode-225575:P04:T009 | Emily | I'm definitely making progress. I still have some difficulty with certain words, but overall it's getting easier for me.
+cc-train-episode-225575:P04:T010 | James | That's awesome. Keep up the good work! By the way, have you been able to practice your English conversation skills as well?
+cc-train-episode-225575:P04:T011 | Emily | Yes, I've been practicing every day. I'm determined to become fluent in the language.
+cc-train-episode-225575:P04:T012 | James | That's great to hear. It's important to have a goal and work towards it. And how about swimming? Have you been able to go for a swim lately?
+cc-train-episode-225575:P04:T013 | Emily | Yes, I actually went for a swim yesterday. It was so refreshing and peaceful.
+cc-train-episode-225575:P04:T014 | James | I'm jealous! It sounds like a great way to relax and unwind. But it's impressive that you're prioritizing your studies and personal development as well.
+cc-train-episode-225575:P04:T015 | Emily | Thanks, I believe it's important to work on all aspects of myself.
+cc-train-episode-225575:P05:T001 | Emily | I had so much fun at the party last night! Did you hear my jokes? I had everyone laughing!
+cc-train-episode-225575:P05:T002 | James | Yes, I heard them. You were definitely the life of the party.
+cc-train-episode-225575:P05:T003 | Emily | I just love making people laugh. It's a great feeling when everyone is enjoying themselves.
+cc-train-episode-225575:P05:T004 | James | I can tell. You were telling jokes non-stop. Do you always try to be the center of attention?
+cc-train-episode-225575:P05:T005 | Emily | Well, not always. But I do love being surrounded by people and making them laugh. It's just my personality, I guess.
+cc-train-episode-225575:P05:T006 | James | That's understandable. But it's important to remember to give others a chance to speak and share their own jokes too.
+cc-train-episode-225575:P05:T007 | Emily | You're right. I'll definitely keep that in mind for next time. Hey, speaking of improving myself, I've been practicing spelling out loud so I can get better at it. It's been challenging, but I think I'm making progress.
+cc-train-episode-225575:P05:T008 | James | That's great to hear! It's always good to work on improving yourself. And I remember you were studying English grammar and conversation skills. How's that been going?
+cc-train-episode-225575:P05:T009 | Emily | It's been going well, actually. I've been reviewing my progress often and I think I'm slowly getting better. It's my goal to become fluent in the language.
+cc-train-episode-225575:P05:T010 | James | That's an impressive goal. Keep up the good work! And maybe you can even tell some jokes in English once you become fluent.
+cc-train-episode-225575:P05:T011 | Emily | Ha! That's a good idea. I'll definitely try that out. Thanks for the encouragement, it means a lot.
+R01:S01:T001 | Emily | James, I've been working really hard on my English, but I still feel like I need more practice with speaking.
+R01:S01:T002 | James | I understand, Emily. You're already doing great with your studies and spelling practice. Maybe we can set up some time to talk more in English.
+R01:S01:T003 | Emily | That would be amazing! I need someone to help me with pronunciation and sentence structure.
+R01:S01:T004 | James | How about we meet every Saturday morning? That way, you can practice regularly without it getting too overwhelming.
+R01:S01:T005 | Emily | Saturday mornings? I think I can manage that. It would be so helpful to have someone correct me as I go.
+R01:S01:T006 | James | I'm happy to help. It's also a good way for me to keep up with my own language skills, honestly.
+R01:S01:T007 | Emily | You're too kind. I just hope I don't bore you with my mistakes.
+R01:S01:T008 | James | Not at all. Mistakes are part of the learning process. I'm here to support you, not judge you.
+R01:S01:T009 | Emily | Thanks, James. I really appreciate that. I want to be fluent enough to study abroad, you know.
+R01:S01:T010 | James | I know, and I believe you can do it. Just keep showing up and practicing. I'll be there every Saturday.
+R01:S01:T011 | Emily | That's exactly what I need. A consistent schedule and a good listener. I'm excited to start.
+R01:S01:T012 | James | Me too. Let's make it a habit. I'll bring some books or maybe we can even do some role-playing.
+R01:S01:T013 | Emily | Role-playing sounds fun. I can practice different scenarios, like ordering food or asking for directions.
+R01:S01:T014 | James | Perfect. We'll start next week. I'll see you then, Emily.
+R01:S02:T001 | Emily | James, I was thinking about what you said about swimming. It really does help me relax, especially in the summer heat.
+R01:S02:T002 | James | I'm glad you're enjoying it. I was wondering if you'd like to make it a regular thing, like a weekly activity.
+R01:S02:T003 | Emily | That sounds great! I was actually thinking of doing it every Saturday afternoon. What do you say?
+R01:S02:T004 | James | Saturday afternoon? That works for me. I can meet you at the community pool near your apartment.
+R01:S02:T005 | Emily | The community pool? I can be there by 3:30. I'll bring my towel and swimsuit every week.
+R01:S02:T006 | James | I'll bring my own gear. It's a good way to stay active and cool off during the summer.
+R01:S02:T007 | Emily | I'm so glad you're on board. It's going to be a nice way to spend time together and stay healthy.
+R01:S02:T008 | James | Absolutely. I think it's a win-win for both of us. You get to practice your English, and I get to enjoy some exercise.
+R01:S02:T009 | Emily | That's a great way to look at it. I'll make sure I'm ready for our first session next Saturday.
+R01:S02:T010 | James | I'll be there. Just don't forget to bring your sense of humor too—it might come in handy during our swim.
+R01:S02:T011 | Emily | Ha! I won't. I'll try to keep it light and fun. I promise I'll try not to monopolize the conversation this time.
+R01:S02:T012 | James | That's a good goal. I'll be sure to speak up if I need to. Let's make this a habit, Emily.
+R01:S02:T013 | Emily | Deal. I can't wait for our first swim together. It's going to be a great way to start the weekend.
+R01:S02:T014 | James | I'm looking forward to it. See you Saturday, then.
+R01:S03:T001 | Emily | James, I've been thinking about what you said at the party about listening more. I realized I tend to talk a lot and not always pay attention to others.
+R01:S03:T002 | James | That's a common issue, Emily. It's easy to get caught up in your own energy, but listening is just as important as speaking.
+R01:S03:T003 | Emily | You're right. I want to be more balanced in my social interactions. I don't want to be the only one talking all the time.
+R01:S03:T004 | James | Exactly. If you're aiming to study abroad, being a good listener will help you connect better with people in different cultures.
+R01:S03:T005 | Emily | That's a good point. I'll try to be more mindful of others' contributions in conversations.
+R01:S03:T006 | James | I think you'll do great. Just take it one step at a time. It's not about being perfect, it's about being present.
+R01:S03:T007 | Emily | I like that. Being present. I'll work on that. Maybe I can even ask more questions during conversations.
+R01:S03:T008 | James | Yes, asking questions is a great way to show you're listening and interested in what others have to say.
+R01:S03:T009 | Emily | I'll try that. I want to be more balanced and not just focused on my own jokes or stories.
+R01:S03:T010 | James | That's a mature and thoughtful approach. I'm proud of you for recognizing that and wanting to improve.
+R01:S03:T011 | Emily | Thanks, James. I know I can be a bit overzealous sometimes, but I'm trying to be more aware of others.
+R01:S03:T012 | James | You're already making progress. Keep up the good work with your language skills and your social habits.
+R01:S03:T013 | Emily | I will. I'm really grateful for your support and advice. It means a lot to me.
+R01:S03:T014 | James | You're welcome, Emily. I believe in you and your ability to grow. Let's keep pushing forward together.

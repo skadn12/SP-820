@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-50175:P01:T001 | Daniel | I believe that as a man, it's important to always uphold certain values and principles, especially when it comes to treating women with respect and dignity.\n2 | cc-train-episode-50175:P01:T002 | Grace | I couldn't agree more. It's refreshing to see a man who truly embodies those qualities. \n3 | cc-train-episode-50175:P01:T003 | Daniel | Thank you, my dear. It's not always easy, but I believe it's worth it in the end. \n4 | cc-train-episode-50175:P01:T004 | Grace | Absolutely. And I think it sets a great example for our children too, to see their father treating others with kindness and respect. \n5 | cc-train-episode-50175:P01:T005 | Daniel | Yes, I hope that by leading by example, they'll go on to become compassionate and considerate people as well. \n6 | cc-train-episode-50175:P01:T006 | Grace | I have no doubt they will. And I'm grateful every day for having such a wonderful partner by my side. \n7 | cc-train-episode-50175:P01:T007 | Daniel | Likewise, dear. It's a privilege to be your Daniel and I'll always strive to be the best version of myself for you and our family. \n8 | cc-train-episode-50175:P01:T008 | Daniel | Speaking of being the best version of ourselves, I wanted to revisit our conversation about finances. Have you had a chance to take a look at that budgeting app I mentioned last time? \n9 | cc-train-episode-50175:P01:T009 | Grace | Yes, I have actually. It seems like a great tool to help us stay accountable with our spending and saving. \n10 | cc-train-episode-50175:P01:T010 | Daniel | I'm glad to hear that. I think it's important that we both take an active role in managing our finances, especially as we plan for our future. \n11 | cc-train-episode-50175:P01:T011 | Grace | Agreed. And I think using the app together will make us more mindful of our spending habits. \n12 | cc-train-episode-50175:P01:T012 | Daniel | Definitely. We can set goals and track our progress as a team. I truly believe that with hard work and discipline, we can achieve anything we set our minds to. \n13 | cc-train-episode-50175:P01:T013 | Grace | I believe it too, my love. And I'm grateful to have you by my side in this journey.\n14 | cc-train-episode-50175:P02:T001 | Daniel | , I have some exciting news! I got a job as a cashier at the local grocery store.\n15 | cc-train-episode-50175:P02:T002 | Grace |  That's great news! Congratulations on your new job.\n16 | cc-train-episode-50175:P02:T003 | Daniel | Thank you,. I'll be working 30 hours a week and earning $8 an hour. I'm really happy about it.\n17 | cc-train-episode-50175:P02:T004 | Grace | That's a decent salary and it's great you have a new job. Does that mean you'll have more money to spend on things you enjoy?\n18 | cc-train-episode-50175:P02:T005 | Daniel | Yes, it does. I'm thinking of maybe saving some money for a vacation or buying something for the house that we need.\n19 | cc-train-episode-50175:P02:T006 | Grace | That's a good idea. We could definitely use a new couch.\n20 | cc-train-episode-50175:P02:T007 | Daniel | Speaking of things we need, we also need to start thinking about getting a new car soon too.\n21 | cc-train-episode-50175:P02:T008 | Grace | I agree. We could start looking into what kind of car we want to get and how much we'll have to save up for it.\n22 | cc-train-episode-50175:P02:T009 | Daniel | That's a good idea,. I'm just excited that we'll have more financial stability and the ability to enjoy some of the things we've been wanting to do.\n23 | cc-train-episode-50175:P02:T010 | Grace | I'm really proud of you,. You always work hard and it's great that your efforts are starting to pay off.\n24 | cc-train-episode-50175:P03:T001 | Daniel | I really enjoyed performing at Lohan's party. It was such a great experience!\n25 | cc-train-episode-50175:P03:T002 | Grace | I'm glad you had fun, Lamar. You deserve to be recognized for your talent.\n26 | cc-train-episode-50175:P03:T003 | Daniel | Thanks, honey. It was also nice to be around other people who appreciate entertainment.\n27 | cc-train-episode-50175:P03:T004 | Grace | Maybe you should start performing at more events. Who knows, you might get discovered by someone and land a big break.\n28 | cc-train-episode-50175:P03:T005 | Daniel | That's what I'm hoping for, actually. I would love to have the opportunity to share my music with a wider audience.\n29 | cc-train-episode-50175:P03:T006 | Grace | You know, your dedication to your music is really inspiring. It reminds me of how hard you worked when you first started your job as a cashier.\n30 | cc-train-episode-50175:P03:T007 | Daniel | Yeah, I remember those days. But working at the grocery store was worth it, because it allowed me to pursue my passion for music.\n31 | cc-train-episode-50175:P03:T008 | Grace | And now you can enjoy the fruits of your labor. I'm glad you have the extra money to spend on things you enjoy.\n32 | cc-train-episode-50175:P03:T009 | Daniel | Me too. And I'm even more motivated now to keep pursuing my dreams. Who knows where this could lead?\n33 | cc-train-episode-50175:P04:T001 | Daniel | Have you read the news today? There's a new disease spreading fast.\n34 | cc-train-episode-50175:P04:T002 | Grace | Oh no, that doesn't sound good. What kind of disease is it?\n35 | cc-train-episode-50175:P04:T003 | Daniel | The article didn't mention the name of the disease, but it said that it's very contagious and can cause serious respiratory problems.\n36 | cc-train-episode-50175:P04:T004 | Grace | That's scary. We should definitely find out more about it.\n37 | cc-train-episode-50175:P04:T005 | Daniel | Yeah, I'm already doing some research online to learn more about it. We need to be careful and take precautions to protect ourselves.\n38 | cc-train-episode-50175:P04:T006 | Grace | Absolutely. And we should also make sure our friends and family are aware of the situation.\n39 | cc-train-episode-50175:P04:T007 | Daniel | Yes, that's a good idea. We should share the information and make sure everyone is taking the necessary steps to stay healthy.\n40 | cc-train-episode-50175:P04:T008 | Grace | Speaking of health, have you been taking care of yourself? How's your job at the grocery store going?\n41 | cc-train-episode-50175:P04:T009 | Daniel | It's going well, thanks for asking. I'm working hard and earning some extra money, which is nice.\n42 | cc-train-episode-50175:P04:T010 | Grace | That's great to hear. And do you still enjoy performing at parties?\n43 | cc-train-episode-50175:P04:T011 | Daniel | Yes, I do. In fact, I recently performed at a private party for Grace Lohan. It was a lot of fun and I received a lot of positive attention.\n44 | cc-train-episode-50175:P04:T012 | Grace | That's awesome! Maybe you'll get invited to more parties in the future.\n45 | cc-train-episode-50175:P04:T013 | Daniel | I hope so. But for now, I think we should focus on staying healthy and taking care of ourselves and our loved ones during this difficult time.\n46 | cc-train-episode-50175:P05:T001 | Daniel | You know, I love dancing with you like this. It's like we're the only two people in the world.\n47 | cc-train-episode-50175:P05:T002 | Grace | I know, it's magical. I love feeling your body move against mine.\n48 | cc-train-episode-50175:P05:T003 | Daniel | I feel so connected to you when we dance.\n49 | cc-train-episode-50175:P05:T004 | Grace | Me too. It's like we don't even need words to communicate.\n50 | cc-train-episode-50175:P05:T005 | Daniel | It's moments like these that make me feel grateful for everything we have together.\n51 | cc-train-episode-50175:P05:T006 | Grace | Same here. Remember when you got that job as a cashier at the grocery store? It was tough at first, but we were able to start doing more things we enjoy.\n52 | cc-train-episode-50175:P05:T007 | Daniel | Yeah, I remember. It was a great feeling to finally have some extra money.\n53 | cc-train-episode-50175:P05:T008 | Grace | And then you got asked to perform at Lohan's party a couple years ago. You were amazing.\n54 | cc-train-episode-50175:P05:T009 | Daniel | Thank you, babe. That was such a fun night. I couldn't believe how many people were there.\n55 | cc-train-episode-50175:P05:T010 | Grace | It was definitely a night to remember. And now here we are, dancing in our own little world.\n56 | cc-train-episode-50175:P05:T011 | Daniel | It's perfect. Although, speaking of the outside world, I read an article in the paper earlier about a new disease that's spreading. It's really concerning.\n57 | cc-train-episode-50175:P05:T012 | Grace | Oh no, that sounds scary. What did the article say?\n58 | cc-train-episode-50175:P05:T013 | Daniel | It didn't provide much information, so I want to do some research and find out more. Maybe we should be extra cautious and take some extra precautions.\n59 | cc-train-episode-50175:P05:T014 | Grace | That's a smart idea. Let's make sure we stay safe. But for now, let's just focus on this moment and enjoy each other's company.\n60 | R01:S01:T001 | Daniel | Hey, do you live around here? I've seen you walking by a few times.\n61 | R01:S01:T002 | Elena | Yes, I just moved in a couple of weeks ago. I'm still getting to know the area.\n62 | R01:S01:T003 | Daniel | Oh, welcome! I'm Daniel. I live just a few doors down.\n63 | R01:S01:T004 | Elena | Nice to meet you, Daniel. I'm Elena. It's a lovely neighborhood.\n64 | R01:S01:T005 | Daniel | Definitely. There's a lot to love here, especially the local culture. Are you into music?\n65 | R01:S01:T006 | Elena | I am! I've been looking for some good local events to check out.\n66 | R01:S01:T007 | Daniel | Well, you're in luck. There's an open mic night every Friday at the community center. It's a great way to hear some local talent.\n67 | R01:S01:T008 | Elena | That sounds interesting. What kind of music do they play there?\n68 | R01:S01:T009 | Daniel | It's pretty diverse—everything from folk to indie rock. You never know what you'll hear!\n69 | R01:S01:T010 | Elena | I'd love to go. Do you think you could show me the way sometime?\n70 | R01:S01:T011 | Daniel | Absolutely! I can even give you a heads-up about the performers beforehand.\n71 | R01:S01:T012 | Elena | That would be amazing. I'm looking forward to it.\n72 | R01:S01:T013 | Daniel | Great! I'll let you know when the next one is. It's going to be a fun night.\n73 | R01:S01:T014 | Elena | Thanks, Daniel. I appreciate the invite.\n74 | R01:S01:T015 | Daniel | No problem. It's always nice to have someone new at the open mic. See you there!\n75 | R01:S02:T001 | Daniel | I've been thinking about our conversation the other day, Grace. I think we should start looking into hybrid cars. They're more fuel-efficient and better for the environment.\n76 | R01:S02:T002 | Grace | That's a smart idea, Daniel. I've been reading about them too. They might be a bit more expensive upfront, but the savings on gas could add up over time.\n77 | R01:S02:T003 | Daniel | Exactly. I was also thinking about setting a savings goal so we can track our progress. Maybe $5,000 to start with?\n78 | R01:S02:T004 | Grace | I like that. $5,000 is a solid target. We can use the budgeting app to monitor our savings and see how quickly we can reach it.\n79 | R01:S02:T005 | Daniel | That's a plan I can get behind. I'll start setting aside money from my paycheck each week.\n80 | R01:S02:T006 | Grace | I'll do the same. We can also look into ways to save more, like cutting back on unnecessary expenses or finding a better deal on our current car before we buy a new one.\n81 | R01:S02:T007 | Daniel | That makes sense. I'll make a list of things we can trim from our budget to help us reach that goal faster.\n82 | R01:S02:T008 | Grace | I'll help you with that. We can go over it together this weekend and make a plan.\n83 | R01:S02:T009 | Daniel | I'm looking forward to that. It's reassuring to know we're on the same page about this.\n84 | R01:S02:T010 | Grace | Of course we are. This is our future, and I want us to be prepared for it.\n85 | R01:S02:T011 | Daniel | I agree. I'm excited about the possibility of driving something new and reliable soon.\n86 | R01:S02:T012 | Grace | Me too. And I think we'll find the perfect car for us. Just keep working hard, and we'll get there.\n87 | R01:S02:T013 | Daniel | I will. I'm already feeling more confident about our financial future.\n88 | R01:S02:T014 | Grace | That's what I love to hear. We're in this together, Daniel.\n89 | R01:S02:T015 | Daniel | I'll start looking into hybrid models this week and bring some options to our meeting this weekend.\n90 | R01:S02:T016 | Grace | That's exactly what we need. I'll do the same and we can compare notes.\n91 | R01:S02:T017 | Daniel | I'm excited to get this started. I think we'll find something that fits both our needs and our budget.\n92 | R01:S02:T018 | Grace | I'm right there with you. Let's make this happen, Daniel.\n93 | R01:S02:T019 | Daniel | We will. I can't wait to see what we come up with.\n94 | R01:S03:T001 | Daniel | I checked my bank account today, and I've set up a savings goal for a new couch. I'm going to start putting $200 from each paycheck into that account.\n95 | R01:S03:T002 | Grace | That's a wise move, Daniel. A new couch would be a nice upgrade for our living room.\n96 | R01:S03:T003 | Daniel | I know. I've been looking at some online reviews and seeing what people recommend for comfort and style.\n97 | R01:S03:T004 | Grace | I'm proud of you for taking initiative with this. It shows how responsible you're becoming with our finances.\n98 | R01:S03:T005 | Daniel | Thanks, Grace. I want to make sure we're both comfortable and happy at home.\n99 | R01:S03:T006 | Grace | That's exactly what I was thinking. I'll help you look for a good deal when the time comes.\n100 | R01:S03:T007 | Daniel | I appreciate that. I was also thinking about using some of the savings for a small vacation once we get the couch.\n101 | R01:S03:T008 | Grace | That's a great idea. We can plan a trip after we've settled into our new furniture and feel more financially secure.\n102 | R01:S03:T009 | Daniel | I think that's a good way to balance our spending and enjoy the fruits of our hard work.\n103 | R01:S03:T010 | Grace | I agree. It's important to treat ourselves now and then, especially after all the effort we've both put in.\n104 | R01:S03:T011 | Daniel | I'm just glad we're both on the same page about this. It makes everything feel more manageable.\n105 | R01:S03:T012 | Grace | You're right. It's all about teamwork, Daniel. I'm here for you every step of the way.\n106 | R01:S03:T013 | Daniel | I know, and I'm grateful for that. I can't wait to see what we can do next.\n107 | R01:S03:T014 | Grace | Me neither. We're building a better life for ourselves and our family.\nReturn JSON only.",
+    "prompt_sha256": "07453ac20c88d6a51bee9c822596dad47f31c42c42b4ae18dfcedaa0cee92712",
+    "dialogue_turn_count": 107,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-50175:P01:T012"
+          ],
+          "trigger": [
+            "cc-train-episode-50175:P03:T008"
+          ],
+          "after_state": [
+            "cc-train-episode-50175:P04:T010"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-50175:P02:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-50175:P02:T006"
+          ],
+          "after_state": [
+            "cc-train-episode-50175:P04:T010"
+          ]
+        },
+        "discriminative_variable": "financial stability and personal fulfillment",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          14,
+          19,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "temporal_evolution",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-50175:P02:T001"
+          ],
+          "trigger": [
+            "cc-train-episode-50175:P05:T004"
+          ],
+          "after_state": [
+            "cc-train-episode-50175:P05:T006"
+          ]
+        },
+        "discriminative_variable": "career progression and shared experiences",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          14,
+          49,
+          51
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "temporal_evolution": 1
+    }
+  }
+}

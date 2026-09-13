@@ -1,0 +1,133 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-59126:P01:T012"
+    ],
+    "trigger": [
+      "cc-train-episode-59126:P03:T006"
+    ],
+    "after_state": [
+      "cc-train-episode-59126:P04:T009"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-59126:P01:T001 | James | That was a great dance tonight, wasn't it?
+cc-train-episode-59126:P01:T002 | Emily | Yes, it was. You always make me look good on the dance floor.
+cc-train-episode-59126:P01:T003 | James | Well, I can't help it if I'm a graceful dancer.
+cc-train-episode-59126:P01:T004 | Emily | You definitely are. You looked like you were floating on air out there.
+cc-train-episode-59126:P01:T005 | James | It's all about leading and following. You were a great partner tonight.
+cc-train-episode-59126:P01:T006 | Emily | Thanks, I definitely couldn't have done it without you.
+cc-train-episode-59126:P01:T007 | James | Do you remember our first dance as a married couple?
+cc-train-episode-59126:P01:T008 | Emily | Of course I do. It was such a magical moment.
+cc-train-episode-59126:P01:T009 | James | I still remember the way you looked in your wedding dress. You were the most beautiful bride.
+cc-train-episode-59126:P01:T010 | Emily | And you were the most handsome groom.
+cc-train-episode-59126:P01:T011 | James | I'm glad we can still dance together after all these years.
+cc-train-episode-59126:P01:T012 | Emily | Me too. It's always been one of our favorite things to do together.
+cc-train-episode-59126:P01:T013 | James | I hope we can dance together for many more years to come.
+cc-train-episode-59126:P01:T014 | Emily | Me too, my love. Dancing with you always makes me feel like we're on top of the world.
+cc-train-episode-59126:P02:T001 | James | Hey, have I ever told you about the time I danced with you at the ball and felt like we were floating on air?
+cc-train-episode-59126:P02:T002 | Emily | Of course, you have. It was such a magical night. I always feel like you're a graceful dancer.
+cc-train-episode-59126:P02:T003 | James | Thanks, love. I was thinking, how about we have my mom over for dinner tonight?
+cc-train-episode-59126:P02:T004 | Emily | Sounds like a great idea. What do you want me to cook?
+cc-train-episode-59126:P02:T005 | James | Whatever you like, I know my mom will be impressed. The last time she ate your cooking, she couldn't stop raving about it.
+cc-train-episode-59126:P02:T006 | Emily | That's so sweet of you. I'm glad she enjoyed it. Do you remember how she was asking for the recipe of my lasagne?
+cc-train-episode-59126:P02:T007 | James | Yes, she wanted to make it for her friends. I think that's why she's so excited to come over tonight.
+cc-train-episode-59126:P02:T008 | Emily | Well, I'll make sure to prepare something special for her. I want to impress her again.
+cc-train-episode-59126:P02:T009 | James | I know you will. You always do. I'm so lucky to have a wife who's not only a great cook but also an amazing partner in life.
+cc-train-episode-59126:P02:T010 | Emily | You always know how to make me blush. I love you so much.
+cc-train-episode-59126:P02:T011 | James | I love you too. And I can't wait for my mom to see how lucky I am to have you.
+cc-train-episode-59126:P03:T001 | James | Good morning! I just got back from the bakery. Your daily batch of cookies is ready.
+cc-train-episode-59126:P03:T002 | Emily | Hi, thank you so much! They look delicious as always.
+cc-train-episode-59126:P03:T003 | James | I have to admit, I'm getting pretty good at baking. Remember a couple of years ago when I invited my mom over for dinner and impressed her with my cooking skills?
+cc-train-episode-59126:P03:T004 | Emily | Yes, I do! You made such a great meal, and your mom couldn't stop talking about how good it was.
+cc-train-episode-59126:P03:T005 | James | I'm glad I could impress her. And now, I feel like I've mastered the art of baking cookies. I can even start on tomorrow's batch with time to spare.
+cc-train-episode-59126:P03:T006 | Emily | I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.
+cc-train-episode-59126:P03:T007 | James | Plus, it's a nice way to start the day. I love walking to the bakery in the clear morning sky and beginning my day with some good work.
+cc-train-episode-59126:P03:T008 | Emily | It's definitely a peaceful way to start the day. And it's even better when you come back with delicious cookies!
+cc-train-episode-59126:P04:T001 | James | You know, I've been thinking a lot about my work on the Manhattan Project lately.
+cc-train-episode-59126:P04:T002 | Emily | Oh, really? What made you start thinking about it?
+cc-train-episode-59126:P04:T003 | James | I don't know, maybe it's just because of all the talk in the news about nuclear weapons and disarmament. But I really believe that what we did was necessary to end the war and save countless lives.
+cc-train-episode-59126:P04:T004 | Emily | I know it was a difficult decision for you to make. But it's important to remember that hindsight is 20/20. We can't change the past, but we can learn from it and strive to create a better future.
+cc-train-episode-59126:P04:T005 | James | That's true. And speaking of learning from the past, I still remember that ball we went to a few years ago. We looked like we were floating on air as we danced together!
+cc-train-episode-59126:P04:T006 | Emily | Yes, that was a magical night. And remember when you invited my mom over for dinner and she was so impressed with my cooking?
+cc-train-episode-59126:P04:T007 | James | Of course! And you're still baking those delicious cookies for your customers, right?
+cc-train-episode-59126:P04:T008 | Emily | Absolutely. In fact, I just got a new order for tomorrow.
+cc-train-episode-59126:P04:T009 | James | That's great to hear. You know, it's times like these that remind me how grateful I am for the simple things in life. Like a clear sky or a good meal.
+cc-train-episode-59126:P04:T010 | Emily | Yes, it's important to slow down and appreciate the little moments. Even in the midst of difficult times, there is always something to be grateful for.
+cc-train-episode-59126:P05:T001 | James | Hey, I saw you walking to your car earlier. Where were you headed?
+cc-train-episode-59126:P05:T002 | Emily | Oh, just running some errands. Nothing too exciting.
+cc-train-episode-59126:P05:T003 | James | I was just curious. Mind if I ask where you went?
+cc-train-episode-59126:P05:T004 | Emily | I went to the grocery store and then to the post office to mail some letters. Why do you ask?
+cc-train-episode-59126:P05:T005 | James | No reason, just wanted to make sure you were safe. You know how I worry about you.
+cc-train-episode-59126:P05:T006 | Emily | I appreciate your concern, but I think I can handle running errands on my own.
+cc-train-episode-59126:P05:T007 | James | Of course, I know you're independent. I was just making conversation.
+cc-train-episode-59126:P05:T008 | Emily | Speaking of conversation, do you remember that ball we went to a couple years ago? You were such a graceful dancer. We looked like we were floating on air.
+cc-train-episode-59126:P05:T009 | James | Yes, I remember that night. It was one of my favorite memories with you.
+cc-train-episode-59126:P05:T010 | Emily | Mine too. And speaking of memories, your mom still talks about that dinner you cooked for her. She was so impressed with your skills in the kitchen.
+cc-train-episode-59126:P05:T011 | James | I'm glad she enjoyed it. I learned from the best, after all. And remember that time I went to the bakery to make your daily order of cookies?
+cc-train-episode-59126:P05:T012 | Emily | Yes! You were up so early to make them, and they were absolutely delicious.
+cc-train-episode-59126:P05:T013 | James | It was worth it to see the smile on your face when you ate them. Speaking of history, did you know that I worked on the Manhattan Project during World War II?
+cc-train-episode-59126:P05:T014 | Emily | Yes, I remember you telling me about it. You developed the atomic bomb because you wanted to end the war and save lives.
+cc-train-episode-59126:P05:T015 | James | That's right. And speaking of observing things, do you know that I saw you getting into your car this morning?
+cc-train-episode-59126:P05:T016 | Emily | Wait, what? You followed me?
+cc-train-episode-59126:P05:T017 | James | Just out of curiosity. I was curious about where you were going.
+cc-train-episode-59126:P05:T018 | Emily | That's a little creepy, don't you think?
+cc-train-episode-59126:P05:T019 | James | I'm sorry, I just wanted to make sure you were safe. I won't do it again.
+cc-train-episode-59126:P05:T020 | Emily | Okay, just give me some space. But speaking of safety, can you remind me to lock the doors before we go to bed tonight?
+cc-train-episode-59126:P05:T021 | James | No problem. I'll make sure everything is secure before we head to bed.
+R01:S01:T001 | Emily | I'm glad you're not going to follow me anymore, James. I need my space to feel safe and independent.
+R01:S01:T002 | James | I completely understand. I just want to make sure you're okay, but I won't let it cross that line again.
+R01:S01:T003 | Emily | Thank you for respecting that. It means a lot to me.
+R01:S01:T004 | James | I'll set up a reminder system so I don't forget to lock the doors before we sleep.
+R01:S01:T005 | Emily | That's thoughtful of you. I know you're trying to be considerate.
+R01:S01:T006 | James | I just want us to be safe. I'll check my phone and set it up right now.
+R01:S01:T007 | Emily | You don't have to do that right now. We can do it later when you're free.
+R01:S01:T008 | James | No, I'd rather do it now. It's a small thing, but it helps me feel more at ease.
+R01:S01:T009 | Emily | Okay, then. Just don't take too long. I need to get back to work.
+R01:S01:T010 | James | I'll be quick. I just need to set the reminder for tonight.
+R01:S01:T011 | Emily | You're not going to set it for every night, are you?
+R01:S01:T012 | James | Only when we're home. I think it's a good idea to be consistent with safety.
+R01:S01:T013 | Emily | Alright, I'll trust you. Just make sure it's only for the nights we're here.
+R01:S01:T014 | James | I promise. And I'll make sure the reminder is set for tonight.
+R01:S02:T001 | James | So, what are you thinking of making for my mom tonight?
+R01:S02:T002 | Emily | I was thinking of making my signature lasagne again. It was a hit last time, and I know she'll love it.
+R01:S02:T003 | James | That's a great choice. I'll make a fresh salad to go with it.
+R01:S02:T004 | Emily | I appreciate that. A salad would be perfect to balance the meal.
+R01:S02:T005 | James | I'm glad you like the idea. I think she'll be very impressed.
+R01:S02:T006 | Emily | I hope so. I also wanted to set the table with her favorite flowers.
+R01:S02:T007 | James | That's a nice touch. She always loved the lilies you used to bring over.
+R01:S02:T008 | Emily | Yes, I remember. I'll make sure to have them ready by the time she arrives.
+R01:S02:T009 | James | I'll help you with that. I want to make sure the evening is perfect for her.
+R01:S02:T010 | Emily | You're too kind. I think she'll be thrilled with the meal and the setting.
+R01:S02:T011 | James | I'm sure she will. I'm just excited to see her reaction again.
+R01:S02:T012 | Emily | Me too. I'll start prepping the lasagne first thing after work.
+R01:S02:T013 | James | I'll get the salad ingredients ready as soon as I get home.
+R01:S02:T014 | Emily | That's very considerate of you. I can't wait for tonight.
+R01:S03:T001 | Emily | James, I think we should talk more about the Manhattan Project and how it relates to today's world.
+R01:S03:T002 | James | You're right. It's a heavy topic, but one that's worth discussing.
+R01:S03:T003 | Emily | I was thinking about disarmament policies and how history can guide us.
+R01:S03:T004 | James | That's a good angle. I've been reading some articles about it lately.
+R01:S03:T005 | Emily | Would you mind sharing them with me? I'd like to see what you've been thinking about.
+R01:S03:T006 | James | Of course. I'll bring them over when I get home tonight.
+R01:S03:T007 | Emily | I'll prepare a list of questions to help us explore the topic more deeply.
+R01:S03:T008 | James | That's a smart move. It'll keep the conversation focused and meaningful.
+R01:S03:T009 | Emily | I want to make sure we don't just talk about the past, but also how to apply those lessons now.
+R01:S03:T010 | James | I agree. It's important to remember that history isn't just about what happened, but about what we can do differently.
+R01:S03:T011 | Emily | Exactly. I think we can use that to help shape a better future.
+R01:S03:T012 | James | I'm looking forward to that conversation. It's always good to talk with you about these things.
+R01:S03:T013 | Emily | I'm glad you feel that way. I think we can make a real difference if we keep these discussions going.
+R01:S03:T014 | James | I'm in. Let's make sure we have that conversation tonight.

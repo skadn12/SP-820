@@ -1,0 +1,2473 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-189272-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-189272:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-189272:P03:T009\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-189272:P04:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-189272:P01:T001 | Emily | I can't believe how much money the government wastes on unnecessary things! It's so frustrating.\ncc-train-episode-189272:P01:T002 | James | Yeah, I know what you mean. It seems like they always find new ways to take advantage of taxpayers.\ncc-train-episode-189272:P01:T003 | Emily | Exactly! And we're the ones who suffer the most from it. They never listen to the people who actually pay their salaries.\ncc-train-episode-189272:P01:T004 | James | I agree. It's like they forget that they work for us, not the other way around.\ncc-train-episode-189272:P01:T005 | Emily | And it's not like we have any say in how our money is spent. We just have to trust that they're doing the right thing, but clearly they're not.\ncc-train-episode-189272:P01:T006 | James | It's definitely frustrating, but what can we do about it?\ncc-train-episode-189272:P01:T007 | Emily | I think we need to start speaking up and demanding accountability from our elected officials. They need to know that we're paying attention and won't tolerate their wasteful spending habits anymore.\ncc-train-episode-189272:P01:T008 | James | That's a good idea. We should also make sure to vote in every election and choose candidates who prioritize responsible spending.\ncc-train-episode-189272:P01:T009 | Emily | Absolutely. It's time for taxpayers to take back control and make sure our money is being spent wisely.\ncc-train-episode-189272:P02:T001 | Emily | I'm thinking of going back to school to become a social worker.\ncc-train-episode-189272:P02:T002 | James | That's great! What makes you want to do that?\ncc-train-episode-189272:P02:T003 | Emily | I recently helped someone who was knocked down by life and it made me realize how much I want to make a difference in people's lives.\ncc-train-episode-189272:P02:T004 | James | That's a wonderful goal to have. It's important to help others when we can.\ncc-train-episode-189272:P02:T005 | Emily | It's just frustrating to see so many people struggle when they shouldn't have to. I mean, the government wastes so much money on unnecessary things instead of helping those who need it the most.\ncc-train-episode-189272:P02:T006 | James | I agree. It's frustrating to see tax dollars being wasted when they could be put towards programs that help those in need.\ncc-train-episode-189272:P02:T007 | Emily | Exactly. That's why I think it's important to take action and help in any way we can. And for me, that means going back to school to become a social worker.\ncc-train-episode-189272:P02:T008 | James | It's great that you're taking the initiative to make a positive change. I think we all have a responsibility to help others in need.\ncc-train-episode-189272:P02:T009 | Emily | I couldn't agree more. And I hope that by becoming a social worker, I can make a real difference in people's lives.\ncc-train-episode-189272:P03:T001 | Emily | I think you were flirting with me earlier.\ncc-train-episode-189272:P03:T002 | James | What? No, I wasn't.\ncc-train-episode-189272:P03:T003 | Emily | Yes, you were! I could tell by the way you were looking at me.\ncc-train-episode-189272:P03:T004 | James | I wasn't flirting with you, I was just being friendly.\ncc-train-episode-189272:P03:T005 | Emily | Well, I didn't appreciate it. I just want to be left alone.\ncc-train-episode-189272:P03:T006 | James | I'm sorry if I made you uncomfortable. Is everything okay?\ncc-train-episode-189272:P03:T007 | Emily | Yeah, I'm fine. I just need some space.\ncc-train-episode-189272:P03:T008 | James | Alright, well if you ever need anything, just let me know.\ncc-train-episode-189272:P03:T009 | Emily | Actually, speaking of helping people, remember when I told you about wanting to go back to school for social work?\ncc-train-episode-189272:P03:T010 | James | Yeah, I remember. Is that something you're still interested in?\ncc-train-episode-189272:P03:T011 | Emily | Definitely. I just feel like there are so many people out there who need help, and I want to be able to make a difference.\ncc-train-episode-189272:P03:T012 | James | That's really admirable. I'm sure you'll make a great social worker.\ncc-train-episode-189272:P03:T013 | Emily | Thanks. It's something I'm really passionate about, and I'm excited to see where it takes me.\ncc-train-episode-189272:P03:T014 | James | I'm excited for you too. Let me know if there's anything I can do to support you.\ncc-train-episode-189272:P03:T015 | Emily | Thanks, I appreciate it. It's always good to have someone in my corner.\ncc-train-episode-189272:P04:T001 | Emily | Thanks for letting me vent to you about Jake, James. It's been really tough for me lately.\ncc-train-episode-189272:P04:T002 | James | Of course, Emily. I'm always here to listen. Did Jenna have any good advice for you?\ncc-train-episode-189272:P04:T003 | Emily | Yeah, she did. She told me that I should talk to Jake about my feelings and be honest with him. I just don't know if I'm ready to do that yet.\ncc-train-episode-189272:P04:T004 | James | That's understandable. It takes time to process your emotions and figure out what you want to say. But if you think it could help, you should consider it.\ncc-train-episode-189272:P04:T005 | Emily | Yeah, I know. It's just hard because I still care about him, but I don't know if we're meant to be together.\ncc-train-episode-189272:P04:T006 | James | I get it. Relationships are complicated. But remember, you deserve to be happy and if that means letting go of someone, then it's worth it in the end.\ncc-train-episode-189272:P04:T007 | Emily | That's true. I just need to focus on taking care of myself for now.\ncc-train-episode-189272:P04:T008 | James | Absolutely. And hey, if you need anything, don't hesitate to reach out. I'm here for you. \ncc-train-episode-189272:P04:T009 | Emily | Thanks, James. I really appreciate it.\ncc-train-episode-189272:P05:T001 | Emily | Thanks for having me over, it's good to see you.\ncc-train-episode-189272:P05:T002 | James | Of course, always happy to have you. What brings you here today?\ncc-train-episode-189272:P05:T003 | Emily | Honestly, I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.\ncc-train-episode-189272:P05:T004 | James | I totally understand that. Sometimes it's good to take a step back and just relax. Is there anything you want to talk about?\ncc-train-episode-189272:P05:T005 | Emily | Not really, I just want to forget about everything for a little while.\ncc-train-episode-189272:P05:T006 | James | That's perfectly fine, we can just hang out and chat. How's your social work program going by the way?\ncc-train-episode-189272:P05:T007 | Emily | It's going well, I'm really enjoying it. I'm excited to be able to help people in the future.\ncc-train-episode-189272:P05:T008 | James | That's great to hear! You're going to be a great social worker.\ncc-train-episode-189272:P05:T009 | Emily | Thanks, I hope so. It's a tough field, but I'm really passionate about it.\ncc-train-episode-189272:P05:T010 | James | I have no doubt that you'll be amazing. And if you ever need any support or help with anything, just let me know.\ncc-train-episode-189272:P05:T011 | Emily | I appreciate that, thank you. It's nice to have friends who believe in me.\ncc-train-episode-189272:P05:T012 | James | Always. And if you ever need a break or some time to relax, my door is always open.\ncc-train-episode-189272:P05:T013 | Emily | Thanks, I'll keep that in mind. It's nice to have a friend like you.\nR01:S01:T001 | Emily | I've been thinking a lot about my social work program lately, James. It's really inspiring me to make a difference in people's lives.\nR01:S01:T002 | James | That's amazing, Emily. I'm proud of you for taking that step. It's not easy to go back to school, especially with everything else going on.\nR01:S01:T003 | Emily | Thanks, I know it's a big commitment. But I feel like this is what I'm meant to do. I just wish more people saw it that way.\nR01:S01:T004 | James | I agree. It's a noble cause, and I think you're going to be really good at it. You have a heart for helping others.\nR01:S01:T005 | Emily | I hope so. I'm trying to stay focused on my goals, even when things get complicated. Like with Jake, honestly.\nR01:S01:T006 | James | I know you're going through a lot with him. But I think you're doing the right thing by focusing on yourself first.\nR01:S01:T007 | Emily | It's just hard to let go of someone you care about, even if it's not working out. I keep wondering if we could have made it.\nR01:S01:T008 | James | I get that. But sometimes, letting go is the best thing you can do for yourself and for the other person. You deserve someone who truly respects you.\nR01:S01:T009 | Emily | Yeah, I know. I just need to take things one step at a time. I'm not ready to talk to Jake yet, but I will.\nR01:S01:T010 | James | That's okay. When you're ready, I'm here to listen. And I'm also here to support you with your studies if you need it.\nR01:S01:T011 | Emily | That means a lot to me, James. I've been feeling really alone with all this, but knowing I have you makes it easier.\nR01:S01:T012 | James | You're not alone, Emily. I'm going to make sure I'm there for you, whether it's about your studies or your personal life.\nR01:S01:T013 | Emily | I really appreciate that. Maybe we can set up a time to talk about my progress every week? It would help me stay on track.\nR01:S01:T014 | James | Absolutely. I'll make it a point to check in with you every Saturday afternoon. That way, you can share what's on your mind or what you're learning.\nR01:S02:T001 | James | Hey, I wanted to tell you about someone I met recently. Her name is Lila, and she just moved into the apartment across the street.\nR01:S02:T002 | Emily | Oh, a new neighbor? That's cool. I think it's important to get to know people in the community, especially with my social work goals.\nR01:S02:T003 | James | Exactly. She's really into community projects, and I think you two would get along well. She's been volunteering at the food bank and organizing clean-up days.\nR01:S02:T004 | Emily | That sounds like a great cause. I'd love to meet her and maybe learn from her experiences. It could help with my fieldwork.\nR01:S02:T005 | James | I can introduce you. There's a community clean-up event next Saturday. I invited her, and I think she'd be happy to have you join too.\nR01:S02:T006 | Emily | That would be awesome. I've been looking for ways to get involved locally, and this sounds like a perfect start.\nR01:S02:T007 | Lila | Hi there! I heard you're interested in social work, Emily. I've been doing some volunteer work at the food bank, and I'd love to hear your thoughts on it.\nR01:S02:T008 | Emily | Hi, Lila! That's really cool. I'm just starting out, but I'm excited to learn and help where I can.\nR01:S02:T009 | James | I told her about your program, and she's interested in connecting with someone who's passionate about helping others.\nR01:S02:T010 | Lila | I think it's important to build a strong support network in the community. Maybe we can collaborate on something in the future?\nR01:S02:T011 | Emily | That would be amazing. I'm always looking for ways to contribute, and working with someone like you would be a great experience.\nR01:S02:T012 | James | I'm glad you two are hitting it off. I think this could be the beginning of something really positive for both of you.\nR01:S02:T013 | Lila | I'm looking forward to it. It's always good to have more people involved in making the neighborhood better.\nR01:S02:T014 | Emily | Me too. Thanks for introducing me, James. I'm really glad I came over today.\nR01:S03:T001 | Emily | James, I need to be honest with you. I've been feeling really confused about my relationship with Jake.\nR01:S03:T002 | James | I know you've been going through a lot. I'm here to listen, no matter what you need to say.\nR01:S03:T003 | Emily | It's just that I care about him, but I'm not sure if he's the right person for me. I feel like I'm stuck between wanting to fix things and knowing it might not be possible.\nR01:S03:T004 | James | That's a tough spot to be in. But I think the most important thing right now is for you to focus on yourself and your goals. You're on a path that's going to change lives, and that's something to be proud of.\nR01:S03:T005 | Emily | I know, but it's hard not to think about him when I'm so focused on everything else. I feel like I'm not giving him the attention he deserves.\nR01:S03:T006 | James | You're giving yourself the attention you need, Emily. That's what matters most. If you're not in a place where you can be fully present for Jake, then it's better to be honest with him.\nR01:S03:T007 | Emily | I guess you're right. I just don't want to hurt him, or myself. I feel like I'm not ready to move on yet.\nR01:S03:T008 | James | That's okay. You don't have to rush. But when you are ready, I think talking to him directly is the healthiest way forward. It's not easy, but it's necessary.\nR01:S03:T009 | Emily | I know. I've been thinking about what Jenna said, too. She told me to be honest with him, but I'm still scared of what that might mean.\nR01:S03:T010 | James | I understand. But honesty is the first step to healing, whether it's for you or for him. You're not alone in this, Emily.\nR01:S03:T011 | Emily | Thanks, James. I think I'll take her advice and have a real conversation with Jake soon. I just need to find the right time.\nR01:S03:T012 | James | That's a good plan. And if you ever need help working through it, I'm here for you. You don't have to do this alone.\nR01:S03:T013 | Emily | I know. I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.\nR01:S03:T014 | James | I believe in you, Emily. Whatever you decide, I know it's the right choice for you.",
+      "prompt_sha256": "a6641bc006ed373ccc3de901089ac7cc15c0520f95a0f6ea9ac942e9113b936e",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Emily's main motivation for going back to school to become a social worker?",
+          "options": {
+            "A": "She wants to make a difference in people's lives.",
+            "B": "She is frustrated with the government's wasteful spending.",
+            "C": "She is trying to take back control of her life.",
+            "D": "She is looking for a new community project to get involved in."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T003",
+            "R01:S01:T005",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P02:T003"
+            ],
+            "after_state": [
+              "R01:S01:T005",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What does Emily express as a challenge in her personal life?",
+          "options": {
+            "A": "She is struggling with her social work program.",
+            "B": "She is dealing with stress from her studies.",
+            "C": "She is having difficulty with a relationship.",
+            "D": "She is frustrated with her neighbor's behavior."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T005"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Emily is trying to manage her workload and personal life?",
+          "options": {
+            "A": "Focusing on her studies and goals.",
+            "B": "Avoiding all personal conversations.",
+            "C": "Taking breaks and relaxing.",
+            "D": "Seeking support from friends.",
+            "E": "Engaging in community projects."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T006",
+            "R01:S02:T006",
+            "R01:S03:T007",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T003",
+              "R01:S01:T006",
+              "R01:S02:T006"
+            ],
+            "trigger": [
+              "R01:S03:T007"
+            ],
+            "after_state": [
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Emily's conversation with James about her social work goals and personal life.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her social work program and how it inspires her.",
+            "I2": "Emily talks about her confusion with Jake and her emotional struggle.",
+            "I3": "James encourages her to focus on her goals and offers support.",
+            "I4": "Emily decides to take action and call Jake to set up a conversation."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T006",
+            "R01:S03:T001",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "R01:S01:T001",
+              "R01:S01:T006"
+            ],
+            "trigger": [
+              "R01:S03:T001"
+            ],
+            "after_state": [
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-189272-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-189272:P01:T001 | Emily | I can't believe how much money the government wastes on unnecessary things! It's so frustrating.\ncc-train-episode-189272:P01:T002 | James | Yeah, I know what you mean. It seems like they always find new ways to take advantage of taxpayers.\ncc-train-episode-189272:P01:T003 | Emily | Exactly! And we're the ones who suffer the most from it. They never listen to the people who actually pay their salaries.\ncc-train-episode-189272:P01:T004 | James | I agree. It's like they forget that they work for us, not the other way around.\ncc-train-episode-189272:P01:T005 | Emily | And it's not like we have any say in how our money is spent. We just have to trust that they're doing the right thing, but clearly they're not.\ncc-train-episode-189272:P01:T006 | James | It's definitely frustrating, but what can we do about it?\ncc-train-episode-189272:P01:T007 | Emily | I think we need to start speaking up and demanding accountability from our elected officials. They need to know that we're paying attention and won't tolerate their wasteful spending habits anymore.\ncc-train-episode-189272:P01:T008 | James | That's a good idea. We should also make sure to vote in every election and choose candidates who prioritize responsible spending.\ncc-train-episode-189272:P01:T009 | Emily | Absolutely. It's time for taxpayers to take back control and make sure our money is being spent wisely.\ncc-train-episode-189272:P02:T001 | Emily | I'm thinking of going back to school to become a social worker.\ncc-train-episode-189272:P02:T002 | James | That's great! What makes you want to do that?\ncc-train-episode-189272:P02:T003 | Emily | I recently helped someone who was knocked down by life and it made me realize how much I want to make a difference in people's lives.\ncc-train-episode-189272:P02:T004 | James | That's a wonderful goal to have. It's important to help others when we can.\ncc-train-episode-189272:P02:T005 | Emily | It's just frustrating to see so many people struggle when they shouldn't have to. I mean, the government wastes so much money on unnecessary things instead of helping those who need it the most.\ncc-train-episode-189272:P02:T006 | James | I agree. It's frustrating to see tax dollars being wasted when they could be put towards programs that help those in need.\ncc-train-episode-189272:P02:T007 | Emily | Exactly. That's why I think it's important to take action and help in any way we can. And for me, that means going back to school to become a social worker.\ncc-train-episode-189272:P02:T008 | James | It's great that you're taking the initiative to make a positive change. I think we all have a responsibility to help others in need.\ncc-train-episode-189272:P02:T009 | Emily | I couldn't agree more. And I hope that by becoming a social worker, I can make a real difference in people's lives.\ncc-train-episode-189272:P03:T001 | Emily | I think you were flirting with me earlier.\ncc-train-episode-189272:P03:T002 | James | What? No, I wasn't.\ncc-train-episode-189272:P03:T003 | Emily | Yes, you were! I could tell by the way you were looking at me.\ncc-train-episode-189272:P03:T004 | James | I wasn't flirting with you, I was just being friendly.\ncc-train-episode-189272:P03:T005 | Emily | Well, I didn't appreciate it. I just want to be left alone.\ncc-train-episode-189272:P03:T006 | James | I'm sorry if I made you uncomfortable. Is everything okay?\ncc-train-episode-189272:P03:T007 | Emily | Yeah, I'm fine. I just need some space.\ncc-train-episode-189272:P03:T008 | James | Alright, well if you ever need anything, just let me know.\ncc-train-episode-189272:P03:T009 | Emily | Actually, speaking of helping people, remember when I told you about wanting to go back to school for social work?\ncc-train-episode-189272:P03:T010 | James | Yeah, I remember. Is that something you're still interested in?\ncc-train-episode-189272:P03:T011 | Emily | Definitely. I just feel like there are so many people out there who need help, and I want to be able to make a difference.\ncc-train-episode-189272:P03:T012 | James | That's really admirable. I'm sure you'll make a great social worker.\ncc-train-episode-189272:P03:T013 | Emily | Thanks. It's something I'm really passionate about, and I'm excited to see where it takes me.\ncc-train-episode-189272:P03:T014 | James | I'm excited for you too. Let me know if there's anything I can do to support you.\ncc-train-episode-189272:P03:T015 | Emily | Thanks, I appreciate it. It's always good to have someone in my corner.\ncc-train-episode-189272:P04:T001 | Emily | Thanks for letting me vent to you about Jake, James. It's been really tough for me lately.\ncc-train-episode-189272:P04:T002 | James | Of course, Emily. I'm always here to listen. Did Jenna have any good advice for you?\ncc-train-episode-189272:P04:T003 | Emily | Yeah, she did. She told me that I should talk to Jake about my feelings and be honest with him. I just don't know if I'm ready to do that yet.\ncc-train-episode-189272:P04:T004 | James | That's understandable. It takes time to process your emotions and figure out what you want to say. But if you think it could help, you should consider it.\ncc-train-episode-189272:P04:T005 | Emily | Yeah, I know. It's just hard because I still care about him, but I don't know if we're meant to be together.\ncc-train-episode-189272:P04:T006 | James | I get it. Relationships are complicated. But remember, you deserve to be happy and if that means letting go of someone, then it's worth it in the end.\ncc-train-episode-189272:P04:T007 | Emily | That's true. I just need to focus on taking care of myself for now.\ncc-train-episode-189272:P04:T008 | James | Absolutely. And hey, if you need anything, don't hesitate to reach out. I'm here for you. \ncc-train-episode-189272:P04:T009 | Emily | Thanks, James. I really appreciate it.\ncc-train-episode-189272:P05:T001 | Emily | Thanks for having me over, it's good to see you.\ncc-train-episode-189272:P05:T002 | James | Of course, always happy to have you. What brings you here today?\ncc-train-episode-189272:P05:T003 | Emily | Honestly, I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.\ncc-train-episode-189272:P05:T004 | James | I totally understand that. Sometimes it's good to take a step back and just relax. Is there anything you want to talk about?\ncc-train-episode-189272:P05:T005 | Emily | Not really, I just want to forget about everything for a little while.\ncc-train-episode-189272:P05:T006 | James | That's perfectly fine, we can just hang out and chat. How's your social work program going by the way?\ncc-train-episode-189272:P05:T007 | Emily | It's going well, I'm really enjoying it. I'm excited to be able to help people in the future.\ncc-train-episode-189272:P05:T008 | James | That's great to hear! You're going to be a great social worker.\ncc-train-episode-189272:P05:T009 | Emily | Thanks, I hope so. It's a tough field, but I'm really passionate about it.\ncc-train-episode-189272:P05:T010 | James | I have no doubt that you'll be amazing. And if you ever need any support or help with anything, just let me know.\ncc-train-episode-189272:P05:T011 | Emily | I appreciate that, thank you. It's nice to have friends who believe in me.\ncc-train-episode-189272:P05:T012 | James | Always. And if you ever need a break or some time to relax, my door is always open.\ncc-train-episode-189272:P05:T013 | Emily | Thanks, I'll keep that in mind. It's nice to have a friend like you.\nR01:S01:T001 | Emily | I've been thinking a lot about my social work program lately, James. It's really inspiring me to make a difference in people's lives.\nR01:S01:T002 | James | That's amazing, Emily. I'm proud of you for taking that step. It's not easy to go back to school, especially with everything else going on.\nR01:S01:T003 | Emily | Thanks, I know it's a big commitment. But I feel like this is what I'm meant to do. I just wish more people saw it that way.\nR01:S01:T004 | James | I agree. It's a noble cause, and I think you're going to be really good at it. You have a heart for helping others.\nR01:S01:T005 | Emily | I hope so. I'm trying to stay focused on my goals, even when things get complicated. Like with Jake, honestly.\nR01:S01:T006 | James | I know you're going through a lot with him. But I think you're doing the right thing by focusing on yourself first.\nR01:S01:T007 | Emily | It's just hard to let go of someone you care about, even if it's not working out. I keep wondering if we could have made it.\nR01:S01:T008 | James | I get that. But sometimes, letting go is the best thing you can do for yourself and for the other person. You deserve someone who truly respects you.\nR01:S01:T009 | Emily | Yeah, I know. I just need to take things one step at a time. I'm not ready to talk to Jake yet, but I will.\nR01:S01:T010 | James | That's okay. When you're ready, I'm here to listen. And I'm also here to support you with your studies if you need it.\nR01:S01:T011 | Emily | That means a lot to me, James. I've been feeling really alone with all this, but knowing I have you makes it easier.\nR01:S01:T012 | James | You're not alone, Emily. I'm going to make sure I'm there for you, whether it's about your studies or your personal life.\nR01:S01:T013 | Emily | I really appreciate that. Maybe we can set up a time to talk about my progress every week? It would help me stay on track.\nR01:S01:T014 | James | Absolutely. I'll make it a point to check in with you every Saturday afternoon. That way, you can share what's on your mind or what you're learning.\nR01:S02:T001 | James | Hey, I wanted to tell you about someone I met recently. Her name is Lila, and she just moved into the apartment across the street.\nR01:S02:T002 | Emily | Oh, a new neighbor? That's cool. I think it's important to get to know people in the community, especially with my social work goals.\nR01:S02:T003 | James | Exactly. She's really into community projects, and I think you two would get along well. She's been volunteering at the food bank and organizing clean-up days.\nR01:S02:T004 | Emily | That sounds like a great cause. I'd love to meet her and maybe learn from her experiences. It could help with my fieldwork.\nR01:S02:T005 | James | I can introduce you. There's a community clean-up event next Saturday. I invited her, and I think she'd be happy to have you join too.\nR01:S02:T006 | Emily | That would be awesome. I've been looking for ways to get involved locally, and this sounds like a perfect start.\nR01:S02:T007 | Lila | Hi there! I heard you're interested in social work, Emily. I've been doing some volunteer work at the food bank, and I'd love to hear your thoughts on it.\nR01:S02:T008 | Emily | Hi, Lila! That's really cool. I'm just starting out, but I'm excited to learn and help where I can.\nR01:S02:T009 | James | I told her about your program, and she's interested in connecting with someone who's passionate about helping others.\nR01:S02:T010 | Lila | I think it's important to build a strong support network in the community. Maybe we can collaborate on something in the future?\nR01:S02:T011 | Emily | That would be amazing. I'm always looking for ways to contribute, and working with someone like you would be a great experience.\nR01:S02:T012 | James | I'm glad you two are hitting it off. I think this could be the beginning of something really positive for both of you.\nR01:S02:T013 | Lila | I'm looking forward to it. It's always good to have more people involved in making the neighborhood better.\nR01:S02:T014 | Emily | Me too. Thanks for introducing me, James. I'm really glad I came over today.\nR01:S03:T001 | Emily | James, I need to be honest with you. I've been feeling really confused about my relationship with Jake.\nR01:S03:T002 | James | I know you've been going through a lot. I'm here to listen, no matter what you need to say.\nR01:S03:T003 | Emily | It's just that I care about him, but I'm not sure if he's the right person for me. I feel like I'm stuck between wanting to fix things and knowing it might not be possible.\nR01:S03:T004 | James | That's a tough spot to be in. But I think the most important thing right now is for you to focus on yourself and your goals. You're on a path that's going to change lives, and that's something to be proud of.\nR01:S03:T005 | Emily | I know, but it's hard not to think about him when I'm so focused on everything else. I feel like I'm not giving him the attention he deserves.\nR01:S03:T006 | James | You're giving yourself the attention you need, Emily. That's what matters most. If you're not in a place where you can be fully present for Jake, then it's better to be honest with him.\nR01:S03:T007 | Emily | I guess you're right. I just don't want to hurt him, or myself. I feel like I'm not ready to move on yet.\nR01:S03:T008 | James | That's okay. You don't have to rush. But when you are ready, I think talking to him directly is the healthiest way forward. It's not easy, but it's necessary.\nR01:S03:T009 | Emily | I know. I've been thinking about what Jenna said, too. She told me to be honest with him, but I'm still scared of what that might mean.\nR01:S03:T010 | James | I understand. But honesty is the first step to healing, whether it's for you or for him. You're not alone in this, Emily.\nR01:S03:T011 | Emily | Thanks, James. I think I'll take her advice and have a real conversation with Jake soon. I just need to find the right time.\nR01:S03:T012 | James | That's a good plan. And if you ever need help working through it, I'm here for you. You don't have to do this alone.\nR01:S03:T013 | Emily | I know. I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.\nR01:S03:T014 | James | I believe in you, Emily. Whatever you decide, I know it's the right choice for you.",
+      "prompt_sha256": "0202c80e6a4334017ddc1868c9c731c48fb12629dcdeba5ed34b917146d38560",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is considering becoming a social worker?",
+          "options": {
+            "A": "She wants to make a difference in people's lives.",
+            "B": "She is frustrated with the government's spending habits.",
+            "C": "She needs a break from her personal life.",
+            "D": "She is looking for a new career path after her relationship with Jake."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T003",
+            "cc-train-episode-189272:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P02:T003",
+              "cc-train-episode-189272:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's motivation for becoming a social worker",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest Emily should do regarding her relationship with Jake?",
+          "options": {
+            "A": "Ignore the situation and focus on her studies.",
+            "B": "Talk to Jake about her feelings and be honest.",
+            "C": "End the relationship immediately.",
+            "D": "Wait until she feels more confident about her social work program."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T004",
+            "cc-train-episode-189272:P04:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P04:T004",
+              "cc-train-episode-189272:P04:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's advice on Emily's relationship with Jake",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels stressed in the dialogue?",
+          "options": {
+            "A": "She is overwhelmed with her social work program.",
+            "B": "She is dealing with personal relationship issues.",
+            "C": "She is frustrated with the government's spending.",
+            "D": "She is struggling with her new neighbor Lila."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T003",
+            "cc-train-episode-189272:P05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P05:T003",
+              "cc-train-episode-189272:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's stress source",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James propose to help Emily stay on track with her social work program?",
+          "options": {
+            "A": "He will help her with her fieldwork.",
+            "B": "He will check in with her every Saturday afternoon.",
+            "C": "He will introduce her to Lila.",
+            "D": "He will help her with her relationship with Jake."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P05:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's support plan for Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for wanting to become a social worker?",
+          "options": {
+            "A": "She wants to make a difference in people's lives.",
+            "B": "She is frustrated with the government's spending.",
+            "C": "She is inspired by her friend Jenna.",
+            "D": "She is looking for a way to get involved in the community.",
+            "E": "She feels a sense of responsibility to help others."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T003",
+            "cc-train-episode-189272:P03:T011",
+            "cc-train-episode-189272:P05:T007",
+            "cc-train-episode-189272:P02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P02:T003",
+              "cc-train-episode-189272:P03:T011",
+              "cc-train-episode-189272:P05:T007",
+              "cc-train-episode-189272:P02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's motivations for social work",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things James says to support Emily?",
+          "options": {
+            "A": "He will help her with her studies.",
+            "B": "He will introduce her to Lila.",
+            "C": "He will help her with her relationship with Jake.",
+            "D": "He will check in with her every Saturday afternoon.",
+            "E": "He will help her organize community clean-up events."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T010",
+            "cc-train-episode-189272:P04:T008",
+            "cc-train-episode-189272:P05:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P05:T010",
+              "cc-train-episode-189272:P04:T008",
+              "cc-train-episode-189272:P05:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "multi-hop"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's support actions for Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "multi-hop"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her social work program.",
+            "I2": "James introduces Emily to Lila.",
+            "I3": "Emily talks about her relationship with Jake.",
+            "I4": "James suggests checking in with Emily every Saturday."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T007",
+            "cc-train-episode-189272:P05:T005",
+            "cc-train-episode-189272:P05:T006",
+            "cc-train-episode-189272:P05:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P05:T007",
+              "cc-train-episode-189272:P05:T005",
+              "cc-train-episode-189272:P05:T006",
+              "cc-train-episode-189272:P05:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she is thinking of going back to school.",
+            "I2": "James suggests voting for responsible candidates.",
+            "I3": "Emily says she is feeling confused about her relationship with Jake.",
+            "I4": "James introduces Emily to Lila."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T001",
+            "cc-train-episode-189272:P02:T008",
+            "cc-train-episode-189272:P03:T001",
+            "cc-train-episode-189272:P05:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P02:T001",
+              "cc-train-episode-189272:P02:T008",
+              "cc-train-episode-189272:P03:T001",
+              "cc-train-episode-189272:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Dialogue progression",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 3
+        },
+        "valid_candidate_count": 5,
+        "invalid_candidate_count": 3,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-189272-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"emotional readiness for confrontation\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-189272:P04:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-189272:P04:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-189272:P04:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional readiness for confrontation\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-189272:P01:T001 | Emily | I can't believe how much money the government wastes on unnecessary things! It's so frustrating.\ncc-train-episode-189272:P01:T002 | James | Yeah, I know what you mean. It seems like they always find new ways to take advantage of taxpayers.\ncc-train-episode-189272:P01:T003 | Emily | Exactly! And we're the ones who suffer the most from it. They never listen to the people who actually pay their salaries.\ncc-train-episode-189272:P01:T004 | James | I agree. It's like they forget that they work for us, not the other way around.\ncc-train-episode-189272:P01:T005 | Emily | And it's not like we have any say in how our money is spent. We just have to trust that they're doing the right thing, but clearly they're not.\ncc-train-episode-189272:P01:T006 | James | It's definitely frustrating, but what can we do about it?\ncc-train-episode-189272:P01:T007 | Emily | I think we need to start speaking up and demanding accountability from our elected officials. They need to know that we're paying attention and won't tolerate their wasteful spending habits anymore.\ncc-train-episode-189272:P01:T008 | James | That's a good idea. We should also make sure to vote in every election and choose candidates who prioritize responsible spending.\ncc-train-episode-189272:P01:T009 | Emily | Absolutely. It's time for taxpayers to take back control and make sure our money is being spent wisely.\ncc-train-episode-189272:P02:T001 | Emily | I'm thinking of going back to school to become a social worker.\ncc-train-episode-189272:P02:T002 | James | That's great! What makes you want to do that?\ncc-train-episode-189272:P02:T003 | Emily | I recently helped someone who was knocked down by life and it made me realize how much I want to make a difference in people's lives.\ncc-train-episode-189272:P02:T004 | James | That's a wonderful goal to have. It's important to help others when we can.\ncc-train-episode-189272:P02:T005 | Emily | It's just frustrating to see so many people struggle when they shouldn't have to. I mean, the government wastes so much money on unnecessary things instead of helping those who need it the most.\ncc-train-episode-189272:P02:T006 | James | I agree. It's frustrating to see tax dollars being wasted when they could be put towards programs that help those in need.\ncc-train-episode-189272:P02:T007 | Emily | Exactly. That's why I think it's important to take action and help in any way we can. And for me, that means going back to school to become a social worker.\ncc-train-episode-189272:P02:T008 | James | It's great that you're taking the initiative to make a positive change. I think we all have a responsibility to help others in need.\ncc-train-episode-189272:P02:T009 | Emily | I couldn't agree more. And I hope that by becoming a social worker, I can make a real difference in people's lives.\ncc-train-episode-189272:P03:T001 | Emily | I think you were flirting with me earlier.\ncc-train-episode-189272:P03:T002 | James | What? No, I wasn't.\ncc-train-episode-189272:P03:T003 | Emily | Yes, you were! I could tell by the way you were looking at me.\ncc-train-episode-189272:P03:T004 | James | I wasn't flirting with you, I was just being friendly.\ncc-train-episode-189272:P03:T005 | Emily | Well, I didn't appreciate it. I just want to be left alone.\ncc-train-episode-189272:P03:T006 | James | I'm sorry if I made you uncomfortable. Is everything okay?\ncc-train-episode-189272:P03:T007 | Emily | Yeah, I'm fine. I just need some space.\ncc-train-episode-189272:P03:T008 | James | Alright, well if you ever need anything, just let me know.\ncc-train-episode-189272:P03:T009 | Emily | Actually, speaking of helping people, remember when I told you about wanting to go back to school for social work?\ncc-train-episode-189272:P03:T010 | James | Yeah, I remember. Is that something you're still interested in?\ncc-train-episode-189272:P03:T011 | Emily | Definitely. I just feel like there are so many people out there who need help, and I want to be able to make a difference.\ncc-train-episode-189272:P03:T012 | James | That's really admirable. I'm sure you'll make a great social worker.\ncc-train-episode-189272:P03:T013 | Emily | Thanks. It's something I'm really passionate about, and I'm excited to see where it takes me.\ncc-train-episode-189272:P03:T014 | James | I'm excited for you too. Let me know if there's anything I can do to support you.\ncc-train-episode-189272:P03:T015 | Emily | Thanks, I appreciate it. It's always good to have someone in my corner.\ncc-train-episode-189272:P04:T001 | Emily | Thanks for letting me vent to you about Jake, James. It's been really tough for me lately.\ncc-train-episode-189272:P04:T002 | James | Of course, Emily. I'm always here to listen. Did Jenna have any good advice for you?\ncc-train-episode-189272:P04:T003 | Emily | Yeah, she did. She told me that I should talk to Jake about my feelings and be honest with him. I just don't know if I'm ready to do that yet.\ncc-train-episode-189272:P04:T004 | James | That's understandable. It takes time to process your emotions and figure out what you want to say. But if you think it could help, you should consider it.\ncc-train-episode-189272:P04:T005 | Emily | Yeah, I know. It's just hard because I still care about him, but I don't know if we're meant to be together.\ncc-train-episode-189272:P04:T006 | James | I get it. Relationships are complicated. But remember, you deserve to be happy and if that means letting go of someone, then it's worth it in the end.\ncc-train-episode-189272:P04:T007 | Emily | That's true. I just need to focus on taking care of myself for now.\ncc-train-episode-189272:P04:T008 | James | Absolutely. And hey, if you need anything, don't hesitate to reach out. I'm here for you. \ncc-train-episode-189272:P04:T009 | Emily | Thanks, James. I really appreciate it.\ncc-train-episode-189272:P05:T001 | Emily | Thanks for having me over, it's good to see you.\ncc-train-episode-189272:P05:T002 | James | Of course, always happy to have you. What brings you here today?\ncc-train-episode-189272:P05:T003 | Emily | Honestly, I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.\ncc-train-episode-189272:P05:T004 | James | I totally understand that. Sometimes it's good to take a step back and just relax. Is there anything you want to talk about?\ncc-train-episode-189272:P05:T005 | Emily | Not really, I just want to forget about everything for a little while.\ncc-train-episode-189272:P05:T006 | James | That's perfectly fine, we can just hang out and chat. How's your social work program going by the way?\ncc-train-episode-189272:P05:T007 | Emily | It's going well, I'm really enjoying it. I'm excited to be able to help people in the future.\ncc-train-episode-189272:P05:T008 | James | That's great to hear! You're going to be a great social worker.\ncc-train-episode-189272:P05:T009 | Emily | Thanks, I hope so. It's a tough field, but I'm really passionate about it.\ncc-train-episode-189272:P05:T010 | James | I have no doubt that you'll be amazing. And if you ever need any support or help with anything, just let me know.\ncc-train-episode-189272:P05:T011 | Emily | I appreciate that, thank you. It's nice to have friends who believe in me.\ncc-train-episode-189272:P05:T012 | James | Always. And if you ever need a break or some time to relax, my door is always open.\ncc-train-episode-189272:P05:T013 | Emily | Thanks, I'll keep that in mind. It's nice to have a friend like you.\nR01:S01:T001 | Emily | I've been thinking a lot about my social work program lately, James. It's really inspiring me to make a difference in people's lives.\nR01:S01:T002 | James | That's amazing, Emily. I'm proud of you for taking that step. It's not easy to go back to school, especially with everything else going on.\nR01:S01:T003 | Emily | Thanks, I know it's a big commitment. But I feel like this is what I'm meant to do. I just wish more people saw it that way.\nR01:S01:T004 | James | I agree. It's a noble cause, and I think you're going to be really good at it. You have a heart for helping others.\nR01:S01:T005 | Emily | I hope so. I'm trying to stay focused on my goals, even when things get complicated. Like with Jake, honestly.\nR01:S01:T006 | James | I know you're going through a lot with him. But I think you're doing the right thing by focusing on yourself first.\nR01:S01:T007 | Emily | It's just hard to let go of someone you care about, even if it's not working out. I keep wondering if we could have made it.\nR01:S01:T008 | James | I get that. But sometimes, letting go is the best thing you can do for yourself and for the other person. You deserve someone who truly respects you.\nR01:S01:T009 | Emily | Yeah, I know. I just need to take things one step at a time. I'm not ready to talk to Jake yet, but I will.\nR01:S01:T010 | James | That's okay. When you're ready, I'm here to listen. And I'm also here to support you with your studies if you need it.\nR01:S01:T011 | Emily | That means a lot to me, James. I've been feeling really alone with all this, but knowing I have you makes it easier.\nR01:S01:T012 | James | You're not alone, Emily. I'm going to make sure I'm there for you, whether it's about your studies or your personal life.\nR01:S01:T013 | Emily | I really appreciate that. Maybe we can set up a time to talk about my progress every week? It would help me stay on track.\nR01:S01:T014 | James | Absolutely. I'll make it a point to check in with you every Saturday afternoon. That way, you can share what's on your mind or what you're learning.\nR01:S02:T001 | James | Hey, I wanted to tell you about someone I met recently. Her name is Lila, and she just moved into the apartment across the street.\nR01:S02:T002 | Emily | Oh, a new neighbor? That's cool. I think it's important to get to know people in the community, especially with my social work goals.\nR01:S02:T003 | James | Exactly. She's really into community projects, and I think you two would get along well. She's been volunteering at the food bank and organizing clean-up days.\nR01:S02:T004 | Emily | That sounds like a great cause. I'd love to meet her and maybe learn from her experiences. It could help with my fieldwork.\nR01:S02:T005 | James | I can introduce you. There's a community clean-up event next Saturday. I invited her, and I think she'd be happy to have you join too.\nR01:S02:T006 | Emily | That would be awesome. I've been looking for ways to get involved locally, and this sounds like a perfect start.\nR01:S02:T007 | Lila | Hi there! I heard you're interested in social work, Emily. I've been doing some volunteer work at the food bank, and I'd love to hear your thoughts on it.\nR01:S02:T008 | Emily | Hi, Lila! That's really cool. I'm just starting out, but I'm excited to learn and help where I can.\nR01:S02:T009 | James | I told her about your program, and she's interested in connecting with someone who's passionate about helping others.\nR01:S02:T010 | Lila | I think it's important to build a strong support network in the community. Maybe we can collaborate on something in the future?\nR01:S02:T011 | Emily | That would be amazing. I'm always looking for ways to contribute, and working with someone like you would be a great experience.\nR01:S02:T012 | James | I'm glad you two are hitting it off. I think this could be the beginning of something really positive for both of you.\nR01:S02:T013 | Lila | I'm looking forward to it. It's always good to have more people involved in making the neighborhood better.\nR01:S02:T014 | Emily | Me too. Thanks for introducing me, James. I'm really glad I came over today.\nR01:S03:T001 | Emily | James, I need to be honest with you. I've been feeling really confused about my relationship with Jake.\nR01:S03:T002 | James | I know you've been going through a lot. I'm here to listen, no matter what you need to say.\nR01:S03:T003 | Emily | It's just that I care about him, but I'm not sure if he's the right person for me. I feel like I'm stuck between wanting to fix things and knowing it might not be possible.\nR01:S03:T004 | James | That's a tough spot to be in. But I think the most important thing right now is for you to focus on yourself and your goals. You're on a path that's going to change lives, and that's something to be proud of.\nR01:S03:T005 | Emily | I know, but it's hard not to think about him when I'm so focused on everything else. I feel like I'm not giving him the attention he deserves.\nR01:S03:T006 | James | You're giving yourself the attention you need, Emily. That's what matters most. If you're not in a place where you can be fully present for Jake, then it's better to be honest with him.\nR01:S03:T007 | Emily | I guess you're right. I just don't want to hurt him, or myself. I feel like I'm not ready to move on yet.\nR01:S03:T008 | James | That's okay. You don't have to rush. But when you are ready, I think talking to him directly is the healthiest way forward. It's not easy, but it's necessary.\nR01:S03:T009 | Emily | I know. I've been thinking about what Jenna said, too. She told me to be honest with him, but I'm still scared of what that might mean.\nR01:S03:T010 | James | I understand. But honesty is the first step to healing, whether it's for you or for him. You're not alone in this, Emily.\nR01:S03:T011 | Emily | Thanks, James. I think I'll take her advice and have a real conversation with Jake soon. I just need to find the right time.\nR01:S03:T012 | James | That's a good plan. And if you ever need help working through it, I'm here for you. You don't have to do this alone.\nR01:S03:T013 | Emily | I know. I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.\nR01:S03:T014 | James | I believe in you, Emily. Whatever you decide, I know it's the right choice for you.",
+      "prompt_sha256": "1d58e224f130858da0879551b69f2697f570236e393561cb6cab031aa60704bc",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is hesitant to confront Jake about their relationship?",
+          "options": {
+            "A": "She is emotionally unprepared for the confrontation.",
+            "B": "She is afraid of losing her job in the social work program.",
+            "C": "She doesn't want to upset her friend Jenna.",
+            "D": "She is unsure about her future in social work."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T003",
+            "cc-train-episode-189272:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents the emotional readiness of Emily for confrontation, based on her dialogue?",
+          "options": {
+            "A": "She is emotionally ready and confident in confronting Jake.",
+            "B": "She is emotionally overwhelmed and avoids confrontation.",
+            "C": "She is emotionally prepared but still anxious about the outcome.",
+            "D": "She is emotionally detached and indifferent to the situation."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T003",
+            "cc-train-episode-189272:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following statements indicate that Emily is not emotionally ready for confrontation?",
+          "options": {
+            "A": "She told James she was thinking about talking to Jake.",
+            "B": "She said she just needed to focus on taking care of herself.",
+            "C": "She mentioned she was still scared of what confronting Jake might mean.",
+            "D": "She said she was excited to be able to help people in the future.",
+            "E": "She said she needed some space after feeling uncomfortable."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T006",
+            "cc-train-episode-189272:P04:T007",
+            "cc-train-episode-189272:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements to reflect the causal chain of Emily's emotional readiness for confrontation with Jake.",
+          "options": {},
+          "items": {
+            "I1": "She said she just needed to focus on taking care of herself.",
+            "I2": "She told James she was thinking about talking to Jake.",
+            "I3": "She mentioned she was still scared of what confronting Jake might mean.",
+            "I4": "She said she would call Jake tomorrow and set up a time to talk."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T006",
+            "cc-train-episode-189272:P04:T003",
+            "cc-train-episode-189272:P04:T009",
+            "cc-train-episode-189272:P04:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-189272-contract_guided-repair-I002",
+    "repair_of": "cc-train-episode-189272-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"emotional readiness for confrontation\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-189272:P04:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-189272:P04:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-189272:P04:T007\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional readiness for confrontation\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-189272:P01:T001 | Emily | I can't believe how much money the government wastes on unnecessary things! It's so frustrating.\ncc-train-episode-189272:P01:T002 | James | Yeah, I know what you mean. It seems like they always find new ways to take advantage of taxpayers.\ncc-train-episode-189272:P01:T003 | Emily | Exactly! And we're the ones who suffer the most from it. They never listen to the people who actually pay their salaries.\ncc-train-episode-189272:P01:T004 | James | I agree. It's like they forget that they work for us, not the other way around.\ncc-train-episode-189272:P01:T005 | Emily | And it's not like we have any say in how our money is spent. We just have to trust that they're doing the right thing, but clearly they're not.\ncc-train-episode-189272:P01:T006 | James | It's definitely frustrating, but what can we do about it?\ncc-train-episode-189272:P01:T007 | Emily | I think we need to start speaking up and demanding accountability from our elected officials. They need to know that we're paying attention and won't tolerate their wasteful spending habits anymore.\ncc-train-episode-189272:P01:T008 | James | That's a good idea. We should also make sure to vote in every election and choose candidates who prioritize responsible spending.\ncc-train-episode-189272:P01:T009 | Emily | Absolutely. It's time for taxpayers to take back control and make sure our money is being spent wisely.\ncc-train-episode-189272:P02:T001 | Emily | I'm thinking of going back to school to become a social worker.\ncc-train-episode-189272:P02:T002 | James | That's great! What makes you want to do that?\ncc-train-episode-189272:P02:T003 | Emily | I recently helped someone who was knocked down by life and it made me realize how much I want to make a difference in people's lives.\ncc-train-episode-189272:P02:T004 | James | That's a wonderful goal to have. It's important to help others when we can.\ncc-train-episode-189272:P02:T005 | Emily | It's just frustrating to see so many people struggle when they shouldn't have to. I mean, the government wastes so much money on unnecessary things instead of helping those who need it the most.\ncc-train-episode-189272:P02:T006 | James | I agree. It's frustrating to see tax dollars being wasted when they could be put towards programs that help those in need.\ncc-train-episode-189272:P02:T007 | Emily | Exactly. That's why I think it's important to take action and help in any way we can. And for me, that means going back to school to become a social worker.\ncc-train-episode-189272:P02:T008 | James | It's great that you're taking the initiative to make a positive change. I think we all have a responsibility to help others in need.\ncc-train-episode-189272:P02:T009 | Emily | I couldn't agree more. And I hope that by becoming a social worker, I can make a real difference in people's lives.\ncc-train-episode-189272:P03:T001 | Emily | I think you were flirting with me earlier.\ncc-train-episode-189272:P03:T002 | James | What? No, I wasn't.\ncc-train-episode-189272:P03:T003 | Emily | Yes, you were! I could tell by the way you were looking at me.\ncc-train-episode-189272:P03:T004 | James | I wasn't flirting with you, I was just being friendly.\ncc-train-episode-189272:P03:T005 | Emily | Well, I didn't appreciate it. I just want to be left alone.\ncc-train-episode-189272:P03:T006 | James | I'm sorry if I made you uncomfortable. Is everything okay?\ncc-train-episode-189272:P03:T007 | Emily | Yeah, I'm fine. I just need some space.\ncc-train-episode-189272:P03:T008 | James | Alright, well if you ever need anything, just let me know.\ncc-train-episode-189272:P03:T009 | Emily | Actually, speaking of helping people, remember when I told you about wanting to go back to school for social work?\ncc-train-episode-189272:P03:T010 | James | Yeah, I remember. Is that something you're still interested in?\ncc-train-episode-189272:P03:T011 | Emily | Definitely. I just feel like there are so many people out there who need help, and I want to be able to make a difference.\ncc-train-episode-189272:P03:T012 | James | That's really admirable. I'm sure you'll make a great social worker.\ncc-train-episode-189272:P03:T013 | Emily | Thanks. It's something I'm really passionate about, and I'm excited to see where it takes me.\ncc-train-episode-189272:P03:T014 | James | I'm excited for you too. Let me know if there's anything I can do to support you.\ncc-train-episode-189272:P03:T015 | Emily | Thanks, I appreciate it. It's always good to have someone in my corner.\ncc-train-episode-189272:P04:T001 | Emily | Thanks for letting me vent to you about Jake, James. It's been really tough for me lately.\ncc-train-episode-189272:P04:T002 | James | Of course, Emily. I'm always here to listen. Did Jenna have any good advice for you?\ncc-train-episode-189272:P04:T003 | Emily | Yeah, she did. She told me that I should talk to Jake about my feelings and be honest with him. I just don't know if I'm ready to do that yet.\ncc-train-episode-189272:P04:T004 | James | That's understandable. It takes time to process your emotions and figure out what you want to say. But if you think it could help, you should consider it.\ncc-train-episode-189272:P04:T005 | Emily | Yeah, I know. It's just hard because I still care about him, but I don't know if we're meant to be together.\ncc-train-episode-189272:P04:T006 | James | I get it. Relationships are complicated. But remember, you deserve to be happy and if that means letting go of someone, then it's worth it in the end.\ncc-train-episode-189272:P04:T007 | Emily | That's true. I just need to focus on taking care of myself for now.\ncc-train-episode-189272:P04:T008 | James | Absolutely. And hey, if you need anything, don't hesitate to reach out. I'm here for you. \ncc-train-episode-189272:P04:T009 | Emily | Thanks, James. I really appreciate it.\ncc-train-episode-189272:P05:T001 | Emily | Thanks for having me over, it's good to see you.\ncc-train-episode-189272:P05:T002 | James | Of course, always happy to have you. What brings you here today?\ncc-train-episode-189272:P05:T003 | Emily | Honestly, I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.\ncc-train-episode-189272:P05:T004 | James | I totally understand that. Sometimes it's good to take a step back and just relax. Is there anything you want to talk about?\ncc-train-episode-189272:P05:T005 | Emily | Not really, I just want to forget about everything for a little while.\ncc-train-episode-189272:P05:T006 | James | That's perfectly fine, we can just hang out and chat. How's your social work program going by the way?\ncc-train-episode-189272:P05:T007 | Emily | It's going well, I'm really enjoying it. I'm excited to be able to help people in the future.\ncc-train-episode-189272:P05:T008 | James | That's great to hear! You're going to be a great social worker.\ncc-train-episode-189272:P05:T009 | Emily | Thanks, I hope so. It's a tough field, but I'm really passionate about it.\ncc-train-episode-189272:P05:T010 | James | I have no doubt that you'll be amazing. And if you ever need any support or help with anything, just let me know.\ncc-train-episode-189272:P05:T011 | Emily | I appreciate that, thank you. It's nice to have friends who believe in me.\ncc-train-episode-189272:P05:T012 | James | Always. And if you ever need a break or some time to relax, my door is always open.\ncc-train-episode-189272:P05:T013 | Emily | Thanks, I'll keep that in mind. It's nice to have a friend like you.\nR01:S01:T001 | Emily | I've been thinking a lot about my social work program lately, James. It's really inspiring me to make a difference in people's lives.\nR01:S01:T002 | James | That's amazing, Emily. I'm proud of you for taking that step. It's not easy to go back to school, especially with everything else going on.\nR01:S01:T003 | Emily | Thanks, I know it's a big commitment. But I feel like this is what I'm meant to do. I just wish more people saw it that way.\nR01:S01:T004 | James | I agree. It's a noble cause, and I think you're going to be really good at it. You have a heart for helping others.\nR01:S01:T005 | Emily | I hope so. I'm trying to stay focused on my goals, even when things get complicated. Like with Jake, honestly.\nR01:S01:T006 | James | I know you're going through a lot with him. But I think you're doing the right thing by focusing on yourself first.\nR01:S01:T007 | Emily | It's just hard to let go of someone you care about, even if it's not working out. I keep wondering if we could have made it.\nR01:S01:T008 | James | I get that. But sometimes, letting go is the best thing you can do for yourself and for the other person. You deserve someone who truly respects you.\nR01:S01:T009 | Emily | Yeah, I know. I just need to take things one step at a time. I'm not ready to talk to Jake yet, but I will.\nR01:S01:T010 | James | That's okay. When you're ready, I'm here to listen. And I'm also here to support you with your studies if you need it.\nR01:S01:T011 | Emily | That means a lot to me, James. I've been feeling really alone with all this, but knowing I have you makes it easier.\nR01:S01:T012 | James | You're not alone, Emily. I'm going to make sure I'm there for you, whether it's about your studies or your personal life.\nR01:S01:T013 | Emily | I really appreciate that. Maybe we can set up a time to talk about my progress every week? It would help me stay on track.\nR01:S01:T014 | James | Absolutely. I'll make it a point to check in with you every Saturday afternoon. That way, you can share what's on your mind or what you're learning.\nR01:S02:T001 | James | Hey, I wanted to tell you about someone I met recently. Her name is Lila, and she just moved into the apartment across the street.\nR01:S02:T002 | Emily | Oh, a new neighbor? That's cool. I think it's important to get to know people in the community, especially with my social work goals.\nR01:S02:T003 | James | Exactly. She's really into community projects, and I think you two would get along well. She's been volunteering at the food bank and organizing clean-up days.\nR01:S02:T004 | Emily | That sounds like a great cause. I'd love to meet her and maybe learn from her experiences. It could help with my fieldwork.\nR01:S02:T005 | James | I can introduce you. There's a community clean-up event next Saturday. I invited her, and I think she'd be happy to have you join too.\nR01:S02:T006 | Emily | That would be awesome. I've been looking for ways to get involved locally, and this sounds like a perfect start.\nR01:S02:T007 | Lila | Hi there! I heard you're interested in social work, Emily. I've been doing some volunteer work at the food bank, and I'd love to hear your thoughts on it.\nR01:S02:T008 | Emily | Hi, Lila! That's really cool. I'm just starting out, but I'm excited to learn and help where I can.\nR01:S02:T009 | James | I told her about your program, and she's interested in connecting with someone who's passionate about helping others.\nR01:S02:T010 | Lila | I think it's important to build a strong support network in the community. Maybe we can collaborate on something in the future?\nR01:S02:T011 | Emily | That would be amazing. I'm always looking for ways to contribute, and working with someone like you would be a great experience.\nR01:S02:T012 | James | I'm glad you two are hitting it off. I think this could be the beginning of something really positive for both of you.\nR01:S02:T013 | Lila | I'm looking forward to it. It's always good to have more people involved in making the neighborhood better.\nR01:S02:T014 | Emily | Me too. Thanks for introducing me, James. I'm really glad I came over today.\nR01:S03:T001 | Emily | James, I need to be honest with you. I've been feeling really confused about my relationship with Jake.\nR01:S03:T002 | James | I know you've been going through a lot. I'm here to listen, no matter what you need to say.\nR01:S03:T003 | Emily | It's just that I care about him, but I'm not sure if he's the right person for me. I feel like I'm stuck between wanting to fix things and knowing it might not be possible.\nR01:S03:T004 | James | That's a tough spot to be in. But I think the most important thing right now is for you to focus on yourself and your goals. You're on a path that's going to change lives, and that's something to be proud of.\nR01:S03:T005 | Emily | I know, but it's hard not to think about him when I'm so focused on everything else. I feel like I'm not giving him the attention he deserves.\nR01:S03:T006 | James | You're giving yourself the attention you need, Emily. That's what matters most. If you're not in a place where you can be fully present for Jake, then it's better to be honest with him.\nR01:S03:T007 | Emily | I guess you're right. I just don't want to hurt him, or myself. I feel like I'm not ready to move on yet.\nR01:S03:T008 | James | That's okay. You don't have to rush. But when you are ready, I think talking to him directly is the healthiest way forward. It's not easy, but it's necessary.\nR01:S03:T009 | Emily | I know. I've been thinking about what Jenna said, too. She told me to be honest with him, but I'm still scared of what that might mean.\nR01:S03:T010 | James | I understand. But honesty is the first step to healing, whether it's for you or for him. You're not alone in this, Emily.\nR01:S03:T011 | Emily | Thanks, James. I think I'll take her advice and have a real conversation with Jake soon. I just need to find the right time.\nR01:S03:T012 | James | That's a good plan. And if you ever need help working through it, I'm here for you. You don't have to do this alone.\nR01:S03:T013 | Emily | I know. I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.\nR01:S03:T014 | James | I believe in you, Emily. Whatever you decide, I know it's the right choice for you.\nREPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"What is the most likely reason Emily is hesitant to confront Jake about their relationship?\", \"options\": {\"A\": \"She is emotionally unprepared for the confrontation.\", \"B\": \"She is afraid of losing her job in the social work program.\", \"C\": \"She doesn't want to upset her friend Jenna.\", \"D\": \"She is unsure about her future in social work.\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"cc-train-episode-189272:P04:T003\", \"cc-train-episode-189272:P04:T007\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-189272:P04:T003\"], \"trigger\": [\"cc-train-episode-189272:P04:T004\"], \"after_state\": [\"cc-train-episode-189272:P04:T007\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional readiness for confrontation\", \"hypothesized_reasoning_type\": \"causal_chain\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"single_choice\", \"question\": \"Which of the following best represents the emotional readiness of Emily for confrontation, based on her dialogue?\", \"options\": {\"A\": \"She is emotionally ready and confident in confronting Jake.\", \"B\": \"She is emotionally overwhelmed and avoids confrontation.\", \"C\": \"She is emotionally prepared but still anxious about the outcome.\", \"D\": \"She is emotionally detached and indifferent to the situation.\"}, \"correct_option\": \"B\", \"gold\": [\"B\"], \"evidence_refs\": [\"cc-train-episode-189272:P04:T003\", \"cc-train-episode-189272:P04:T007\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-189272:P04:T003\"], \"trigger\": [\"cc-train-episode-189272:P04:T004\"], \"after_state\": [\"cc-train-episode-189272:P04:T007\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional readiness for confrontation\", \"hypothesized_reasoning_type\": \"causal_chain\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"Which of the following statements indicate that Emily is not emotionally ready for confrontation?\", \"options\": {\"A\": \"She told James she was thinking about talking to Jake.\", \"B\": \"She said she just needed to focus on taking care of herself.\", \"C\": \"She mentioned she was still scared of what confronting Jake might mean.\", \"D\": \"She said she was excited to be able to help people in the future.\", \"E\": \"She said she needed some space after feeling uncomfortable.\"}, \"correct_option\": \"B,C,E\", \"gold\": [\"B\", \"C\", \"E\"], \"evidence_refs\": [\"cc-train-episode-189272:P04:T006\", \"cc-train-episode-189272:P04:T007\", \"cc-train-episode-189272:P04:T009\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-189272:P04:T003\"], \"trigger\": [\"cc-train-episode-189272:P04:T004\"], \"after_state\": [\"cc-train-episode-189272:P04:T007\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional readiness for confrontation\", \"hypothesized_reasoning_type\": \"causal_chain\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Order the following statements to reflect the causal chain of Emily's emotional readiness for confrontation with Jake.\", \"options\": {\"I1\": \"She said she just needed to focus on taking care of herself.\", \"I2\": \"She told James she was thinking about talking to Jake.\", \"I3\": \"She mentioned she was still scared of what confronting Jake might mean.\", \"I4\": \"She said she would call Jake tomorrow and set up a time to talk.\"}, \"gold\": [\"I1\", \"I2\", \"I3\", \"I4\"], \"evidence_refs\": [\"cc-train-episode-189272:P04:T006\", \"cc-train-episode-189272:P04:T003\", \"cc-train-episode-189272:P04:T009\", \"cc-train-episode-189272:P04:T013\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-189272:P04:T003\"], \"trigger\": [\"cc-train-episode-189272:P04:T004\"], \"after_state\": [\"cc-train-episode-189272:P04:T013\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional readiness for confrontation\", \"hypothesized_reasoning_type\": \"causal_chain\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "c214f71887a85f5d3feb78ffdb9bbb0a6596070c69ba656ab6a543a853db2530",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is hesitant to confront Jake about their relationship?",
+          "options": {
+            "A": "She is emotionally unprepared for the confrontation.",
+            "B": "She is afraid of losing her job in the social work program.",
+            "C": "She doesn't want to upset her friend Jenna.",
+            "D": "She is unsure about her future in social work."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T003",
+            "cc-train-episode-189272:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents the emotional readiness of Emily for confrontation, based on her dialogue?",
+          "options": {
+            "A": "She is emotionally ready and confident in confronting Jake.",
+            "B": "She is emotionally overwhelmed and avoids confrontation.",
+            "C": "She is emotionally prepared but still anxious about the outcome.",
+            "D": "She is emotionally detached and indifferent to the situation."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T003",
+            "cc-train-episode-189272:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following statements indicate that Emily is not emotionally ready for confrontation?",
+          "options": {
+            "A": "She told James she was thinking about talking to Jake.",
+            "B": "She said she just needed to focus on taking care of herself.",
+            "C": "She mentioned she was still scared of what confronting Jake might mean.",
+            "D": "She said she was excited to be able to help people in the future.",
+            "E": "She said she needed some space after feeling uncomfortable."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T006",
+            "cc-train-episode-189272:P04:T007",
+            "cc-train-episode-189272:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements to reflect the causal chain of Emily's emotional readiness for confrontation with Jake.",
+          "options": {},
+          "items": {
+            "I1": "She said she just needed to focus on taking care of herself.",
+            "I2": "She told James she was thinking about talking to Jake.",
+            "I3": "She mentioned she was still scared of what confronting Jake might mean.",
+            "I4": "She said she would call Jake tomorrow and set up a time to talk."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P04:T006",
+            "cc-train-episode-189272:P04:T003",
+            "cc-train-episode-189272:P04:T009",
+            "cc-train-episode-189272:P04:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P04:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P04:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-189272:P04:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional readiness for confrontation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "436347aa6aebfe16fc5d2dce7db22d711681ad6f0c3497f5a30302e047139db6"
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-189272-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-189272:P01:T001 | Emily | I can't believe how much money the government wastes on unnecessary things! It's so frustrating.\ncc-train-episode-189272:P01:T002 | James | Yeah, I know what you mean. It seems like they always find new ways to take advantage of taxpayers.\ncc-train-episode-189272:P01:T003 | Emily | Exactly! And we're the ones who suffer the most from it. They never listen to the people who actually pay their salaries.\ncc-train-episode-189272:P01:T004 | James | I agree. It's like they forget that they work for us, not the other way around.\ncc-train-episode-189272:P01:T005 | Emily | And it's not like we have any say in how our money is spent. We just have to trust that they're doing the right thing, but clearly they're not.\ncc-train-episode-189272:P01:T006 | James | It's definitely frustrating, but what can we do about it?\ncc-train-episode-189272:P01:T007 | Emily | I think we need to start speaking up and demanding accountability from our elected officials. They need to know that we're paying attention and won't tolerate their wasteful spending habits anymore.\ncc-train-episode-189272:P01:T008 | James | That's a good idea. We should also make sure to vote in every election and choose candidates who prioritize responsible spending.\ncc-train-episode-189272:P01:T009 | Emily | Absolutely. It's time for taxpayers to take back control and make sure our money is being spent wisely.\ncc-train-episode-189272:P02:T001 | Emily | I'm thinking of going back to school to become a social worker.\ncc-train-episode-189272:P02:T002 | James | That's great! What makes you want to do that?\ncc-train-episode-189272:P02:T003 | Emily | I recently helped someone who was knocked down by life and it made me realize how much I want to make a difference in people's lives.\ncc-train-episode-189272:P02:T004 | James | That's a wonderful goal to have. It's important to help others when we can.\ncc-train-episode-189272:P02:T005 | Emily | It's just frustrating to see so many people struggle when they shouldn't have to. I mean, the government wastes so much money on unnecessary things instead of helping those who need it the most.\ncc-train-episode-189272:P02:T006 | James | I agree. It's frustrating to see tax dollars being wasted when they could be put towards programs that help those in need.\ncc-train-episode-189272:P02:T007 | Emily | Exactly. That's why I think it's important to take action and help in any way we can. And for me, that means going back to school to become a social worker.\ncc-train-episode-189272:P02:T008 | James | It's great that you're taking the initiative to make a positive change. I think we all have a responsibility to help others in need.\ncc-train-episode-189272:P02:T009 | Emily | I couldn't agree more. And I hope that by becoming a social worker, I can make a real difference in people's lives.\ncc-train-episode-189272:P03:T001 | Emily | I think you were flirting with me earlier.\ncc-train-episode-189272:P03:T002 | James | What? No, I wasn't.\ncc-train-episode-189272:P03:T003 | Emily | Yes, you were! I could tell by the way you were looking at me.\ncc-train-episode-189272:P03:T004 | James | I wasn't flirting with you, I was just being friendly.\ncc-train-episode-189272:P03:T005 | Emily | Well, I didn't appreciate it. I just want to be left alone.\ncc-train-episode-189272:P03:T006 | James | I'm sorry if I made you uncomfortable. Is everything okay?\ncc-train-episode-189272:P03:T007 | Emily | Yeah, I'm fine. I just need some space.\ncc-train-episode-189272:P03:T008 | James | Alright, well if you ever need anything, just let me know.\ncc-train-episode-189272:P03:T009 | Emily | Actually, speaking of helping people, remember when I told you about wanting to go back to school for social work?\ncc-train-episode-189272:P03:T010 | James | Yeah, I remember. Is that something you're still interested in?\ncc-train-episode-189272:P03:T011 | Emily | Definitely. I just feel like there are so many people out there who need help, and I want to be able to make a difference.\ncc-train-episode-189272:P03:T012 | James | That's really admirable. I'm sure you'll make a great social worker.\ncc-train-episode-189272:P03:T013 | Emily | Thanks. It's something I'm really passionate about, and I'm excited to see where it takes me.\ncc-train-episode-189272:P03:T014 | James | I'm excited for you too. Let me know if there's anything I can do to support you.\ncc-train-episode-189272:P03:T015 | Emily | Thanks, I appreciate it. It's always good to have someone in my corner.\ncc-train-episode-189272:P04:T001 | Emily | Thanks for letting me vent to you about Jake, James. It's been really tough for me lately.\ncc-train-episode-189272:P04:T002 | James | Of course, Emily. I'm always here to listen. Did Jenna have any good advice for you?\ncc-train-episode-189272:P04:T003 | Emily | Yeah, she did. She told me that I should talk to Jake about my feelings and be honest with him. I just don't know if I'm ready to do that yet.\ncc-train-episode-189272:P04:T004 | James | That's understandable. It takes time to process your emotions and figure out what you want to say. But if you think it could help, you should consider it.\ncc-train-episode-189272:P04:T005 | Emily | Yeah, I know. It's just hard because I still care about him, but I don't know if we're meant to be together.\ncc-train-episode-189272:P04:T006 | James | I get it. Relationships are complicated. But remember, you deserve to be happy and if that means letting go of someone, then it's worth it in the end.\ncc-train-episode-189272:P04:T007 | Emily | That's true. I just need to focus on taking care of myself for now.\ncc-train-episode-189272:P04:T008 | James | Absolutely. And hey, if you need anything, don't hesitate to reach out. I'm here for you. \ncc-train-episode-189272:P04:T009 | Emily | Thanks, James. I really appreciate it.\ncc-train-episode-189272:P05:T001 | Emily | Thanks for having me over, it's good to see you.\ncc-train-episode-189272:P05:T002 | James | Of course, always happy to have you. What brings you here today?\ncc-train-episode-189272:P05:T003 | Emily | Honestly, I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.\ncc-train-episode-189272:P05:T004 | James | I totally understand that. Sometimes it's good to take a step back and just relax. Is there anything you want to talk about?\ncc-train-episode-189272:P05:T005 | Emily | Not really, I just want to forget about everything for a little while.\ncc-train-episode-189272:P05:T006 | James | That's perfectly fine, we can just hang out and chat. How's your social work program going by the way?\ncc-train-episode-189272:P05:T007 | Emily | It's going well, I'm really enjoying it. I'm excited to be able to help people in the future.\ncc-train-episode-189272:P05:T008 | James | That's great to hear! You're going to be a great social worker.\ncc-train-episode-189272:P05:T009 | Emily | Thanks, I hope so. It's a tough field, but I'm really passionate about it.\ncc-train-episode-189272:P05:T010 | James | I have no doubt that you'll be amazing. And if you ever need any support or help with anything, just let me know.\ncc-train-episode-189272:P05:T011 | Emily | I appreciate that, thank you. It's nice to have friends who believe in me.\ncc-train-episode-189272:P05:T012 | James | Always. And if you ever need a break or some time to relax, my door is always open.\ncc-train-episode-189272:P05:T013 | Emily | Thanks, I'll keep that in mind. It's nice to have a friend like you.\nR01:S01:T001 | Emily | I've been thinking a lot about my social work program lately, James. It's really inspiring me to make a difference in people's lives.\nR01:S01:T002 | James | That's amazing, Emily. I'm proud of you for taking that step. It's not easy to go back to school, especially with everything else going on.\nR01:S01:T003 | Emily | Thanks, I know it's a big commitment. But I feel like this is what I'm meant to do. I just wish more people saw it that way.\nR01:S01:T004 | James | I agree. It's a noble cause, and I think you're going to be really good at it. You have a heart for helping others.\nR01:S01:T005 | Emily | I hope so. I'm trying to stay focused on my goals, even when things get complicated. Like with Jake, honestly.\nR01:S01:T006 | James | I know you're going through a lot with him. But I think you're doing the right thing by focusing on yourself first.\nR01:S01:T007 | Emily | It's just hard to let go of someone you care about, even if it's not working out. I keep wondering if we could have made it.\nR01:S01:T008 | James | I get that. But sometimes, letting go is the best thing you can do for yourself and for the other person. You deserve someone who truly respects you.\nR01:S01:T009 | Emily | Yeah, I know. I just need to take things one step at a time. I'm not ready to talk to Jake yet, but I will.\nR01:S01:T010 | James | That's okay. When you're ready, I'm here to listen. And I'm also here to support you with your studies if you need it.\nR01:S01:T011 | Emily | That means a lot to me, James. I've been feeling really alone with all this, but knowing I have you makes it easier.\nR01:S01:T012 | James | You're not alone, Emily. I'm going to make sure I'm there for you, whether it's about your studies or your personal life.\nR01:S01:T013 | Emily | I really appreciate that. Maybe we can set up a time to talk about my progress every week? It would help me stay on track.\nR01:S01:T014 | James | Absolutely. I'll make it a point to check in with you every Saturday afternoon. That way, you can share what's on your mind or what you're learning.\nR01:S02:T001 | James | Hey, I wanted to tell you about someone I met recently. Her name is Lila, and she just moved into the apartment across the street.\nR01:S02:T002 | Emily | Oh, a new neighbor? That's cool. I think it's important to get to know people in the community, especially with my social work goals.\nR01:S02:T003 | James | Exactly. She's really into community projects, and I think you two would get along well. She's been volunteering at the food bank and organizing clean-up days.\nR01:S02:T004 | Emily | That sounds like a great cause. I'd love to meet her and maybe learn from her experiences. It could help with my fieldwork.\nR01:S02:T005 | James | I can introduce you. There's a community clean-up event next Saturday. I invited her, and I think she'd be happy to have you join too.\nR01:S02:T006 | Emily | That would be awesome. I've been looking for ways to get involved locally, and this sounds like a perfect start.\nR01:S02:T007 | Lila | Hi there! I heard you're interested in social work, Emily. I've been doing some volunteer work at the food bank, and I'd love to hear your thoughts on it.\nR01:S02:T008 | Emily | Hi, Lila! That's really cool. I'm just starting out, but I'm excited to learn and help where I can.\nR01:S02:T009 | James | I told her about your program, and she's interested in connecting with someone who's passionate about helping others.\nR01:S02:T010 | Lila | I think it's important to build a strong support network in the community. Maybe we can collaborate on something in the future?\nR01:S02:T011 | Emily | That would be amazing. I'm always looking for ways to contribute, and working with someone like you would be a great experience.\nR01:S02:T012 | James | I'm glad you two are hitting it off. I think this could be the beginning of something really positive for both of you.\nR01:S02:T013 | Lila | I'm looking forward to it. It's always good to have more people involved in making the neighborhood better.\nR01:S02:T014 | Emily | Me too. Thanks for introducing me, James. I'm really glad I came over today.\nR01:S03:T001 | Emily | James, I need to be honest with you. I've been feeling really confused about my relationship with Jake.\nR01:S03:T002 | James | I know you've been going through a lot. I'm here to listen, no matter what you need to say.\nR01:S03:T003 | Emily | It's just that I care about him, but I'm not sure if he's the right person for me. I feel like I'm stuck between wanting to fix things and knowing it might not be possible.\nR01:S03:T004 | James | That's a tough spot to be in. But I think the most important thing right now is for you to focus on yourself and your goals. You're on a path that's going to change lives, and that's something to be proud of.\nR01:S03:T005 | Emily | I know, but it's hard not to think about him when I'm so focused on everything else. I feel like I'm not giving him the attention he deserves.\nR01:S03:T006 | James | You're giving yourself the attention you need, Emily. That's what matters most. If you're not in a place where you can be fully present for Jake, then it's better to be honest with him.\nR01:S03:T007 | Emily | I guess you're right. I just don't want to hurt him, or myself. I feel like I'm not ready to move on yet.\nR01:S03:T008 | James | That's okay. You don't have to rush. But when you are ready, I think talking to him directly is the healthiest way forward. It's not easy, but it's necessary.\nR01:S03:T009 | Emily | I know. I've been thinking about what Jenna said, too. She told me to be honest with him, but I'm still scared of what that might mean.\nR01:S03:T010 | James | I understand. But honesty is the first step to healing, whether it's for you or for him. You're not alone in this, Emily.\nR01:S03:T011 | Emily | Thanks, James. I think I'll take her advice and have a real conversation with Jake soon. I just need to find the right time.\nR01:S03:T012 | James | That's a good plan. And if you ever need help working through it, I'm here for you. You don't have to do this alone.\nR01:S03:T013 | Emily | I know. I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.\nR01:S03:T014 | James | I believe in you, Emily. Whatever you decide, I know it's the right choice for you.",
+      "prompt_sha256": "f8ef32ac78657869015591a4d162592f6a1f79e1024e4db278d7203785891c3b",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is considering becoming a social worker?",
+          "options": {
+            "A": "She wants to make a difference in people's lives.",
+            "B": "She is frustrated with the government's spending habits.",
+            "C": "She needs a break from her current stress.",
+            "D": "She is looking for a new neighbor to connect with."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T003",
+            "cc-train-episode-189272:P03:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P02:T003",
+              "cc-train-episode-189272:P03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's motivation for social work",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest Emily should do if she is ready to talk to Jake?",
+          "options": {
+            "A": "Have a real conversation with him.",
+            "B": "Ignore him and focus on her studies.",
+            "C": "Move on and forget about him.",
+            "D": "Talk to Jenna for more advice."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T008",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T008",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's advice on handling the relationship",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily feels frustrated with the government?",
+          "options": {
+            "A": "They waste money on unnecessary things.",
+            "B": "They don't listen to taxpayers.",
+            "C": "They are not responsible with tax dollars.",
+            "D": "They are not supportive of her social work goals.",
+            "E": "They are not helping people in need."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P01:T001",
+            "cc-train-episode-189272:P01:T003",
+            "cc-train-episode-189272:P02:T005",
+            "cc-train-episode-189272:P02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P01:T001",
+              "cc-train-episode-189272:P01:T003",
+              "cc-train-episode-189272:P02:T005",
+              "cc-train-episode-189272:P02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's frustration with government spending",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways James supports Emily?",
+          "options": {
+            "A": "He encourages her to speak up about government spending.",
+            "B": "He offers to check in on her progress with her social work program.",
+            "C": "He introduces her to Lila, who is involved in community projects.",
+            "D": "He helps her with her relationship with Jake.",
+            "E": "He reminds her that she deserves someone who respects her."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T010",
+            "R01:S02:T005",
+            "R01:S03:T006",
+            "R01:S03:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T010",
+              "R01:S02:T005",
+              "R01:S03:T006",
+              "R01:S03:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal|decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's support mechanisms for Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her social work program and how it inspires her.",
+            "I2": "James introduces Emily to Lila.",
+            "I3": "Emily discusses her feelings about Jake with James.",
+            "I4": "Emily decides to call Jake and set up a conversation."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S02:T005",
+            "R01:S03:T001",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S02:T005",
+              "R01:S03:T001",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "temporal_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Arrange the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she is going to call Jake tomorrow.",
+            "I2": "James suggests that Emily should talk to Jake if she's ready.",
+            "I3": "Emily mentions that she is feeling confused about her relationship with Jake.",
+            "I4": "James tells Emily that he is always here to listen."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I4",
+            "I1"
+          ],
+          "evidence_refs": [
+            "R01:S03:T003",
+            "R01:S03:T008",
+            "R01:S03:T010",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T003",
+              "R01:S03:T008",
+              "R01:S03:T010",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Dialogue progression",
+          "distractor_strategy": "temporal_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily believe is the reason she is not ready to talk to Jake?",
+          "options": {
+            "A": "She is still confused about her feelings for him.",
+            "B": "She is too focused on her studies.",
+            "C": "She is scared of what the conversation might mean.",
+            "D": "She doesn't want to hurt James."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T003",
+            "R01:S03:T007",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T003",
+              "R01:S03:T007",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's hesitation in addressing Jake",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of the community clean-up event that James mentions?",
+          "options": {
+            "A": "To help Emily with her social work program.",
+            "B": "To meet new neighbors and build community connections.",
+            "C": "To provide a break from her stress.",
+            "D": "To support her relationship with Jake."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S02:T006",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S02:T006",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Purpose of the community event",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-189272-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"need for emotional respite\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-189272:P05:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-189272:P05:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-189272:P05:T005\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"need for emotional respite\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-189272:P01:T001 | Emily | I can't believe how much money the government wastes on unnecessary things! It's so frustrating.\ncc-train-episode-189272:P01:T002 | James | Yeah, I know what you mean. It seems like they always find new ways to take advantage of taxpayers.\ncc-train-episode-189272:P01:T003 | Emily | Exactly! And we're the ones who suffer the most from it. They never listen to the people who actually pay their salaries.\ncc-train-episode-189272:P01:T004 | James | I agree. It's like they forget that they work for us, not the other way around.\ncc-train-episode-189272:P01:T005 | Emily | And it's not like we have any say in how our money is spent. We just have to trust that they're doing the right thing, but clearly they're not.\ncc-train-episode-189272:P01:T006 | James | It's definitely frustrating, but what can we do about it?\ncc-train-episode-189272:P01:T007 | Emily | I think we need to start speaking up and demanding accountability from our elected officials. They need to know that we're paying attention and won't tolerate their wasteful spending habits anymore.\ncc-train-episode-189272:P01:T008 | James | That's a good idea. We should also make sure to vote in every election and choose candidates who prioritize responsible spending.\ncc-train-episode-189272:P01:T009 | Emily | Absolutely. It's time for taxpayers to take back control and make sure our money is being spent wisely.\ncc-train-episode-189272:P02:T001 | Emily | I'm thinking of going back to school to become a social worker.\ncc-train-episode-189272:P02:T002 | James | That's great! What makes you want to do that?\ncc-train-episode-189272:P02:T003 | Emily | I recently helped someone who was knocked down by life and it made me realize how much I want to make a difference in people's lives.\ncc-train-episode-189272:P02:T004 | James | That's a wonderful goal to have. It's important to help others when we can.\ncc-train-episode-189272:P02:T005 | Emily | It's just frustrating to see so many people struggle when they shouldn't have to. I mean, the government wastes so much money on unnecessary things instead of helping those who need it the most.\ncc-train-episode-189272:P02:T006 | James | I agree. It's frustrating to see tax dollars being wasted when they could be put towards programs that help those in need.\ncc-train-episode-189272:P02:T007 | Emily | Exactly. That's why I think it's important to take action and help in any way we can. And for me, that means going back to school to become a social worker.\ncc-train-episode-189272:P02:T008 | James | It's great that you're taking the initiative to make a positive change. I think we all have a responsibility to help others in need.\ncc-train-episode-189272:P02:T009 | Emily | I couldn't agree more. And I hope that by becoming a social worker, I can make a real difference in people's lives.\ncc-train-episode-189272:P03:T001 | Emily | I think you were flirting with me earlier.\ncc-train-episode-189272:P03:T002 | James | What? No, I wasn't.\ncc-train-episode-189272:P03:T003 | Emily | Yes, you were! I could tell by the way you were looking at me.\ncc-train-episode-189272:P03:T004 | James | I wasn't flirting with you, I was just being friendly.\ncc-train-episode-189272:P03:T005 | Emily | Well, I didn't appreciate it. I just want to be left alone.\ncc-train-episode-189272:P03:T006 | James | I'm sorry if I made you uncomfortable. Is everything okay?\ncc-train-episode-189272:P03:T007 | Emily | Yeah, I'm fine. I just need some space.\ncc-train-episode-189272:P03:T008 | James | Alright, well if you ever need anything, just let me know.\ncc-train-episode-189272:P03:T009 | Emily | Actually, speaking of helping people, remember when I told you about wanting to go back to school for social work?\ncc-train-episode-189272:P03:T010 | James | Yeah, I remember. Is that something you're still interested in?\ncc-train-episode-189272:P03:T011 | Emily | Definitely. I just feel like there are so many people out there who need help, and I want to be able to make a difference.\ncc-train-episode-189272:P03:T012 | James | That's really admirable. I'm sure you'll make a great social worker.\ncc-train-episode-189272:P03:T013 | Emily | Thanks. It's something I'm really passionate about, and I'm excited to see where it takes me.\ncc-train-episode-189272:P03:T014 | James | I'm excited for you too. Let me know if there's anything I can do to support you.\ncc-train-episode-189272:P03:T015 | Emily | Thanks, I appreciate it. It's always good to have someone in my corner.\ncc-train-episode-189272:P04:T001 | Emily | Thanks for letting me vent to you about Jake, James. It's been really tough for me lately.\ncc-train-episode-189272:P04:T002 | James | Of course, Emily. I'm always here to listen. Did Jenna have any good advice for you?\ncc-train-episode-189272:P04:T003 | Emily | Yeah, she did. She told me that I should talk to Jake about my feelings and be honest with him. I just don't know if I'm ready to do that yet.\ncc-train-episode-189272:P04:T004 | James | That's understandable. It takes time to process your emotions and figure out what you want to say. But if you think it could help, you should consider it.\ncc-train-episode-189272:P04:T005 | Emily | Yeah, I know. It's just hard because I still care about him, but I don't know if we're meant to be together.\ncc-train-episode-189272:P04:T006 | James | I get it. Relationships are complicated. But remember, you deserve to be happy and if that means letting go of someone, then it's worth it in the end.\ncc-train-episode-189272:P04:T007 | Emily | That's true. I just need to focus on taking care of myself for now.\ncc-train-episode-189272:P04:T008 | James | Absolutely. And hey, if you need anything, don't hesitate to reach out. I'm here for you. \ncc-train-episode-189272:P04:T009 | Emily | Thanks, James. I really appreciate it.\ncc-train-episode-189272:P05:T001 | Emily | Thanks for having me over, it's good to see you.\ncc-train-episode-189272:P05:T002 | James | Of course, always happy to have you. What brings you here today?\ncc-train-episode-189272:P05:T003 | Emily | Honestly, I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.\ncc-train-episode-189272:P05:T004 | James | I totally understand that. Sometimes it's good to take a step back and just relax. Is there anything you want to talk about?\ncc-train-episode-189272:P05:T005 | Emily | Not really, I just want to forget about everything for a little while.\ncc-train-episode-189272:P05:T006 | James | That's perfectly fine, we can just hang out and chat. How's your social work program going by the way?\ncc-train-episode-189272:P05:T007 | Emily | It's going well, I'm really enjoying it. I'm excited to be able to help people in the future.\ncc-train-episode-189272:P05:T008 | James | That's great to hear! You're going to be a great social worker.\ncc-train-episode-189272:P05:T009 | Emily | Thanks, I hope so. It's a tough field, but I'm really passionate about it.\ncc-train-episode-189272:P05:T010 | James | I have no doubt that you'll be amazing. And if you ever need any support or help with anything, just let me know.\ncc-train-episode-189272:P05:T011 | Emily | I appreciate that, thank you. It's nice to have friends who believe in me.\ncc-train-episode-189272:P05:T012 | James | Always. And if you ever need a break or some time to relax, my door is always open.\ncc-train-episode-189272:P05:T013 | Emily | Thanks, I'll keep that in mind. It's nice to have a friend like you.\nR01:S01:T001 | Emily | I've been thinking a lot about my social work program lately, James. It's really inspiring me to make a difference in people's lives.\nR01:S01:T002 | James | That's amazing, Emily. I'm proud of you for taking that step. It's not easy to go back to school, especially with everything else going on.\nR01:S01:T003 | Emily | Thanks, I know it's a big commitment. But I feel like this is what I'm meant to do. I just wish more people saw it that way.\nR01:S01:T004 | James | I agree. It's a noble cause, and I think you're going to be really good at it. You have a heart for helping others.\nR01:S01:T005 | Emily | I hope so. I'm trying to stay focused on my goals, even when things get complicated. Like with Jake, honestly.\nR01:S01:T006 | James | I know you're going through a lot with him. But I think you're doing the right thing by focusing on yourself first.\nR01:S01:T007 | Emily | It's just hard to let go of someone you care about, even if it's not working out. I keep wondering if we could have made it.\nR01:S01:T008 | James | I get that. But sometimes, letting go is the best thing you can do for yourself and for the other person. You deserve someone who truly respects you.\nR01:S01:T009 | Emily | Yeah, I know. I just need to take things one step at a time. I'm not ready to talk to Jake yet, but I will.\nR01:S01:T010 | James | That's okay. When you're ready, I'm here to listen. And I'm also here to support you with your studies if you need it.\nR01:S01:T011 | Emily | That means a lot to me, James. I've been feeling really alone with all this, but knowing I have you makes it easier.\nR01:S01:T012 | James | You're not alone, Emily. I'm going to make sure I'm there for you, whether it's about your studies or your personal life.\nR01:S01:T013 | Emily | I really appreciate that. Maybe we can set up a time to talk about my progress every week? It would help me stay on track.\nR01:S01:T014 | James | Absolutely. I'll make it a point to check in with you every Saturday afternoon. That way, you can share what's on your mind or what you're learning.\nR01:S02:T001 | James | Hey, I wanted to tell you about someone I met recently. Her name is Lila, and she just moved into the apartment across the street.\nR01:S02:T002 | Emily | Oh, a new neighbor? That's cool. I think it's important to get to know people in the community, especially with my social work goals.\nR01:S02:T003 | James | Exactly. She's really into community projects, and I think you two would get along well. She's been volunteering at the food bank and organizing clean-up days.\nR01:S02:T004 | Emily | That sounds like a great cause. I'd love to meet her and maybe learn from her experiences. It could help with my fieldwork.\nR01:S02:T005 | James | I can introduce you. There's a community clean-up event next Saturday. I invited her, and I think she'd be happy to have you join too.\nR01:S02:T006 | Emily | That would be awesome. I've been looking for ways to get involved locally, and this sounds like a perfect start.\nR01:S02:T007 | Lila | Hi there! I heard you're interested in social work, Emily. I've been doing some volunteer work at the food bank, and I'd love to hear your thoughts on it.\nR01:S02:T008 | Emily | Hi, Lila! That's really cool. I'm just starting out, but I'm excited to learn and help where I can.\nR01:S02:T009 | James | I told her about your program, and she's interested in connecting with someone who's passionate about helping others.\nR01:S02:T010 | Lila | I think it's important to build a strong support network in the community. Maybe we can collaborate on something in the future?\nR01:S02:T011 | Emily | That would be amazing. I'm always looking for ways to contribute, and working with someone like you would be a great experience.\nR01:S02:T012 | James | I'm glad you two are hitting it off. I think this could be the beginning of something really positive for both of you.\nR01:S02:T013 | Lila | I'm looking forward to it. It's always good to have more people involved in making the neighborhood better.\nR01:S02:T014 | Emily | Me too. Thanks for introducing me, James. I'm really glad I came over today.\nR01:S03:T001 | Emily | James, I need to be honest with you. I've been feeling really confused about my relationship with Jake.\nR01:S03:T002 | James | I know you've been going through a lot. I'm here to listen, no matter what you need to say.\nR01:S03:T003 | Emily | It's just that I care about him, but I'm not sure if he's the right person for me. I feel like I'm stuck between wanting to fix things and knowing it might not be possible.\nR01:S03:T004 | James | That's a tough spot to be in. But I think the most important thing right now is for you to focus on yourself and your goals. You're on a path that's going to change lives, and that's something to be proud of.\nR01:S03:T005 | Emily | I know, but it's hard not to think about him when I'm so focused on everything else. I feel like I'm not giving him the attention he deserves.\nR01:S03:T006 | James | You're giving yourself the attention you need, Emily. That's what matters most. If you're not in a place where you can be fully present for Jake, then it's better to be honest with him.\nR01:S03:T007 | Emily | I guess you're right. I just don't want to hurt him, or myself. I feel like I'm not ready to move on yet.\nR01:S03:T008 | James | That's okay. You don't have to rush. But when you are ready, I think talking to him directly is the healthiest way forward. It's not easy, but it's necessary.\nR01:S03:T009 | Emily | I know. I've been thinking about what Jenna said, too. She told me to be honest with him, but I'm still scared of what that might mean.\nR01:S03:T010 | James | I understand. But honesty is the first step to healing, whether it's for you or for him. You're not alone in this, Emily.\nR01:S03:T011 | Emily | Thanks, James. I think I'll take her advice and have a real conversation with Jake soon. I just need to find the right time.\nR01:S03:T012 | James | That's a good plan. And if you ever need help working through it, I'm here for you. You don't have to do this alone.\nR01:S03:T013 | Emily | I know. I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.\nR01:S03:T014 | James | I believe in you, Emily. Whatever you decide, I know it's the right choice for you.",
+      "prompt_sha256": "018a2ac38cc556c93ed343bdef935754176e7b056efed2f9c147a5983a1c7390",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels the need for emotional respite?",
+          "options": {
+            "A": "She is stressed from her social work program and personal life.",
+            "B": "She is frustrated with the government's wasteful spending.",
+            "C": "She is upset about being flirted with by James.",
+            "D": "She is struggling with a new neighbor's expectations."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T003",
+            "cc-train-episode-189272:P05:T005",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P05:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P05:T005"
+            ],
+            "after_state": [
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "need for emotional respite",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best reflects the emotional state that leads Emily to seek a break?",
+          "options": {
+            "A": "Feeling overwhelmed by her social work program and personal issues.",
+            "B": "Feeling frustrated with the government's policies.",
+            "C": "Feeling uncomfortable with James's behavior.",
+            "D": "Feeling isolated from her community."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T003",
+            "cc-train-episode-189272:P05:T005",
+            "R01:S03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P05:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P05:T005"
+            ],
+            "after_state": [
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "need for emotional respite",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily might need emotional respite?",
+          "options": {
+            "A": "She is stressed from her social work program.",
+            "B": "She is dealing with a complicated relationship with Jake.",
+            "C": "She is frustrated with the government's spending.",
+            "D": "She is overwhelmed by personal and academic responsibilities.",
+            "E": "She is trying to build a new community network."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T003",
+            "R01:S03:T001",
+            "R01:S03:T007",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P05:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P05:T005"
+            ],
+            "after_state": [
+              "R01:S03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "need for emotional respite",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence that reflects Emily's emotional journey from needing a break to seeking support.",
+          "options": {},
+          "items": {
+            "I1": "I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.",
+            "I2": "I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.",
+            "I3": "I'm not ready to talk to Jake yet, but I will.",
+            "I4": "Thanks for having me over, it's good to see you."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P05:T001",
+            "cc-train-episode-189272:P05:T003",
+            "R01:S03:T009",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-189272:P05:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-189272:P05:T005"
+            ],
+            "after_state": [
+              "R01:S03:T009",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "need for emotional respite",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-189272-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-189272:P01:T001 | Emily | I can't believe how much money the government wastes on unnecessary things! It's so frustrating.\ncc-train-episode-189272:P01:T002 | James | Yeah, I know what you mean. It seems like they always find new ways to take advantage of taxpayers.\ncc-train-episode-189272:P01:T003 | Emily | Exactly! And we're the ones who suffer the most from it. They never listen to the people who actually pay their salaries.\ncc-train-episode-189272:P01:T004 | James | I agree. It's like they forget that they work for us, not the other way around.\ncc-train-episode-189272:P01:T005 | Emily | And it's not like we have any say in how our money is spent. We just have to trust that they're doing the right thing, but clearly they're not.\ncc-train-episode-189272:P01:T006 | James | It's definitely frustrating, but what can we do about it?\ncc-train-episode-189272:P01:T007 | Emily | I think we need to start speaking up and demanding accountability from our elected officials. They need to know that we're paying attention and won't tolerate their wasteful spending habits anymore.\ncc-train-episode-189272:P01:T008 | James | That's a good idea. We should also make sure to vote in every election and choose candidates who prioritize responsible spending.\ncc-train-episode-189272:P01:T009 | Emily | Absolutely. It's time for taxpayers to take back control and make sure our money is being spent wisely.\ncc-train-episode-189272:P02:T001 | Emily | I'm thinking of going back to school to become a social worker.\ncc-train-episode-189272:P02:T002 | James | That's great! What makes you want to do that?\ncc-train-episode-189272:P02:T003 | Emily | I recently helped someone who was knocked down by life and it made me realize how much I want to make a difference in people's lives.\ncc-train-episode-189272:P02:T004 | James | That's a wonderful goal to have. It's important to help others when we can.\ncc-train-episode-189272:P02:T005 | Emily | It's just frustrating to see so many people struggle when they shouldn't have to. I mean, the government wastes so much money on unnecessary things instead of helping those who need it the most.\ncc-train-episode-189272:P02:T006 | James | I agree. It's frustrating to see tax dollars being wasted when they could be put towards programs that help those in need.\ncc-train-episode-189272:P02:T007 | Emily | Exactly. That's why I think it's important to take action and help in any way we can. And for me, that means going back to school to become a social worker.\ncc-train-episode-189272:P02:T008 | James | It's great that you're taking the initiative to make a positive change. I think we all have a responsibility to help others in need.\ncc-train-episode-189272:P02:T009 | Emily | I couldn't agree more. And I hope that by becoming a social worker, I can make a real difference in people's lives.\ncc-train-episode-189272:P03:T001 | Emily | I think you were flirting with me earlier.\ncc-train-episode-189272:P03:T002 | James | What? No, I wasn't.\ncc-train-episode-189272:P03:T003 | Emily | Yes, you were! I could tell by the way you were looking at me.\ncc-train-episode-189272:P03:T004 | James | I wasn't flirting with you, I was just being friendly.\ncc-train-episode-189272:P03:T005 | Emily | Well, I didn't appreciate it. I just want to be left alone.\ncc-train-episode-189272:P03:T006 | James | I'm sorry if I made you uncomfortable. Is everything okay?\ncc-train-episode-189272:P03:T007 | Emily | Yeah, I'm fine. I just need some space.\ncc-train-episode-189272:P03:T008 | James | Alright, well if you ever need anything, just let me know.\ncc-train-episode-189272:P03:T009 | Emily | Actually, speaking of helping people, remember when I told you about wanting to go back to school for social work?\ncc-train-episode-189272:P03:T010 | James | Yeah, I remember. Is that something you're still interested in?\ncc-train-episode-189272:P03:T011 | Emily | Definitely. I just feel like there are so many people out there who need help, and I want to be able to make a difference.\ncc-train-episode-189272:P03:T012 | James | That's really admirable. I'm sure you'll make a great social worker.\ncc-train-episode-189272:P03:T013 | Emily | Thanks. It's something I'm really passionate about, and I'm excited to see where it takes me.\ncc-train-episode-189272:P03:T014 | James | I'm excited for you too. Let me know if there's anything I can do to support you.\ncc-train-episode-189272:P03:T015 | Emily | Thanks, I appreciate it. It's always good to have someone in my corner.\ncc-train-episode-189272:P04:T001 | Emily | Thanks for letting me vent to you about Jake, James. It's been really tough for me lately.\ncc-train-episode-189272:P04:T002 | James | Of course, Emily. I'm always here to listen. Did Jenna have any good advice for you?\ncc-train-episode-189272:P04:T003 | Emily | Yeah, she did. She told me that I should talk to Jake about my feelings and be honest with him. I just don't know if I'm ready to do that yet.\ncc-train-episode-189272:P04:T004 | James | That's understandable. It takes time to process your emotions and figure out what you want to say. But if you think it could help, you should consider it.\ncc-train-episode-189272:P04:T005 | Emily | Yeah, I know. It's just hard because I still care about him, but I don't know if we're meant to be together.\ncc-train-episode-189272:P04:T006 | James | I get it. Relationships are complicated. But remember, you deserve to be happy and if that means letting go of someone, then it's worth it in the end.\ncc-train-episode-189272:P04:T007 | Emily | That's true. I just need to focus on taking care of myself for now.\ncc-train-episode-189272:P04:T008 | James | Absolutely. And hey, if you need anything, don't hesitate to reach out. I'm here for you. \ncc-train-episode-189272:P04:T009 | Emily | Thanks, James. I really appreciate it.\ncc-train-episode-189272:P05:T001 | Emily | Thanks for having me over, it's good to see you.\ncc-train-episode-189272:P05:T002 | James | Of course, always happy to have you. What brings you here today?\ncc-train-episode-189272:P05:T003 | Emily | Honestly, I just needed a break from everything. I've been feeling really stressed lately and I needed a change of scenery.\ncc-train-episode-189272:P05:T004 | James | I totally understand that. Sometimes it's good to take a step back and just relax. Is there anything you want to talk about?\ncc-train-episode-189272:P05:T005 | Emily | Not really, I just want to forget about everything for a little while.\ncc-train-episode-189272:P05:T006 | James | That's perfectly fine, we can just hang out and chat. How's your social work program going by the way?\ncc-train-episode-189272:P05:T007 | Emily | It's going well, I'm really enjoying it. I'm excited to be able to help people in the future.\ncc-train-episode-189272:P05:T008 | James | That's great to hear! You're going to be a great social worker.\ncc-train-episode-189272:P05:T009 | Emily | Thanks, I hope so. It's a tough field, but I'm really passionate about it.\ncc-train-episode-189272:P05:T010 | James | I have no doubt that you'll be amazing. And if you ever need any support or help with anything, just let me know.\ncc-train-episode-189272:P05:T011 | Emily | I appreciate that, thank you. It's nice to have friends who believe in me.\ncc-train-episode-189272:P05:T012 | James | Always. And if you ever need a break or some time to relax, my door is always open.\ncc-train-episode-189272:P05:T013 | Emily | Thanks, I'll keep that in mind. It's nice to have a friend like you.\nR01:S01:T001 | Emily | I've been thinking a lot about my social work program lately, James. It's really inspiring me to make a difference in people's lives.\nR01:S01:T002 | James | That's amazing, Emily. I'm proud of you for taking that step. It's not easy to go back to school, especially with everything else going on.\nR01:S01:T003 | Emily | Thanks, I know it's a big commitment. But I feel like this is what I'm meant to do. I just wish more people saw it that way.\nR01:S01:T004 | James | I agree. It's a noble cause, and I think you're going to be really good at it. You have a heart for helping others.\nR01:S01:T005 | Emily | I hope so. I'm trying to stay focused on my goals, even when things get complicated. Like with Jake, honestly.\nR01:S01:T006 | James | I know you're going through a lot with him. But I think you're doing the right thing by focusing on yourself first.\nR01:S01:T007 | Emily | It's just hard to let go of someone you care about, even if it's not working out. I keep wondering if we could have made it.\nR01:S01:T008 | James | I get that. But sometimes, letting go is the best thing you can do for yourself and for the other person. You deserve someone who truly respects you.\nR01:S01:T009 | Emily | Yeah, I know. I just need to take things one step at a time. I'm not ready to talk to Jake yet, but I will.\nR01:S01:T010 | James | That's okay. When you're ready, I'm here to listen. And I'm also here to support you with your studies if you need it.\nR01:S01:T011 | Emily | That means a lot to me, James. I've been feeling really alone with all this, but knowing I have you makes it easier.\nR01:S01:T012 | James | You're not alone, Emily. I'm going to make sure I'm there for you, whether it's about your studies or your personal life.\nR01:S01:T013 | Emily | I really appreciate that. Maybe we can set up a time to talk about my progress every week? It would help me stay on track.\nR01:S01:T014 | James | Absolutely. I'll make it a point to check in with you every Saturday afternoon. That way, you can share what's on your mind or what you're learning.\nR01:S02:T001 | James | Hey, I wanted to tell you about someone I met recently. Her name is Lila, and she just moved into the apartment across the street.\nR01:S02:T002 | Emily | Oh, a new neighbor? That's cool. I think it's important to get to know people in the community, especially with my social work goals.\nR01:S02:T003 | James | Exactly. She's really into community projects, and I think you two would get along well. She's been volunteering at the food bank and organizing clean-up days.\nR01:S02:T004 | Emily | That sounds like a great cause. I'd love to meet her and maybe learn from her experiences. It could help with my fieldwork.\nR01:S02:T005 | James | I can introduce you. There's a community clean-up event next Saturday. I invited her, and I think she'd be happy to have you join too.\nR01:S02:T006 | Emily | That would be awesome. I've been looking for ways to get involved locally, and this sounds like a perfect start.\nR01:S02:T007 | Lila | Hi there! I heard you're interested in social work, Emily. I've been doing some volunteer work at the food bank, and I'd love to hear your thoughts on it.\nR01:S02:T008 | Emily | Hi, Lila! That's really cool. I'm just starting out, but I'm excited to learn and help where I can.\nR01:S02:T009 | James | I told her about your program, and she's interested in connecting with someone who's passionate about helping others.\nR01:S02:T010 | Lila | I think it's important to build a strong support network in the community. Maybe we can collaborate on something in the future?\nR01:S02:T011 | Emily | That would be amazing. I'm always looking for ways to contribute, and working with someone like you would be a great experience.\nR01:S02:T012 | James | I'm glad you two are hitting it off. I think this could be the beginning of something really positive for both of you.\nR01:S02:T013 | Lila | I'm looking forward to it. It's always good to have more people involved in making the neighborhood better.\nR01:S02:T014 | Emily | Me too. Thanks for introducing me, James. I'm really glad I came over today.\nR01:S03:T001 | Emily | James, I need to be honest with you. I've been feeling really confused about my relationship with Jake.\nR01:S03:T002 | James | I know you've been going through a lot. I'm here to listen, no matter what you need to say.\nR01:S03:T003 | Emily | It's just that I care about him, but I'm not sure if he's the right person for me. I feel like I'm stuck between wanting to fix things and knowing it might not be possible.\nR01:S03:T004 | James | That's a tough spot to be in. But I think the most important thing right now is for you to focus on yourself and your goals. You're on a path that's going to change lives, and that's something to be proud of.\nR01:S03:T005 | Emily | I know, but it's hard not to think about him when I'm so focused on everything else. I feel like I'm not giving him the attention he deserves.\nR01:S03:T006 | James | You're giving yourself the attention you need, Emily. That's what matters most. If you're not in a place where you can be fully present for Jake, then it's better to be honest with him.\nR01:S03:T007 | Emily | I guess you're right. I just don't want to hurt him, or myself. I feel like I'm not ready to move on yet.\nR01:S03:T008 | James | That's okay. You don't have to rush. But when you are ready, I think talking to him directly is the healthiest way forward. It's not easy, but it's necessary.\nR01:S03:T009 | Emily | I know. I've been thinking about what Jenna said, too. She told me to be honest with him, but I'm still scared of what that might mean.\nR01:S03:T010 | James | I understand. But honesty is the first step to healing, whether it's for you or for him. You're not alone in this, Emily.\nR01:S03:T011 | Emily | Thanks, James. I think I'll take her advice and have a real conversation with Jake soon. I just need to find the right time.\nR01:S03:T012 | James | That's a good plan. And if you ever need help working through it, I'm here for you. You don't have to do this alone.\nR01:S03:T013 | Emily | I know. I'm going to call him tomorrow and set up a time to talk. It's time I faced this head-on.\nR01:S03:T014 | James | I believe in you, Emily. Whatever you decide, I know it's the right choice for you.",
+      "prompt_sha256": "7dfbd6d3db1d88c9476f5c2a73beea93c34a3f18acfba109d7b63841b10362a6",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is considering going back to school?",
+          "options": {
+            "A": "To become a social worker and help people in need",
+            "B": "To find a better way to deal with her stress",
+            "C": "To improve her relationship with Jake",
+            "D": "To get to know Lila and her community projects"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T009",
+            "cc-train-episode-189272:P03:T011",
+            "R01:S01:T001",
+            "R01:S01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P02:T009",
+              "cc-train-episode-189272:P03:T011",
+              "R01:S01:T001",
+              "R01:S01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "career choice",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James suggest Emily do to help her deal with her feelings about Jake?",
+          "options": {
+            "A": "Talk to him directly and be honest",
+            "B": "Ignore the situation and focus on her studies",
+            "C": "Move to a different city to avoid him",
+            "D": "Wait until she feels more confident"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T008",
+            "R01:S03:T013",
+            "cc-train-episode-189272:P04:T006",
+            "cc-train-episode-189272:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T008",
+              "R01:S03:T013",
+              "cc-train-episode-189272:P04:T006",
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "emotional decision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James believe is the healthiest way for Emily to move forward with her relationship with Jake?",
+          "options": {
+            "A": "To avoid talking to him and just let things go",
+            "B": "To be honest with him when she is ready",
+            "C": "To focus on her career and not think about him",
+            "D": "To move on and find someone else immediately"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S03:T008",
+            "R01:S03:T011",
+            "cc-train-episode-189272:P04:T006",
+            "cc-train-episode-189272:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T008",
+              "R01:S03:T011",
+              "cc-train-episode-189272:P04:T006",
+              "cc-train-episode-189272:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "emotional decision",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of James introducing Emily to Lila?",
+          "options": {
+            "A": "To help Emily with her social work program",
+            "B": "To find a new apartment for Emily",
+            "C": "To get Emily to stop talking about Jake",
+            "D": "To help Emily with her personal life"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S02:T006",
+            "R01:S02:T011",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S02:T006",
+              "R01:S02:T011",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "community involvement",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Emily is trying to take control of her life?",
+          "options": {
+            "A": "Going back to school for social work",
+            "B": "Avoiding Jake and not talking to him",
+            "C": "Focusing on her personal well-being",
+            "D": "Getting involved in community projects",
+            "E": "Expressing frustration about government spending"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T001",
+            "cc-train-episode-189272:P04:T007",
+            "R01:S01:T001",
+            "R01:S02:T006",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P02:T001",
+              "cc-train-episode-189272:P04:T007",
+              "R01:S01:T001",
+              "R01:S02:T006",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "life control strategies",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily feels frustrated with the government?",
+          "options": {
+            "A": "They waste money on unnecessary things",
+            "B": "They don't listen to the people who pay their salaries",
+            "C": "They don't help people in need",
+            "D": "They are too focused on community projects",
+            "E": "They are not supportive of her personal goals"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P01:T001",
+            "cc-train-episode-189272:P01:T003",
+            "cc-train-episode-189272:P02:T005",
+            "cc-train-episode-189272:P03:T001",
+            "R01:S03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P01:T001",
+              "cc-train-episode-189272:P01:T003",
+              "cc-train-episode-189272:P02:T005",
+              "cc-train-episode-189272:P03:T001",
+              "R01:S03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "government frustration",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her social work program and how it inspires her.",
+            "I2": "James introduces Emily to Lila.",
+            "I3": "Emily expresses frustration about the government wasting money.",
+            "I4": "Emily decides to talk to Jake about her feelings."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I1",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P01:T001",
+            "R01:S01:T001",
+            "R01:S02:T001",
+            "R01:S03:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P01:T001",
+              "R01:S01:T001",
+              "R01:S02:T001",
+              "R01:S03:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's thinking of going back to school to become a social worker.",
+            "I2": "James suggests that Emily should talk to Jake about her feelings.",
+            "I3": "Emily mentions that she's been feeling stressed and needed a break.",
+            "I4": "James offers to support Emily with her studies."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-189272:P02:T001",
+            "cc-train-episode-189272:P05:T003",
+            "R01:S03:T001",
+            "R01:S03:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-189272:P02:T001",
+              "cc-train-episode-189272:P05:T003",
+              "R01:S03:T001",
+              "R01:S03:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision_boundary"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "decision_boundary"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

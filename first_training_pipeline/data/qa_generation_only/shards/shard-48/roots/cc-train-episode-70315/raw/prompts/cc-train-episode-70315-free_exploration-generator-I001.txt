@@ -1,0 +1,106 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I001", "intent_type": "state_transition"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I001", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.
+cc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?
+cc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.
+cc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.
+cc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?
+cc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.
+cc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.
+cc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.
+cc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.
+cc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.
+cc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!
+cc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.
+cc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.
+cc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?
+cc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.
+cc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.
+cc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?
+cc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.
+cc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.
+cc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. 
+cc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?
+cc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.
+cc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?
+cc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.
+cc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.
+cc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.
+cc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.
+cc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.
+cc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.
+cc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.
+cc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?
+cc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?
+cc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.
+cc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.
+cc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.
+cc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. 
+cc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.
+cc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.
+cc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.
+cc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.
+cc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.
+cc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.
+cc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.
+cc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? 
+cc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.
+cc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. 
+cc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.
+cc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.
+cc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.
+cc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.
+cc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.
+cc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.
+R01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.
+R01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.
+R01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.
+R01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?
+R01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.
+R01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.
+R01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.
+R01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.
+R01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.
+R01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.
+R01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.
+R01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.
+R01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.
+R01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.
+R01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.
+R01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.
+R01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.
+R01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.
+R01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.
+R01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.
+R01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.
+R01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?
+R01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.
+R01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.
+R01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.
+R01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.
+R01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.
+R01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.
+R01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.
+R01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.
+R01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?
+R01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.
+R01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.
+R01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.
+R01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.
+R01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.
+R01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.
+R01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.
+R01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.
+R01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.
+R01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.
+R01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.

@@ -1,0 +1,2184 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-59126-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-59126:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-59126:P03:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-59126:P04:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-59126:P01:T001 | James | That was a great dance tonight, wasn't it?\ncc-train-episode-59126:P01:T002 | Emily | Yes, it was. You always make me look good on the dance floor.\ncc-train-episode-59126:P01:T003 | James | Well, I can't help it if I'm a graceful dancer.\ncc-train-episode-59126:P01:T004 | Emily | You definitely are. You looked like you were floating on air out there.\ncc-train-episode-59126:P01:T005 | James | It's all about leading and following. You were a great partner tonight.\ncc-train-episode-59126:P01:T006 | Emily | Thanks, I definitely couldn't have done it without you.\ncc-train-episode-59126:P01:T007 | James | Do you remember our first dance as a married couple?\ncc-train-episode-59126:P01:T008 | Emily | Of course I do. It was such a magical moment.\ncc-train-episode-59126:P01:T009 | James | I still remember the way you looked in your wedding dress. You were the most beautiful bride.\ncc-train-episode-59126:P01:T010 | Emily | And you were the most handsome groom.\ncc-train-episode-59126:P01:T011 | James | I'm glad we can still dance together after all these years.\ncc-train-episode-59126:P01:T012 | Emily | Me too. It's always been one of our favorite things to do together.\ncc-train-episode-59126:P01:T013 | James | I hope we can dance together for many more years to come.\ncc-train-episode-59126:P01:T014 | Emily | Me too, my love. Dancing with you always makes me feel like we're on top of the world.\ncc-train-episode-59126:P02:T001 | James | Hey, have I ever told you about the time I danced with you at the ball and felt like we were floating on air?\ncc-train-episode-59126:P02:T002 | Emily | Of course, you have. It was such a magical night. I always feel like you're a graceful dancer.\ncc-train-episode-59126:P02:T003 | James | Thanks, love. I was thinking, how about we have my mom over for dinner tonight?\ncc-train-episode-59126:P02:T004 | Emily | Sounds like a great idea. What do you want me to cook?\ncc-train-episode-59126:P02:T005 | James | Whatever you like, I know my mom will be impressed. The last time she ate your cooking, she couldn't stop raving about it.\ncc-train-episode-59126:P02:T006 | Emily | That's so sweet of you. I'm glad she enjoyed it. Do you remember how she was asking for the recipe of my lasagne?\ncc-train-episode-59126:P02:T007 | James | Yes, she wanted to make it for her friends. I think that's why she's so excited to come over tonight.\ncc-train-episode-59126:P02:T008 | Emily | Well, I'll make sure to prepare something special for her. I want to impress her again.\ncc-train-episode-59126:P02:T009 | James | I know you will. You always do. I'm so lucky to have a wife who's not only a great cook but also an amazing partner in life.\ncc-train-episode-59126:P02:T010 | Emily | You always know how to make me blush. I love you so much.\ncc-train-episode-59126:P02:T011 | James | I love you too. And I can't wait for my mom to see how lucky I am to have you.\ncc-train-episode-59126:P03:T001 | James | Good morning! I just got back from the bakery. Your daily batch of cookies is ready.\ncc-train-episode-59126:P03:T002 | Emily | Hi, thank you so much! They look delicious as always.\ncc-train-episode-59126:P03:T003 | James | I have to admit, I'm getting pretty good at baking. Remember a couple of years ago when I invited my mom over for dinner and impressed her with my cooking skills?\ncc-train-episode-59126:P03:T004 | Emily | Yes, I do! You made such a great meal, and your mom couldn't stop talking about how good it was.\ncc-train-episode-59126:P03:T005 | James | I'm glad I could impress her. And now, I feel like I've mastered the art of baking cookies. I can even start on tomorrow's batch with time to spare.\ncc-train-episode-59126:P03:T006 | Emily | I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.\ncc-train-episode-59126:P03:T007 | James | Plus, it's a nice way to start the day. I love walking to the bakery in the clear morning sky and beginning my day with some good work.\ncc-train-episode-59126:P03:T008 | Emily | It's definitely a peaceful way to start the day. And it's even better when you come back with delicious cookies!\ncc-train-episode-59126:P04:T001 | James | You know, I've been thinking a lot about my work on the Manhattan Project lately.\ncc-train-episode-59126:P04:T002 | Emily | Oh, really? What made you start thinking about it?\ncc-train-episode-59126:P04:T003 | James | I don't know, maybe it's just because of all the talk in the news about nuclear weapons and disarmament. But I really believe that what we did was necessary to end the war and save countless lives.\ncc-train-episode-59126:P04:T004 | Emily | I know it was a difficult decision for you to make. But it's important to remember that hindsight is 20/20. We can't change the past, but we can learn from it and strive to create a better future.\ncc-train-episode-59126:P04:T005 | James | That's true. And speaking of learning from the past, I still remember that ball we went to a few years ago. We looked like we were floating on air as we danced together!\ncc-train-episode-59126:P04:T006 | Emily | Yes, that was a magical night. And remember when you invited my mom over for dinner and she was so impressed with my cooking?\ncc-train-episode-59126:P04:T007 | James | Of course! And you're still baking those delicious cookies for your customers, right?\ncc-train-episode-59126:P04:T008 | Emily | Absolutely. In fact, I just got a new order for tomorrow.\ncc-train-episode-59126:P04:T009 | James | That's great to hear. You know, it's times like these that remind me how grateful I am for the simple things in life. Like a clear sky or a good meal.\ncc-train-episode-59126:P04:T010 | Emily | Yes, it's important to slow down and appreciate the little moments. Even in the midst of difficult times, there is always something to be grateful for.\ncc-train-episode-59126:P05:T001 | James | Hey, I saw you walking to your car earlier. Where were you headed?\ncc-train-episode-59126:P05:T002 | Emily | Oh, just running some errands. Nothing too exciting.\ncc-train-episode-59126:P05:T003 | James | I was just curious. Mind if I ask where you went?\ncc-train-episode-59126:P05:T004 | Emily | I went to the grocery store and then to the post office to mail some letters. Why do you ask?\ncc-train-episode-59126:P05:T005 | James | No reason, just wanted to make sure you were safe. You know how I worry about you.\ncc-train-episode-59126:P05:T006 | Emily | I appreciate your concern, but I think I can handle running errands on my own.\ncc-train-episode-59126:P05:T007 | James | Of course, I know you're independent. I was just making conversation.\ncc-train-episode-59126:P05:T008 | Emily | Speaking of conversation, do you remember that ball we went to a couple years ago? You were such a graceful dancer. We looked like we were floating on air.\ncc-train-episode-59126:P05:T009 | James | Yes, I remember that night. It was one of my favorite memories with you.\ncc-train-episode-59126:P05:T010 | Emily | Mine too. And speaking of memories, your mom still talks about that dinner you cooked for her. She was so impressed with your skills in the kitchen.\ncc-train-episode-59126:P05:T011 | James | I'm glad she enjoyed it. I learned from the best, after all. And remember that time I went to the bakery to make your daily order of cookies?\ncc-train-episode-59126:P05:T012 | Emily | Yes! You were up so early to make them, and they were absolutely delicious.\ncc-train-episode-59126:P05:T013 | James | It was worth it to see the smile on your face when you ate them. Speaking of history, did you know that I worked on the Manhattan Project during World War II?\ncc-train-episode-59126:P05:T014 | Emily | Yes, I remember you telling me about it. You developed the atomic bomb because you wanted to end the war and save lives.\ncc-train-episode-59126:P05:T015 | James | That's right. And speaking of observing things, do you know that I saw you getting into your car this morning?\ncc-train-episode-59126:P05:T016 | Emily | Wait, what? You followed me?\ncc-train-episode-59126:P05:T017 | James | Just out of curiosity. I was curious about where you were going.\ncc-train-episode-59126:P05:T018 | Emily | That's a little creepy, don't you think?\ncc-train-episode-59126:P05:T019 | James | I'm sorry, I just wanted to make sure you were safe. I won't do it again.\ncc-train-episode-59126:P05:T020 | Emily | Okay, just give me some space. But speaking of safety, can you remind me to lock the doors before we go to bed tonight?\ncc-train-episode-59126:P05:T021 | James | No problem. I'll make sure everything is secure before we head to bed.\nR01:S01:T001 | Emily | I'm glad you're not going to follow me anymore, James. I need my space to feel safe and independent.\nR01:S01:T002 | James | I completely understand. I just want to make sure you're okay, but I won't let it cross that line again.\nR01:S01:T003 | Emily | Thank you for respecting that. It means a lot to me.\nR01:S01:T004 | James | I'll set up a reminder system so I don't forget to lock the doors before we sleep.\nR01:S01:T005 | Emily | That's thoughtful of you. I know you're trying to be considerate.\nR01:S01:T006 | James | I just want us to be safe. I'll check my phone and set it up right now.\nR01:S01:T007 | Emily | You don't have to do that right now. We can do it later when you're free.\nR01:S01:T008 | James | No, I'd rather do it now. It's a small thing, but it helps me feel more at ease.\nR01:S01:T009 | Emily | Okay, then. Just don't take too long. I need to get back to work.\nR01:S01:T010 | James | I'll be quick. I just need to set the reminder for tonight.\nR01:S01:T011 | Emily | You're not going to set it for every night, are you?\nR01:S01:T012 | James | Only when we're home. I think it's a good idea to be consistent with safety.\nR01:S01:T013 | Emily | Alright, I'll trust you. Just make sure it's only for the nights we're here.\nR01:S01:T014 | James | I promise. And I'll make sure the reminder is set for tonight.\nR01:S02:T001 | James | So, what are you thinking of making for my mom tonight?\nR01:S02:T002 | Emily | I was thinking of making my signature lasagne again. It was a hit last time, and I know she'll love it.\nR01:S02:T003 | James | That's a great choice. I'll make a fresh salad to go with it.\nR01:S02:T004 | Emily | I appreciate that. A salad would be perfect to balance the meal.\nR01:S02:T005 | James | I'm glad you like the idea. I think she'll be very impressed.\nR01:S02:T006 | Emily | I hope so. I also wanted to set the table with her favorite flowers.\nR01:S02:T007 | James | That's a nice touch. She always loved the lilies you used to bring over.\nR01:S02:T008 | Emily | Yes, I remember. I'll make sure to have them ready by the time she arrives.\nR01:S02:T009 | James | I'll help you with that. I want to make sure the evening is perfect for her.\nR01:S02:T010 | Emily | You're too kind. I think she'll be thrilled with the meal and the setting.\nR01:S02:T011 | James | I'm sure she will. I'm just excited to see her reaction again.\nR01:S02:T012 | Emily | Me too. I'll start prepping the lasagne first thing after work.\nR01:S02:T013 | James | I'll get the salad ingredients ready as soon as I get home.\nR01:S02:T014 | Emily | That's very considerate of you. I can't wait for tonight.\nR01:S03:T001 | Emily | James, I think we should talk more about the Manhattan Project and how it relates to today's world.\nR01:S03:T002 | James | You're right. It's a heavy topic, but one that's worth discussing.\nR01:S03:T003 | Emily | I was thinking about disarmament policies and how history can guide us.\nR01:S03:T004 | James | That's a good angle. I've been reading some articles about it lately.\nR01:S03:T005 | Emily | Would you mind sharing them with me? I'd like to see what you've been thinking about.\nR01:S03:T006 | James | Of course. I'll bring them over when I get home tonight.\nR01:S03:T007 | Emily | I'll prepare a list of questions to help us explore the topic more deeply.\nR01:S03:T008 | James | That's a smart move. It'll keep the conversation focused and meaningful.\nR01:S03:T009 | Emily | I want to make sure we don't just talk about the past, but also how to apply those lessons now.\nR01:S03:T010 | James | I agree. It's important to remember that history isn't just about what happened, but about what we can do differently.\nR01:S03:T011 | Emily | Exactly. I think we can use that to help shape a better future.\nR01:S03:T012 | James | I'm looking forward to that conversation. It's always good to talk with you about these things.\nR01:S03:T013 | Emily | I'm glad you feel that way. I think we can make a real difference if we keep these discussions going.\nR01:S03:T014 | James | I'm in. Let's make sure we have that conversation tonight.",
+      "prompt_sha256": "4c303f0c2701255e03f8f21318663dfcfb06fffe028ececc6fd25ea0ac79ef88",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a key factor that contributes to the sustainability of James and Emily's relationship, based on the dialogue?",
+          "options": {
+            "A": "Their shared love for dancing and creating memorable moments.",
+            "B": "James's ability to bake cookies every day.",
+            "C": "Emily's concern about James following her.",
+            "D": "James's work on the Manhattan Project."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T012",
+            "cc-train-episode-59126:P04:T009",
+            "cc-train-episode-59126:P05:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P04:T009"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P05:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents a transition in the sustainability of their shared activities?",
+          "options": {
+            "A": "James's work on the Manhattan Project.",
+            "B": "Emily's concern about being followed.",
+            "C": "Their continued enjoyment of dancing and cooking together.",
+            "D": "James's early morning bakery visits."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T012",
+            "cc-train-episode-59126:P02:T008",
+            "cc-train-episode-59126:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P02:T008"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following activities have been shown to be sustainable in their relationship over time?",
+          "options": {
+            "A": "Dancing together",
+            "B": "Baking cookies",
+            "C": "Discussing historical events",
+            "D": "Cooking for James's mom",
+            "E": "Following each other to ensure safety"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T012",
+            "cc-train-episode-59126:P02:T008",
+            "cc-train-episode-59126:P04:T009",
+            "cc-train-episode-59126:P05:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P02:T008"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P04:T009",
+              "cc-train-episode-59126:P05:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on the sustainability of their shared activities.",
+          "options": {},
+          "items": {
+            "I1": "James and Emily discuss the Manhattan Project and its relevance to today.",
+            "I2": "Emily expresses concern about James following her.",
+            "I3": "James and Emily reminisce about their first dance as a married couple.",
+            "I4": "James and Emily plan a special dinner for his mom."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I4",
+            "I1"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T012",
+            "cc-train-episode-59126:P05:T018",
+            "cc-train-episode-59126:P05:T010",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P01:T012"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P05:T018"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P05:T010",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-59126-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-59126:P01:T001 | James | That was a great dance tonight, wasn't it?\ncc-train-episode-59126:P01:T002 | Emily | Yes, it was. You always make me look good on the dance floor.\ncc-train-episode-59126:P01:T003 | James | Well, I can't help it if I'm a graceful dancer.\ncc-train-episode-59126:P01:T004 | Emily | You definitely are. You looked like you were floating on air out there.\ncc-train-episode-59126:P01:T005 | James | It's all about leading and following. You were a great partner tonight.\ncc-train-episode-59126:P01:T006 | Emily | Thanks, I definitely couldn't have done it without you.\ncc-train-episode-59126:P01:T007 | James | Do you remember our first dance as a married couple?\ncc-train-episode-59126:P01:T008 | Emily | Of course I do. It was such a magical moment.\ncc-train-episode-59126:P01:T009 | James | I still remember the way you looked in your wedding dress. You were the most beautiful bride.\ncc-train-episode-59126:P01:T010 | Emily | And you were the most handsome groom.\ncc-train-episode-59126:P01:T011 | James | I'm glad we can still dance together after all these years.\ncc-train-episode-59126:P01:T012 | Emily | Me too. It's always been one of our favorite things to do together.\ncc-train-episode-59126:P01:T013 | James | I hope we can dance together for many more years to come.\ncc-train-episode-59126:P01:T014 | Emily | Me too, my love. Dancing with you always makes me feel like we're on top of the world.\ncc-train-episode-59126:P02:T001 | James | Hey, have I ever told you about the time I danced with you at the ball and felt like we were floating on air?\ncc-train-episode-59126:P02:T002 | Emily | Of course, you have. It was such a magical night. I always feel like you're a graceful dancer.\ncc-train-episode-59126:P02:T003 | James | Thanks, love. I was thinking, how about we have my mom over for dinner tonight?\ncc-train-episode-59126:P02:T004 | Emily | Sounds like a great idea. What do you want me to cook?\ncc-train-episode-59126:P02:T005 | James | Whatever you like, I know my mom will be impressed. The last time she ate your cooking, she couldn't stop raving about it.\ncc-train-episode-59126:P02:T006 | Emily | That's so sweet of you. I'm glad she enjoyed it. Do you remember how she was asking for the recipe of my lasagne?\ncc-train-episode-59126:P02:T007 | James | Yes, she wanted to make it for her friends. I think that's why she's so excited to come over tonight.\ncc-train-episode-59126:P02:T008 | Emily | Well, I'll make sure to prepare something special for her. I want to impress her again.\ncc-train-episode-59126:P02:T009 | James | I know you will. You always do. I'm so lucky to have a wife who's not only a great cook but also an amazing partner in life.\ncc-train-episode-59126:P02:T010 | Emily | You always know how to make me blush. I love you so much.\ncc-train-episode-59126:P02:T011 | James | I love you too. And I can't wait for my mom to see how lucky I am to have you.\ncc-train-episode-59126:P03:T001 | James | Good morning! I just got back from the bakery. Your daily batch of cookies is ready.\ncc-train-episode-59126:P03:T002 | Emily | Hi, thank you so much! They look delicious as always.\ncc-train-episode-59126:P03:T003 | James | I have to admit, I'm getting pretty good at baking. Remember a couple of years ago when I invited my mom over for dinner and impressed her with my cooking skills?\ncc-train-episode-59126:P03:T004 | Emily | Yes, I do! You made such a great meal, and your mom couldn't stop talking about how good it was.\ncc-train-episode-59126:P03:T005 | James | I'm glad I could impress her. And now, I feel like I've mastered the art of baking cookies. I can even start on tomorrow's batch with time to spare.\ncc-train-episode-59126:P03:T006 | Emily | I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.\ncc-train-episode-59126:P03:T007 | James | Plus, it's a nice way to start the day. I love walking to the bakery in the clear morning sky and beginning my day with some good work.\ncc-train-episode-59126:P03:T008 | Emily | It's definitely a peaceful way to start the day. And it's even better when you come back with delicious cookies!\ncc-train-episode-59126:P04:T001 | James | You know, I've been thinking a lot about my work on the Manhattan Project lately.\ncc-train-episode-59126:P04:T002 | Emily | Oh, really? What made you start thinking about it?\ncc-train-episode-59126:P04:T003 | James | I don't know, maybe it's just because of all the talk in the news about nuclear weapons and disarmament. But I really believe that what we did was necessary to end the war and save countless lives.\ncc-train-episode-59126:P04:T004 | Emily | I know it was a difficult decision for you to make. But it's important to remember that hindsight is 20/20. We can't change the past, but we can learn from it and strive to create a better future.\ncc-train-episode-59126:P04:T005 | James | That's true. And speaking of learning from the past, I still remember that ball we went to a few years ago. We looked like we were floating on air as we danced together!\ncc-train-episode-59126:P04:T006 | Emily | Yes, that was a magical night. And remember when you invited my mom over for dinner and she was so impressed with my cooking?\ncc-train-episode-59126:P04:T007 | James | Of course! And you're still baking those delicious cookies for your customers, right?\ncc-train-episode-59126:P04:T008 | Emily | Absolutely. In fact, I just got a new order for tomorrow.\ncc-train-episode-59126:P04:T009 | James | That's great to hear. You know, it's times like these that remind me how grateful I am for the simple things in life. Like a clear sky or a good meal.\ncc-train-episode-59126:P04:T010 | Emily | Yes, it's important to slow down and appreciate the little moments. Even in the midst of difficult times, there is always something to be grateful for.\ncc-train-episode-59126:P05:T001 | James | Hey, I saw you walking to your car earlier. Where were you headed?\ncc-train-episode-59126:P05:T002 | Emily | Oh, just running some errands. Nothing too exciting.\ncc-train-episode-59126:P05:T003 | James | I was just curious. Mind if I ask where you went?\ncc-train-episode-59126:P05:T004 | Emily | I went to the grocery store and then to the post office to mail some letters. Why do you ask?\ncc-train-episode-59126:P05:T005 | James | No reason, just wanted to make sure you were safe. You know how I worry about you.\ncc-train-episode-59126:P05:T006 | Emily | I appreciate your concern, but I think I can handle running errands on my own.\ncc-train-episode-59126:P05:T007 | James | Of course, I know you're independent. I was just making conversation.\ncc-train-episode-59126:P05:T008 | Emily | Speaking of conversation, do you remember that ball we went to a couple years ago? You were such a graceful dancer. We looked like we were floating on air.\ncc-train-episode-59126:P05:T009 | James | Yes, I remember that night. It was one of my favorite memories with you.\ncc-train-episode-59126:P05:T010 | Emily | Mine too. And speaking of memories, your mom still talks about that dinner you cooked for her. She was so impressed with your skills in the kitchen.\ncc-train-episode-59126:P05:T011 | James | I'm glad she enjoyed it. I learned from the best, after all. And remember that time I went to the bakery to make your daily order of cookies?\ncc-train-episode-59126:P05:T012 | Emily | Yes! You were up so early to make them, and they were absolutely delicious.\ncc-train-episode-59126:P05:T013 | James | It was worth it to see the smile on your face when you ate them. Speaking of history, did you know that I worked on the Manhattan Project during World War II?\ncc-train-episode-59126:P05:T014 | Emily | Yes, I remember you telling me about it. You developed the atomic bomb because you wanted to end the war and save lives.\ncc-train-episode-59126:P05:T015 | James | That's right. And speaking of observing things, do you know that I saw you getting into your car this morning?\ncc-train-episode-59126:P05:T016 | Emily | Wait, what? You followed me?\ncc-train-episode-59126:P05:T017 | James | Just out of curiosity. I was curious about where you were going.\ncc-train-episode-59126:P05:T018 | Emily | That's a little creepy, don't you think?\ncc-train-episode-59126:P05:T019 | James | I'm sorry, I just wanted to make sure you were safe. I won't do it again.\ncc-train-episode-59126:P05:T020 | Emily | Okay, just give me some space. But speaking of safety, can you remind me to lock the doors before we go to bed tonight?\ncc-train-episode-59126:P05:T021 | James | No problem. I'll make sure everything is secure before we head to bed.\nR01:S01:T001 | Emily | I'm glad you're not going to follow me anymore, James. I need my space to feel safe and independent.\nR01:S01:T002 | James | I completely understand. I just want to make sure you're okay, but I won't let it cross that line again.\nR01:S01:T003 | Emily | Thank you for respecting that. It means a lot to me.\nR01:S01:T004 | James | I'll set up a reminder system so I don't forget to lock the doors before we sleep.\nR01:S01:T005 | Emily | That's thoughtful of you. I know you're trying to be considerate.\nR01:S01:T006 | James | I just want us to be safe. I'll check my phone and set it up right now.\nR01:S01:T007 | Emily | You don't have to do that right now. We can do it later when you're free.\nR01:S01:T008 | James | No, I'd rather do it now. It's a small thing, but it helps me feel more at ease.\nR01:S01:T009 | Emily | Okay, then. Just don't take too long. I need to get back to work.\nR01:S01:T010 | James | I'll be quick. I just need to set the reminder for tonight.\nR01:S01:T011 | Emily | You're not going to set it for every night, are you?\nR01:S01:T012 | James | Only when we're home. I think it's a good idea to be consistent with safety.\nR01:S01:T013 | Emily | Alright, I'll trust you. Just make sure it's only for the nights we're here.\nR01:S01:T014 | James | I promise. And I'll make sure the reminder is set for tonight.\nR01:S02:T001 | James | So, what are you thinking of making for my mom tonight?\nR01:S02:T002 | Emily | I was thinking of making my signature lasagne again. It was a hit last time, and I know she'll love it.\nR01:S02:T003 | James | That's a great choice. I'll make a fresh salad to go with it.\nR01:S02:T004 | Emily | I appreciate that. A salad would be perfect to balance the meal.\nR01:S02:T005 | James | I'm glad you like the idea. I think she'll be very impressed.\nR01:S02:T006 | Emily | I hope so. I also wanted to set the table with her favorite flowers.\nR01:S02:T007 | James | That's a nice touch. She always loved the lilies you used to bring over.\nR01:S02:T008 | Emily | Yes, I remember. I'll make sure to have them ready by the time she arrives.\nR01:S02:T009 | James | I'll help you with that. I want to make sure the evening is perfect for her.\nR01:S02:T010 | Emily | You're too kind. I think she'll be thrilled with the meal and the setting.\nR01:S02:T011 | James | I'm sure she will. I'm just excited to see her reaction again.\nR01:S02:T012 | Emily | Me too. I'll start prepping the lasagne first thing after work.\nR01:S02:T013 | James | I'll get the salad ingredients ready as soon as I get home.\nR01:S02:T014 | Emily | That's very considerate of you. I can't wait for tonight.\nR01:S03:T001 | Emily | James, I think we should talk more about the Manhattan Project and how it relates to today's world.\nR01:S03:T002 | James | You're right. It's a heavy topic, but one that's worth discussing.\nR01:S03:T003 | Emily | I was thinking about disarmament policies and how history can guide us.\nR01:S03:T004 | James | That's a good angle. I've been reading some articles about it lately.\nR01:S03:T005 | Emily | Would you mind sharing them with me? I'd like to see what you've been thinking about.\nR01:S03:T006 | James | Of course. I'll bring them over when I get home tonight.\nR01:S03:T007 | Emily | I'll prepare a list of questions to help us explore the topic more deeply.\nR01:S03:T008 | James | That's a smart move. It'll keep the conversation focused and meaningful.\nR01:S03:T009 | Emily | I want to make sure we don't just talk about the past, but also how to apply those lessons now.\nR01:S03:T010 | James | I agree. It's important to remember that history isn't just about what happened, but about what we can do differently.\nR01:S03:T011 | Emily | Exactly. I think we can use that to help shape a better future.\nR01:S03:T012 | James | I'm looking forward to that conversation. It's always good to talk with you about these things.\nR01:S03:T013 | Emily | I'm glad you feel that way. I think we can make a real difference if we keep these discussions going.\nR01:S03:T014 | James | I'm in. Let's make sure we have that conversation tonight.",
+      "prompt_sha256": "4ed02d1dc252317649fd39d90401cddc41d2ba61bd355bf9746a31c425541325",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say about his mom's reaction to Emily's cooking during their earlier dinner?",
+          "options": {
+            "A": "She wanted to make the lasagne for her friends.",
+            "B": "She was disappointed with the meal.",
+            "C": "She asked for the recipe of the cookies.",
+            "D": "She said it was the worst meal she had ever had."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P02:T006",
+            "cc-train-episode-59126:P04:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P02:T006",
+              "cc-train-episode-59126:P04:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P02:T006",
+            "cc-train-episode-59126:P04:T010"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's mom's reaction to Emily's cooking",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P02:T006",
+            "cc-train-episode-59126:P04:T010"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the reason James mentioned for wanting to discuss the Manhattan Project?",
+          "options": {
+            "A": "Because he was worried about nuclear weapons in the news.",
+            "B": "Because he wanted to talk about his work in the bakery.",
+            "C": "Because he was curious about Emily's errands.",
+            "D": "Because he wanted to remind Emily to lock the doors."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P04:T003",
+            "cc-train-episode-59126:P05:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P04:T003",
+              "cc-train-episode-59126:P05:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P04:T003",
+            "cc-train-episode-59126:P05:T013"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Reason for discussing the Manhattan Project",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P04:T003",
+            "cc-train-episode-59126:P05:T013"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say about the way James danced at the ball?",
+          "options": {
+            "A": "She said he looked like he was floating on air.",
+            "B": "She said he was clumsy and needed to practice.",
+            "C": "She said he was too focused on the music.",
+            "D": "She said he was distracted by his mom."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T004",
+            "cc-train-episode-59126:P04:T005",
+            "cc-train-episode-59126:P05:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P01:T004",
+              "cc-train-episode-59126:P04:T005",
+              "cc-train-episode-59126:P05:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P01:T004",
+            "cc-train-episode-59126:P04:T005",
+            "cc-train-episode-59126:P05:T012"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's comment on James's dancing",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P01:T004",
+            "cc-train-episode-59126:P04:T005",
+            "cc-train-episode-59126:P05:T012"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James say about the importance of setting up a reminder for locking the doors?",
+          "options": {
+            "A": "He said it would help him feel more at ease.",
+            "B": "He said it was unnecessary and a waste of time.",
+            "C": "He said it would help him track Emily's errands.",
+            "D": "He said it was a way to impress his mom."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T008",
+            "cc-train-episode-59126:P05:T010",
+            "cc-train-episode-59126:P05:T018"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P05:T008",
+              "cc-train-episode-59126:P05:T010",
+              "cc-train-episode-59126:P05:T018"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P05:T008",
+            "cc-train-episode-59126:P05:T010",
+            "cc-train-episode-59126:P05:T018"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's reasoning for setting up a reminder",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P05:T008",
+            "cc-train-episode-59126:P05:T010",
+            "cc-train-episode-59126:P05:T018"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as reasons for James's concern about Emily's safety?",
+          "options": {
+            "A": "He saw her getting into her car this morning.",
+            "B": "He was curious about where she was going.",
+            "C": "He wanted to make sure she was safe.",
+            "D": "He was worried about her baking skills.",
+            "E": "He wanted to ensure the doors were locked at night."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T017",
+            "cc-train-episode-59126:P05:T018",
+            "cc-train-episode-59126:P05:T020"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P05:T015",
+              "cc-train-episode-59126:P05:T017",
+              "cc-train-episode-59126:P05:T018",
+              "cc-train-episode-59126:P05:T020"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T017",
+            "cc-train-episode-59126:P05:T018",
+            "cc-train-episode-59126:P05:T020"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's concern for Emily's safety",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T017",
+            "cc-train-episode-59126:P05:T018",
+            "cc-train-episode-59126:P05:T020"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as things James and Emily enjoy doing together?",
+          "options": {
+            "A": "Dancing together",
+            "B": "Cooking for his mom",
+            "C": "Baking cookies",
+            "D": "Discussing historical events",
+            "E": "Running errands"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T005",
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P03:T005",
+            "cc-train-episode-59126:P04:T009",
+            "cc-train-episode-59126:P05:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P01:T005",
+              "cc-train-episode-59126:P02:T003",
+              "cc-train-episode-59126:P03:T005",
+              "cc-train-episode-59126:P04:T009",
+              "cc-train-episode-59126:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P01:T005",
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P03:T005",
+            "cc-train-episode-59126:P04:T009",
+            "cc-train-episode-59126:P05:T001"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "Shared activities between James and Emily",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P01:T005",
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P03:T005",
+            "cc-train-episode-59126:P04:T009",
+            "cc-train-episode-59126:P05:T001"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "James mentions his mom coming over for dinner.",
+            "I2": "Emily mentions her mom being impressed with her lasagne.",
+            "I3": "James talks about the Manhattan Project.",
+            "I4": "Emily asks James to not follow her anymore."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P04:T010",
+            "cc-train-episode-59126:P05:T016"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P05:T015",
+              "cc-train-episode-59126:P02:T003",
+              "cc-train-episode-59126:P04:T010",
+              "cc-train-episode-59126:P05:T016"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P04:T010",
+            "cc-train-episode-59126:P05:T016"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P04:T010",
+            "cc-train-episode-59126:P05:T016"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "James says he's getting good at baking.",
+            "I2": "Emily says she'll prepare something special for his mom.",
+            "I3": "James mentions the Manhattan Project.",
+            "I4": "Emily says she can handle errands on her own."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P03:T005",
+            "cc-train-episode-59126:P02:T008",
+            "cc-train-episode-59126:P04:T001",
+            "cc-train-episode-59126:P05:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P03:T005",
+              "cc-train-episode-59126:P02:T008",
+              "cc-train-episode-59126:P04:T001",
+              "cc-train-episode-59126:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "cc-train-episode-59126:P03:T005",
+            "cc-train-episode-59126:P02:T008",
+            "cc-train-episode-59126:P04:T001",
+            "cc-train-episode-59126:P05:T006"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Dialogue sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "cc-train-episode-59126:P03:T005",
+            "cc-train-episode-59126:P02:T008",
+            "cc-train-episode-59126:P04:T001",
+            "cc-train-episode-59126:P05:T006"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-59126-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"impact of positive feedback\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-59126:P02:T004\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-59126:P02:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-59126:P02:T008\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"impact of positive feedback\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-59126:P01:T001 | James | That was a great dance tonight, wasn't it?\ncc-train-episode-59126:P01:T002 | Emily | Yes, it was. You always make me look good on the dance floor.\ncc-train-episode-59126:P01:T003 | James | Well, I can't help it if I'm a graceful dancer.\ncc-train-episode-59126:P01:T004 | Emily | You definitely are. You looked like you were floating on air out there.\ncc-train-episode-59126:P01:T005 | James | It's all about leading and following. You were a great partner tonight.\ncc-train-episode-59126:P01:T006 | Emily | Thanks, I definitely couldn't have done it without you.\ncc-train-episode-59126:P01:T007 | James | Do you remember our first dance as a married couple?\ncc-train-episode-59126:P01:T008 | Emily | Of course I do. It was such a magical moment.\ncc-train-episode-59126:P01:T009 | James | I still remember the way you looked in your wedding dress. You were the most beautiful bride.\ncc-train-episode-59126:P01:T010 | Emily | And you were the most handsome groom.\ncc-train-episode-59126:P01:T011 | James | I'm glad we can still dance together after all these years.\ncc-train-episode-59126:P01:T012 | Emily | Me too. It's always been one of our favorite things to do together.\ncc-train-episode-59126:P01:T013 | James | I hope we can dance together for many more years to come.\ncc-train-episode-59126:P01:T014 | Emily | Me too, my love. Dancing with you always makes me feel like we're on top of the world.\ncc-train-episode-59126:P02:T001 | James | Hey, have I ever told you about the time I danced with you at the ball and felt like we were floating on air?\ncc-train-episode-59126:P02:T002 | Emily | Of course, you have. It was such a magical night. I always feel like you're a graceful dancer.\ncc-train-episode-59126:P02:T003 | James | Thanks, love. I was thinking, how about we have my mom over for dinner tonight?\ncc-train-episode-59126:P02:T004 | Emily | Sounds like a great idea. What do you want me to cook?\ncc-train-episode-59126:P02:T005 | James | Whatever you like, I know my mom will be impressed. The last time she ate your cooking, she couldn't stop raving about it.\ncc-train-episode-59126:P02:T006 | Emily | That's so sweet of you. I'm glad she enjoyed it. Do you remember how she was asking for the recipe of my lasagne?\ncc-train-episode-59126:P02:T007 | James | Yes, she wanted to make it for her friends. I think that's why she's so excited to come over tonight.\ncc-train-episode-59126:P02:T008 | Emily | Well, I'll make sure to prepare something special for her. I want to impress her again.\ncc-train-episode-59126:P02:T009 | James | I know you will. You always do. I'm so lucky to have a wife who's not only a great cook but also an amazing partner in life.\ncc-train-episode-59126:P02:T010 | Emily | You always know how to make me blush. I love you so much.\ncc-train-episode-59126:P02:T011 | James | I love you too. And I can't wait for my mom to see how lucky I am to have you.\ncc-train-episode-59126:P03:T001 | James | Good morning! I just got back from the bakery. Your daily batch of cookies is ready.\ncc-train-episode-59126:P03:T002 | Emily | Hi, thank you so much! They look delicious as always.\ncc-train-episode-59126:P03:T003 | James | I have to admit, I'm getting pretty good at baking. Remember a couple of years ago when I invited my mom over for dinner and impressed her with my cooking skills?\ncc-train-episode-59126:P03:T004 | Emily | Yes, I do! You made such a great meal, and your mom couldn't stop talking about how good it was.\ncc-train-episode-59126:P03:T005 | James | I'm glad I could impress her. And now, I feel like I've mastered the art of baking cookies. I can even start on tomorrow's batch with time to spare.\ncc-train-episode-59126:P03:T006 | Emily | I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.\ncc-train-episode-59126:P03:T007 | James | Plus, it's a nice way to start the day. I love walking to the bakery in the clear morning sky and beginning my day with some good work.\ncc-train-episode-59126:P03:T008 | Emily | It's definitely a peaceful way to start the day. And it's even better when you come back with delicious cookies!\ncc-train-episode-59126:P04:T001 | James | You know, I've been thinking a lot about my work on the Manhattan Project lately.\ncc-train-episode-59126:P04:T002 | Emily | Oh, really? What made you start thinking about it?\ncc-train-episode-59126:P04:T003 | James | I don't know, maybe it's just because of all the talk in the news about nuclear weapons and disarmament. But I really believe that what we did was necessary to end the war and save countless lives.\ncc-train-episode-59126:P04:T004 | Emily | I know it was a difficult decision for you to make. But it's important to remember that hindsight is 20/20. We can't change the past, but we can learn from it and strive to create a better future.\ncc-train-episode-59126:P04:T005 | James | That's true. And speaking of learning from the past, I still remember that ball we went to a few years ago. We looked like we were floating on air as we danced together!\ncc-train-episode-59126:P04:T006 | Emily | Yes, that was a magical night. And remember when you invited my mom over for dinner and she was so impressed with my cooking?\ncc-train-episode-59126:P04:T007 | James | Of course! And you're still baking those delicious cookies for your customers, right?\ncc-train-episode-59126:P04:T008 | Emily | Absolutely. In fact, I just got a new order for tomorrow.\ncc-train-episode-59126:P04:T009 | James | That's great to hear. You know, it's times like these that remind me how grateful I am for the simple things in life. Like a clear sky or a good meal.\ncc-train-episode-59126:P04:T010 | Emily | Yes, it's important to slow down and appreciate the little moments. Even in the midst of difficult times, there is always something to be grateful for.\ncc-train-episode-59126:P05:T001 | James | Hey, I saw you walking to your car earlier. Where were you headed?\ncc-train-episode-59126:P05:T002 | Emily | Oh, just running some errands. Nothing too exciting.\ncc-train-episode-59126:P05:T003 | James | I was just curious. Mind if I ask where you went?\ncc-train-episode-59126:P05:T004 | Emily | I went to the grocery store and then to the post office to mail some letters. Why do you ask?\ncc-train-episode-59126:P05:T005 | James | No reason, just wanted to make sure you were safe. You know how I worry about you.\ncc-train-episode-59126:P05:T006 | Emily | I appreciate your concern, but I think I can handle running errands on my own.\ncc-train-episode-59126:P05:T007 | James | Of course, I know you're independent. I was just making conversation.\ncc-train-episode-59126:P05:T008 | Emily | Speaking of conversation, do you remember that ball we went to a couple years ago? You were such a graceful dancer. We looked like we were floating on air.\ncc-train-episode-59126:P05:T009 | James | Yes, I remember that night. It was one of my favorite memories with you.\ncc-train-episode-59126:P05:T010 | Emily | Mine too. And speaking of memories, your mom still talks about that dinner you cooked for her. She was so impressed with your skills in the kitchen.\ncc-train-episode-59126:P05:T011 | James | I'm glad she enjoyed it. I learned from the best, after all. And remember that time I went to the bakery to make your daily order of cookies?\ncc-train-episode-59126:P05:T012 | Emily | Yes! You were up so early to make them, and they were absolutely delicious.\ncc-train-episode-59126:P05:T013 | James | It was worth it to see the smile on your face when you ate them. Speaking of history, did you know that I worked on the Manhattan Project during World War II?\ncc-train-episode-59126:P05:T014 | Emily | Yes, I remember you telling me about it. You developed the atomic bomb because you wanted to end the war and save lives.\ncc-train-episode-59126:P05:T015 | James | That's right. And speaking of observing things, do you know that I saw you getting into your car this morning?\ncc-train-episode-59126:P05:T016 | Emily | Wait, what? You followed me?\ncc-train-episode-59126:P05:T017 | James | Just out of curiosity. I was curious about where you were going.\ncc-train-episode-59126:P05:T018 | Emily | That's a little creepy, don't you think?\ncc-train-episode-59126:P05:T019 | James | I'm sorry, I just wanted to make sure you were safe. I won't do it again.\ncc-train-episode-59126:P05:T020 | Emily | Okay, just give me some space. But speaking of safety, can you remind me to lock the doors before we go to bed tonight?\ncc-train-episode-59126:P05:T021 | James | No problem. I'll make sure everything is secure before we head to bed.\nR01:S01:T001 | Emily | I'm glad you're not going to follow me anymore, James. I need my space to feel safe and independent.\nR01:S01:T002 | James | I completely understand. I just want to make sure you're okay, but I won't let it cross that line again.\nR01:S01:T003 | Emily | Thank you for respecting that. It means a lot to me.\nR01:S01:T004 | James | I'll set up a reminder system so I don't forget to lock the doors before we sleep.\nR01:S01:T005 | Emily | That's thoughtful of you. I know you're trying to be considerate.\nR01:S01:T006 | James | I just want us to be safe. I'll check my phone and set it up right now.\nR01:S01:T007 | Emily | You don't have to do that right now. We can do it later when you're free.\nR01:S01:T008 | James | No, I'd rather do it now. It's a small thing, but it helps me feel more at ease.\nR01:S01:T009 | Emily | Okay, then. Just don't take too long. I need to get back to work.\nR01:S01:T010 | James | I'll be quick. I just need to set the reminder for tonight.\nR01:S01:T011 | Emily | You're not going to set it for every night, are you?\nR01:S01:T012 | James | Only when we're home. I think it's a good idea to be consistent with safety.\nR01:S01:T013 | Emily | Alright, I'll trust you. Just make sure it's only for the nights we're here.\nR01:S01:T014 | James | I promise. And I'll make sure the reminder is set for tonight.\nR01:S02:T001 | James | So, what are you thinking of making for my mom tonight?\nR01:S02:T002 | Emily | I was thinking of making my signature lasagne again. It was a hit last time, and I know she'll love it.\nR01:S02:T003 | James | That's a great choice. I'll make a fresh salad to go with it.\nR01:S02:T004 | Emily | I appreciate that. A salad would be perfect to balance the meal.\nR01:S02:T005 | James | I'm glad you like the idea. I think she'll be very impressed.\nR01:S02:T006 | Emily | I hope so. I also wanted to set the table with her favorite flowers.\nR01:S02:T007 | James | That's a nice touch. She always loved the lilies you used to bring over.\nR01:S02:T008 | Emily | Yes, I remember. I'll make sure to have them ready by the time she arrives.\nR01:S02:T009 | James | I'll help you with that. I want to make sure the evening is perfect for her.\nR01:S02:T010 | Emily | You're too kind. I think she'll be thrilled with the meal and the setting.\nR01:S02:T011 | James | I'm sure she will. I'm just excited to see her reaction again.\nR01:S02:T012 | Emily | Me too. I'll start prepping the lasagne first thing after work.\nR01:S02:T013 | James | I'll get the salad ingredients ready as soon as I get home.\nR01:S02:T014 | Emily | That's very considerate of you. I can't wait for tonight.\nR01:S03:T001 | Emily | James, I think we should talk more about the Manhattan Project and how it relates to today's world.\nR01:S03:T002 | James | You're right. It's a heavy topic, but one that's worth discussing.\nR01:S03:T003 | Emily | I was thinking about disarmament policies and how history can guide us.\nR01:S03:T004 | James | That's a good angle. I've been reading some articles about it lately.\nR01:S03:T005 | Emily | Would you mind sharing them with me? I'd like to see what you've been thinking about.\nR01:S03:T006 | James | Of course. I'll bring them over when I get home tonight.\nR01:S03:T007 | Emily | I'll prepare a list of questions to help us explore the topic more deeply.\nR01:S03:T008 | James | That's a smart move. It'll keep the conversation focused and meaningful.\nR01:S03:T009 | Emily | I want to make sure we don't just talk about the past, but also how to apply those lessons now.\nR01:S03:T010 | James | I agree. It's important to remember that history isn't just about what happened, but about what we can do differently.\nR01:S03:T011 | Emily | Exactly. I think we can use that to help shape a better future.\nR01:S03:T012 | James | I'm looking forward to that conversation. It's always good to talk with you about these things.\nR01:S03:T013 | Emily | I'm glad you feel that way. I think we can make a real difference if we keep these discussions going.\nR01:S03:T014 | James | I'm in. Let's make sure we have that conversation tonight.",
+      "prompt_sha256": "e3e665b610d299c94e15d670e49ed929f53e86ced46cc70b7d271be45d62f4d5",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the impact of James's positive feedback on Emily during their dance?",
+          "options": {
+            "A": "It made her feel more confident and appreciated.",
+            "B": "It caused her to question her dancing abilities.",
+            "C": "It led her to stop dancing with James.",
+            "D": "It had no noticeable effect on her."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T002",
+            "cc-train-episode-59126:P01:T004",
+            "cc-train-episode-59126:P01:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P01:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P01:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "impact of positive feedback",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "How did James's compliment about Emily's cooking affect her?",
+          "options": {
+            "A": "It made her feel proud and motivated to cook again.",
+            "B": "It made her feel insecure about her cooking skills.",
+            "C": "It caused her to stop cooking for James's mom.",
+            "D": "It had no effect on her."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P02:T005",
+            "cc-train-episode-59126:P02:T006",
+            "cc-train-episode-59126:P02:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P02:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P02:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "impact of positive feedback",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following were positive feedback moments that impacted Emily?",
+          "options": {
+            "A": "James said, 'You always make me look good on the dance floor.'",
+            "B": "James said, 'You were a great partner tonight.'",
+            "C": "James said, 'I can't help it if I'm a graceful dancer.'",
+            "D": "James said, 'You made such a great meal, and your mom couldn't stop talking about how good it was.'",
+            "E": "James said, 'You followed me to the bakery every morning.'"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T002",
+            "cc-train-episode-59126:P01:T005",
+            "cc-train-episode-59126:P02:T005",
+            "cc-train-episode-59126:P03:T004",
+            "cc-train-episode-59126:P05:T012"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P01:T002",
+              "cc-train-episode-59126:P02:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P01:T005",
+              "cc-train-episode-59126:P03:T004"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P02:T005",
+              "cc-train-episode-59126:P05:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "impact of positive feedback",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the conversation, based on the impact of positive feedback on Emily.",
+          "options": {},
+          "items": {
+            "I1": "James said, 'You always make me look good on the dance floor.'",
+            "I2": "Emily responded, 'You definitely are. You looked like you were floating on air out there.'",
+            "I3": "James said, 'You made such a great meal, and your mom couldn't stop talking about how good it was.'",
+            "I4": "Emily responded, 'I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.'"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T002",
+            "cc-train-episode-59126:P01:T004",
+            "cc-train-episode-59126:P03:T004",
+            "cc-train-episode-59126:P03:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P01:T002",
+              "cc-train-episode-59126:P03:T004"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P01:T004",
+              "cc-train-episode-59126:P03:T006"
+            ],
+            "after_state": [
+              "cc-train-episode-59126:P03:T004",
+              "cc-train-episode-59126:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "impact of positive feedback",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-59126-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-59126:P01:T001 | James | That was a great dance tonight, wasn't it?\ncc-train-episode-59126:P01:T002 | Emily | Yes, it was. You always make me look good on the dance floor.\ncc-train-episode-59126:P01:T003 | James | Well, I can't help it if I'm a graceful dancer.\ncc-train-episode-59126:P01:T004 | Emily | You definitely are. You looked like you were floating on air out there.\ncc-train-episode-59126:P01:T005 | James | It's all about leading and following. You were a great partner tonight.\ncc-train-episode-59126:P01:T006 | Emily | Thanks, I definitely couldn't have done it without you.\ncc-train-episode-59126:P01:T007 | James | Do you remember our first dance as a married couple?\ncc-train-episode-59126:P01:T008 | Emily | Of course I do. It was such a magical moment.\ncc-train-episode-59126:P01:T009 | James | I still remember the way you looked in your wedding dress. You were the most beautiful bride.\ncc-train-episode-59126:P01:T010 | Emily | And you were the most handsome groom.\ncc-train-episode-59126:P01:T011 | James | I'm glad we can still dance together after all these years.\ncc-train-episode-59126:P01:T012 | Emily | Me too. It's always been one of our favorite things to do together.\ncc-train-episode-59126:P01:T013 | James | I hope we can dance together for many more years to come.\ncc-train-episode-59126:P01:T014 | Emily | Me too, my love. Dancing with you always makes me feel like we're on top of the world.\ncc-train-episode-59126:P02:T001 | James | Hey, have I ever told you about the time I danced with you at the ball and felt like we were floating on air?\ncc-train-episode-59126:P02:T002 | Emily | Of course, you have. It was such a magical night. I always feel like you're a graceful dancer.\ncc-train-episode-59126:P02:T003 | James | Thanks, love. I was thinking, how about we have my mom over for dinner tonight?\ncc-train-episode-59126:P02:T004 | Emily | Sounds like a great idea. What do you want me to cook?\ncc-train-episode-59126:P02:T005 | James | Whatever you like, I know my mom will be impressed. The last time she ate your cooking, she couldn't stop raving about it.\ncc-train-episode-59126:P02:T006 | Emily | That's so sweet of you. I'm glad she enjoyed it. Do you remember how she was asking for the recipe of my lasagne?\ncc-train-episode-59126:P02:T007 | James | Yes, she wanted to make it for her friends. I think that's why she's so excited to come over tonight.\ncc-train-episode-59126:P02:T008 | Emily | Well, I'll make sure to prepare something special for her. I want to impress her again.\ncc-train-episode-59126:P02:T009 | James | I know you will. You always do. I'm so lucky to have a wife who's not only a great cook but also an amazing partner in life.\ncc-train-episode-59126:P02:T010 | Emily | You always know how to make me blush. I love you so much.\ncc-train-episode-59126:P02:T011 | James | I love you too. And I can't wait for my mom to see how lucky I am to have you.\ncc-train-episode-59126:P03:T001 | James | Good morning! I just got back from the bakery. Your daily batch of cookies is ready.\ncc-train-episode-59126:P03:T002 | Emily | Hi, thank you so much! They look delicious as always.\ncc-train-episode-59126:P03:T003 | James | I have to admit, I'm getting pretty good at baking. Remember a couple of years ago when I invited my mom over for dinner and impressed her with my cooking skills?\ncc-train-episode-59126:P03:T004 | Emily | Yes, I do! You made such a great meal, and your mom couldn't stop talking about how good it was.\ncc-train-episode-59126:P03:T005 | James | I'm glad I could impress her. And now, I feel like I've mastered the art of baking cookies. I can even start on tomorrow's batch with time to spare.\ncc-train-episode-59126:P03:T006 | Emily | I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.\ncc-train-episode-59126:P03:T007 | James | Plus, it's a nice way to start the day. I love walking to the bakery in the clear morning sky and beginning my day with some good work.\ncc-train-episode-59126:P03:T008 | Emily | It's definitely a peaceful way to start the day. And it's even better when you come back with delicious cookies!\ncc-train-episode-59126:P04:T001 | James | You know, I've been thinking a lot about my work on the Manhattan Project lately.\ncc-train-episode-59126:P04:T002 | Emily | Oh, really? What made you start thinking about it?\ncc-train-episode-59126:P04:T003 | James | I don't know, maybe it's just because of all the talk in the news about nuclear weapons and disarmament. But I really believe that what we did was necessary to end the war and save countless lives.\ncc-train-episode-59126:P04:T004 | Emily | I know it was a difficult decision for you to make. But it's important to remember that hindsight is 20/20. We can't change the past, but we can learn from it and strive to create a better future.\ncc-train-episode-59126:P04:T005 | James | That's true. And speaking of learning from the past, I still remember that ball we went to a few years ago. We looked like we were floating on air as we danced together!\ncc-train-episode-59126:P04:T006 | Emily | Yes, that was a magical night. And remember when you invited my mom over for dinner and she was so impressed with my cooking?\ncc-train-episode-59126:P04:T007 | James | Of course! And you're still baking those delicious cookies for your customers, right?\ncc-train-episode-59126:P04:T008 | Emily | Absolutely. In fact, I just got a new order for tomorrow.\ncc-train-episode-59126:P04:T009 | James | That's great to hear. You know, it's times like these that remind me how grateful I am for the simple things in life. Like a clear sky or a good meal.\ncc-train-episode-59126:P04:T010 | Emily | Yes, it's important to slow down and appreciate the little moments. Even in the midst of difficult times, there is always something to be grateful for.\ncc-train-episode-59126:P05:T001 | James | Hey, I saw you walking to your car earlier. Where were you headed?\ncc-train-episode-59126:P05:T002 | Emily | Oh, just running some errands. Nothing too exciting.\ncc-train-episode-59126:P05:T003 | James | I was just curious. Mind if I ask where you went?\ncc-train-episode-59126:P05:T004 | Emily | I went to the grocery store and then to the post office to mail some letters. Why do you ask?\ncc-train-episode-59126:P05:T005 | James | No reason, just wanted to make sure you were safe. You know how I worry about you.\ncc-train-episode-59126:P05:T006 | Emily | I appreciate your concern, but I think I can handle running errands on my own.\ncc-train-episode-59126:P05:T007 | James | Of course, I know you're independent. I was just making conversation.\ncc-train-episode-59126:P05:T008 | Emily | Speaking of conversation, do you remember that ball we went to a couple years ago? You were such a graceful dancer. We looked like we were floating on air.\ncc-train-episode-59126:P05:T009 | James | Yes, I remember that night. It was one of my favorite memories with you.\ncc-train-episode-59126:P05:T010 | Emily | Mine too. And speaking of memories, your mom still talks about that dinner you cooked for her. She was so impressed with your skills in the kitchen.\ncc-train-episode-59126:P05:T011 | James | I'm glad she enjoyed it. I learned from the best, after all. And remember that time I went to the bakery to make your daily order of cookies?\ncc-train-episode-59126:P05:T012 | Emily | Yes! You were up so early to make them, and they were absolutely delicious.\ncc-train-episode-59126:P05:T013 | James | It was worth it to see the smile on your face when you ate them. Speaking of history, did you know that I worked on the Manhattan Project during World War II?\ncc-train-episode-59126:P05:T014 | Emily | Yes, I remember you telling me about it. You developed the atomic bomb because you wanted to end the war and save lives.\ncc-train-episode-59126:P05:T015 | James | That's right. And speaking of observing things, do you know that I saw you getting into your car this morning?\ncc-train-episode-59126:P05:T016 | Emily | Wait, what? You followed me?\ncc-train-episode-59126:P05:T017 | James | Just out of curiosity. I was curious about where you were going.\ncc-train-episode-59126:P05:T018 | Emily | That's a little creepy, don't you think?\ncc-train-episode-59126:P05:T019 | James | I'm sorry, I just wanted to make sure you were safe. I won't do it again.\ncc-train-episode-59126:P05:T020 | Emily | Okay, just give me some space. But speaking of safety, can you remind me to lock the doors before we go to bed tonight?\ncc-train-episode-59126:P05:T021 | James | No problem. I'll make sure everything is secure before we head to bed.\nR01:S01:T001 | Emily | I'm glad you're not going to follow me anymore, James. I need my space to feel safe and independent.\nR01:S01:T002 | James | I completely understand. I just want to make sure you're okay, but I won't let it cross that line again.\nR01:S01:T003 | Emily | Thank you for respecting that. It means a lot to me.\nR01:S01:T004 | James | I'll set up a reminder system so I don't forget to lock the doors before we sleep.\nR01:S01:T005 | Emily | That's thoughtful of you. I know you're trying to be considerate.\nR01:S01:T006 | James | I just want us to be safe. I'll check my phone and set it up right now.\nR01:S01:T007 | Emily | You don't have to do that right now. We can do it later when you're free.\nR01:S01:T008 | James | No, I'd rather do it now. It's a small thing, but it helps me feel more at ease.\nR01:S01:T009 | Emily | Okay, then. Just don't take too long. I need to get back to work.\nR01:S01:T010 | James | I'll be quick. I just need to set the reminder for tonight.\nR01:S01:T011 | Emily | You're not going to set it for every night, are you?\nR01:S01:T012 | James | Only when we're home. I think it's a good idea to be consistent with safety.\nR01:S01:T013 | Emily | Alright, I'll trust you. Just make sure it's only for the nights we're here.\nR01:S01:T014 | James | I promise. And I'll make sure the reminder is set for tonight.\nR01:S02:T001 | James | So, what are you thinking of making for my mom tonight?\nR01:S02:T002 | Emily | I was thinking of making my signature lasagne again. It was a hit last time, and I know she'll love it.\nR01:S02:T003 | James | That's a great choice. I'll make a fresh salad to go with it.\nR01:S02:T004 | Emily | I appreciate that. A salad would be perfect to balance the meal.\nR01:S02:T005 | James | I'm glad you like the idea. I think she'll be very impressed.\nR01:S02:T006 | Emily | I hope so. I also wanted to set the table with her favorite flowers.\nR01:S02:T007 | James | That's a nice touch. She always loved the lilies you used to bring over.\nR01:S02:T008 | Emily | Yes, I remember. I'll make sure to have them ready by the time she arrives.\nR01:S02:T009 | James | I'll help you with that. I want to make sure the evening is perfect for her.\nR01:S02:T010 | Emily | You're too kind. I think she'll be thrilled with the meal and the setting.\nR01:S02:T011 | James | I'm sure she will. I'm just excited to see her reaction again.\nR01:S02:T012 | Emily | Me too. I'll start prepping the lasagne first thing after work.\nR01:S02:T013 | James | I'll get the salad ingredients ready as soon as I get home.\nR01:S02:T014 | Emily | That's very considerate of you. I can't wait for tonight.\nR01:S03:T001 | Emily | James, I think we should talk more about the Manhattan Project and how it relates to today's world.\nR01:S03:T002 | James | You're right. It's a heavy topic, but one that's worth discussing.\nR01:S03:T003 | Emily | I was thinking about disarmament policies and how history can guide us.\nR01:S03:T004 | James | That's a good angle. I've been reading some articles about it lately.\nR01:S03:T005 | Emily | Would you mind sharing them with me? I'd like to see what you've been thinking about.\nR01:S03:T006 | James | Of course. I'll bring them over when I get home tonight.\nR01:S03:T007 | Emily | I'll prepare a list of questions to help us explore the topic more deeply.\nR01:S03:T008 | James | That's a smart move. It'll keep the conversation focused and meaningful.\nR01:S03:T009 | Emily | I want to make sure we don't just talk about the past, but also how to apply those lessons now.\nR01:S03:T010 | James | I agree. It's important to remember that history isn't just about what happened, but about what we can do differently.\nR01:S03:T011 | Emily | Exactly. I think we can use that to help shape a better future.\nR01:S03:T012 | James | I'm looking forward to that conversation. It's always good to talk with you about these things.\nR01:S03:T013 | Emily | I'm glad you feel that way. I think we can make a real difference if we keep these discussions going.\nR01:S03:T014 | James | I'm in. Let's make sure we have that conversation tonight.",
+      "prompt_sha256": "5d0756e3b50a02548972eab01b21e3c9fbe44e804532b5126528ea3744e26437",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason James mentions the Manhattan Project in the conversation?",
+          "options": {
+            "A": "To remind Emily of his past contributions to ending the war.",
+            "B": "To discuss the technical details of the atomic bomb.",
+            "C": "To compare his work to Emily's baking skills.",
+            "D": "To express concern about nuclear disarmament today."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P04:T013",
+            "cc-train-episode-59126:P05:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P04:T013",
+              "cc-train-episode-59126:P05:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's intent in bringing up the Manhattan Project",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a reason Emily gives for why she feels safe and independent?",
+          "options": {
+            "A": "James respects her need for personal space.",
+            "B": "James is always checking on her.",
+            "C": "James is more focused on his work now.",
+            "D": "James is no longer interested in her daily activities."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T002",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T002",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's perception of safety and independence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons James gives for wanting to ensure safety at home?",
+          "options": {
+            "A": "He wants to be considerate of Emily's independence.",
+            "B": "He is worried about potential threats.",
+            "C": "He wants to make sure the doors are locked every night.",
+            "D": "He is trying to be consistent with safety measures.",
+            "E": "He wants to impress his mom with the dinner setup."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T004",
+            "R01:S01:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T004",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's motivations for safety",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily and James plan to do for James's mom's visit?",
+          "options": {
+            "A": "Emily will make her signature lasagne.",
+            "B": "James will set up a reminder to lock the doors.",
+            "C": "They will discuss the Manhattan Project.",
+            "D": "James will bring a fresh salad.",
+            "E": "They will talk about nuclear disarmament policies."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S02:T002",
+            "R01:S02:T003",
+            "R01:S02:T007",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T002",
+              "R01:S02:T003",
+              "R01:S02:T007",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Preparations for James's mom's visit",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "James mentions the Manhattan Project.",
+            "I2": "Emily recalls the dinner where James's mom was impressed with her cooking.",
+            "I3": "James asks Emily to remind him to lock the doors.",
+            "I4": "Emily agrees to make lasagne for James's mom."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P02:T006",
+            "cc-train-episode-59126:P05:T020",
+            "cc-train-episode-59126:P05:T013",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P02:T006",
+              "cc-train-episode-59126:P05:T020",
+              "cc-train-episode-59126:P05:T013",
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she can handle running errands on her own.",
+            "I2": "James mentions the Manhattan Project.",
+            "I3": "Emily recalls the dinner where James's mom was impressed with her cooking.",
+            "I4": "James asks Emily to remind him to lock the doors."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T006",
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T013",
+            "cc-train-episode-59126:P05:T020"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P05:T006",
+              "cc-train-episode-59126:P05:T015",
+              "cc-train-episode-59126:P05:T013",
+              "cc-train-episode-59126:P05:T020"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Dialogue flow and sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of Emily's question about the Manhattan Project and its relevance to today's world?",
+          "options": {
+            "A": "To understand the historical impact of the project.",
+            "B": "To remind James of his past achievements.",
+            "C": "To explore how past actions can inform current policies.",
+            "D": "To compare it to their own relationship."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "R01:S03:T009",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T001",
+              "R01:S03:T009",
+              "R01:S03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's intent in discussing the Manhattan Project",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the reason James gives for being excited about his mom's visit?",
+          "options": {
+            "A": "He wants to show off his new baking skills.",
+            "B": "He is excited to see her reaction to the lasagne and the dinner setup.",
+            "C": "He wants to discuss the Manhattan Project with her.",
+            "D": "He is worried about her safety."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T011",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T011",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's excitement about the visit",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 3
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-59126-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"expression of concern\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-59126:P05:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-59126:P05:T005\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-59126:P05:T020\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"expression of concern\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-59126:P01:T001 | James | That was a great dance tonight, wasn't it?\ncc-train-episode-59126:P01:T002 | Emily | Yes, it was. You always make me look good on the dance floor.\ncc-train-episode-59126:P01:T003 | James | Well, I can't help it if I'm a graceful dancer.\ncc-train-episode-59126:P01:T004 | Emily | You definitely are. You looked like you were floating on air out there.\ncc-train-episode-59126:P01:T005 | James | It's all about leading and following. You were a great partner tonight.\ncc-train-episode-59126:P01:T006 | Emily | Thanks, I definitely couldn't have done it without you.\ncc-train-episode-59126:P01:T007 | James | Do you remember our first dance as a married couple?\ncc-train-episode-59126:P01:T008 | Emily | Of course I do. It was such a magical moment.\ncc-train-episode-59126:P01:T009 | James | I still remember the way you looked in your wedding dress. You were the most beautiful bride.\ncc-train-episode-59126:P01:T010 | Emily | And you were the most handsome groom.\ncc-train-episode-59126:P01:T011 | James | I'm glad we can still dance together after all these years.\ncc-train-episode-59126:P01:T012 | Emily | Me too. It's always been one of our favorite things to do together.\ncc-train-episode-59126:P01:T013 | James | I hope we can dance together for many more years to come.\ncc-train-episode-59126:P01:T014 | Emily | Me too, my love. Dancing with you always makes me feel like we're on top of the world.\ncc-train-episode-59126:P02:T001 | James | Hey, have I ever told you about the time I danced with you at the ball and felt like we were floating on air?\ncc-train-episode-59126:P02:T002 | Emily | Of course, you have. It was such a magical night. I always feel like you're a graceful dancer.\ncc-train-episode-59126:P02:T003 | James | Thanks, love. I was thinking, how about we have my mom over for dinner tonight?\ncc-train-episode-59126:P02:T004 | Emily | Sounds like a great idea. What do you want me to cook?\ncc-train-episode-59126:P02:T005 | James | Whatever you like, I know my mom will be impressed. The last time she ate your cooking, she couldn't stop raving about it.\ncc-train-episode-59126:P02:T006 | Emily | That's so sweet of you. I'm glad she enjoyed it. Do you remember how she was asking for the recipe of my lasagne?\ncc-train-episode-59126:P02:T007 | James | Yes, she wanted to make it for her friends. I think that's why she's so excited to come over tonight.\ncc-train-episode-59126:P02:T008 | Emily | Well, I'll make sure to prepare something special for her. I want to impress her again.\ncc-train-episode-59126:P02:T009 | James | I know you will. You always do. I'm so lucky to have a wife who's not only a great cook but also an amazing partner in life.\ncc-train-episode-59126:P02:T010 | Emily | You always know how to make me blush. I love you so much.\ncc-train-episode-59126:P02:T011 | James | I love you too. And I can't wait for my mom to see how lucky I am to have you.\ncc-train-episode-59126:P03:T001 | James | Good morning! I just got back from the bakery. Your daily batch of cookies is ready.\ncc-train-episode-59126:P03:T002 | Emily | Hi, thank you so much! They look delicious as always.\ncc-train-episode-59126:P03:T003 | James | I have to admit, I'm getting pretty good at baking. Remember a couple of years ago when I invited my mom over for dinner and impressed her with my cooking skills?\ncc-train-episode-59126:P03:T004 | Emily | Yes, I do! You made such a great meal, and your mom couldn't stop talking about how good it was.\ncc-train-episode-59126:P03:T005 | James | I'm glad I could impress her. And now, I feel like I've mastered the art of baking cookies. I can even start on tomorrow's batch with time to spare.\ncc-train-episode-59126:P03:T006 | Emily | I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.\ncc-train-episode-59126:P03:T007 | James | Plus, it's a nice way to start the day. I love walking to the bakery in the clear morning sky and beginning my day with some good work.\ncc-train-episode-59126:P03:T008 | Emily | It's definitely a peaceful way to start the day. And it's even better when you come back with delicious cookies!\ncc-train-episode-59126:P04:T001 | James | You know, I've been thinking a lot about my work on the Manhattan Project lately.\ncc-train-episode-59126:P04:T002 | Emily | Oh, really? What made you start thinking about it?\ncc-train-episode-59126:P04:T003 | James | I don't know, maybe it's just because of all the talk in the news about nuclear weapons and disarmament. But I really believe that what we did was necessary to end the war and save countless lives.\ncc-train-episode-59126:P04:T004 | Emily | I know it was a difficult decision for you to make. But it's important to remember that hindsight is 20/20. We can't change the past, but we can learn from it and strive to create a better future.\ncc-train-episode-59126:P04:T005 | James | That's true. And speaking of learning from the past, I still remember that ball we went to a few years ago. We looked like we were floating on air as we danced together!\ncc-train-episode-59126:P04:T006 | Emily | Yes, that was a magical night. And remember when you invited my mom over for dinner and she was so impressed with my cooking?\ncc-train-episode-59126:P04:T007 | James | Of course! And you're still baking those delicious cookies for your customers, right?\ncc-train-episode-59126:P04:T008 | Emily | Absolutely. In fact, I just got a new order for tomorrow.\ncc-train-episode-59126:P04:T009 | James | That's great to hear. You know, it's times like these that remind me how grateful I am for the simple things in life. Like a clear sky or a good meal.\ncc-train-episode-59126:P04:T010 | Emily | Yes, it's important to slow down and appreciate the little moments. Even in the midst of difficult times, there is always something to be grateful for.\ncc-train-episode-59126:P05:T001 | James | Hey, I saw you walking to your car earlier. Where were you headed?\ncc-train-episode-59126:P05:T002 | Emily | Oh, just running some errands. Nothing too exciting.\ncc-train-episode-59126:P05:T003 | James | I was just curious. Mind if I ask where you went?\ncc-train-episode-59126:P05:T004 | Emily | I went to the grocery store and then to the post office to mail some letters. Why do you ask?\ncc-train-episode-59126:P05:T005 | James | No reason, just wanted to make sure you were safe. You know how I worry about you.\ncc-train-episode-59126:P05:T006 | Emily | I appreciate your concern, but I think I can handle running errands on my own.\ncc-train-episode-59126:P05:T007 | James | Of course, I know you're independent. I was just making conversation.\ncc-train-episode-59126:P05:T008 | Emily | Speaking of conversation, do you remember that ball we went to a couple years ago? You were such a graceful dancer. We looked like we were floating on air.\ncc-train-episode-59126:P05:T009 | James | Yes, I remember that night. It was one of my favorite memories with you.\ncc-train-episode-59126:P05:T010 | Emily | Mine too. And speaking of memories, your mom still talks about that dinner you cooked for her. She was so impressed with your skills in the kitchen.\ncc-train-episode-59126:P05:T011 | James | I'm glad she enjoyed it. I learned from the best, after all. And remember that time I went to the bakery to make your daily order of cookies?\ncc-train-episode-59126:P05:T012 | Emily | Yes! You were up so early to make them, and they were absolutely delicious.\ncc-train-episode-59126:P05:T013 | James | It was worth it to see the smile on your face when you ate them. Speaking of history, did you know that I worked on the Manhattan Project during World War II?\ncc-train-episode-59126:P05:T014 | Emily | Yes, I remember you telling me about it. You developed the atomic bomb because you wanted to end the war and save lives.\ncc-train-episode-59126:P05:T015 | James | That's right. And speaking of observing things, do you know that I saw you getting into your car this morning?\ncc-train-episode-59126:P05:T016 | Emily | Wait, what? You followed me?\ncc-train-episode-59126:P05:T017 | James | Just out of curiosity. I was curious about where you were going.\ncc-train-episode-59126:P05:T018 | Emily | That's a little creepy, don't you think?\ncc-train-episode-59126:P05:T019 | James | I'm sorry, I just wanted to make sure you were safe. I won't do it again.\ncc-train-episode-59126:P05:T020 | Emily | Okay, just give me some space. But speaking of safety, can you remind me to lock the doors before we go to bed tonight?\ncc-train-episode-59126:P05:T021 | James | No problem. I'll make sure everything is secure before we head to bed.\nR01:S01:T001 | Emily | I'm glad you're not going to follow me anymore, James. I need my space to feel safe and independent.\nR01:S01:T002 | James | I completely understand. I just want to make sure you're okay, but I won't let it cross that line again.\nR01:S01:T003 | Emily | Thank you for respecting that. It means a lot to me.\nR01:S01:T004 | James | I'll set up a reminder system so I don't forget to lock the doors before we sleep.\nR01:S01:T005 | Emily | That's thoughtful of you. I know you're trying to be considerate.\nR01:S01:T006 | James | I just want us to be safe. I'll check my phone and set it up right now.\nR01:S01:T007 | Emily | You don't have to do that right now. We can do it later when you're free.\nR01:S01:T008 | James | No, I'd rather do it now. It's a small thing, but it helps me feel more at ease.\nR01:S01:T009 | Emily | Okay, then. Just don't take too long. I need to get back to work.\nR01:S01:T010 | James | I'll be quick. I just need to set the reminder for tonight.\nR01:S01:T011 | Emily | You're not going to set it for every night, are you?\nR01:S01:T012 | James | Only when we're home. I think it's a good idea to be consistent with safety.\nR01:S01:T013 | Emily | Alright, I'll trust you. Just make sure it's only for the nights we're here.\nR01:S01:T014 | James | I promise. And I'll make sure the reminder is set for tonight.\nR01:S02:T001 | James | So, what are you thinking of making for my mom tonight?\nR01:S02:T002 | Emily | I was thinking of making my signature lasagne again. It was a hit last time, and I know she'll love it.\nR01:S02:T003 | James | That's a great choice. I'll make a fresh salad to go with it.\nR01:S02:T004 | Emily | I appreciate that. A salad would be perfect to balance the meal.\nR01:S02:T005 | James | I'm glad you like the idea. I think she'll be very impressed.\nR01:S02:T006 | Emily | I hope so. I also wanted to set the table with her favorite flowers.\nR01:S02:T007 | James | That's a nice touch. She always loved the lilies you used to bring over.\nR01:S02:T008 | Emily | Yes, I remember. I'll make sure to have them ready by the time she arrives.\nR01:S02:T009 | James | I'll help you with that. I want to make sure the evening is perfect for her.\nR01:S02:T010 | Emily | You're too kind. I think she'll be thrilled with the meal and the setting.\nR01:S02:T011 | James | I'm sure she will. I'm just excited to see her reaction again.\nR01:S02:T012 | Emily | Me too. I'll start prepping the lasagne first thing after work.\nR01:S02:T013 | James | I'll get the salad ingredients ready as soon as I get home.\nR01:S02:T014 | Emily | That's very considerate of you. I can't wait for tonight.\nR01:S03:T001 | Emily | James, I think we should talk more about the Manhattan Project and how it relates to today's world.\nR01:S03:T002 | James | You're right. It's a heavy topic, but one that's worth discussing.\nR01:S03:T003 | Emily | I was thinking about disarmament policies and how history can guide us.\nR01:S03:T004 | James | That's a good angle. I've been reading some articles about it lately.\nR01:S03:T005 | Emily | Would you mind sharing them with me? I'd like to see what you've been thinking about.\nR01:S03:T006 | James | Of course. I'll bring them over when I get home tonight.\nR01:S03:T007 | Emily | I'll prepare a list of questions to help us explore the topic more deeply.\nR01:S03:T008 | James | That's a smart move. It'll keep the conversation focused and meaningful.\nR01:S03:T009 | Emily | I want to make sure we don't just talk about the past, but also how to apply those lessons now.\nR01:S03:T010 | James | I agree. It's important to remember that history isn't just about what happened, but about what we can do differently.\nR01:S03:T011 | Emily | Exactly. I think we can use that to help shape a better future.\nR01:S03:T012 | James | I'm looking forward to that conversation. It's always good to talk with you about these things.\nR01:S03:T013 | Emily | I'm glad you feel that way. I think we can make a real difference if we keep these discussions going.\nR01:S03:T014 | James | I'm in. Let's make sure we have that conversation tonight.",
+      "prompt_sha256": "6b812001277a58e6126eeb76fb29aea1df3dd6bb7e338c1db172f44c37ecb45e",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "When did James first express concern for Emily's safety?",
+          "options": {
+            "A": "cc-train-episode-59126:P05:T005",
+            "B": "cc-train-episode-59126:P05:T015",
+            "C": "R01:S01:T001",
+            "D": "cc-train-episode-59126:P01:T007"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "expression of concern",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is an example of James expressing concern for Emily?",
+          "options": {
+            "A": "cc-train-episode-59126:P05:T005",
+            "B": "cc-train-episode-59126:P01:T003",
+            "C": "R01:S02:T007",
+            "D": "cc-train-episode-59126:P04:T009"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "expression of concern",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of James expressing concern for Emily? (Select all that apply)",
+          "options": {
+            "A": "cc-train-episode-59126:P05:T005",
+            "B": "cc-train-episode-59126:P05:T015",
+            "C": "cc-train-episode-59126:P05:T019",
+            "D": "R01:S01:T001",
+            "E": "cc-train-episode-59126:P01:T007"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T005",
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T019"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P05:T005",
+              "cc-train-episode-59126:P05:T015",
+              "cc-train-episode-59126:P05:T019"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "expression of concern",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence of James expressing concern for Emily's safety.",
+          "options": {},
+          "items": {
+            "I1": "cc-train-episode-59126:P05:T005",
+            "I2": "cc-train-episode-59126:P05:T015",
+            "I3": "cc-train-episode-59126:P05:T019",
+            "I4": "R01:S01:T001"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T005",
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T019",
+            "R01:S01:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-59126:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-59126:P05:T005",
+              "cc-train-episode-59126:P05:T015",
+              "cc-train-episode-59126:P05:T019"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "expression of concern",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-59126-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"temporal_evolution\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-59126:P01:T001 | James | That was a great dance tonight, wasn't it?\ncc-train-episode-59126:P01:T002 | Emily | Yes, it was. You always make me look good on the dance floor.\ncc-train-episode-59126:P01:T003 | James | Well, I can't help it if I'm a graceful dancer.\ncc-train-episode-59126:P01:T004 | Emily | You definitely are. You looked like you were floating on air out there.\ncc-train-episode-59126:P01:T005 | James | It's all about leading and following. You were a great partner tonight.\ncc-train-episode-59126:P01:T006 | Emily | Thanks, I definitely couldn't have done it without you.\ncc-train-episode-59126:P01:T007 | James | Do you remember our first dance as a married couple?\ncc-train-episode-59126:P01:T008 | Emily | Of course I do. It was such a magical moment.\ncc-train-episode-59126:P01:T009 | James | I still remember the way you looked in your wedding dress. You were the most beautiful bride.\ncc-train-episode-59126:P01:T010 | Emily | And you were the most handsome groom.\ncc-train-episode-59126:P01:T011 | James | I'm glad we can still dance together after all these years.\ncc-train-episode-59126:P01:T012 | Emily | Me too. It's always been one of our favorite things to do together.\ncc-train-episode-59126:P01:T013 | James | I hope we can dance together for many more years to come.\ncc-train-episode-59126:P01:T014 | Emily | Me too, my love. Dancing with you always makes me feel like we're on top of the world.\ncc-train-episode-59126:P02:T001 | James | Hey, have I ever told you about the time I danced with you at the ball and felt like we were floating on air?\ncc-train-episode-59126:P02:T002 | Emily | Of course, you have. It was such a magical night. I always feel like you're a graceful dancer.\ncc-train-episode-59126:P02:T003 | James | Thanks, love. I was thinking, how about we have my mom over for dinner tonight?\ncc-train-episode-59126:P02:T004 | Emily | Sounds like a great idea. What do you want me to cook?\ncc-train-episode-59126:P02:T005 | James | Whatever you like, I know my mom will be impressed. The last time she ate your cooking, she couldn't stop raving about it.\ncc-train-episode-59126:P02:T006 | Emily | That's so sweet of you. I'm glad she enjoyed it. Do you remember how she was asking for the recipe of my lasagne?\ncc-train-episode-59126:P02:T007 | James | Yes, she wanted to make it for her friends. I think that's why she's so excited to come over tonight.\ncc-train-episode-59126:P02:T008 | Emily | Well, I'll make sure to prepare something special for her. I want to impress her again.\ncc-train-episode-59126:P02:T009 | James | I know you will. You always do. I'm so lucky to have a wife who's not only a great cook but also an amazing partner in life.\ncc-train-episode-59126:P02:T010 | Emily | You always know how to make me blush. I love you so much.\ncc-train-episode-59126:P02:T011 | James | I love you too. And I can't wait for my mom to see how lucky I am to have you.\ncc-train-episode-59126:P03:T001 | James | Good morning! I just got back from the bakery. Your daily batch of cookies is ready.\ncc-train-episode-59126:P03:T002 | Emily | Hi, thank you so much! They look delicious as always.\ncc-train-episode-59126:P03:T003 | James | I have to admit, I'm getting pretty good at baking. Remember a couple of years ago when I invited my mom over for dinner and impressed her with my cooking skills?\ncc-train-episode-59126:P03:T004 | Emily | Yes, I do! You made such a great meal, and your mom couldn't stop talking about how good it was.\ncc-train-episode-59126:P03:T005 | James | I'm glad I could impress her. And now, I feel like I've mastered the art of baking cookies. I can even start on tomorrow's batch with time to spare.\ncc-train-episode-59126:P03:T006 | Emily | I'm so happy you enjoy baking. It's great to have freshly baked cookies every day.\ncc-train-episode-59126:P03:T007 | James | Plus, it's a nice way to start the day. I love walking to the bakery in the clear morning sky and beginning my day with some good work.\ncc-train-episode-59126:P03:T008 | Emily | It's definitely a peaceful way to start the day. And it's even better when you come back with delicious cookies!\ncc-train-episode-59126:P04:T001 | James | You know, I've been thinking a lot about my work on the Manhattan Project lately.\ncc-train-episode-59126:P04:T002 | Emily | Oh, really? What made you start thinking about it?\ncc-train-episode-59126:P04:T003 | James | I don't know, maybe it's just because of all the talk in the news about nuclear weapons and disarmament. But I really believe that what we did was necessary to end the war and save countless lives.\ncc-train-episode-59126:P04:T004 | Emily | I know it was a difficult decision for you to make. But it's important to remember that hindsight is 20/20. We can't change the past, but we can learn from it and strive to create a better future.\ncc-train-episode-59126:P04:T005 | James | That's true. And speaking of learning from the past, I still remember that ball we went to a few years ago. We looked like we were floating on air as we danced together!\ncc-train-episode-59126:P04:T006 | Emily | Yes, that was a magical night. And remember when you invited my mom over for dinner and she was so impressed with my cooking?\ncc-train-episode-59126:P04:T007 | James | Of course! And you're still baking those delicious cookies for your customers, right?\ncc-train-episode-59126:P04:T008 | Emily | Absolutely. In fact, I just got a new order for tomorrow.\ncc-train-episode-59126:P04:T009 | James | That's great to hear. You know, it's times like these that remind me how grateful I am for the simple things in life. Like a clear sky or a good meal.\ncc-train-episode-59126:P04:T010 | Emily | Yes, it's important to slow down and appreciate the little moments. Even in the midst of difficult times, there is always something to be grateful for.\ncc-train-episode-59126:P05:T001 | James | Hey, I saw you walking to your car earlier. Where were you headed?\ncc-train-episode-59126:P05:T002 | Emily | Oh, just running some errands. Nothing too exciting.\ncc-train-episode-59126:P05:T003 | James | I was just curious. Mind if I ask where you went?\ncc-train-episode-59126:P05:T004 | Emily | I went to the grocery store and then to the post office to mail some letters. Why do you ask?\ncc-train-episode-59126:P05:T005 | James | No reason, just wanted to make sure you were safe. You know how I worry about you.\ncc-train-episode-59126:P05:T006 | Emily | I appreciate your concern, but I think I can handle running errands on my own.\ncc-train-episode-59126:P05:T007 | James | Of course, I know you're independent. I was just making conversation.\ncc-train-episode-59126:P05:T008 | Emily | Speaking of conversation, do you remember that ball we went to a couple years ago? You were such a graceful dancer. We looked like we were floating on air.\ncc-train-episode-59126:P05:T009 | James | Yes, I remember that night. It was one of my favorite memories with you.\ncc-train-episode-59126:P05:T010 | Emily | Mine too. And speaking of memories, your mom still talks about that dinner you cooked for her. She was so impressed with your skills in the kitchen.\ncc-train-episode-59126:P05:T011 | James | I'm glad she enjoyed it. I learned from the best, after all. And remember that time I went to the bakery to make your daily order of cookies?\ncc-train-episode-59126:P05:T012 | Emily | Yes! You were up so early to make them, and they were absolutely delicious.\ncc-train-episode-59126:P05:T013 | James | It was worth it to see the smile on your face when you ate them. Speaking of history, did you know that I worked on the Manhattan Project during World War II?\ncc-train-episode-59126:P05:T014 | Emily | Yes, I remember you telling me about it. You developed the atomic bomb because you wanted to end the war and save lives.\ncc-train-episode-59126:P05:T015 | James | That's right. And speaking of observing things, do you know that I saw you getting into your car this morning?\ncc-train-episode-59126:P05:T016 | Emily | Wait, what? You followed me?\ncc-train-episode-59126:P05:T017 | James | Just out of curiosity. I was curious about where you were going.\ncc-train-episode-59126:P05:T018 | Emily | That's a little creepy, don't you think?\ncc-train-episode-59126:P05:T019 | James | I'm sorry, I just wanted to make sure you were safe. I won't do it again.\ncc-train-episode-59126:P05:T020 | Emily | Okay, just give me some space. But speaking of safety, can you remind me to lock the doors before we go to bed tonight?\ncc-train-episode-59126:P05:T021 | James | No problem. I'll make sure everything is secure before we head to bed.\nR01:S01:T001 | Emily | I'm glad you're not going to follow me anymore, James. I need my space to feel safe and independent.\nR01:S01:T002 | James | I completely understand. I just want to make sure you're okay, but I won't let it cross that line again.\nR01:S01:T003 | Emily | Thank you for respecting that. It means a lot to me.\nR01:S01:T004 | James | I'll set up a reminder system so I don't forget to lock the doors before we sleep.\nR01:S01:T005 | Emily | That's thoughtful of you. I know you're trying to be considerate.\nR01:S01:T006 | James | I just want us to be safe. I'll check my phone and set it up right now.\nR01:S01:T007 | Emily | You don't have to do that right now. We can do it later when you're free.\nR01:S01:T008 | James | No, I'd rather do it now. It's a small thing, but it helps me feel more at ease.\nR01:S01:T009 | Emily | Okay, then. Just don't take too long. I need to get back to work.\nR01:S01:T010 | James | I'll be quick. I just need to set the reminder for tonight.\nR01:S01:T011 | Emily | You're not going to set it for every night, are you?\nR01:S01:T012 | James | Only when we're home. I think it's a good idea to be consistent with safety.\nR01:S01:T013 | Emily | Alright, I'll trust you. Just make sure it's only for the nights we're here.\nR01:S01:T014 | James | I promise. And I'll make sure the reminder is set for tonight.\nR01:S02:T001 | James | So, what are you thinking of making for my mom tonight?\nR01:S02:T002 | Emily | I was thinking of making my signature lasagne again. It was a hit last time, and I know she'll love it.\nR01:S02:T003 | James | That's a great choice. I'll make a fresh salad to go with it.\nR01:S02:T004 | Emily | I appreciate that. A salad would be perfect to balance the meal.\nR01:S02:T005 | James | I'm glad you like the idea. I think she'll be very impressed.\nR01:S02:T006 | Emily | I hope so. I also wanted to set the table with her favorite flowers.\nR01:S02:T007 | James | That's a nice touch. She always loved the lilies you used to bring over.\nR01:S02:T008 | Emily | Yes, I remember. I'll make sure to have them ready by the time she arrives.\nR01:S02:T009 | James | I'll help you with that. I want to make sure the evening is perfect for her.\nR01:S02:T010 | Emily | You're too kind. I think she'll be thrilled with the meal and the setting.\nR01:S02:T011 | James | I'm sure she will. I'm just excited to see her reaction again.\nR01:S02:T012 | Emily | Me too. I'll start prepping the lasagne first thing after work.\nR01:S02:T013 | James | I'll get the salad ingredients ready as soon as I get home.\nR01:S02:T014 | Emily | That's very considerate of you. I can't wait for tonight.\nR01:S03:T001 | Emily | James, I think we should talk more about the Manhattan Project and how it relates to today's world.\nR01:S03:T002 | James | You're right. It's a heavy topic, but one that's worth discussing.\nR01:S03:T003 | Emily | I was thinking about disarmament policies and how history can guide us.\nR01:S03:T004 | James | That's a good angle. I've been reading some articles about it lately.\nR01:S03:T005 | Emily | Would you mind sharing them with me? I'd like to see what you've been thinking about.\nR01:S03:T006 | James | Of course. I'll bring them over when I get home tonight.\nR01:S03:T007 | Emily | I'll prepare a list of questions to help us explore the topic more deeply.\nR01:S03:T008 | James | That's a smart move. It'll keep the conversation focused and meaningful.\nR01:S03:T009 | Emily | I want to make sure we don't just talk about the past, but also how to apply those lessons now.\nR01:S03:T010 | James | I agree. It's important to remember that history isn't just about what happened, but about what we can do differently.\nR01:S03:T011 | Emily | Exactly. I think we can use that to help shape a better future.\nR01:S03:T012 | James | I'm looking forward to that conversation. It's always good to talk with you about these things.\nR01:S03:T013 | Emily | I'm glad you feel that way. I think we can make a real difference if we keep these discussions going.\nR01:S03:T014 | James | I'm in. Let's make sure we have that conversation tonight.",
+      "prompt_sha256": "508864955cf09b581b25dfedabc5380d825ba60f4a1f4f19ff55135385d4ec87",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a memory that James and Emily both recall from their past?",
+          "options": {
+            "A": "Their first dance as a married couple",
+            "B": "Emily's lasagne recipe being requested by James's mom",
+            "C": "James working on the Manhattan Project",
+            "D": "James baking cookies for Emily every day"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T007",
+            "cc-train-episode-59126:P02:T006",
+            "cc-train-episode-59126:P04:T008",
+            "cc-train-episode-59126:P05:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P01:T007",
+              "cc-train-episode-59126:P02:T006",
+              "cc-train-episode-59126:P04:T008",
+              "cc-train-episode-59126:P05:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "shared memory",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the reason James mentions about his mom being excited to come over for dinner?",
+          "options": {
+            "A": "Because she wants to try Emily's lasagne again",
+            "B": "Because she is visiting for the first time in years",
+            "C": "Because she is coming to meet James's new friends",
+            "D": "Because she is excited to see the new bakery"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P02:T007",
+            "cc-train-episode-59126:P04:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P02:T007",
+              "cc-train-episode-59126:P04:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for excitement",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James say about his mom's reaction to Emily's cooking?",
+          "options": {
+            "A": "She was very impressed and asked for the recipe",
+            "B": "She was disappointed and asked for something else",
+            "C": "She was indifferent and didn't comment on it",
+            "D": "She was too busy to taste it"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P02:T005",
+            "cc-train-episode-59126:P04:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P02:T005",
+              "cc-train-episode-59126:P04:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "mom's reaction to cooking",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does James say about his current baking skills?",
+          "options": {
+            "A": "He says he's still learning and needs more practice",
+            "B": "He says he's mastered the art of baking cookies",
+            "C": "He says he only bakes for special occasions",
+            "D": "He says he prefers to let Emily do the baking"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P03:T005",
+            "cc-train-episode-59126:P05:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P03:T005",
+              "cc-train-episode-59126:P05:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "baking skill progression",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things that James and Emily have done together in the past?",
+          "options": {
+            "A": "Danced at a ball",
+            "B": "Visited the bakery early in the morning",
+            "C": "Talked about nuclear disarmament",
+            "D": "Set up a reminder system for safety",
+            "E": "Cooked a meal for James's mom"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P01:T007",
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P02:T006",
+            "cc-train-episode-59126:P04:T005",
+            "cc-train-episode-59126:P05:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P01:T007",
+              "cc-train-episode-59126:P02:T003",
+              "cc-train-episode-59126:P02:T006",
+              "cc-train-episode-59126:P04:T005",
+              "cc-train-episode-59126:P05:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "shared activities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things that James has done recently to ensure their safety?",
+          "options": {
+            "A": "Set up a reminder system for locking the doors",
+            "B": "Followed Emily to her car",
+            "C": "Invited his mom for dinner",
+            "D": "Talked about the Manhattan Project",
+            "E": "Baked cookies for Emily"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T016",
+            "cc-train-episode-59126:P05:T020",
+            "cc-train-episode-59126:P05:T021"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P05:T015",
+              "cc-train-episode-59126:P05:T016",
+              "cc-train-episode-59126:P05:T020",
+              "cc-train-episode-59126:P05:T021"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "recent safety actions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "James mentions his mom being excited to come over for dinner",
+            "I2": "Emily recalls the time James's mom asked for her lasagne recipe",
+            "I3": "James talks about the Manhattan Project and its relevance to today",
+            "I4": "Emily agrees to make lasagne again for James's mom"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P02:T003",
+            "cc-train-episode-59126:P04:T006",
+            "cc-train-episode-59126:P04:T001",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P02:T003",
+              "cc-train-episode-59126:P04:T006",
+              "cc-train-episode-59126:P04:T001",
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "James mentions that he saw Emily getting into her car",
+            "I2": "Emily says she needs space to feel safe and independent",
+            "I3": "James promises not to follow her again",
+            "I4": "Emily asks James to remind her to lock the doors"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-59126:P05:T015",
+            "cc-train-episode-59126:P05:T016",
+            "cc-train-episode-59126:P05:T019",
+            "cc-train-episode-59126:P05:T020"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-59126:P05:T015",
+              "cc-train-episode-59126:P05:T016",
+              "cc-train-episode-59126:P05:T019",
+              "cc-train-episode-59126:P05:T020"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "prompt": {
+    "prompt_version": "h4_qa_mining_intent_miner_v1",
+    "prompt": "ROLE: H4 QA intent miner.\nThe numbered expanded dialogue is the only factual source.\nFind exactly three distinct, transcript-grounded reasoning intents.\nDo not write questions, options, answers, distractors, or explanations.\nEach accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.\nUse 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.\nThe three chain groups must be non-empty, disjoint, and together express a real relation.\ndiscriminative_variable must name the distinction a question must test, not a topic.\nAllowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution\nAllowed reasoning_chain keys: before_state, trigger, after_state\nReturn exactly one JSON object with this shape:\n{\n  \"intents\": [\n    {\n      \"intent_id\": \"I001\",\n      \"intent_type\": \"state_transition\",\n      \"reasoning_chain\": {\n        \"before_state\": [\n          12\n        ],\n        \"trigger\": [\n          31\n        ],\n        \"after_state\": [\n          42\n        ]\n      },\n      \"discriminative_variable\": \"workload sustainability\",\n      \"candidate_question_types\": [\n        \"single_choice\",\n        \"multi_select\",\n        \"ordering\"\n      ]\n    }\n  ]\n}\nNUMBERED AUTHORITATIVE DIALOGUE:\n1 | cc-train-episode-151581:P01:T001 | Emily | I can't believe I had to spend the night in jail. I begged the policeman to let me go, but he refused.\n2 | cc-train-episode-151581:P01:T002 | James | That's terrible. What did you do to get arrested?\n3 | cc-train-episode-151581:P01:T003 | Emily | Honestly, I don't even know. The whole situation was a misunderstanding. I tried to reason with the policeman, explaining that I have a family and a job to get back to, but he wouldn't listen.\n4 | cc-train-episode-151581:P01:T004 | James | I'm sorry that happened to you. Did you have to miss work the next day?\n5 | cc-train-episode-151581:P01:T005 | Emily | Yes, I did. And I had a big presentation that I was supposed to give.\n6 | cc-train-episode-151581:P01:T006 | James | That's really tough. Have you thought about taking legal action?\n7 | cc-train-episode-151581:P01:T007 | Emily | I don't know if that's worth it. It's just a painful experience that I'd rather forget.\n8 | cc-train-episode-151581:P01:T008 | James | I understand. But it's important to hold people accountable for their actions, especially authority figures like policemen.\n9 | cc-train-episode-151581:P01:T009 | Emily | I'll think about it. Thanks for listening, neighbor.\n10 | cc-train-episode-151581:P01:T010 | James | Of course. Anytime you need to talk, I'm here.\n11 | cc-train-episode-151581:P02:T001 | Emily | Hey, James, I really need to talk to you about something important.\n12 | cc-train-episode-151581:P02:T002 | James | Sure, what's going on?\n13 | cc-train-episode-151581:P02:T003 | Emily | I think you need to leave. The situation is getting out of hand and I don't want you to get hurt.\n14 | cc-train-episode-151581:P02:T004 | James | What do you mean? What situation?\n15 | cc-train-episode-151581:P02:T005 | Emily | I've been hearing some rumors, and I think there might be some dangerous people in the area. I don't want anything to happen to you.\n16 | cc-train-episode-151581:P02:T006 | James | Oh wow, that's really scary. Thanks for looking out for me, Emily. I'll definitely be more cautious from now on.\n17 | cc-train-episode-151581:P02:T007 | Emily | Yeah, please be careful. I know firsthand how difficult it can be when things go wrong.\n18 | cc-train-episode-151581:P02:T008 | James | What happened? Did something happen to you?\n19 | cc-train-episode-151581:P02:T009 | Emily | A while back, I got into some trouble with the police and ended up spending a night in jail. It was a really scary experience, and I don't want you to go through something like that.\n20 | cc-train-episode-151581:P02:T010 | James | Oh wow, I didn't know that. I'm sorry that happened to you, Emily. But thanks for telling me about it. I'll definitely be more aware of my surroundings now.\n21 | cc-train-episode-151581:P02:T011 | Emily | No problem, I just want to make sure you're safe. Let me know if you need anything, okay?\n22 | cc-train-episode-151581:P02:T012 | James | Thanks, Emily. I appreciate it.\n23 | cc-train-episode-151581:P03:T001 | Emily | I can't believe how successful my competitor is. It's just not fair.\n24 | cc-train-episode-151581:P03:T002 | James | What do you mean? Did something happen?\n25 | cc-train-episode-151581:P03:T003 | Emily | Well, I wrote a scathing review about them online. I made up all sorts of lies and half-truths in the hopes that it would bring down their reputation a notch or two.\n26 | cc-train-episode-151581:P03:T004 | James | That's not right, Emily. You shouldn't do something like that just because you're jealous.\n27 | cc-train-episode-151581:P03:T005 | Emily | I know, I know. I just couldn't help it. They're doing so well and I feel like I've been trying for years to get where they are now.\n28 | cc-train-episode-151581:P03:T006 | James | But that doesn't give you the right to spread rumors about them. You're just hurting their business and their livelihoods.\n29 | cc-train-episode-151581:P03:T007 | Emily | I didn't think about it like that. I was just so focused on my own feelings of jealousy and inadequacy.\n30 | cc-train-episode-151581:P03:T008 | James | Maybe you should apologize and take down the review. It's not too late to do the right thing.\n31 | cc-train-episode-151581:P03:T009 | Emily | You're right. I need to make things right. And maybe I can learn from my mistakes and focus on improving my own business instead of tearing down others. \n32 | cc-train-episode-151581:P03:T010 | James | That's a great mindset to have, Emily. We all have our own journey and success comes differently for everyone. \n33 | cc-train-episode-151581:P03:T011 | Emily | Thank you for always being the voice of reason, James. Remember when I warned you to leave before? I feel like I have to make amends now. \n34 | cc-train-episode-151581:P03:T012 | James | I appreciate that, Emily. I'm glad we can look out for each other and do the right thing.\n35 | cc-train-episode-151581:P04:T001 | Emily | I'm really grateful for my job. It allows me to provide for my kids.\n36 | cc-train-episode-151581:P04:T002 | James | You work really hard, and it shows. Your kids are lucky to have a mom who cares so much.\n37 | cc-train-episode-151581:P04:T003 | Emily | Thank you, I appreciate that. Sometimes it's tough balancing work and taking care of them.\n38 | cc-train-episode-151581:P04:T004 | James | I can imagine, but you're doing an incredible job. Speaking of jobs, have you heard anything from that company you applied to a few months ago?\n39 | cc-train-episode-151581:P04:T005 | Emily | No, unfortunately, they never got back to me. But it's okay, I'll keep trying. It's hard being a single mom sometimes, and I can use all the help I can get.\n40 | cc-train-episode-151581:P04:T006 | James | Absolutely. And if you need anything, don't hesitate to reach out. You're always looking out for me, so it's the least I can do.\n41 | cc-train-episode-151581:P04:T007 | Emily | Actually, speaking of looking out for each other, I wanted to ask if you've been feeling safe around here lately. I've been seeing some things that worry me.\n42 | cc-train-episode-151581:P04:T008 | James | What kind of things?\n43 | cc-train-episode-151581:P04:T009 | Emily | Just some suspicious activity around the neighborhood. I don't want to scare you, but I think it's important for us to be aware of our surroundings.\n44 | cc-train-episode-151581:P04:T010 | James | Thanks for letting me know, I'll be more vigilant. But you don't have to worry about me, I can take care of myself.\n45 | cc-train-episode-151581:P04:T011 | Emily | I know you can, but I just want you to be safe. We're neighbors, and we need to look out for each other.\n46 | cc-train-episode-151581:P04:T012 | James | You're right. And I think that's what makes this neighborhood so special. We may have our differences sometimes, but at the end of the day, we're a community that cares about each other.\n47 | cc-train-episode-151581:P04:T013 | Emily | Agreed. And that's why I love living here. We may not always see eye-to-eye, but we're always there for each other when it counts.\n48 | cc-train-episode-151581:P04:T014 | James | Absolutely. And if you ever need anything, please don't hesitate to come knock on my door.\n49 | cc-train-episode-151581:P05:T001 | Emily | Can you believe how many people showed up to the protest today? It was amazing to see so many like-minded individuals coming together to demand an end to war.\n50 | cc-train-episode-151581:P05:T002 | James | It was definitely a powerful sight. It's great to know that people are still passionate about this issue and willing to take action.\n51 | cc-train-episode-151581:P05:T003 | Emily | Absolutely. I just feel like we need to keep pushing until we see real change. I don't want my children to grow up in a world where war is seen as a solution to problems.\n52 | cc-train-episode-151581:P05:T004 | James | I completely understand where you're coming from. Speaking of your children, how are they doing? I remember when they were so young and you were working so hard to provide for them.\n53 | cc-train-episode-151581:P05:T005 | Emily | They're doing well, thank you for asking. It's been a struggle at times, but I wouldn't trade being their mom for anything. They're my motivation for everything I do.\n54 | cc-train-episode-151581:P05:T006 | James | That's really inspiring. Speaking of motivation, do you remember when you called me a few years ago to warn me about the situation I was in? I'll never forget how you went out of your way to protect me.\n55 | cc-train-episode-151581:P05:T007 | Emily | Of course I remember. I'll always be there for you, just like I'm there for my kids. We all need to look out for each other in this world.\n56 | cc-train-episode-151581:P05:T008 | James | That's so true. And on that note, I hope the protest today helped spread awareness and inspires more people to take action against war.\n57 | cc-train-episode-151581:P05:T009 | Emily | I couldn't agree more. We have to keep fighting for what we believe in, no matter what.\n58 | R01:S01:T001 | Emily | I've been thinking a lot about what I did with that review. I can't believe I let my jealousy get the best of me.\n59 | R01:S01:T002 | James | I know, Emily. It's easy to feel that way when someone else seems to have everything. But it's important to act with integrity.\n60 | R01:S01:T003 | Emily | You're right. I've been feeling really guilty about it. I didn't mean to hurt anyone, especially not a fellow business owner.\n61 | R01:S01:T004 | James | I understand. You've already taken the first step by agreeing to take it down. That shows a lot of maturity.\n62 | R01:S01:T005 | Emily | I'm going to post an apology on the same site. I want to make it clear that I regret my actions and will not do it again.\n63 | R01:S01:T006 | James | That's a good move. It's better to own up to mistakes than to let them fester and cause more harm.\n64 | R01:S01:T007 | Emily | I'm going to make sure the apology is honest and sincere. I don't want to just cover up what I did.\n65 | R01:S01:T008 | James | Exactly. People can tell when you're being genuine. It's the best way to rebuild trust.\n66 | R01:S01:T009 | Emily | I've also been working on improving my own business. I think I need to focus on my strengths instead of tearing others down.\n67 | R01:S01:T010 | James | That's a great plan. You've got a lot of potential, and I'm sure your business will thrive if you put your energy into it.\n68 | R01:S01:T011 | Emily | I'm going to start by reaching out to my customers and asking for their feedback. I want to make sure I'm addressing their needs, not just my insecurities.\n69 | R01:S01:T012 | James | That's a smart approach. You'll be surprised how much support you can get when you show you're willing to grow.\n70 | R01:S01:T013 | Emily | I'll also be more careful about how I handle my emotions. I don't want to let them affect my decisions again.\n71 | R01:S01:T014 | James | I'm glad to hear that. You're doing the right thing, Emily. And I'm here if you need anything else.\n72 | R01:S02:T001 | Emily | Hey, James, I met someone new today. Her name is Lena, and she just moved into the house across the street.\n73 | R01:S02:T002 | James | Oh, nice to meet her. I hope she's settling in well. I'll keep an eye out for anything unusual around here.\n74 | R01:S02:T003 | Lena | Hi, I'm Lena. I just moved in, and I heard you're a good neighbor who looks out for people. That's reassuring.\n75 | R01:S02:T004 | Emily | Yes, Lena, James is always looking out for us. I think we should all be more aware of what's going on in the neighborhood.\n76 | R01:S02:T005 | James | I agree. I've seen some odd things lately, and it's better to be cautious than sorry.\n77 | R01:S02:T006 | Lena | I'm not one to be paranoid, but I do appreciate the heads-up. I'll be more careful too.\n78 | R01:S02:T007 | Emily | That's exactly what I wanted to talk to you about. I think we could start a neighborhood watch group, just to be safe.\n79 | R01:S02:T008 | James | A watch group? That might be a good idea. I can help organize it if you're up for it.\n80 | R01:S02:T009 | Lena | I'd be happy to help. I think it's important for us to support each other and stay vigilant.\n81 | R01:S02:T010 | Emily | We can start small, just checking in on each other and sharing any concerns we might have.\n82 | R01:S02:T011 | James | I like that. It's not about being suspicious, but about being prepared. We're all in this together.\n83 | R01:S02:T012 | Lena | I'm definitely on board. I've been feeling uneasy about some of the activity I've noticed, too.\n84 | R01:S02:T013 | Emily | Great. I'll let you know when we can set up a meeting to talk about how to get started.\n85 | R01:S02:T014 | James | Sounds good. I'm glad we're all on the same page about this. Safety first, always.\n86 | R01:S03:T001 | Emily | I finally sent my presentation to my boss. I explained everything that happened and how I've been working to make up for it.\n87 | R01:S03:T002 | Emily | I told them I was sorry for missing the meeting and that I've been focusing on improving my business since then.\n88 | R01:S03:T003 | Emily | I also included some new ideas I've been developing, just to show I haven't been sitting still.\n89 | R01:S03:T004 | Emily | I hope they see that I'm still committed to doing the right thing and growing professionally.\n90 | R01:S03:T005 | Emily | I'm not sure how they'll respond, but I feel better having taken this step.\n91 | R01:S03:T006 | Emily | I've been trying to stay positive and not let this incident define me. It's hard, but I'm working at it.\n92 | R01:S03:T007 | Emily | I've also been reaching out to some of my old contacts to see if they can help me with my business plan.\n93 | R01:S03:T008 | Emily | I think I need to be more proactive about my goals instead of letting jealousy or fear take over.\n94 | R01:S03:T009 | Emily | I'm going to make sure I don't let this setback stop me from moving forward.\n95 | R01:S03:T010 | Emily | I've been thinking about how I can better serve my customers and build a stronger brand.\n96 | R01:S03:T011 | Emily | I'm going to start by updating my website and social media to reflect my new direction.\n97 | R01:S03:T012 | Emily | I also want to reach out to the local business community and see if there are any opportunities for collaboration.\n98 | R01:S03:T013 | Emily | I'm not going to let this define my future. I'm going to use it as a learning experience.\n99 | R01:S03:T014 | Emily | I'm ready to take this on, and I hope my boss sees that I'm still a valuable team member.\n100 | R01:S03:T015 | Emily | I sent a follow-up email asking if they'd like to schedule a time to discuss the presentation and my progress.\n101 | R01:S03:T016 | Boss | I've received your submission, Emily. I'll review it and get back to you by the end of the day regarding a follow-up.\n102 | R01:S03:T017 | Emily | Thank you, Boss. I really appreciate the opportunity to explain and show what I've been working on.\n103 | R01:S03:T018 | Emily | I'm looking forward to the discussion and any feedback you might have.\n104 | R01:S03:T019 | Boss | I'm glad to see your initiative, Emily. Let's set up a meeting for tomorrow at 10 AM.\n105 | R01:S03:T020 | Emily | That works perfectly for me. I'll prepare some additional materials to bring along.\n106 | R01:S03:T021 | Emily | I'm confident this will help rebuild the trust I've lost and show my commitment to the team.\nReturn JSON only.",
+    "prompt_sha256": "64963d98fdd8f39f0267b0eadc3248fbeea3a0b523571b921fac117efe6893b4",
+    "dialogue_turn_count": 106,
+    "expected_intent_count": 3
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "intents": [
+      {
+        "intent_id": "I001",
+        "intent_type": "state_transition",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-151581:P02:T002"
+          ],
+          "trigger": [
+            "cc-train-episode-151581:P03:T009"
+          ],
+          "after_state": [
+            "cc-train-episode-151581:P04:T008"
+          ]
+        },
+        "discriminative_variable": "workload sustainability",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          12,
+          31,
+          42
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I002",
+        "intent_type": "causal_chain",
+        "reasoning_chain": {
+          "before_state": [
+            "cc-train-episode-151581:P03:T003"
+          ],
+          "trigger": [
+            "cc-train-episode-151581:P03:T009"
+          ],
+          "after_state": [
+            "R01:S01:T005"
+          ]
+        },
+        "discriminative_variable": "emotional regulation",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          25,
+          31,
+          62
+        ],
+        "valid": true,
+        "errors": []
+      },
+      {
+        "intent_id": "I003",
+        "intent_type": "decision_boundary",
+        "reasoning_chain": {
+          "before_state": [
+            "R01:S02:T001"
+          ],
+          "trigger": [
+            "R01:S02:T013"
+          ],
+          "after_state": [
+            "R01:S03:T013"
+          ]
+        },
+        "discriminative_variable": "community engagement",
+        "candidate_question_types": [
+          "single_choice",
+          "multi_select",
+          "ordering"
+        ],
+        "source_positions": [
+          72,
+          84,
+          98
+        ],
+        "valid": true,
+        "errors": []
+      }
+    ],
+    "valid_intent_count": 3,
+    "intent_type_distribution": {
+      "state_transition": 1,
+      "causal_chain": 1,
+      "decision_boundary": 1
+    }
+  }
+}

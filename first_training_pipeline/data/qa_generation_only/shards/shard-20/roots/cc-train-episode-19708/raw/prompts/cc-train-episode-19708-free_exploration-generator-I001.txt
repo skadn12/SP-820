@@ -1,0 +1,100 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I001", "intent_type": "state_transition"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I001", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-19708:P01:T001 | Emily | I'm feeling really happy today.
+cc-train-episode-19708:P01:T002 | James | That's great to hear! What's got you in such a good mood?
+cc-train-episode-19708:P01:T003 | Emily | I finally let someone off the hook for something they did that was bothering me.
+cc-train-episode-19708:P01:T004 | James | Ah, I see. That can definitely be a weight off your shoulders.
+cc-train-episode-19708:P01:T005 | Emily | Yes, it really is. I feel like I can move on from it now and not let it bother me anymore.
+cc-train-episode-19708:P01:T006 | James | That's the best way to handle situations like that. Holding on to resentment or anger will just hurt you in the end.
+cc-train-episode-19708:P01:T007 | Emily | I agree. It's not worth it to hold grudges or dwell on things that aren't important in the grand scheme of things.
+cc-train-episode-19708:P01:T008 | James | Definitely. And now that you're feeling happier, maybe we can plan that barbecue we talked about last week.
+cc-train-episode-19708:P01:T009 | Emily | Yes, that sounds like a great idea! Let's set a date and invite everyone on the block.
+cc-train-episode-19708:P02:T001 | Emily | Hey there! How's it going?
+cc-train-episode-19708:P02:T002 | James | Hi, I'm good. How about you?
+cc-train-episode-19708:P02:T003 | Emily | I'm great actually. I was just at the store looking for a gift for my mother and I found the perfect necklace.
+cc-train-episode-19708:P02:T004 | James | That sounds nice! What kind of necklace did you get her?
+cc-train-episode-19708:P02:T005 | Emily | It's a beautiful pendant with a pearl in the center. I know she's going to love it.
+cc-train-episode-19708:P02:T006 | James | That's so sweet of you. Did you have any trouble finding the right gift?
+cc-train-episode-19708:P02:T007 | Emily | Not really, I knew she wanted something special and this just felt right. Plus, I'm happy that I can make her happy.
+cc-train-episode-19708:P02:T008 | James | That's the best feeling, isn't it? When you can bring joy to someone else's life.
+cc-train-episode-19708:P02:T009 | Emily | Definitely! It reminds me of the last time we spoke, when I let go of my anger towards my sister. It brought me so much peace and happiness.
+cc-train-episode-19708:P02:T010 | James | I remember that. It's great to see that you're still feeling that way. Forgiveness really is key to a happier life.
+cc-train-episode-19708:P02:T011 | Emily | You're absolutely right. And now I can't wait to give my mother the necklace and see her smile.
+cc-train-episode-19708:P02:T012 | James | I'm sure she'll be delighted. It's the little things that make all the difference.
+cc-train-episode-19708:P03:T001 | Emily | I'm feeling pretty nervous about today.
+cc-train-episode-19708:P03:T002 | James | Understandably so. But remember, you've gone over your argument thoroughly. You've got this.
+cc-train-episode-19708:P03:T003 | Emily | I hope so. The stakes are pretty high.
+cc-train-episode-19708:P03:T004 | James | Just stick to the facts, and present them clearly and confidently. I have faith in you.
+cc-train-episode-19708:P03:T005 | Emily | Thanks for the encouragement. It means a lot.
+cc-train-episode-19708:P03:T006 | James | Of course. Hey, remember that time you were searching for a gift for your mother and found that beautiful necklace?
+cc-train-episode-19708:P03:T007 | Emily | Yeah, that was a while ago. She loved it, by the way.
+cc-train-episode-19708:P03:T008 | James | I'm glad. It's important to show the people we care about that we're thinking of them. And today, you're fighting for yourself.
+cc-train-episode-19708:P03:T009 | Emily | You're right. I just want to be able to go home and be with my loved ones again.
+cc-train-episode-19708:P03:T010 | James | And you will be able to. Just take a deep breath, and trust in yourself and your case.
+cc-train-episode-19708:P03:T011 | Emily | Okay. I'll do my best. Thanks again.
+cc-train-episode-19708:P03:T012 | James | Anytime. Good luck.
+cc-train-episode-19708:P04:T001 | Emily | Hey, how's it going? 
+cc-train-episode-19708:P04:T002 | James | Not good. I can't believe you left my kids by themselves in your apartment while you went to get coffee.
+cc-train-episode-19708:P04:T003 | Emily | I'm sorry, I didn't know it was such a big deal. I was only gone for a few minutes.
+cc-train-episode-19708:P04:T004 | James | It doesn't matter how long you were gone. You can't just leave children alone like that. What if something had happened?
+cc-train-episode-19708:P04:T005 | Emily | I understand that now, and I'm sorry. I'll make sure it never happens again.
+cc-train-episode-19708:P04:T006 | James | I hope so. You know, this isn't the first time you've done something like this. Remember when you lost track of your own child at the park?
+cc-train-episode-19708:P04:T007 | Emily | Yes, I remember. But that was different. I was very stressed out that day and something happened that distracted me.
+cc-train-episode-19708:P04:T008 | James | That's no excuse. You need to be more responsible. Especially if you want to be able to defend yourself in court like you did a couple of years ago. 
+cc-train-episode-19708:P04:T009 | Emily | I know, and I am taking responsibility for what I did. It was wrong, and I need to make sure it never happens again.
+cc-train-episode-19708:P04:T010 | James | That's good to hear. I just want to make sure my children are safe when they're at your apartment.
+cc-train-episode-19708:P04:T011 | Emily | I completely understand, and I'll do whatever it takes to make sure they are safe and taken care of.
+cc-train-episode-19708:P05:T001 | Emily | I'm feeling really self-conscious about my weight lately.
+cc-train-episode-19708:P05:T002 | James | Why do you say that?
+cc-train-episode-19708:P05:T003 | Emily | I feel like I've gained a lot of weight and I'm worried that people are judging me.
+cc-train-episode-19708:P05:T004 | James | Well, I don't think anyone is judging you. But if it makes you feel better, there are things you can do to feel better about your weight.
+cc-train-episode-19708:P05:T005 | Emily | Like what?
+cc-train-episode-19708:P05:T006 | James | Well, you could start eating healthier or exercising more. You don't have to make any drastic changes, but small steps can make a big difference.
+cc-train-episode-19708:P05:T007 | Emily | I know, but it's just hard to stay motivated sometimes.
+cc-train-episode-19708:P05:T008 | James | I totally get it. Maybe we could go for a walk together sometime? It would be a nice way to stay active and catch up.
+cc-train-episode-19708:P05:T009 | Emily | That's a great idea! Actually, speaking of catching up, do you remember when I found that beautiful necklace for my mom a few years ago?
+cc-train-episode-19708:P05:T010 | James | Yes, I remember. It was a really thoughtful gift.
+cc-train-episode-19708:P05:T011 | Emily | I'm glad you thought so. It just reminded me that I want to start doing more thoughtful things for the people I care about.
+cc-train-episode-19708:P05:T012 | James | That's a great goal to have. And speaking of thoughtful things, I was really upset when you left my kids unattended that one time.
+cc-train-episode-19708:P05:T013 | Emily | I know, I'm so sorry about that. It was really irresponsible and I should have never done that.
+cc-train-episode-19708:P05:T014 | James | I appreciate that you're taking responsibility for it now. Let's just make sure it never happens again.
+cc-train-episode-19708:P05:T015 | Emily | Agreed. And thank you for being understanding about the weight issue too. I really appreciate it.
+cc-train-episode-19708:P05:T016 | James | Of course. We all have insecurities and it's important to support each other through them.
+R01:S01:T001 | Emily | Hey James, have you seen the new guy moving into the house across the street?
+R01:S01:T002 | James | Yeah, he's been working on his garden all morning. Pretty intense, if you ask me.
+R01:S01:T003 | Emily | I think his name is Marco. I should invite him to the barbecue this weekend.
+R01:S01:T004 | James | That's a great idea! He seems friendly, and it's always nice to have new faces around.
+R01:S01:T005 | Emily | I'll give him a call right now and ask him.
+R01:S01:T006 | Emily | Hi Marco, this is Emily from next door. I'm hosting a barbecue this weekend and thought you might like to join.
+R01:S01:T007 | Marco | Oh, that sounds fun! I'd love to come. What time?
+R01:S01:T008 | Emily | Around 2 PM. It's going to be a casual get-together, so feel free to bring a dish if you'd like.
+R01:S01:T009 | Marco | I'll bring some grilled veggies. Thanks for the invite!
+R01:S01:T010 | Emily | You're welcome! I'm looking forward to meeting you properly.
+R01:S01:T011 | James | You've got this, Emily. He'll be a great addition.
+R01:S01:T012 | Emily | I hope so. It's about time I expanded my social circle a bit.
+R01:S01:T013 | Marco | I'll see you this weekend then. Can't wait!
+R01:S01:T014 | Emily | Me neither. See you soon!
+R01:S02:T001 | Emily | Mom, I have something special for you. I hope you like it.
+R01:S02:T002 | Lila | Oh, Emily, you didn't have to get me anything. What is it?
+R01:S02:T003 | Emily | It's a pearl pendant necklace. I thought of you when I saw it at the store.
+R01:S02:T004 | Lila | A pearl pendant? That's beautiful. Did you pick it out yourself?
+R01:S02:T005 | Emily | Yes, I did. I wanted to give you something that made you feel special, like you always do for me.
+R01:S02:T006 | Lila | You're too kind. I feel so loved right now. Thank you so much.
+R01:S02:T007 | Emily | I'm just glad you like it. I've been thinking a lot about how to make you happy lately.
+R01:S02:T008 | Lila | That's so thoughtful of you. I can see you've grown a lot, and it's showing in the way you care.
+R01:S02:T009 | Emily | I've been working on it. Letting go of old things and focusing on what really matters.
+R01:S02:T010 | Lila | I'm so proud of you, sweetheart. This gift is a perfect reflection of that.
+R01:S02:T011 | Emily | I'm glad you see it that way. I want to be more present for the people I love.
+R01:S02:T012 | Lila | You're doing a wonderful job. I can't wait to see what else you do next.
+R01:S02:T013 | Emily | I can't wait either. I'll come by again soon to see you, okay?
+R01:S02:T014 | Lila | Of course, anytime. You're always welcome here.

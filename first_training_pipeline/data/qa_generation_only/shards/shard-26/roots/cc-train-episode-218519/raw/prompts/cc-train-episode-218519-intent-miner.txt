@@ -1,0 +1,135 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.
+2 | cc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?
+3 | cc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.
+4 | cc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.
+5 | cc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.
+6 | cc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.
+7 | cc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.
+8 | cc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?
+9 | cc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.
+10 | cc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.
+11 | cc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?
+12 | cc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.
+13 | cc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.
+14 | cc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?
+15 | cc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?
+16 | cc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.
+17 | cc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?
+18 | cc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.
+19 | cc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.
+20 | cc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.
+21 | cc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.
+22 | cc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?
+23 | cc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.
+24 | cc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?
+25 | cc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?
+26 | cc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.
+27 | cc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.
+28 | cc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.
+29 | cc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.
+30 | cc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.
+31 | cc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?
+32 | cc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.
+33 | cc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?
+34 | cc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.
+35 | cc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.
+36 | cc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?
+37 | cc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? 
+38 | cc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.
+39 | cc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.
+40 | cc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.
+41 | cc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.
+42 | cc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.
+43 | cc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.
+44 | cc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.
+45 | cc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.
+46 | cc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.
+47 | cc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.
+48 | cc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.
+49 | cc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?
+50 | cc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.
+51 | cc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.
+52 | cc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.
+53 | cc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?
+54 | cc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.
+55 | cc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?
+56 | cc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.
+57 | cc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.
+58 | cc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.
+59 | cc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.
+60 | R01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.
+61 | R01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.
+62 | R01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.
+63 | R01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.
+64 | R01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.
+65 | R01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.
+66 | R01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.
+67 | R01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.
+68 | R01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?
+69 | R01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.
+70 | R01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.
+71 | R01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.
+72 | R01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.
+73 | R01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.
+74 | R01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.
+75 | R01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.
+76 | R01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.
+77 | R01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.
+78 | R01:S02:T005 | Emily | Yes, please. I’d really appreciate that.
+79 | R01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?
+80 | R01:S02:T007 | Emily | If you don’t mind, that would be amazing.
+81 | R01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.
+82 | R01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.
+83 | R01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.
+84 | R01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?
+85 | R01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.
+86 | R01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.
+87 | R01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.
+88 | R01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.
+89 | R01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?
+90 | R01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.
+91 | R01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.
+92 | R01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.
+93 | R01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.
+94 | R01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.
+95 | R01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.
+96 | R01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.
+97 | R01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.
+Return JSON only.

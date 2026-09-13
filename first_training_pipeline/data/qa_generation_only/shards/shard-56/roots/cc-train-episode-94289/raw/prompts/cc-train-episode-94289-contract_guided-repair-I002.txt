@@ -1,0 +1,138 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I002",
+  "intent_type": "causal_chain",
+  "discriminative_variable": "emotional response to failure",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-94289:P02:T002"
+    ],
+    "trigger": [
+      "cc-train-episode-94289:P02:T007"
+    ],
+    "after_state": [
+      "cc-train-episode-94289:P02:T010"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I002", "discriminative_variable": "emotional response to failure", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-94289:P01:T001 | Emily | I just finished reading this amazing novel about a girl who overcame so many obstacles. I related to her struggles so much, and it really inspired me.
+cc-train-episode-94289:P01:T002 | James | That sounds really interesting. What was the name of the book?
+cc-train-episode-94289:P01:T003 | Emily | It's called "The Sun Also Rises" by Ernest Hemingway.
+cc-train-episode-94289:P01:T004 | James | Oh, I've heard of that one. What were some of the obstacles that the girl had to overcome?
+cc-train-episode-94289:P01:T005 | Emily | Well, she was dealing with a lot of emotional baggage from her past, and she also had to navigate some difficult relationships. But in the end, she was able to come out on top and find some peace.
+cc-train-episode-94289:P01:T006 | James | That sounds like a really inspiring story. Have you ever read any other books that had a big impact on you?
+cc-train-episode-94289:P01:T007 | Emily | Definitely. I read "To Kill a Mockingbird" a few years ago, and it really opened my eyes to some important social issues.
+cc-train-episode-94289:P01:T008 | James | Yeah, that's a classic book for a reason. I think it's important for literature to challenge us and make us think about the world in a new way.
+cc-train-episode-94289:P01:T009 | Emily | Absolutely. And it's really nice to be able to connect with a character or a story on a personal level, too.
+cc-train-episode-94289:P01:T010 | James | Definitely. It's amazing how books can make us feel less alone in the world.
+cc-train-episode-94289:P02:T001 | Emily | I can't believe my favorite team lost the big game! 
+cc-train-episode-94289:P02:T002 | James | Oh no, that's too bad. Which team was it? 
+cc-train-episode-94289:P02:T003 | Emily | The Lakers. They were my top pick to win the championship this year. 
+cc-train-episode-94289:P02:T004 | James | Yeah, they had a great record leading up to the game. But sometimes the underdog comes out on top. 
+cc-train-episode-94289:P02:T005 | Emily | I know, but it's just so frustrating. They were up by 10 points at halftime and then they blew it in the second half. 
+cc-train-episode-94289:P02:T006 | James | It's definitely disappointing when things don't go the way we want them to. But breaking things in your apartment isn't going to change the outcome. 
+cc-train-episode-94289:P02:T007 | Emily | I just got so worked up and angry. It's like all that excitement built up and then came crashing down when they lost. 
+cc-train-episode-94289:P02:T008 | James | It's understandable to feel that way. Maybe take a break from watching sports for a little bit and do something to relax. 
+cc-train-episode-94289:P02:T009 | Emily | Yeah, maybe I'll pick up that novel I was reading before. That girl in the story overcame obstacles much bigger than a sports loss. 
+cc-train-episode-94289:P02:T010 | James | That's a good idea. Sometimes it's helpful to read or do something that takes your mind off things. Plus, you might find some inspiration in the story that can help you overcome this disappointment.
+cc-train-episode-94289:P03:T001 | Emily | As an administrator at a school, I have to be on top of everything at all times.
+cc-train-episode-94289:P03:T002 | James | That sounds like a lot of responsibility. How do you manage to keep everything in order?
+cc-train-episode-94289:P03:T003 | Emily | Well, I stay organized and make sure to communicate effectively with the staff. It's important to prioritize tasks and delegate responsibilities.
+cc-train-episode-94289:P03:T004 | James | It's great that you feel confident in your abilities. Have you always wanted to work in education?
+cc-train-episode-94289:P03:T005 | Emily | Actually, no. I studied literature in college and wanted to become a writer, but I found my passion for education through volunteering at a local school.
+cc-train-episode-94289:P03:T006 | James | That's interesting. Speaking of literature, have you read any good books lately?
+cc-train-episode-94289:P03:T007 | Emily | Yes, I recently read a memoir by a woman who survived domestic abuse. It was a tough read, but it's important to raise awareness about this issue. It reminded me of the novel I read a few years back about a girl who overcame many obstacles.
+cc-train-episode-94289:P03:T008 | James | I remember you talking about that novel. It's inspiring to see characters overcome challenges and grow stronger from them.
+cc-train-episode-94289:P03:T009 | Emily | Definitely. It's important to have stories like that to remind us that we can overcome difficult situations and come out stronger on the other side.
+cc-train-episode-94289:P03:T010 | James | Speaking of difficult situations, do you remember when your favorite team lost the big game a few years ago? You were really angry about it.
+cc-train-episode-94289:P03:T011 | Emily | Yeah, looking back, I realize how immature my reaction was. It's just a game, after all. But at the time, I was so emotionally invested that I couldn't control my anger.
+cc-train-episode-94289:P03:T012 | James | It happens to the best of us. It's important to recognize and manage our emotions in a healthy way.
+cc-train-episode-94289:P03:T013 | Emily | Absolutely. It's all about growth and learning from our experiences.
+cc-train-episode-94289:P04:T001 | Emily |  I can't believe it! I got the scholarship I applied for!
+cc-train-episode-94289:P04:T002 | James |  Wow, congratulations! That's amazing news. Which scholarship did you receive?
+cc-train-episode-94289:P04:T003 | Emily |  It's a scholarship for women in STEM fields. I'm so relieved and excited at the same time.
+cc-train-episode-94289:P04:T004 | James |  That's fantastic! You truly deserve it. I remember you telling me how passionate you are about pursuing a career in science.
+cc-train-episode-94289:P04:T005 | Emily |  Thanks, I appreciate it. It's really a big help for me financially, and it also motivates me to keep going.
+cc-train-episode-94289:P04:T006 | James |  I'm sure it does. You know, your determination and hard work remind me of that character in the book you were reading earlier. The one who overcame so many challenges.
+cc-train-episode-94289:P04:T007 | Emily |  Yeah, you're right. I never thought about that, but I can definitely relate to her. It's nice to see that perseverance pays off in the end.
+cc-train-episode-94289:P04:T008 | James |  Absolutely. Speaking of which, I remember the time when your favorite sports team lost and you were really angry. I guess it goes to show that overcoming obstacles can come in all shapes and sizes, right?
+cc-train-episode-94289:P04:T009 | Emily |  Ha, you got me! I guess I need to work on channeling my frustration into something more productive. But anyway, let's focus on the positive here. I'm just really excited to start this new chapter in my academic journey. 
+cc-train-episode-94289:P04:T010 | James |  Yes, let's celebrate your success today. And who knows, maybe one day you'll be an administrator like you were talking about before. You definitely have the drive and leadership skills for it.
+cc-train-episode-94289:P04:T011 | Emily |  That would be amazing. But let's take it one step at a time. Right now, I'm just happy to be moving forward with my education.
+cc-train-episode-94289:P05:T001 | Emily | I really feel like sweeping today. The floors are starting to look a little dirty.
+cc-train-episode-94289:P05:T002 | James | That's a good idea. It's important to keep your living space clean.
+cc-train-episode-94289:P05:T003 | Emily | Yeah, I know. It just feels so satisfying to see everything looking fresh and new again.
+cc-train-episode-94289:P05:T004 | James | I totally get that. It's like a small accomplishment that makes a big difference in your day.
+cc-train-episode-94289:P05:T005 | Emily | It reminds me of when I read that novel about the girl who overcame obstacles. It was inspiring to see how she worked hard and persevered through difficult times.
+cc-train-episode-94289:P05:T006 | James | It sounds like a good read. I'm sure I could learn a lot from her story.
+cc-train-episode-94289:P05:T007 | Emily | Definitely. Speaking of difficult times, remember when I got angry after my favorite team lost the big game and I broke stuff in my apartment?
+cc-train-episode-94289:P05:T008 | James | Oh yeah, I remember. That was pretty intense.
+cc-train-episode-94289:P05:T009 | Emily | Looking back, I regret how I handled my emotions. If I could go back, I would try to channel that energy into something more positive like cleaning or exercising.
+cc-train-episode-94289:P05:T010 | James | It's all about learning and growing. That experience helped you develop healthier coping mechanisms for the future.
+cc-train-episode-94289:P05:T011 | Emily | Exactly. And now, I'm actually an administrator at a school, managing staff and overseeing daily operations. It's a challenging role, but I feel confident in my abilities.
+cc-train-episode-94289:P05:T012 | James | That's impressive! I'm sure the skills you've acquired will carry you far in your career.
+cc-train-episode-94289:P05:T013 | Emily | I hope so. Right now, I'm just focused on being a college student and maintaining my scholarship.
+cc-train-episode-94289:P05:T014 | James | Congrats again on getting that scholarship. It's great to see your hard work paying off.
+cc-train-episode-94289:P05:T015 | Emily | Thank you. It means a lot. And now, back to sweeping. It's time to make these floors shine.
+R01:S01:T001 | Emily | I can't believe it. The Lakers lost again, and I'm still feeling that frustration bubbling up inside me.
+R01:S01:T002 | James | I know, it's tough when things don't go your way. But I also know you've grown a lot since that last time.
+R01:S01:T003 | Emily | Yeah, I've been thinking about how I used to react. Breaking things wasn't the answer, and I feel like I need to find a better way to deal with this.
+R01:S01:T004 | James | Maybe you could try something like cleaning. It's a great way to take your mind off things and feel accomplished.
+R01:S01:T005 | Emily | That actually sounds good. I've been meaning to sweep the floors anyway. They've been looking a little dirty.
+R01:S01:T006 | James | Exactly. It's not just about the floors—it's about the process. The rhythm of sweeping can be really calming.
+R01:S01:T007 | Emily | I guess I can try that. It's not like I have anything better to do right now. I just need to get this out of my system.
+R01:S01:T008 | James | You're doing the right thing. It's all about redirecting your energy into something positive.
+R01:S01:T009 | Emily | I remember reading that novel about the girl who overcame so much. She didn't give up, even when things got tough.
+R01:S01:T010 | James | That's the kind of mindset you've been developing. It's inspiring to see how far you've come.
+R01:S01:T011 | Emily | I used to think that losing a game like that was the end of the world. Now I see it as just one of life's little setbacks.
+R01:S01:T012 | James | And now you're using that same kind of perseverance to clean your apartment. That's a real win.
+R01:S01:T013 | Emily | I'm going to start with the living room. It's the first place I usually go when I'm upset, so maybe I can change that habit.
+R01:S01:T014 | James | That's a solid plan. After you're done, you'll feel more grounded and ready to move forward with your scholarship and your studies.
+R01:S01:T015 | Emily | Okay, I'll start right now. I'll sweep the living room first, then work my way through the rest of the apartment.
+R01:S01:T016 | James | That's the spirit. Take your time, and don't forget to breathe. You've got this.
+R01:S01:T017 | Emily | I'll try to focus on the rhythm, like you said. It might actually help me feel better.
+R01:S01:T018 | Emily | Alright, I just finished the living room. The floors look so much cleaner now.
+R01:S01:T019 | James | Great job, Emily. You're really turning this frustration into something positive.
+R01:S01:T020 | Emily | I feel calmer already. I think I'll keep going with the rest of the apartment.
+R01:S01:T021 | Emily | I just finished sweeping the entire apartment. It feels so much more peaceful in here.
+R01:S01:T022 | James | That's amazing. You've done something productive and healthy with your emotions. I'm proud of you.
+R01:S02:T001 | James | You know, I've been thinking about your scholarship. It's a big deal, and I'm really proud of you for getting it.
+R01:S02:T002 | Emily | Thanks, James. It's a huge relief, and it's motivating me to keep pushing forward in my studies.
+R01:S02:T003 | James | It's amazing how far you've come. From being upset about a sports loss to earning a scholarship in STEM—your perseverance is real.
+R01:S02:T004 | Emily | I guess I've learned a lot about handling my emotions. I used to take it out on my apartment, but now I see the value in channeling that energy into something useful.
+R01:S02:T005 | James | That's a great shift. It shows how much you've grown, and it's going to help you in your future career as an administrator or scientist.
+R01:S02:T006 | Emily | I hope so. I'm trying to stay focused on what matters. My scholarship is a big step, and I don't want to let anything distract me from that.
+R01:S02:T007 | James | You're on the right track. I remember when you were still working on that novel, and now you're applying those lessons to your real life.
+R01:S02:T008 | Emily | Yeah, it's funny how stories can teach us so much. That girl in the book had to deal with a lot, and I feel like I'm learning to do the same.
+R01:S02:T009 | James | You're not just reading about growth—you're living it. That's what makes you such an inspiring person.
+R01:S02:T010 | Emily | I'm just trying to be better, one day at a time. I don't think I'd ever be able to handle a big loss like that again without thinking about how I can grow from it.
+R01:S02:T011 | James | That's the kind of mindset that leads to success. I'm sure your future is going to be full of great accomplishments.
+R01:S02:T012 | Emily | I hope so. Right now, I'm just focused on keeping my apartment clean and my scholarship on track.
+R01:S02:T013 | James | You're doing both. And I think the clean floors are going to help you feel more centered as you work toward your goals.
+R01:S02:T014 | Emily | I think you're right. It's a small thing, but it makes a big difference. I'm ready to move forward now.
+R01:S03:T001 | Emily | I sat on the couch earlier, thinking about how I used to react to stress. It was so much worse than this.
+R01:S03:T002 | James | You've definitely matured. I can see it in how you handle things now.
+R01:S03:T003 | Emily | I used to feel like I had to break something to get rid of the anger. But now I realize that's not helpful at all.
+R01:S03:T004 | James | You're learning to use your emotions as fuel, not as a weapon. That's a big step forward.
+R01:S03:T005 | Emily | Exactly. I think I can use that same energy to do something productive, like cleaning or even working out.
+R01:S03:T006 | James | That's a great idea. It's not just about managing your feelings—it's about building better habits for the future.
+R01:S03:T007 | Emily | I'm going to start making a list of things I can do when I feel overwhelmed. Cleaning is the first one, but I'm thinking about adding exercise and maybe even journaling.
+R01:S03:T008 | James | Journaling could be really helpful. It's a way to process your thoughts and track your progress.
+R01:S03:T009 | Emily | I like that. It's like having a record of how I've grown over time. I can look back and see how far I've come.
+R01:S03:T010 | James | That's a powerful tool. It's also a reminder that you're not the same person you were when the Lakers lost that game.
+R01:S03:T011 | Emily | No, I'm not. I've learned that life is full of challenges, and I need to respond to them in a way that helps me grow, not just react.
+R01:S03:T012 | James | You're absolutely right. And I think your new habits are going to serve you well in your role as an administrator and in your studies.
+R01:S03:T013 | Emily | I hope they do. I'm ready to take this new approach and see where it leads me.
+R01:S03:T014 | James | I have no doubt you will. You've got the drive, the insight, and the will to make it happen.
+REPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.
+{"candidates": [{"question_type": "single_choice", "question": "What was Emily's emotional response to the Lakers losing the game?", "options": {"A": "She felt inspired and motivated to read more novels.", "B": "She felt calm and decided to sweep her apartment.", "C": "She felt frustrated and broke things in her apartment.", "D": "She felt proud of herself for growing emotionally."}, "correct_option": "C", "gold": ["C"], "evidence_refs": ["cc-train-episode-94289:P02:T007", "cc-train-episode-94289:P05:T007"], "evidence_groups": {"before_state": ["cc-train-episode-94289:P02:T002"], "trigger": ["cc-train-episode-94289:P02:T007"], "after_state": ["cc-train-episode-94289:P02:T010", "cc-train-episode-94289:P05:T007"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I002", "discriminative_variable": "emotional response to failure", "hypothesized_reasoning_type": "causal_chain", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "multi_select", "question": "Which of the following are examples of how Emily has changed her emotional response to failure over time?", "options": {"A": "She now sweeps her apartment when she feels frustrated.", "B": "She used to break things in her apartment when upset.", "C": "She reads novels to escape from her problems.", "D": "She reflects on her past reactions and feels regret.", "E": "She channels her emotions into productive habits like journaling."}, "correct_option": "A,B,D,E", "gold": ["A", "B", "D", "E"], "evidence_refs": ["cc-train-episode-94289:P02:T007", "cc-train-episode-94289:P05:T007", "cc-train-episode-94289:P05:T009", "R01:S03:T007"], "evidence_groups": {"before_state": ["cc-train-episode-94289:P02:T002"], "trigger": ["cc-train-episode-94289:P02:T007"], "after_state": ["cc-train-episode-94289:P02:T010", "R01:S01:T018", "R01:S03:T007", "R01:S03:T011"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I002", "discriminative_variable": "emotional response to failure", "hypothesized_reasoning_type": "causal_chain", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "ordering", "question": "Order the following events in the sequence they occurred in Emily's emotional development related to failure.", "options": {"I1": "Emily broke things in her apartment after the Lakers lost.", "I2": "Emily reflected on her past reaction and felt regret.", "I3": "Emily started sweeping her apartment to manage her frustration.", "I4": "Emily began journaling to process her emotions."}, "correct_option": "I1,I2,I3,I4", "gold": ["I1", "I2", "I3", "I4"], "evidence_refs": ["cc-train-episode-94289:P02:T007", "R01:S01:T003", "R01:S01:T005", "R01:S03:T007"], "evidence_groups": {"before_state": ["cc-train-episode-94289:P02:T002"], "trigger": ["cc-train-episode-94289:P02:T007"], "after_state": ["R01:S01:T003", "R01:S01:T005", "R01:S03:T007"]}, "reasoning_groups_used": ["before_state", "trigger", "after_state"], "intent_reference": "I002", "discriminative_variable": "emotional response to failure", "hypothesized_reasoning_type": "causal_chain", "distractor_strategy": "same_topic_wrong_relation"}]}

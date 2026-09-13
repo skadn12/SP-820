@@ -1,0 +1,124 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "decision_boundary",
+  "discriminative_variable": "professional reconciliation",
+  "required_evidence_groups": {
+    "before_state": [
+      "R01:S02:T002"
+    ],
+    "trigger": [
+      "R01:S02:T009"
+    ],
+    "after_state": [
+      "R01:S02:T014"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "professional reconciliation", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-87964:P01:T001 | Emily | Hey, David! How was your weekend?
+cc-train-episode-87964:P01:T002 | David | It was good, thanks. How about yours?
+cc-train-episode-87964:P01:T003 | Emily | It was amazing! We took our RV and went to see the Grand Canyon.
+cc-train-episode-87964:P01:T004 | David | That sounds really fun. How was it?
+cc-train-episode-87964:P01:T005 | Emily | It was absolutely breathtaking. We also went hiking and had a campfire with some other RVers.
+cc-train-episode-87964:P01:T006 | David | That sounds like a great experience. I've always wanted to travel across the country like you guys are doing.
+cc-train-episode-87964:P01:T007 | Emily | It's definitely worth it. We've seen so many beautiful places and met so many interesting people along the way.
+cc-train-episode-87964:P01:T008 | David | How long have you been on the road now?
+cc-train-episode-87964:P01:T009 | Emily | About six months now. We've been taking our time and enjoying each place we visit.
+cc-train-episode-87964:P01:T010 | David | Have you had any issues with the RV?
+cc-train-episode-87964:P01:T011 | Emily | A few minor things here and there, but nothing that we couldn't handle. It's been pretty reliable overall.
+cc-train-episode-87964:P01:T012 | David | It's great to see you guys making the most of your RV. I should start thinking about getting one myself.
+cc-train-episode-87964:P01:T013 | Emily | Definitely do it! It's been an amazing adventure for us. And who knows, maybe one day we'll even run into each other on the road.
+cc-train-episode-87964:P02:T001 | Emily | I feel grateful for being a good lawyer and having the opportunity to represent clients in court.
+cc-train-episode-87964:P02:T002 | David | That's impressive! What makes you a skilled negotiator?
+cc-train-episode-87964:P02:T003 | Emily | I think it's my ability to understand both my client's needs and the other party's perspective. By doing so, I can find common ground and negotiate a resolution that satisfies both parties.
+cc-train-episode-87964:P02:T004 | David | That's a valuable skill in any profession! I imagine it also comes in handy when traveling and dealing with people from different backgrounds.
+cc-train-episode-87964:P02:T005 | Emily | Definitely! It's helped me communicate effectively with people from diverse backgrounds, and it's made my travels more enjoyable because I can connect with locals and learn more about their culture.
+cc-train-episode-87964:P02:T006 | David | Speaking of travels, how's your RV adventure going? Any new places you've explored?
+cc-train-episode-87964:P02:T007 | Emily | It's been amazing! We just got back from the Grand Canyon, and it was breathtaking. We also visited some small towns and got to experience the local cuisine and culture. It's been a great way to see the country and make lasting memories.
+cc-train-episode-87964:P03:T001 | Emily | What's going on, David? Why are you flipping me off?
+cc-train-episode-87964:P03:T002 | David | You know exactly why. You humiliated me in court last week.
+cc-train-episode-87964:P03:T003 | Emily | I did my job, David. I represented my client to the best of my abilities.
+cc-train-episode-87964:P03:T004 | David | You didn't have to be so ruthless. You made me look like a fool in front of everyone.
+cc-train-episode-87964:P03:T005 | Emily | I'm sorry you feel that way, but sometimes negotiations can get intense. It's nothing personal.
+cc-train-episode-87964:P03:T006 | David | Easy for you to say. You've always been a skilled negotiator. You thrive in those situations.
+cc-train-episode-87964:P03:T007 | Emily | It's not just about being skilled, it's about being prepared and knowing the law. I'm always willing to help you improve your skills, if you're open to it.
+cc-train-episode-87964:P03:T008 | David | I don't need your help. And I sure as hell don't want to be seen with you right now.
+cc-train-episode-87964:P03:T009 | Emily | That's your choice, but I hope you'll consider finding a way for us to work together in the future. We're on the same team, after all.
+cc-train-episode-87964:P03:T010 | David | Maybe. But right now, I need some space.
+cc-train-episode-87964:P04:T001 | Emily | Hey, have you ever seen a "No Trespassing" sign and decided to turn around?
+cc-train-episode-87964:P04:T002 | David | Hmm, not really. Why do you ask?
+cc-train-episode-87964:P04:T003 | Emily | Well, it happened to me yesterday. I was walking to the store and saw the sign, and remembered my mom's warning about not going on other people's property without permission.
+cc-train-episode-87964:P04:T004 | David | Yeah, I think it's important to respect people's property rights. It's their space and they have the right to decide who can enter it.
+cc-train-episode-87964:P04:T005 | Emily | Exactly. Plus, it's always better to be safe than sorry. You never know what could happen if you ignore those signs.
+cc-train-episode-87964:P04:T006 | David | That's true. Speaking of safety, do you remember that time when you were representing that client in court and you managed to negotiate a plea deal that avoided a trial?
+cc-train-episode-87964:P04:T007 | Emily | Oh yeah, I remember that. It was a tough case but I was able to find common ground with the prosecution and we reached a compromise that worked for everyone.
+cc-train-episode-87964:P04:T008 | David | You're an amazing lawyer. I admire your negotiating skills and your ability to come up with creative solutions in difficult situations.
+cc-train-episode-87964:P04:T009 | Emily | Thanks, that means a lot. It's always challenging to find the best outcome for my clients, but I'm glad when my hard work pays off.
+cc-train-episode-87964:P04:T010 | David | Speaking of challenges, do you remember that time when you were in class and I walked in and flipped you off? I was just joking around but I realized later that it might have come across as rude.
+cc-train-episode-87964:P04:T011 | Emily | Yeah, I remember that. It was a bit surprising but I knew you were just kidding. No harm done.
+cc-train-episode-87964:P04:T012 | David | Good to know. I never want to offend you or anyone else in our workplace. It's important to keep a friendly and positive environment.
+cc-train-episode-87964:P04:T013 | Emily | Agreed. It's always nice to work with people who respect each other and get along well.
+cc-train-episode-87964:P05:T001 | Emily | Hey, have you noticed my new jeans today?
+cc-train-episode-87964:P05:T002 | David | Oh yeah, they look good on you! Where did you get them from?
+cc-train-episode-87964:P05:T003 | Emily | Thanks! I found them at the mall yesterday. I had been searching for new jeans for a while.
+cc-train-episode-87964:P05:T004 | David | That's great! Did you find any other good deals?
+cc-train-episode-87964:P05:T005 | Emily | Actually, I did. I found a cute blouse that was on sale too.
+cc-train-episode-87964:P05:T006 | David | Nice! Speaking of shopping, remember the time we talked about your RV and road trips? Do you think you would use it for shopping sprees as well?
+cc-train-episode-87964:P05:T007 | Emily | Definitely! It would be so convenient to have the RV with us for longer shopping trips. We could shop at different malls and outlets across the country.
+cc-train-episode-87964:P05:T008 | David | That sounds like fun! You're a great lawyer and good negotiator, so I'm sure you could even negotiate better prices for us.
+cc-train-episode-87964:P05:T009 | Emily | Haha, thanks! But we wouldn't want to risk getting kicked out for trespassing on private property.
+cc-train-episode-87964:P05:T010 | David | Oh yeah, good point. It's always important to be respectful and follow the rules.
+cc-train-episode-87964:P05:T011 | Emily | Exactly. Anyways, I'm so excited about my new jeans. They're perfect for the fall season.
+cc-train-episode-87964:P05:T012 | David | Well, they definitely look great on you. Enjoy your new purchase!
+R01:S01:T001 | David | Emily, I really admire how you and your family took the time to enjoy each location on your road trip. Could you share some of your favorite stops or recommendations?
+R01:S01:T002 | Emily | Sure, David! We loved visiting small towns along the way and experiencing local culture. I can definitely give you some tips.
+R01:S01:T003 | David | That would be great. I'm thinking about getting an RV myself and want to make the most of it.
+R01:S01:T004 | Emily | Well, one of our favorite stops was in Sedona. The red rock formations there are incredible, and the local art scene is really vibrant.
+R01:S01:T005 | David | Sedona sounds amazing. I've heard it's a popular spot for tourists, but I bet you found some hidden gems too.
+R01:S01:T006 | Emily | Actually, we did. There's a little town called Jerome that's just outside of Sedona. It's a former copper mining town turned arts community. The views are stunning and the people are super friendly.
+R01:S01:T007 | David | That's perfect. I'm always looking for places that are off the beaten path. What about food? Any local favorites?
+R01:S01:T008 | Emily | Oh, the food in Jerome was incredible. There's this little diner that serves the best blue corn pancakes I've ever had. It's run by a couple who moved there from New Mexico.
+R01:S01:T009 | David | I need to write that down. I'm going to start planning my own trip soon, and I want to make sure I don't miss out on the best experiences.
+R01:S01:T010 | Emily | You're going to love it, David. We also stopped in Taos, New Mexico. The adobe architecture and the local markets there are worth the drive.
+R01:S01:T011 | David | Taos, huh? I've always wanted to visit there. What about the best way to get around once you're on the road?
+R01:S01:T012 | Emily | We mostly rely on the RV, but we also rent bikes in smaller towns. It's a great way to explore without the hassle of driving.
+R01:S01:T013 | David | That's a smart move. I think I'll need to do the same once I get the RV. Thanks for the advice, Emily.
+R01:S01:T014 | Emily | You're welcome! If you ever need more recommendations or help planning, just let me know. I'd be happy to help.
+R01:S02:T001 | Emily | David, I think it would be good for us to have a mediation session to clear the air from the courtroom incident.
+R01:S02:T002 | David | You're suggesting that? I thought we were done with that conversation.
+R01:S02:T003 | Emily | I know, but I believe it's important for us to move forward professionally, and I think this could help.
+R01:S02:T004 | David | You think I'm ready to talk about it? I'm still pretty upset about how you handled that case.
+R01:S02:T005 | Emily | I understand, David. But I also know that the way I approached it was in the best interest of my client. I didn't mean to make you look bad.
+R01:S02:T006 | David | You didn't mean to, but it still happened. And I don't want to be in a situation where I feel like I have to be on the defensive.
+R01:S02:T007 | Emily | I get that. But if we can't talk about it, it's going to affect how we work together. I think we both want to be on the same team.
+R01:S02:T008 | David | You're right about that. I just need some time to process it all before I can even think about talking.
+R01:S02:T009 | Emily | I respect that. But I hope you'll consider it when you're ready. I'm not trying to push you, just offering a solution.
+R01:S02:T010 | David | I appreciate the offer, Emily. I'll think about it, but I don't think I'm ready to sit down and talk about it yet.
+R01:S02:T011 | Emily | That's fine. I'll be here when you are. I just want us to be able to work together without tension.
+R01:S02:T012 | David | I hope that day comes soon. Until then, I need to focus on my own growth and not let this affect my work.
+R01:S02:T013 | Emily | I agree. Let's just keep our heads up and do what's best for the cases we handle. I'm confident we can get there.
+R01:S02:T014 | David | I hope so too. I don't want this to define how we work together.
+R01:S03:T001 | David | Emily, those jeans are amazing. I'm curious, did you find them at a specific store?
+R01:S03:T002 | Emily | Thanks, David! I got them at a local boutique in the mall. They were on sale, so I couldn't resist.
+R01:S03:T003 | David | I think you'd really enjoy the upcoming fashion event downtown. Would you like to come with me?
+R01:S03:T004 | Emily | That sounds fun. I haven't been to a fashion event in a while. What kind of event is it?
+R01:S03:T005 | David | It's a local designer showcase. Some of the best up-and-coming talent in the area will be there. I think you'd find it interesting.
+R01:S03:T006 | Emily | I'd love to. I've always been curious about how local designers get their start. It's a different world from the courtroom, but I'm sure it's just as intense.
+R01:S03:T007 | David | Not intense, but definitely creative. I've seen some of their work before, and it's pretty unique. You'd be a good audience for them.
+R01:S03:T008 | Emily | I'm flattered, David. I'll be there. It's always good to support local businesses, especially after my own shopping spree.
+R01:S03:T009 | David | Exactly. I think you'd really enjoy it. It's on Saturday, so I'll send you the details later.
+R01:S03:T010 | Emily | That would be great. I'll make sure to clear my schedule. I'm always up for a good event, especially if it's downtown.
+R01:S03:T011 | David | Perfect. I'll see you there. And maybe we can talk about something other than court cases for once.
+R01:S03:T012 | Emily | I'd like that. It's been a while since we had a conversation that wasn't about work or road trips.
+R01:S03:T013 | David | I know. It's good to have a break from all that. I'm looking forward to it.
+R01:S03:T014 | Emily | Me too. Thanks for the invite, David.

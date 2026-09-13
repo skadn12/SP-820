@@ -1,0 +1,128 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-761:P02:T003"
+    ],
+    "trigger": [
+      "cc-train-episode-761:P04:T005"
+    ],
+    "after_state": [
+      "cc-train-episode-761:P05:T004"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-761:P01:T001 | Rosa | I love helping with the prep for dinner. It makes me feel useful and proud to contribute to the meal.
+cc-train-episode-761:P01:T002 | Diego | Why do you feel proud? You're just chopping vegetables and stuff.
+cc-train-episode-761:P01:T003 | Rosa | Even the small tasks like chopping vegetables make a big difference in preparing a meal. It's nice to know I can help in some way.
+cc-train-episode-761:P01:T004 | Diego | I guess that makes sense. But do you always want to help with the prep?
+cc-train-episode-761:P01:T005 | Rosa | Not always, but when I'm cooking for others or hosting a dinner party, I want to make sure everything is perfect. And helping with the prep is one way to ensure that.
+cc-train-episode-761:P01:T006 | Diego | I see. You always do such a good job with the cooking, so I can see why you'd want to help with everything leading up to it.
+cc-train-episode-761:P01:T007 | Rosa | Thank you, sweetie. It just feels good to contribute and be a part of the meal preparation process.
+cc-train-episode-761:P01:T008 | Diego | I get it. And I always appreciate your help, especially when I don't want to chop onions.
+cc-train-episode-761:P01:T009 | Rosa | Anything for my little chef in training!
+cc-train-episode-761:P02:T001 | Rosa |  I can't believe you still haven't found your shoes. Where could they possibly be?
+cc-train-episode-761:P02:T002 | Diego |  I don't know, but can you please help me find them? I'm going to be late for school.
+cc-train-episode-761:P02:T003 | Rosa |  I'm sorry, I couldn't resist hiding them from you. But now I'm getting irritated because I have other things to do and I'm wasting my time looking for your shoes.
+cc-train-episode-761:P02:T004 | Diego |  Why would you do that? It's not funny, and now I'm really stressed out.
+cc-train-episode-761:P02:T005 | Rosa |  I know, and I'm sorry. I guess I just wanted to mess with you a little bit. But I shouldn't have done that if it's causing you this much stress.
+cc-train-episode-761:P02:T006 | Diego |  Yeah, please don't do that again. It's not worth it.
+cc-train-episode-761:P02:T007 | Rosa |  You're right, I won't. I just wanted to make up for it by saying that I'm still really proud of you for how hard you're working in school. You're doing great and I'm always here to support you.
+cc-train-episode-761:P02:T008 | Diego |  Thanks, Mom/Dad. I appreciate that. Can we just focus on finding my shoes now?
+cc-train-episode-761:P03:T001 | Rosa |  I was really impressed with your conversation skills today. You have so many interesting stories to share!
+cc-train-episode-761:P03:T002 | Diego |  Thank you, I've been reading a lot lately and it's given me a lot to talk about.
+cc-train-episode-761:P03:T003 | Rosa |  It's so great to see you developing your interests and expanding your knowledge. What have you been reading lately?
+cc-train-episode-761:P03:T004 | Diego |  I just finished a book about ancient civilizations and it was fascinating. I learned so much about the Maya and the Egyptians.
+cc-train-episode-761:P03:T005 | Rosa |  That sounds really interesting! I remember when we talked about the Maya a few months ago. Do you remember that conversation?
+cc-train-episode-761:P03:T006 | Diego |  Yes, I remember. We talked about their amazing architectural achievements and how they developed writing before most other cultures.
+cc-train-episode-761:P03:T007 | Rosa |  That's right! It's so cool to see you making connections between different topics and building on what you've learned in the past.
+cc-train-episode-761:P03:T008 | Diego |  Thanks, I really enjoy learning and discovering new things. It's something I really take pride in.
+cc-train-episode-761:P03:T009 | Rosa |  I'm proud of you too, and I'm excited to see where your love of learning takes you in the future.
+cc-train-episode-761:P04:T001 | Rosa | Diego, I want to talk to you about something important today. I think it's time for me to come clean about something.
+cc-train-episode-761:P04:T002 | Diego | Okay, what is it?
+cc-train-episode-761:P04:T003 | Rosa | I've been involved in an affair with someone else.
+cc-train-episode-761:P04:T004 | Diego | What? That's not okay, Mom/Dad. You're married and you're hurting your partner with your actions.
+cc-train-episode-761:P04:T005 | Rosa | I know, and I feel terrible about it. But I can't help how I feel.
+cc-train-episode-761:P04:T006 | Diego | That's not a good excuse. You need to talk to your partner about your feelings and work through them instead of betraying their trust.
+cc-train-episode-761:P04:T007 | Rosa | I know you're right, but it's complicated.
+cc-train-episode-761:P04:T008 | Diego | It's not complicated, it's a lack of respect and care for the other person involved. Remember when we talked about how important it is to consider other people's feelings and how it affects them?
+cc-train-episode-761:P04:T009 | Rosa | Yes, I remember. And you're right, I should have thought about how my actions would affect my partner before doing this.
+cc-train-episode-761:P04:T010 | Diego | It's not too late to make things right. You need to have an honest conversation with your partner and take responsibility for your actions.
+cc-train-episode-761:P04:T011 | Rosa | You're right, I need to do that. Thank you for being there for me and giving me good advice.
+cc-train-episode-761:P04:T012 | Diego | Of course, I love you and I want to see you do the right thing.
+cc-train-episode-761:P05:T001 | Rosa |  My parents found out that I've been lying to them about where I go after school. They grounded me for a week.
+cc-train-episode-761:P05:T002 | Diego | That's tough. Why did you feel like you had to lie to them?
+cc-train-episode-761:P05:T003 | Rosa | I don't know. I just wanted some freedom and I felt like they were too restrictive.
+cc-train-episode-761:P05:T004 | Diego | Do you think lying was the right choice?
+cc-train-episode-761:P05:T005 | Rosa | No, I know it wasn't. I should have talked to them instead of lying.
+cc-train-episode-761:P05:T006 | Diego | I think talking to them is always the best choice. That way, everyone is on the same page.
+cc-train-episode-761:P05:T007 | Rosa | You're right, I should have talked to them. But it's hard to admit that I was wrong.
+cc-train-episode-761:P05:T008 | Diego | It's okay to make mistakes. What's important is that you learn from them.
+cc-train-episode-761:P05:T009 | Rosa | Yeah, you're right. I'll make sure to be more honest with them in the future.
+cc-train-episode-761:P05:T010 | Diego | That's a good idea. I'm proud of you for admitting your mistake.
+cc-train-episode-761:P05:T011 | Rosa | Thanks, it means a lot coming from you. Hey, speaking of mistakes, remember when I hid your shoes and you got so mad?
+cc-train-episode-761:P05:T012 | Diego |  Yeah, I remember that. You were being so sneaky!
+cc-train-episode-761:P05:T013 | Rosa |  I guess I got what I deserved when I got irritated when you couldn't find them.
+cc-train-episode-761:P05:T014 | Diego | That's true. But it's not a big deal, we all have our moments.
+cc-train-episode-761:P05:T015 | Rosa | You're right. In fact, I remember a few months ago when I was really impressed with the things you had to say. You're so intelligent and funny.
+cc-train-episode-761:P05:T016 | Diego |  Wow, thank you.
+cc-train-episode-761:P05:T017 | Rosa | And it reminds me of how we should always treat people with kindness and respect. Like, not being selfish or hurting others like I did in the past.
+cc-train-episode-761:P05:T018 | Diego | Yeah, that's so important. We should always try to be our best selves and treat others the way we want to be treated.
+cc-train-episode-761:P05:T019 | Rosa | Definitely. And that includes being honest, admitting our mistakes, and learning from them. Thanks for talking this through with me, kiddo.
+cc-train-episode-761:P05:T020 | Diego | Anytime, Mom/Dad.
+R01:S01:T001 | Rosa | I know I need to fix this, Diego. I'm going to schedule a meeting with my partner as soon as possible.
+R01:S01:T002 | Diego | That's a good start. But when you talk to them, you need to be honest and clear about what happened.
+R01:S01:T003 | Rosa | I agree. I don't want to sugarcoat it or make excuses. I just need to be upfront.
+R01:S01:T004 | Diego | Exactly. And you should also be ready to listen. Your partner has feelings, and you need to acknowledge them.
+R01:S01:T005 | Rosa | I know. I feel awful about how I've treated them, and I want to make it right.
+R01:S01:T006 | Diego | I'm glad you're taking this seriously. It's not easy, but it's the right thing to do.
+R01:S01:T007 | Rosa | I'm trying to be the best version of myself, even if it's hard. Thank you for being there for me.
+R01:S01:T008 | Diego | You're welcome. I care about you, and I want to see you do the right thing.
+R01:S01:T009 | Rosa | I'll let you know how it goes. I might need your advice again before I talk to them.
+R01:S01:T010 | Diego | Of course. I'll be here for you, no matter what. Just don't hide anything from me.
+R01:S01:T011 | Rosa | I won't. I promise. I'm not going to make the same mistakes again.
+R01:S01:T012 | Diego | That's all I ask. You're stronger than you think, and you can handle this.
+R01:S01:T013 | Rosa | I hope so. I just want to be honest and work through this with them.
+R01:S01:T014 | Diego | You will. And I'll be here to support you every step of the way.
+R01:S02:T001 | Diego | I used to have a really hard time trusting people, especially after a friend betrayed me once.
+R01:S02:T002 | Rosa | I'm sorry to hear that. Has that affected your relationships much?
+R01:S02:T003 | Diego | At first, it did. I started pulling away from people, not wanting to get hurt again.
+R01:S02:T004 | Rosa | That sounds really tough. I can imagine how isolating that must have been.
+R01:S02:T005 | Diego | It was. But then I met someone who was patient and kind, even when I wasn't ready to open up.
+R01:S02:T006 | Rosa | So they helped you rebuild trust?
+R01:S02:T007 | Diego | In a way. They didn't push me, but they showed me what trust could look like again.
+R01:S02:T008 | Rosa | That must have taken a lot of courage on their part.
+R01:S02:T009 | Diego | Yes, and it took me time to realize I wasn't alone in this.
+R01:S02:T010 | Rosa | I think that's something a lot of people struggle with.
+R01:S02:T011 | Diego | Exactly. It's not easy, but talking about it helps.
+R01:S02:T012 | Rosa | Thank you for sharing that with me, Diego.
+R01:S02:T013 | Diego | Of course. I hope it helps you feel a little less alone too.
+R01:S03:T001 | Rosa | Diego, I need your help. I'm trying to figure out how to talk to my partner about the affair, and I'm not sure where to start.
+R01:S03:T002 | Diego | Okay, first, you need to be honest. Don't try to downplay it or make it sound like it was someone else's fault.
+R01:S03:T003 | Rosa | I know. I just feel like I don't know how to explain it without making things worse.
+R01:S03:T004 | Diego | You don't have to explain it. You just have to say what happened and take responsibility for it.
+R01:S03:T005 | Rosa | That makes sense. I don't want to make it sound like I was trying to hurt them or anything.
+R01:S03:T006 | Diego | You shouldn't. You need to be calm and focused on your own actions, not on how they might react.
+R01:S03:T007 | Rosa | I'll try to stay calm. I just don't want them to be angry or feel betrayed.
+R01:S03:T008 | Diego | You can't control how they feel, but you can control how you present the truth. That's the most important part.
+R01:S03:T009 | Rosa | Right. I need to be ready to listen to them, too. I can't just talk and expect them to forgive me right away.
+R01:S03:T010 | Diego | Exactly. You need to be open to their feelings and not defensive. That's how you start healing.
+R01:S03:T011 | Rosa | I'll take that into consideration. Thank you for helping me think through this, Diego.
+R01:S03:T012 | Diego | You're welcome. I know you're trying to do the right thing, and that's what matters.
+R01:S03:T013 | Rosa | I just hope they can forgive me. I don't want to lose them.
+R01:S03:T014 | Diego | You won't lose them if you're honest and show that you're willing to change.
+REPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.
+{"candidates": [{"question_type": "single_choice", "question": "What is the main reason Rosa feels proud of Diego?", "options": {"A": "Because Diego is working hard in school and has interesting stories to share.", "B": "Because Diego is helping with dinner prep and chopping vegetables.", "C": "Because Diego is being honest about his mistakes and learning from them.", "D": "Because Diego is showing courage in rebuilding trust in his relationships."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["cc-train-episode-761:P03:T007", "cc-train-episode-761:P03:T008", "cc-train-episode-761:P05:T015", "cc-train-episode-761:P05:T017"], "evidence_groups": {"before_state": ["cc-train-episode-761:P03:T007", "cc-train-episode-761:P03:T008", "cc-train-episode-761:P05:T015"], "trigger": ["cc-train-episode-761:P05:T017"]}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "multi_select", "question": "Which of the following are examples of Rosa reflecting on her past actions and their impact?", "options": {"A": "Rosa hid Diego's shoes to mess with him.", "B": "Rosa felt proud of Diego for his conversation skills.", "C": "Rosa admitted to lying about where she goes after school.", "D": "Rosa was involved in an affair and felt terrible about it.", "E": "Rosa talked about how she should have been more honest with her partner."}, "correct_option": "A,C,D,E", "gold": ["A", "C", "D", "E"], "evidence_refs": ["cc-train-episode-761:P02:T003", "cc-train-episode-761:P05:T001", "cc-train-episode-761:P04:T003", "cc-train-episode-761:P05:T005", "cc-train-episode-761:P05:T017"], "evidence_groups": {"before_state": ["cc-train-episode-761:P02:T003", "cc-train-episode-761:P05:T001", "cc-train-episode-761:P05:T017"], "trigger": ["cc-train-episode-761:P04:T003", "cc-train-episode-761:P05:T005"]}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}, {"question_type": "ordering", "question": "Order the following events in the sequence they occurred in the dialogue, based on Rosa's reflection on her actions and their consequences.", "options": {"I1": "Rosa hides Diego's shoes.", "I2": "Diego gets stressed and asks Rosa to stop hiding things.", "I3": "Rosa admits to lying about her after-school activities.", "I4": "Rosa reflects on her affair and decides to be honest with her partner."}, "correct_option": "I1,I2,I3,I4", "gold": ["I1", "I2", "I3", "I4"], "evidence_refs": ["cc-train-episode-761:P02:T003", "cc-train-episode-761:P02:T004", "cc-train-episode-761:P05:T001", "cc-train-episode-761:P05:T005", "cc-train-episode-761:P04:T003", "cc-train-episode-761:P04:T009", "cc-train-episode-761:P05:T017"], "evidence_groups": {"before_state": ["cc-train-episode-761:P02:T003", "cc-train-episode-761:P05:T001", "cc-train-episode-761:P05:T017"], "trigger": ["cc-train-episode-761:P04:T003", "cc-train-episode-761:P04:T009"]}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}

@@ -1,0 +1,136 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I001",
+  "intent_type": "state_transition",
+  "discriminative_variable": "workload sustainability",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-186046:P02:T002"
+    ],
+    "trigger": [
+      "cc-train-episode-186046:P02:T004"
+    ],
+    "after_state": [
+      "cc-train-episode-186046:P02:T005"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I001", "discriminative_variable": "workload sustainability", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-186046:P01:T001 | Eden | Hey, how are you feeling today?
+cc-train-episode-186046:P01:T002 | Gale | I'm doing okay, thanks for asking.
+cc-train-episode-186046:P01:T003 | Eden | Okay? Doesn't sound like it. Want to talk about it?
+cc-train-episode-186046:P01:T004 | Gale | Not really. It's just been a tough day.
+cc-train-episode-186046:P01:T005 | Eden | I'm sorry to hear that. Actually, I wanted to thank you for helping me out on that project last week. Is there anything I can do to help make your day a little better?
+cc-train-episode-186046:P01:T006 | Gale | Honestly, your gesture alone has already made my day much better. Thank you for being so considerate.
+cc-train-episode-186046:P01:T007 | Eden | Of course! I know how a small act of kindness can go a long way. We're all in this together, right?
+cc-train-episode-186046:P01:T008 | Gale | Definitely. And I'm grateful to have you as a colleague who cares for others. 
+cc-train-episode-186046:P01:T009 | Eden | That means a lot to me. And hey, if you ever need someone to talk to, I'm here for you.
+cc-train-episode-186046:P01:T010 | Gale | Same goes for you. We have each other's backs. 
+cc-train-episode-186046:P01:T011 | Eden | Agreed. Speaking of which, did you hear about the new project we'll be working on next month? I think it's going to be a challenging but interesting one.
+cc-train-episode-186046:P01:T012 | Gale | No, I haven't heard about it yet. Tell me more. 
+cc-train-episode-186046:P01:T013 | Eden | Well, it involves a lot of research and data analysis. But I think our team is up for the task. Plus, there will be some exciting opportunities for us to collaborate with other departments.
+cc-train-episode-186046:P01:T014 | Gale | That does sound interesting. Count me in. 
+cc-train-episode-186046:P01:T015 | Eden | Great! I'll fill you in more once we receive the official project details. But for now, let's finish up our current tasks and grab lunch later. My treat this time.
+cc-train-episode-186046:P01:T016 | Gale | Haha, okay. Sounds good to me. Thanks again for being thoughtful, Eden. 
+cc-train-episode-186046:P01:T017 | Eden | Not a problem. See you in a bit!
+cc-train-episode-186046:P02:T001 | Eden | Hey, Gale! How's your day going?
+cc-train-episode-186046:P02:T002 | Gale | Not so great, but thanks for asking. I'm feeling a bit overwhelmed with my workload today.
+cc-train-episode-186046:P02:T003 | Eden | Oh no, I'm sorry to hear that. Is there anything I can do to help?
+cc-train-episode-186046:P02:T004 | Gale | Actually, your promotion to be a manager has been a big help to everyone on the team. You've been doing a great job balancing your new responsibilities and still helping out your colleagues.
+cc-train-episode-186046:P02:T005 | Eden | Thank you, that means a lot to me. I'm just trying my best to make sure everything runs smoothly.
+cc-train-episode-186046:P02:T006 | Gale | Well, it definitely shows. I remember when you were just promoted to be an assistant and how excited you were. It's amazing to see how far you've come in just a few months.
+cc-train-episode-186046:P02:T007 | Eden | Yes, it's been a lot of hard work, but it's also been very rewarding. I feel like I'm making a difference and that's what matters to me.
+cc-train-episode-186046:P02:T008 | Gale | And your considerate nature hasn't changed. You always make sure to check on your colleagues and offer help when needed.
+cc-train-episode-186046:P02:T009 | Eden | Thank you, I believe that's part of being a good manager. Making sure that everyone feels supported and valued.
+cc-train-episode-186046:P03:T001 | Eden | Hi there! Did you have a good weekend?
+cc-train-episode-186046:P03:T002 | Gale | Yes, I did! How about you?
+cc-train-episode-186046:P03:T003 | Eden | I had a great time. I went to the park and played on the playground.
+cc-train-episode-186046:P03:T004 | Gale | Oh, that sounds like fun. What did you do at the playground?
+cc-train-episode-186046:P03:T005 | Eden | I climbed on the monkey bars and swung on the swings. It was great exercise and really relaxing.
+cc-train-episode-186046:P03:T006 | Gale | That sounds like a great way to spend your weekend. Do you go to the park often?
+cc-train-episode-186046:P03:T007 | Eden | I try to go whenever I have the chance. It's such a nice way to enjoy the outdoors and recharge my batteries.
+cc-train-episode-186046:P03:T008 | Gale | I definitely need to do that more often. It's so easy to get caught up in work and forget to take time for yourself.
+cc-train-episode-186046:P03:T009 | Eden | Absolutely. Speaking of work, remember when I got promoted to assistant and then to manager?
+cc-train-episode-186046:P03:T010 | Gale | Yes, that was really impressive. You worked really hard to get there.
+cc-train-episode-186046:P03:T011 | Eden | Thanks. It was definitely a challenge, but I'm really enjoying the new role and all the responsibilities that come with it.
+cc-train-episode-186046:P04:T001 | Eden | I can't believe what happened to me. Being strip searched by the police was a nightmare.
+cc-train-episode-186046:P04:T002 | Gale | That's terrible. Did you report it?
+cc-train-episode-186046:P04:T003 | Eden | Yes, I did. I want justice for what they did.
+cc-train-episode-186046:P04:T004 | Gale | I'm sorry you had to go through that. Is there anything I can do to help?
+cc-train-episode-186046:P04:T005 | Eden | Just being here to listen and support me means a lot. I never thought something like this would happen to me.
+cc-train-episode-186046:P04:T006 | Gale | It's understandable to feel that way. But don't worry, we'll get through this together.
+cc-train-episode-186046:P04:T007 | Eden | Thanks, I really appreciate it. It reminds me of when I was promoted to assistant and then to manager. You were always there to cheer me on.
+cc-train-episode-186046:P04:T008 | Gale | Of course, I knew how hard you worked for it. And now, we'll work just as hard to make sure justice is served.
+cc-train-episode-186046:P04:T009 | Eden | Yes, I won't give up until I'm free from this injustice. On a lighter note, do you remember when we went to the park last time and I climbed on the monkey bars?
+cc-train-episode-186046:P04:T010 | Gale | Haha, yes! You were like a kid again. It was so fun.
+cc-train-episode-186046:P04:T011 | Eden | It was, but now I have to deal with grown-up problems. But at least I have you as my friend.
+cc-train-episode-186046:P05:T001 | Eden | Hey, do you mind helping me with something?
+cc-train-episode-186046:P05:T002 | Gale | Of course, what do you need help with?
+cc-train-episode-186046:P05:T003 | Eden | My friend asked me to help her with her math homework, but I'm feeling anxious because I don't want to get the answers wrong.
+cc-train-episode-186046:P05:T004 | Gale | Oh, I see. What grade level is it?
+cc-train-episode-186046:P05:T005 | Eden | She's in high school, so it's a bit advanced for me.
+cc-train-episode-186046:P05:T006 | Gale | Well, maybe we can work on the problems together. It might be easier to tackle them together.
+cc-train-episode-186046:P05:T007 | Eden | That's a great idea. Thanks for your help.
+cc-train-episode-186046:P05:T008 | Gale | No problem. I remember you always trying to make me feel better when I was having a tough day. Speaking of which, how has your new role been as a manager?
+cc-train-episode-186046:P05:T009 | Eden | It's been great so far. It's definitely been a learning experience, but I'm enjoying the challenge.
+cc-train-episode-186046:P05:T010 | Gale | That's fantastic to hear. You've done an amazing job in a short amount of time.
+cc-train-episode-186046:P05:T011 | Eden | Thank you, I really appreciate that. Speaking of which, have you been able to enjoy any outdoor activities lately?
+cc-train-episode-186046:P05:T012 | Gale | Not really, it's been too cold for me. How about you?
+cc-train-episode-186046:P05:T013 | Eden | Actually, I went to the park last weekend. It was so nice to see the trees and play on the playground. I climbed on the monkey bars and swung on the swings.
+cc-train-episode-186046:P05:T014 | Gale | That sounds like a lot of fun. It's great to take a break and enjoy some outdoor time.
+cc-train-episode-186046:P05:T015 | Eden | Definitely. Hey, do you remember when I told you about my experience with the strip search?
+cc-train-episode-186046:P05:T016 | Gale | Yes, I do. That was a terrible violation of your rights.
+cc-train-episode-186046:P05:T017 | Eden | It was. I'm still trying to move past it, but it's been difficult.
+cc-train-episode-186046:P05:T018 | Gale | It's understandable. If you ever need someone to talk to, don't hesitate to reach out to me.
+cc-train-episode-186046:P05:T019 | Eden | Thank you, I really appreciate that. It means a lot to me.
+R01:S01:T001 | Eden | Hey, Gale. I was thinking about our conversation from earlier, and I realized I haven’t been to the park in a while. It’s been so cold, but I really miss the fresh air and the swings.
+R01:S01:T002 | Gale | I know, it’s been tough. I’ve been stuck at my desk most of the time, but I’ve been meaning to get out more. Maybe we can plan something soon?
+R01:S01:T003 | Eden | That would be great. I remember how much fun we had last time. You were laughing like a kid when I climbed the monkey bars.
+R01:S01:T004 | Gale | Yeah, that was one of the better days I’ve had in a while. I wish I could do that more often, but work keeps piling up.
+R01:S01:T005 | Eden | I get that. But we need to make time for ourselves. I’ve been feeling really drained lately, and I know it’s not just me.
+R01:S01:T006 | Gale | You’re right. I’ve been so caught up in my projects that I haven’t even thought about taking a break. It’s time I did.
+R01:S01:T007 | Eden | What if we set a date for next week? I heard the weather is supposed to warm up a bit. We could go on a nice walk or even bring a picnic.
+R01:S01:T008 | Gale | That sounds perfect. I’d love that. I’ve been craving something different from my usual routine.
+R01:S01:T009 | Eden | I’ll check the forecast and let you know when it looks good. I think it’ll be a great way to recharge and get back on track with everything else.
+R01:S01:T010 | Gale | I’m in. Just promise me we’ll actually go, and not just talk about it again.
+R01:S01:T011 | Eden | Deal. I’ll make sure we don’t let work get in the way this time. It’s important to take a break and enjoy the little things.
+R01:S01:T012 | Gale | Agreed. I’ll clear my schedule for the day we pick. I’m ready for some fresh air and a good laugh.
+R01:S01:T013 | Eden | I can’t wait. It’ll be like going back to that day when we were both just trying to get through the week. This time, we’ll do it together.
+R01:S01:T014 | Gale | Sounds like a plan. Let’s make it happen. I owe you one for all the support you’ve given me lately.
+R01:S02:T001 | Eden | Hey, Gale. I just wanted to tell you about someone new in the neighborhood. His name is Liam, and he moved in a few blocks away.
+R01:S02:T002 | Gale | Oh, really? What’s he like?
+R01:S02:T003 | Eden | He’s pretty friendly. I saw him at the grocery store the other day, and we struck up a conversation. He mentioned he loves hiking and cycling, so maybe he’d enjoy the park with us.
+R01:S02:T004 | Gale | That’s cool. I’d like to meet him. It’s always nice to have more people who appreciate the outdoors.
+R01:S02:T005 | Eden | I thought so too. I invited him to join us for the weekend hike that the community center is organizing. He said he’d be up for it.
+R01:S02:T006 | Gale | That’s great! I hope he’s as fun as you are. I’m sure we’ll have a good time with him.
+R01:S02:T007 | Eden | I hope so too. He seems like a good guy. I think it’ll be nice to have someone new to chat with while we’re out there.
+R01:S02:T008 | Liam | Hey, Eden. I heard you’re planning a hike this weekend. I’d love to join if it’s still on.
+R01:S02:T009 | Gale | Hey, Liam! That’s perfect. I was just talking to Eden about it. We’re both looking forward to it.
+R01:S02:T010 | Liam | Awesome. I’ve been wanting to get out of the house and meet some new people. I’ve heard the trails are beautiful this time of year.
+R01:S02:T011 | Eden | They are. I’ve been meaning to go for a while. It’s a great way to meet people and stay active.
+R01:S02:T012 | Gale | I couldn’t agree more. I think it’ll be a good chance to get to know each other better, Eden and I, and also meet Liam.
+R01:S02:T013 | Liam | I’m looking forward to it. I’ll bring some snacks and a water bottle. You two just need to bring the energy.
+R01:S02:T014 | Eden | Deal. We’ll meet at the community center on Saturday morning. I’ll bring the map and some trail mix for everyone.
+R01:S03:T001 | Eden | Gale, I’ve been thinking about what happened with the police. I want to make sure it’s not swept under the rug.
+R01:S03:T002 | Gale | I know. You’ve been through a lot, and I want to support you in any way I can.
+R01:S03:T003 | Eden | Thanks. I’ve already filed a report, but I think we need to take it further. I was thinking of drafting a formal complaint letter.
+R01:S03:T004 | Gale | That’s a solid idea. A formal letter could put more pressure on the right people to take action.
+R01:S03:T005 | Eden | Exactly. I was hoping you’d help me with that. Your perspective would make it stronger.
+R01:S03:T006 | Gale | Of course, I’ll help. I can help you structure it and make sure all the necessary details are included.
+R01:S03:T007 | Eden | That means a lot. I feel like I can finally take a step toward justice with your support.
+R01:S03:T008 | Gale | You’re not alone in this, Eden. I’ve got your back, and I’ll make sure this complaint is taken seriously.
+R01:S03:T009 | Eden | I appreciate that. I’m going to start drafting it tonight and send it to you by tomorrow so we can review it together.
+R01:S03:T010 | Gale | Perfect. I’ll be ready to help. I think we can make this a real turning point for you.
+R01:S03:T011 | Eden | I hope so. I just want to make sure my voice is heard and that this doesn’t happen to anyone else.
+R01:S03:T012 | Gale | That’s exactly what we’re going to do. We’ll make sure this is addressed properly.
+R01:S03:T013 | Eden | Thanks, Gale. I don’t know what I’d do without you. You’ve always been there for me, even when I didn’t ask.
+R01:S03:T014 | Gale | That’s what friends are for. We’ll get through this, and I promise we’ll keep pushing until it’s resolved.

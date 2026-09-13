@@ -1,0 +1,2381 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-70315-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"interest in school and personal growth\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-70315:P02:T005\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-70315:P02:T007\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-70315:P02:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"interest in school and personal growth\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.\ncc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?\ncc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.\ncc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.\ncc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?\ncc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.\ncc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.\ncc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.\ncc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.\ncc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.\ncc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!\ncc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.\ncc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.\ncc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?\ncc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.\ncc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.\ncc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?\ncc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.\ncc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.\ncc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. \ncc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?\ncc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.\ncc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?\ncc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.\ncc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.\ncc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.\ncc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.\ncc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.\ncc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.\ncc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.\ncc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?\ncc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?\ncc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.\ncc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.\ncc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.\ncc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. \ncc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.\ncc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.\ncc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.\ncc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.\ncc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.\ncc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.\ncc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.\ncc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? \ncc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.\ncc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. \ncc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.\ncc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.\ncc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.\ncc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.\ncc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.\ncc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.\nR01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.\nR01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.\nR01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.\nR01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?\nR01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.\nR01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.\nR01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.\nR01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.\nR01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.\nR01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.\nR01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.\nR01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.\nR01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.\nR01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.\nR01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.\nR01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.\nR01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.\nR01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.\nR01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.\nR01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.\nR01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.\nR01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?\nR01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.\nR01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.\nR01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.\nR01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.\nR01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.\nR01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.\nR01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.\nR01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.\nR01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?\nR01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.\nR01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.\nR01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.\nR01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.\nR01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.\nR01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.\nR01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.\nR01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.\nR01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.\nR01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.\nR01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.",
+      "prompt_sha256": "cc398d5b33119ed4a9391e5d65bec0b71b318c4d4ca2e8e30169d07a1f188f72",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What caused Shiloh to become more interested in school and personal growth?",
+          "options": {
+            "A": "Enrolling in an aerospace engineering program",
+            "B": "Depositing money into the bank",
+            "C": "Having a conversation about animal treatment",
+            "D": "Working on a new inventory tracking software"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P02:T005",
+            "cc-train-episode-70315:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P02:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "interest in school and personal growth",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is an example of Shiloh's interest in personal growth?",
+          "options": {
+            "A": "Setting up weekly check-ins with Wren",
+            "B": "Depositing money into the bank",
+            "C": "Ignoring lab procedures",
+            "D": "Not showing up to work"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T007",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "R01:S02:T007",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "interest in school and personal growth",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following show Shiloh's interest in school and personal growth? (Select all that apply)",
+          "options": {
+            "A": "Enrolling in an aerospace engineering program",
+            "B": "Setting up weekly check-ins with Wren",
+            "C": "Depositing money into the bank",
+            "D": "Redesigning the lab space for mice",
+            "E": "Ignoring Wren's projects"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P02:T005",
+            "R01:S02:T007",
+            "R01:S01:T007"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "cc-train-episode-70315:P02:T005",
+              "R01:S02:T007",
+              "R01:S01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "interest in school and personal growth",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they reflect Shiloh's growing interest in school and personal growth.",
+          "options": {},
+          "items": {
+            "I1": "I used to dread going to class and doing homework.",
+            "I2": "I can't wait to learn more and contribute to the field.",
+            "I3": "I've been wanting to be part of the team and work on more projects.",
+            "I4": "I'm really excited about that project. It's exactly the kind of work I want to be involved in."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P02:T005",
+            "cc-train-episode-70315:P02:T009",
+            "R01:S02:T001",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P02:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P02:T009",
+              "R01:S02:T001",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "interest in school and personal growth",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-70315-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.\ncc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?\ncc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.\ncc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.\ncc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?\ncc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.\ncc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.\ncc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.\ncc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.\ncc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.\ncc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!\ncc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.\ncc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.\ncc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?\ncc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.\ncc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.\ncc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?\ncc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.\ncc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.\ncc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. \ncc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?\ncc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.\ncc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?\ncc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.\ncc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.\ncc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.\ncc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.\ncc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.\ncc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.\ncc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.\ncc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?\ncc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?\ncc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.\ncc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.\ncc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.\ncc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. \ncc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.\ncc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.\ncc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.\ncc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.\ncc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.\ncc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.\ncc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.\ncc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? \ncc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.\ncc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. \ncc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.\ncc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.\ncc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.\ncc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.\ncc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.\ncc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.\nR01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.\nR01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.\nR01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.\nR01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?\nR01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.\nR01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.\nR01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.\nR01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.\nR01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.\nR01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.\nR01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.\nR01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.\nR01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.\nR01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.\nR01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.\nR01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.\nR01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.\nR01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.\nR01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.\nR01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.\nR01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.\nR01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?\nR01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.\nR01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.\nR01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.\nR01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.\nR01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.\nR01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.\nR01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.\nR01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.\nR01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?\nR01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.\nR01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.\nR01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.\nR01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.\nR01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.\nR01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.\nR01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.\nR01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.\nR01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.\nR01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.\nR01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.",
+      "prompt_sha256": "f8834687589afa1a800978d79408ab9d9563557954f71b2bdca013bab335ca68",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the reason Shiloh felt left out by Wren?",
+          "options": {
+            "A": "Wren never invited Shiloh to after-work events or projects.",
+            "B": "Wren was focused on his own work and didn't want to involve Shiloh.",
+            "C": "Wren was working on a different department's project.",
+            "D": "Wren was too busy with his personal life to include Shiloh."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P05"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Shiloh's feeling of exclusion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P05"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Shiloh want to change about his treatment of mice?",
+          "options": {
+            "A": "He wanted to be more respectful and provide a better environment.",
+            "B": "He wanted to stop all lab experiments involving mice.",
+            "C": "He wanted to increase the number of mice in the lab.",
+            "D": "He wanted to make the mice work harder in the experiments."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T003",
+            "cc-train-episode-70315:P03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P03:T003",
+              "cc-train-episode-70315:P03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P03"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Shiloh's change in behavior",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P03"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Wren suggest to help Shiloh feel more involved in the aerospace project?",
+          "options": {
+            "A": "Wren suggested they set up weekly check-ins.",
+            "B": "Wren suggested they work on the project separately.",
+            "C": "Wren suggested they ignore the project for now.",
+            "D": "Wren suggested they take a break from work."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T007",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T007",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "S02"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Wren's suggestion for better communication",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "S02"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Wren admit to Shiloh regarding their previous interactions?",
+          "options": {
+            "A": "Wren admitted to being uninterested in Shiloh's work.",
+            "B": "Wren admitted to not realizing how much Shiloh wanted to be involved.",
+            "C": "Wren admitted to being intentionally dismissive of Shiloh.",
+            "D": "Wren admitted to not having enough time to include Shiloh."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T002",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T002",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "S02"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Wren's admission of misunderstanding",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "S02"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were reasons Shiloh felt more secure after depositing money into the bank?",
+          "options": {
+            "A": "He had a sense of relief knowing his money was safe.",
+            "B": "He had a friend who had a similar experience.",
+            "C": "He had a new software program to track his money.",
+            "D": "He had a trustworthy bank.",
+            "E": "He had a new lab assistant to help him with his finances."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P01:T003",
+            "cc-train-episode-70315:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P01:T003",
+              "cc-train-episode-70315:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P01"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Shiloh's sense of security",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P01"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What were the outcomes of Shiloh's realization about his treatment of mice?",
+          "options": {
+            "A": "He wanted to provide a better environment for the mice.",
+            "B": "He wanted to stop all lab experiments.",
+            "C": "He wanted to train other lab assistants on new techniques.",
+            "D": "He wanted to increase the number of mice in the lab.",
+            "E": "He wanted to improve the data collected from the experiments."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S01:T011",
+            "R01:S01:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S01:T011",
+              "R01:S01:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "S01"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Shiloh's change in lab procedures",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "S01"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Shiloh deposits money into his bank account.",
+            "I2": "Wren mentions having fraudulent charges on her account.",
+            "I3": "Shiloh discusses his lab experiment with mice.",
+            "I4": "Wren and Shiloh agree to set up weekly check-ins."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P01:T001",
+            "cc-train-episode-70315:P01:T006",
+            "cc-train-episode-70315:P03:T001",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P01:T001",
+              "cc-train-episode-70315:P01:T006",
+              "cc-train-episode-70315:P03:T001",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P01",
+            "P03",
+            "S02"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P01",
+            "P03",
+            "S02"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Shiloh mentions his friend's experience with hacked accounts.",
+            "I2": "Wren mentions having fraudulent charges on her account.",
+            "I3": "Shiloh expresses concern about his own account security.",
+            "I4": "Wren suggests setting up shared alerts for their accounts."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P01:T006",
+            "cc-train-episode-70315:P01:T009",
+            "R01:S03:T001",
+            "R01:S03:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P01:T006",
+              "cc-train-episode-70315:P01:T009",
+              "R01:S03:T001",
+              "R01:S03:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "P01",
+            "S03"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of financial concerns",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "P01",
+            "S03"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-70315-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"attitude toward animal treatment\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-70315:P03:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-70315:P03:T003\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-70315:P03:T006\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"attitude toward animal treatment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.\ncc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?\ncc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.\ncc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.\ncc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?\ncc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.\ncc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.\ncc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.\ncc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.\ncc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.\ncc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!\ncc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.\ncc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.\ncc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?\ncc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.\ncc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.\ncc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?\ncc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.\ncc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.\ncc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. \ncc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?\ncc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.\ncc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?\ncc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.\ncc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.\ncc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.\ncc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.\ncc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.\ncc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.\ncc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.\ncc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?\ncc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?\ncc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.\ncc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.\ncc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.\ncc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. \ncc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.\ncc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.\ncc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.\ncc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.\ncc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.\ncc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.\ncc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.\ncc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? \ncc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.\ncc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. \ncc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.\ncc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.\ncc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.\ncc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.\ncc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.\ncc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.\nR01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.\nR01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.\nR01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.\nR01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?\nR01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.\nR01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.\nR01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.\nR01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.\nR01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.\nR01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.\nR01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.\nR01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.\nR01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.\nR01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.\nR01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.\nR01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.\nR01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.\nR01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.\nR01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.\nR01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.\nR01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.\nR01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?\nR01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.\nR01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.\nR01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.\nR01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.\nR01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.\nR01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.\nR01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.\nR01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.\nR01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?\nR01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.\nR01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.\nR01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.\nR01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.\nR01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.\nR01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.\nR01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.\nR01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.\nR01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.\nR01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.\nR01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.",
+      "prompt_sha256": "c235a59d9da309d80e56b620295b5ed0504cedade1482ca0f29f35d291a86d83",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What caused Shiloh to change his attitude toward how he treats animals in the lab?",
+          "options": {
+            "A": "He realized that the mice are living creatures and should be treated with respect.",
+            "B": "He wanted to improve the data collected from the experiments.",
+            "C": "He was inspired by Wren's work on aerospace engineering.",
+            "D": "He was concerned about the ethical standards of the lab."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T003",
+            "cc-train-episode-70315:P03:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best reflects Shiloh's new attitude toward animal treatment?",
+          "options": {
+            "A": "He now handles mice with care and provides them with a suitable environment.",
+            "B": "He is more interested in aerospace engineering than in lab work.",
+            "C": "He is more concerned about financial security than ethical treatment.",
+            "D": "He is more focused on his own work than on others."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T005",
+            "cc-train-episode-70315:P03:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What are the key factors that influenced Shiloh's change in attitude toward animal treatment?",
+          "options": {
+            "A": "He realized the mice are living creatures.",
+            "B": "He was inspired by Wren's career in aerospace engineering.",
+            "C": "He saw how stress can affect experimental results.",
+            "D": "He wanted to improve the lab's ethical standards.",
+            "E": "He had a conversation with the lab assistant about new guidelines."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T003",
+            "R01:S01:T002",
+            "R01:S01:T010",
+            "R01:S01:T014"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "R01:S01:T010",
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in Shiloh's journey toward a more ethical attitude toward animal treatment.",
+          "options": {},
+          "items": {
+            "I1": "I regret my actions because it was cruel to the mice.",
+            "I2": "I realized that they are living creatures and should be treated with respect.",
+            "I3": "I want to change my ways and be kinder to them in the future.",
+            "I4": "I'm going to make sure that I handle them more gently and provide them with a suitable environment."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T001",
+            "cc-train-episode-70315:P03:T003",
+            "cc-train-episode-70315:P03:T001",
+            "cc-train-episode-70315:P03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P03:T005",
+              "cc-train-episode-70315:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-70315-contract_guided-repair-I002",
+    "repair_of": "cc-train-episode-70315-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"attitude toward animal treatment\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-70315:P03:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-70315:P03:T003\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-70315:P03:T006\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"attitude toward animal treatment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.\ncc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?\ncc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.\ncc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.\ncc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?\ncc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.\ncc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.\ncc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.\ncc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.\ncc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.\ncc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!\ncc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.\ncc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.\ncc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?\ncc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.\ncc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.\ncc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?\ncc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.\ncc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.\ncc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. \ncc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?\ncc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.\ncc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?\ncc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.\ncc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.\ncc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.\ncc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.\ncc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.\ncc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.\ncc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.\ncc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?\ncc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?\ncc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.\ncc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.\ncc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.\ncc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. \ncc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.\ncc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.\ncc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.\ncc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.\ncc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.\ncc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.\ncc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.\ncc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? \ncc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.\ncc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. \ncc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.\ncc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.\ncc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.\ncc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.\ncc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.\ncc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.\nR01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.\nR01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.\nR01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.\nR01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?\nR01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.\nR01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.\nR01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.\nR01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.\nR01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.\nR01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.\nR01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.\nR01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.\nR01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.\nR01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.\nR01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.\nR01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.\nR01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.\nR01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.\nR01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.\nR01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.\nR01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.\nR01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?\nR01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.\nR01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.\nR01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.\nR01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.\nR01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.\nR01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.\nR01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.\nR01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.\nR01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?\nR01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.\nR01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.\nR01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.\nR01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.\nR01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.\nR01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.\nR01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.\nR01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.\nR01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.\nR01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.\nR01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.\nREPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"What caused Shiloh to change his attitude toward how he treats animals in the lab?\", \"options\": {\"A\": \"He realized that the mice are living creatures and should be treated with respect.\", \"B\": \"He wanted to improve the data collected from the experiments.\", \"C\": \"He was inspired by Wren's work on aerospace engineering.\", \"D\": \"He was concerned about the ethical standards of the lab.\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"cc-train-episode-70315:P03:T003\", \"cc-train-episode-70315:P03:T006\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-70315:P03:T001\"], \"trigger\": [\"cc-train-episode-70315:P03:T003\"], \"after_state\": [\"cc-train-episode-70315:P03:T006\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"attitude toward animal treatment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"single_choice\", \"question\": \"Which of the following best reflects Shiloh's new attitude toward animal treatment?\", \"options\": {\"A\": \"He now handles mice with care and provides them with a suitable environment.\", \"B\": \"He is more interested in aerospace engineering than in lab work.\", \"C\": \"He is more concerned about financial security than ethical treatment.\", \"D\": \"He is more focused on his own work than on others.\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"cc-train-episode-70315:P03:T005\", \"cc-train-episode-70315:P03:T006\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-70315:P03:T001\"], \"trigger\": [\"cc-train-episode-70315:P03:T003\"], \"after_state\": [\"cc-train-episode-70315:P03:T006\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"attitude toward animal treatment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"What are the key factors that influenced Shiloh's change in attitude toward animal treatment?\", \"options\": {\"A\": \"He realized the mice are living creatures.\", \"B\": \"He was inspired by Wren's career in aerospace engineering.\", \"C\": \"He saw how stress can affect experimental results.\", \"D\": \"He wanted to improve the lab's ethical standards.\", \"E\": \"He had a conversation with the lab assistant about new guidelines.\"}, \"correct_option\": \"A\", \"gold\": [\"A\", \"C\", \"D\", \"E\"], \"evidence_refs\": [\"cc-train-episode-70315:P03:T003\", \"R01:S01:T002\", \"R01:S01:T010\", \"R01:S01:T014\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-70315:P03:T001\"], \"trigger\": [\"cc-train-episode-70315:P03:T003\"], \"after_state\": [\"R01:S01:T010\", \"R01:S01:T014\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"attitude toward animal treatment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Order the following statements in the sequence they occurred in Shiloh's journey toward a more ethical attitude toward animal treatment.\", \"options\": {\"I1\": \"I regret my actions because it was cruel to the mice.\", \"I2\": \"I realized that they are living creatures and should be treated with respect.\", \"I3\": \"I want to change my ways and be kinder to them in the future.\", \"I4\": \"I'm going to make sure that I handle them more gently and provide them with a suitable environment.\"}, \"correct_option\": \"I1-I2-I3-I4\", \"gold\": [\"I1\", \"I2\", \"I3\", \"I4\"], \"evidence_refs\": [\"cc-train-episode-70315:P03:T001\", \"cc-train-episode-70315:P03:T003\", \"cc-train-episode-70315:P03:T001\", \"cc-train-episode-70315:P03:T005\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-70315:P03:T001\"], \"trigger\": [\"cc-train-episode-70315:P03:T003\"], \"after_state\": [\"cc-train-episode-70315:P03:T005\", \"cc-train-episode-70315:P03:T006\"]}, \"reasoning_groups_used\": [\"before_state\", \"trigger\", \"after_state\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"attitude toward animal treatment\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "25342f5df6bf10778150af5145ca0c2af9c0fddca6b2deaf9ef37a8f74a0f06d",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What caused Shiloh to change his attitude toward how he treats animals in the lab?",
+          "options": {
+            "A": "He realized that the mice are living creatures and should be treated with respect.",
+            "B": "He wanted to improve the data collected from the experiments.",
+            "C": "He was inspired by Wren's work on aerospace engineering.",
+            "D": "He was concerned about the ethical standards of the lab."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T003",
+            "cc-train-episode-70315:P03:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best reflects Shiloh's new attitude toward animal treatment?",
+          "options": {
+            "A": "He now handles mice with care and provides them with a suitable environment.",
+            "B": "He is more interested in aerospace engineering than in lab work.",
+            "C": "He is more concerned about financial security than ethical treatment.",
+            "D": "He is more focused on his own work than on others."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T005",
+            "cc-train-episode-70315:P03:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What are the key factors that influenced Shiloh's change in attitude toward animal treatment?",
+          "options": {
+            "A": "He realized the mice are living creatures.",
+            "B": "He was inspired by Wren's career in aerospace engineering.",
+            "C": "He saw how stress can affect experimental results.",
+            "D": "He wanted to improve the lab's ethical standards.",
+            "E": "He had a conversation with the lab assistant about new guidelines."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T003",
+            "R01:S01:T002",
+            "R01:S01:T010",
+            "R01:S01:T014"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "R01:S01:T010",
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in Shiloh's journey toward a more ethical attitude toward animal treatment.",
+          "options": {},
+          "items": {
+            "I1": "I regret my actions because it was cruel to the mice.",
+            "I2": "I realized that they are living creatures and should be treated with respect.",
+            "I3": "I want to change my ways and be kinder to them in the future.",
+            "I4": "I'm going to make sure that I handle them more gently and provide them with a suitable environment."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P03:T001",
+            "cc-train-episode-70315:P03:T003",
+            "cc-train-episode-70315:P03:T001",
+            "cc-train-episode-70315:P03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P03:T005",
+              "cc-train-episode-70315:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "attitude toward animal treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {
+          "ordering": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "52e9be8e9d263918f51327728d8587e5887c7c4d1cdd0a0a3e403ef2a14bc6f0"
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-70315-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.\ncc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?\ncc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.\ncc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.\ncc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?\ncc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.\ncc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.\ncc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.\ncc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.\ncc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.\ncc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!\ncc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.\ncc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.\ncc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?\ncc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.\ncc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.\ncc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?\ncc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.\ncc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.\ncc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. \ncc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?\ncc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.\ncc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?\ncc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.\ncc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.\ncc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.\ncc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.\ncc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.\ncc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.\ncc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.\ncc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?\ncc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?\ncc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.\ncc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.\ncc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.\ncc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. \ncc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.\ncc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.\ncc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.\ncc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.\ncc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.\ncc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.\ncc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.\ncc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? \ncc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.\ncc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. \ncc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.\ncc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.\ncc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.\ncc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.\ncc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.\ncc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.\nR01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.\nR01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.\nR01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.\nR01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?\nR01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.\nR01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.\nR01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.\nR01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.\nR01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.\nR01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.\nR01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.\nR01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.\nR01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.\nR01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.\nR01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.\nR01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.\nR01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.\nR01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.\nR01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.\nR01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.\nR01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.\nR01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?\nR01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.\nR01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.\nR01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.\nR01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.\nR01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.\nR01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.\nR01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.\nR01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.\nR01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?\nR01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.\nR01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.\nR01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.\nR01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.\nR01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.\nR01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.\nR01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.\nR01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.\nR01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.\nR01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.\nR01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.",
+      "prompt_sha256": "33af3e13f5f96c73c9fb82eb935b623fdb8de23158e3ec4ca4c931a1fb700348",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Shiloh felt left out by Wren?",
+          "options": {
+            "A": "Wren never invited Shiloh to after-work events or projects.",
+            "B": "Wren was focused on his own work and didn't want to involve Shiloh.",
+            "C": "Wren was not interested in Shiloh's opinions on aerospace engineering.",
+            "D": "Wren had a conflict with Shiloh over lab procedures."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P05:T005",
+            "cc-train-episode-70315:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P05:T005",
+              "cc-train-episode-70315:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Shiloh's feelings of exclusion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Shiloh decide to do after realizing the ethical issues with the lab procedures?",
+          "options": {
+            "A": "He decided to redesign the lab space for the mice.",
+            "B": "He decided to stop working on any lab experiments.",
+            "C": "He decided to leave the lab and find a new job.",
+            "D": "He decided to report the lab assistant for unethical behavior."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S01:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "Shiloh's response to ethical concerns",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary reason Wren felt Shiloh wasn't interested in joining his projects?",
+          "options": {
+            "A": "Shiloh never asked to be involved.",
+            "B": "Shiloh was focused on his own work in aerospace engineering.",
+            "C": "Shiloh had a conflict with the lab assistant.",
+            "D": "Shiloh was not interested in financial security."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P05:T006",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P05:T006",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Wren's assumption about Shiloh's interest",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Wren suggest to help Shiloh feel more involved in the aerospace initiative?",
+          "options": {
+            "A": "He suggested weekly check-ins to discuss the project.",
+            "B": "He suggested Shiloh take over the project entirely.",
+            "C": "He suggested Shiloh focus on his own work instead.",
+            "D": "He suggested Shiloh ignore the project and focus on lab work."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T008",
+            "R01:S02:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T008",
+              "R01:S02:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "Wren's proposed solution to improve communication",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the reasons Shiloh gave for wanting to change how he treats mice in the lab?",
+          "options": {
+            "A": "He realized they are living creatures.",
+            "B": "He wanted to improve the lab's financial security.",
+            "C": "He felt guilty about past mistakes.",
+            "D": "He wanted to avoid misunderstandings with Wren.",
+            "E": "He wanted to ensure better experimental results."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T007",
+            "R01:S01:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T007",
+              "R01:S01:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Shiloh's motivation for changing lab procedures",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What did Shiloh and Wren agree to do in order to improve their communication and trust?",
+          "options": {
+            "A": "Set up weekly check-ins.",
+            "B": "Wren would take over all of Shiloh's projects.",
+            "C": "They would set up shared banking alerts.",
+            "D": "Shiloh would stop talking about his past.",
+            "E": "They would work on a new aerospace initiative together."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S02:T007",
+            "R01:S03:T003",
+            "R01:S03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T007",
+              "R01:S03:T003",
+              "R01:S03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "Shiloh and Wren's plan to improve trust",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Shiloh deposits money into his bank account.",
+            "I2": "Wren mentions a past experience with fraudulent charges.",
+            "I3": "Shiloh expresses regret over how he treated mice in the lab.",
+            "I4": "Shiloh and Wren agree to set up weekly check-ins."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P01:T001",
+            "cc-train-episode-70315:P01:T006",
+            "R01:S03:T001",
+            "R01:S02:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P01:T001",
+              "cc-train-episode-70315:P01:T006",
+              "R01:S03:T001",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Shiloh mentions his friend's experience with hacked accounts.",
+            "I2": "Wren suggests setting up shared banking alerts.",
+            "I3": "Wren recalls his own experience with fraudulent charges.",
+            "I4": "Shiloh expresses concern about financial security."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P01:T009",
+            "cc-train-episode-70315:P01:T002",
+            "R01:S03:T002",
+            "R01:S03:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P01:T009",
+              "cc-train-episode-70315:P01:T002",
+              "R01:S03:T002",
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Sequence of statements about financial security",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-70315-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"perception of being included in work\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-70315:P05:T005\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-70315:P05:T006\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-70315:P05:T010\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"perception of being included in work\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.\ncc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?\ncc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.\ncc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.\ncc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?\ncc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.\ncc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.\ncc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.\ncc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.\ncc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.\ncc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!\ncc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.\ncc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.\ncc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?\ncc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.\ncc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.\ncc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?\ncc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.\ncc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.\ncc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. \ncc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?\ncc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.\ncc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?\ncc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.\ncc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.\ncc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.\ncc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.\ncc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.\ncc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.\ncc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.\ncc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?\ncc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?\ncc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.\ncc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.\ncc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.\ncc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. \ncc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.\ncc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.\ncc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.\ncc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.\ncc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.\ncc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.\ncc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.\ncc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? \ncc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.\ncc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. \ncc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.\ncc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.\ncc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.\ncc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.\ncc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.\ncc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.\nR01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.\nR01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.\nR01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.\nR01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?\nR01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.\nR01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.\nR01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.\nR01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.\nR01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.\nR01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.\nR01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.\nR01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.\nR01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.\nR01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.\nR01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.\nR01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.\nR01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.\nR01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.\nR01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.\nR01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.\nR01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.\nR01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?\nR01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.\nR01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.\nR01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.\nR01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.\nR01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.\nR01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.\nR01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.\nR01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.\nR01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?\nR01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.\nR01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.\nR01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.\nR01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.\nR01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.\nR01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.\nR01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.\nR01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.\nR01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.\nR01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.\nR01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.",
+      "prompt_sha256": "f93e29418cc7c783eb747fb9ae8e4392d2ce43a5011654f55829df4b72799187",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What caused Shiloh to feel excluded from Wren's work?",
+          "options": {
+            "A": "Wren never invited Shiloh to after-work events or projects.",
+            "B": "Shiloh was not interested in working on projects.",
+            "C": "Wren was focused on their own work and didn't consider Shiloh's interest.",
+            "D": "Shiloh was being used for personal benefit by Wren."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P05:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P05:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "perception of being included in work",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What led to Shiloh's change in perception about being included in work?",
+          "options": {
+            "A": "Wren's acknowledgment of Shiloh's feelings and willingness to improve communication.",
+            "B": "Shiloh's interest in aerospace engineering.",
+            "C": "Wren's previous experience with a logistics tracking system.",
+            "D": "Shiloh's realization about ethical lab procedures."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P05:T008",
+            "cc-train-episode-70315:P05:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P05:T006",
+              "cc-train-episode-70315:P05:T008",
+              "cc-train-episode-70315:P05:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "perception of being included in work",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following contributed to Shiloh's perception of being excluded from work?",
+          "options": {
+            "A": "Wren never invited Shiloh to after-work events.",
+            "B": "Shiloh was not interested in working on projects.",
+            "C": "Wren assumed Shiloh wasn't interested in joining projects.",
+            "D": "Shiloh felt ignored or not needed.",
+            "E": "Wren was focused on their own work."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P05:T005",
+            "cc-train-episode-70315:P05:T006",
+            "cc-train-episode-70315:P05:T007",
+            "cc-train-episode-70315:P05:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P05:T006",
+              "cc-train-episode-70315:P05:T007",
+              "cc-train-episode-70315:P05:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "perception of being included in work",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the conversation regarding Shiloh's perception of being included in work.",
+          "options": {},
+          "items": {
+            "I1": "Shiloh felt left out and used.",
+            "I2": "Wren apologized and suggested better communication.",
+            "I3": "Shiloh expressed their desire to be included in projects.",
+            "I4": "Wren acknowledged that they didn't realize Shiloh wanted to be involved."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P05:T005",
+            "cc-train-episode-70315:P05:T007",
+            "cc-train-episode-70315:P05:T008",
+            "cc-train-episode-70315:P05:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-70315:P05:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-70315:P05:T006",
+              "cc-train-episode-70315:P05:T007",
+              "cc-train-episode-70315:P05:T008"
+            ],
+            "after_state": [
+              "cc-train-episode-70315:P05:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "perception of being included in work",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-70315-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-70315:P01:T001 | Shiloh | Hey, guess what? I just deposited some money into my bank account.\ncc-train-episode-70315:P01:T002 | Wren | That's great! How much did you deposit?\ncc-train-episode-70315:P01:T003 | Shiloh | About $2,000. I've been saving up for a while now and it feels good to know that my money is safe and secure in the bank.\ncc-train-episode-70315:P01:T004 | Wren | I totally understand. I always feel a sense of relief when I deposit my paycheck into my account.\ncc-train-episode-70315:P01:T005 | Shiloh | Yeah, it's nice to know that your hard-earned money is being taken care of. Have you ever had any issues with your bank before?\ncc-train-episode-70315:P01:T006 | Wren | Actually, I had some fraudulent charges on my account a few months ago. But the bank was really helpful and I was able to get everything sorted out pretty quickly.\ncc-train-episode-70315:P01:T007 | Shiloh | That's good to hear. It's always important to have a trustworthy bank.\ncc-train-episode-70315:P01:T008 | Wren | Agreed. It's also a good idea to regularly check your account for any unusual activity, just to be safe.\ncc-train-episode-70315:P01:T009 | Shiloh | Definitely. I remember hearing about a friend who had someone hack into their account and it was a huge mess to sort out.\ncc-train-episode-70315:P01:T010 | Wren | It's scary to think about, but it's better to be proactive and protect your finances.\ncc-train-episode-70315:P02:T001 | Shiloh | Hey, have you heard about the recent rocket launch? It was a success!\ncc-train-episode-70315:P02:T002 | Wren | No, I haven't. But I bet you're excited about it since you're studying aerospace engineering now.\ncc-train-episode-70315:P02:T003 | Shiloh | Absolutely. It's amazing to think about all the hard work and research that goes into making space exploration possible.\ncc-train-episode-70315:P02:T004 | Wren | It's a big change from how you used to feel about school and homework, right?\ncc-train-episode-70315:P02:T005 | Shiloh | Yeah, I used to dread going to class and doing homework. But now, I can't wait to learn more and contribute to the field.\ncc-train-episode-70315:P02:T006 | Wren | That's really inspiring, Shiloh. It's great to see how you've found something that you're passionate about.\ncc-train-episode-70315:P02:T007 | Shiloh | Thanks, it's been a journey, but I'm glad I found my calling. Speaking of journeys, do you remember when we talked about how I deposited my money at the bank a couple of years ago?\ncc-train-episode-70315:P02:T008 | Wren | Yeah, I remember. It's interesting how our priorities and passions change over time.\ncc-train-episode-70315:P02:T009 | Shiloh | Definitely. It just goes to show that we should always keep an open mind and never stop exploring new interests.\ncc-train-episode-70315:P03:T001 | Shiloh | I regret my actions because it was cruel to the mice. I want to change my ways and be kinder to them in the future. \ncc-train-episode-70315:P03:T002 | Wren | What did you do to the mice that was cruel?\ncc-train-episode-70315:P03:T003 | Shiloh | I was conducting a lab experiment and I didn't handle them with care. I realized that they are living creatures and should be treated with respect.\ncc-train-episode-70315:P03:T004 | Wren | That's good that you recognize your mistake and want to make a change. Have you thought about ways to be kinder to mice in the future?\ncc-train-episode-70315:P03:T005 | Shiloh | Yes, I'm going to make sure that I handle them more gently and provide them with a suitable environment that meets their needs.\ncc-train-episode-70315:P03:T006 | Wren | That's a great plan. It's important to be conscious of how we treat all living creatures, no matter how small.\ncc-train-episode-70315:P03:T007 | Shiloh | Yes, it's something that I've learned over time. It reminds me of when I was uninterested in school, but after enrolling in an aerospace engineering program, I became passionate about learning about rockets and how they work.\ncc-train-episode-70315:P03:T008 | Wren | It's amazing how our interests and passions can change over time. It's important to always be open to learning and growing.\ncc-train-episode-70315:P03:T009 | Shiloh | Definitely, and it's also important to recognize when we've made mistakes and take steps to rectify them.\ncc-train-episode-70315:P04:T001 | Shiloh | Wow, Wren, you have quite the collection of awards in here.\ncc-train-episode-70315:P04:T002 | Wren | Thanks, Shiloh. I've been lucky enough to receive recognition for some of my work over the years.\ncc-train-episode-70315:P04:T003 | Shiloh | Speaking of work, have you heard about the new project our department is taking on?\ncc-train-episode-70315:P04:T004 | Wren | No, I haven't. What is it?\ncc-train-episode-70315:P04:T005 | Shiloh | We're going to be working on developing a new software program for tracking inventory. It's a big undertaking, but I think it's going to be really rewarding.\ncc-train-episode-70315:P04:T006 | Wren | That sounds interesting. It reminds me of when I worked on a project to develop a new logistics tracking system for a previous company I worked for.\ncc-train-episode-70315:P04:T007 | Shiloh | Oh, really? That's impressive. I've always admired your experience in the field.\ncc-train-episode-70315:P04:T008 | Wren | Thank you. I'm looking forward to seeing how this new project unfolds. It's always exciting to be a part of creating something new. \ncc-train-episode-70315:P04:T009 | Shiloh | Absolutely. It definitely feels great to contribute to something bigger than ourselves. You know, I've been thinking a lot about how my work can have a positive impact on the world.\ncc-train-episode-70315:P04:T010 | Wren | That's a great perspective to have. It's important to find meaning in what we do every day.\ncc-train-episode-70315:P04:T011 | Shiloh | Yes, and speaking of meaning, I remember when I was in college and had no interest in school or homework, but then I found my passion for aerospace engineering.\ncc-train-episode-70315:P04:T012 | Wren | It's amazing how our interests and passions can change the trajectory of our lives.\ncc-train-episode-70315:P04:T013 | Shiloh | Definitely. And on another note, I'm really glad we had that conversation about the treatment of animals. It made me realize the impact of my actions and I want to make sure I am always mindful of treating all living creatures with kindness.\ncc-train-episode-70315:P04:T014 | Wren | I'm so happy to hear that, Shiloh. It's important to be conscious of our actions and their impact on the world around us.\ncc-train-episode-70315:P05:T001 | Shiloh | I just can't believe you would do something like that to me, Wren. I thought we were friends.\ncc-train-episode-70315:P05:T002 | Wren | What are you talking about, Shiloh? \ncc-train-episode-70315:P05:T003 | Shiloh | You know exactly what I'm talking about. You led me on and made me think we were good friends, when all along you were just using me for your own benefit.\ncc-train-episode-70315:P05:T004 | Wren | I'm sorry you feel that way, Shiloh. But I don't understand where all this is coming from. \ncc-train-episode-70315:P05:T005 | Shiloh | You never invited me to any of your after-work happy hours or invited me to join any of your projects. I feel left out and used.\ncc-train-episode-70315:P05:T006 | Wren | Shiloh, I'm sorry if you felt excluded, but I never intentionally tried to hurt your feelings. I assumed you weren't interested in joining those things since you never asked to come along or showed an interest.\ncc-train-episode-70315:P05:T007 | Shiloh | That's not true. I've been wanting to be part of the team and work on more projects, but you always made it clear that you didn't need my help or input.\ncc-train-episode-70315:P05:T008 | Wren | Shiloh, I had no idea you felt that way. I'm sorry if I gave you the wrong impression. Let's work on communicating better in the future so we can avoid misunderstandings like this.\ncc-train-episode-70315:P05:T009 | Shiloh | Yeah, I think that would be a good idea. I just wish we had talked about this earlier so we could have sorted things out before it got this bad.\ncc-train-episode-70315:P05:T010 | Wren | I agree. Let's try to be more open and honest with each other in the future. And hey, speaking of working on projects, have you heard about the new aerospace engineering initiative we're starting up? It sounds right up your alley based on our last conversation.\nR01:S01:T001 | Shiloh | I've been going through the lab protocols again, and I realized some of the handling procedures we used weren't up to ethical standards.\nR01:S01:T002 | Lab Assistant | You mean the ones that involved rough handling? I remember seeing you get upset about that last time.\nR01:S01:T003 | Shiloh | Exactly. I want to make sure we're doing everything right now. I can't let my past mistakes affect the mice again.\nR01:S01:T004 | Lab Assistant | I think I've seen some new guidelines from the ethics board. Would you like me to bring them over?\nR01:S01:T005 | Shiloh | Yes, that would be great. I need to review them and adjust our procedures accordingly.\nR01:S01:T006 | Lab Assistant | I'll make sure to highlight the sections about humane handling and environmental enrichment.\nR01:S01:T007 | Shiloh | Thank you. I'm also thinking about redesigning the lab space to give the mice more room to move and explore.\nR01:S01:T008 | Lab Assistant | That sounds like a good idea. I can help you rearrange the cages and set up some new enrichment toys.\nR01:S01:T009 | Shiloh | I appreciate that. I want to make sure they're not just subjects in an experiment, but respected members of our research process.\nR01:S01:T010 | Lab Assistant | Absolutely. I've been reading about how stress can affect experimental results. This change might even improve the data we collect.\nR01:S01:T011 | Shiloh | That's a great point. I'm going to start training the other lab assistants on these new techniques as well.\nR01:S01:T012 | Lab Assistant | I can help with that. We can create a short training module or even a hands-on session.\nR01:S01:T013 | Shiloh | Yes, let's do that. I want this to be a standard practice moving forward, not just something I do on my own.\nR01:S01:T014 | Lab Assistant | Understood. I'll start drafting a training plan for the team this week.\nR01:S02:T001 | Shiloh | Wren, I've been thinking about what we talked about the other day. I feel like I've been trying to contribute, but I wasn't getting the chance.\nR01:S02:T002 | Wren | I'm sorry, Shiloh. I didn't realize how much you wanted to be involved. I just assumed you weren't interested.\nR01:S02:T003 | Shiloh | I never stopped being interested. I just felt like I was being ignored or not needed.\nR01:S02:T004 | Wren | That's not fair. I've been focused on my own work and didn't consider that you might want to be part of it.\nR01:S02:T005 | Shiloh | I understand, but it still hurt. I think we need to find a way to communicate better so this doesn't happen again.\nR01:S02:T006 | Wren | You're right. I've been meaning to set up more structured communication, but I never got around to it.\nR01:S02:T007 | Shiloh | What if we set up weekly check-ins? That way, we can talk about what's going on and make sure we're both on the same page.\nR01:S02:T008 | Wren | That sounds like a solid idea. I can block out time on my calendar every Friday afternoon. How does that work for you?\nR01:S02:T009 | Shiloh | Friday afternoon is perfect. I can meet you at the lab or even over coffee if that's easier.\nR01:S02:T010 | Wren | Coffee sounds good. I'll bring some notes from the new aerospace initiative I mentioned earlier, just so we can discuss it together.\nR01:S02:T011 | Shiloh | That would be great. I'm really excited about that project. It's exactly the kind of work I want to be involved in.\nR01:S02:T012 | Wren | I'm glad to hear that. I think you'd be a huge asset to the team. Let's make sure we don't let misunderstandings like this happen again.\nR01:S02:T013 | Shiloh | Agreed. I think these check-ins will help us both feel more connected and supported in our work.\nR01:S02:T014 | Wren | I'm looking forward to it. Let's make this a priority moving forward.\nR01:S03:T001 | Shiloh | Wren, I was thinking about what you said about checking accounts regularly. I've been feeling more secure since I deposited that money, but I still worry about fraud.\nR01:S03:T002 | Wren | I get that. I had some issues a while back, and it was a real nightmare. I wish I had done more to protect myself.\nR01:S03:T003 | Shiloh | I know. I've been reading about ways to monitor accounts more closely. What if we set up shared alerts for each other's accounts?\nR01:S03:T004 | Wren | That's actually a good idea. I can help you set that up if you want. I've used a few apps that do that.\nR01:S03:T005 | Shiloh | That would be really helpful. I'm not very tech-savvy with banking stuff, so I'd appreciate the help.\nR01:S03:T006 | Wren | No problem. I can walk you through it. I'll even set up alerts for my account too, just to be safe.\nR01:S03:T007 | Shiloh | Thanks, Wren. I think this will make us both feel more secure and proactive about our finances.\nR01:S03:T008 | Wren | Definitely. I'll bring my laptop over tomorrow and we can go through it together.\nR01:S03:T009 | Shiloh | Perfect. I'll make sure I have my bank details ready. I don't want to waste any time.\nR01:S03:T010 | Wren | I'll be there early. We can get this done before the lab gets too busy with the new project.\nR01:S03:T011 | Shiloh | I'm glad we're taking this step. It's important to protect what we've worked so hard for.\nR01:S03:T012 | Wren | Agreed. I've learned that lesson the hard way. Let's make sure we're both on the same page with this, too.\nR01:S03:T013 | Shiloh | I think we are. This is a good way to build trust and support each other in more ways than just work.\nR01:S03:T014 | Wren | I couldn't agree more. Let's make this a habit. Financial security is something we can't take for granted.",
+      "prompt_sha256": "e36c7850c8310b60f25fe650fcbb13ace190f1a66e5d83fd3e2917576d6c4384",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Shiloh wanted to change how they treated the mice?",
+          "options": {
+            "A": "To improve the quality of the experimental results",
+            "B": "To avoid being left out of projects",
+            "C": "To feel more secure about their finances",
+            "D": "To be more proactive about space exploration"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T010",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T010",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for changing behavior",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Wren suggest to help Shiloh feel more secure about their finances?",
+          "options": {
+            "A": "Setting up weekly check-ins",
+            "B": "Reviewing lab protocols",
+            "C": "Setting up shared banking alerts",
+            "D": "Redesigning the lab space"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S03:T004",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T004",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "financial security solution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were reasons Shiloh mentioned for feeling left out of Wren's projects?",
+          "options": {
+            "A": "Wren never invited Shiloh to after-work happy hours",
+            "B": "Wren never mentioned the new aerospace initiative",
+            "C": "Wren assumed Shiloh wasn't interested in joining projects",
+            "D": "Wren didn't ask Shiloh to come along on any projects",
+            "E": "Wren didn't provide Shiloh with any lab training"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S02:T004",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S02:T004",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for feeling excluded",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following were mentioned as ways to improve the treatment of mice in the lab?",
+          "options": {
+            "A": "Reviewing new ethical guidelines",
+            "B": "Setting up shared banking alerts",
+            "C": "Redesigning the lab space for more movement",
+            "D": "Creating a training module for lab assistants",
+            "E": "Having weekly check-ins with Wren"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T007",
+            "R01:S01:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S01:T007",
+              "R01:S01:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "ways to improve mouse treatment",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Shiloh deposits $2,000 into their bank account",
+            "I2": "Wren mentions having fraudulent charges on their account",
+            "I3": "Shiloh expresses regret over how they treated mice in a lab experiment",
+            "I4": "Wren and Shiloh agree to set up weekly check-ins"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-70315:P01:T001",
+            "cc-train-episode-70315:P01:T006",
+            "R01:S03:T001",
+            "R01:S02:T014"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-70315:P01:T001",
+              "cc-train-episode-70315:P01:T006",
+              "R01:S03:T001",
+              "R01:S02:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Shiloh mentions wanting to be part of Wren's projects",
+            "I2": "Wren apologizes for not realizing Shiloh's interest",
+            "I3": "Shiloh says they used to dread school and homework",
+            "I4": "Wren suggests setting up weekly check-ins"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T002",
+            "cc-train-episode-70315:P02:T004",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T001",
+              "R01:S02:T002",
+              "cc-train-episode-70315:P02:T004",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "statement sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Wren say about the new aerospace initiative during their conversation?",
+          "options": {
+            "A": "It's a big change from how Shiloh used to feel about school",
+            "B": "It's something Shiloh can contribute to",
+            "C": "It's a way to improve the lab's financial security",
+            "D": "It's a project that requires more mice for testing"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T010",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T010",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "project description",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Wren felt Shiloh wasn't interested in their projects?",
+          "options": {
+            "A": "Shiloh never asked to join any of them",
+            "B": "Shiloh was focused on their own work",
+            "C": "Shiloh was more interested in space exploration",
+            "D": "Shiloh had a change in priorities"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for exclusion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

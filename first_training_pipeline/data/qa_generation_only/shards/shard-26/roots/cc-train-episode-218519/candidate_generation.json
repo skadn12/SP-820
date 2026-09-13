@@ -1,0 +1,2354 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-218519-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-218519:P01:T012\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-218519:P03:T002\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-218519:P04:T004\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.\ncc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?\ncc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.\ncc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.\ncc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.\ncc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.\ncc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.\ncc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?\ncc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.\ncc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.\ncc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?\ncc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.\ncc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.\ncc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?\ncc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?\ncc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.\ncc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?\ncc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.\ncc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.\ncc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.\ncc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.\ncc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?\ncc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.\ncc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?\ncc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?\ncc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.\ncc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.\ncc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.\ncc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.\ncc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.\ncc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?\ncc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.\ncc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?\ncc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.\ncc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.\ncc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?\ncc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? \ncc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.\ncc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.\ncc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.\ncc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.\ncc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.\ncc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.\ncc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.\ncc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.\ncc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.\ncc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.\ncc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.\ncc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?\ncc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.\ncc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.\ncc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.\ncc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?\ncc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.\ncc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?\ncc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.\ncc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.\ncc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.\ncc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.\nR01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.\nR01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.\nR01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.\nR01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.\nR01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.\nR01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.\nR01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.\nR01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.\nR01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?\nR01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.\nR01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.\nR01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.\nR01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.\nR01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.\nR01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.\nR01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.\nR01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.\nR01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.\nR01:S02:T005 | Emily | Yes, please. I’d really appreciate that.\nR01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?\nR01:S02:T007 | Emily | If you don’t mind, that would be amazing.\nR01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.\nR01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.\nR01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.\nR01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?\nR01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.\nR01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.\nR01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.\nR01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.\nR01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?\nR01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.\nR01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.\nR01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.\nR01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.\nR01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.\nR01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.\nR01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.\nR01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.",
+      "prompt_sha256": "81f41e6067a55e3219f3621097a34d46242c6b173ec5f946db3f9fb572a99786",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily felt anxious about calling James in the conversation?",
+          "options": {
+            "A": "She felt James might be upset with her.",
+            "B": "She was nervous about driving long distances.",
+            "C": "She was scared of the woman in the white dress.",
+            "D": "She was worried about her job interview."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-218519:P02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily and James supporting each other in the dialogue?",
+          "options": {
+            "A": "James helped Emily with her math problems.",
+            "B": "Emily helped James with his math class.",
+            "C": "James offered to drive Emily to her friend's house.",
+            "D": "Emily offered to help James with his math problems.",
+            "E": "James stayed with Emily after she saw the woman in the white dress."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P04:T003",
+            "cc-train-episode-218519:P05:T006",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T012",
+              "cc-train-episode-218519:P02:T013",
+              "cc-train-episode-218519:P03:T007"
+            ],
+            "after_state": [
+              "R01:S01:T001",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on the timeline of Emily and James' interactions.",
+          "options": {},
+          "items": {
+            "I1": "Emily felt anxious about calling James.",
+            "I2": "Emily mentioned driving to her friend's house.",
+            "I3": "Emily went swimming in the lake.",
+            "I4": "Emily offered to help James with his math class."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T005",
+            "cc-train-episode-218519:P03:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T003",
+              "cc-train-episode-218519:P02:T005"
+            ],
+            "trigger": [
+              "cc-train-episode-218519:P02:T013"
+            ],
+            "after_state": [
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the transition in Emily's emotional state from the beginning to the end of the conversation?",
+          "options": {
+            "A": "She went from being anxious to feeling confident.",
+            "B": "She went from being nervous to feeling supported.",
+            "C": "She went from being scared to feeling relieved.",
+            "D": "She went from being stressed to feeling calm."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "R01:S01:T004",
+            "R01:S01:T014"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001"
+            ],
+            "after_state": [
+              "R01:S01:T004",
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-218519-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.\ncc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?\ncc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.\ncc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.\ncc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.\ncc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.\ncc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.\ncc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?\ncc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.\ncc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.\ncc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?\ncc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.\ncc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.\ncc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?\ncc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?\ncc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.\ncc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?\ncc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.\ncc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.\ncc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.\ncc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.\ncc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?\ncc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.\ncc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?\ncc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?\ncc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.\ncc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.\ncc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.\ncc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.\ncc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.\ncc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?\ncc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.\ncc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?\ncc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.\ncc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.\ncc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?\ncc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? \ncc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.\ncc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.\ncc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.\ncc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.\ncc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.\ncc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.\ncc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.\ncc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.\ncc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.\ncc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.\ncc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.\ncc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?\ncc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.\ncc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.\ncc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.\ncc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?\ncc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.\ncc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?\ncc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.\ncc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.\ncc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.\ncc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.\nR01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.\nR01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.\nR01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.\nR01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.\nR01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.\nR01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.\nR01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.\nR01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.\nR01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?\nR01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.\nR01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.\nR01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.\nR01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.\nR01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.\nR01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.\nR01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.\nR01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.\nR01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.\nR01:S02:T005 | Emily | Yes, please. I’d really appreciate that.\nR01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?\nR01:S02:T007 | Emily | If you don’t mind, that would be amazing.\nR01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.\nR01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.\nR01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.\nR01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?\nR01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.\nR01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.\nR01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.\nR01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.\nR01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?\nR01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.\nR01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.\nR01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.\nR01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.\nR01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.\nR01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.\nR01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.\nR01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.",
+      "prompt_sha256": "70e73b8b3fd8eaf4694abdf4fa61814eb0337ed408dbbe0372dc3f3da54b4e3c",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily felt anxious about calling James in the first conversation?",
+          "options": {
+            "A": "She thought James might be upset with her.",
+            "B": "She was nervous about driving long distances.",
+            "C": "She was afraid of flying.",
+            "D": "She was worried about her math class."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's anxiety about calling James",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason Emily prefers driving over flying?",
+          "options": {
+            "A": "She finds flying stressful.",
+            "B": "She doesn't like the unpredictability of planes.",
+            "C": "She enjoys the freedom of driving.",
+            "D": "She was once scared of being in the water."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T005",
+            "cc-train-episode-218519:P03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P02:T005",
+              "cc-train-episode-218519:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's preference for driving over flying",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily mention as a way to cope with her fear of being in the water?",
+          "options": {
+            "A": "Taking deep breaths.",
+            "B": "Driving instead of flying.",
+            "C": "Taking swimming lessons.",
+            "D": "Talking to James."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S02:T002",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T002",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's coping strategy for fear of water",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James suggest to help Emily with her fear of being in the water?",
+          "options": {
+            "A": "Taking deep breaths.",
+            "B": "Driving instead of flying.",
+            "C": "Taking swimming lessons.",
+            "D": "Talking to a therapist."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S02:T002",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T002",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's suggestion for Emily's fear of water",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following events did Emily and James discuss in their conversations?",
+          "options": {
+            "A": "Emily's fear of flying.",
+            "B": "Emily's fear of being in the water.",
+            "C": "James's fear of math class.",
+            "D": "Emily's job interview.",
+            "E": "James's fear of driving."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T005",
+            "R01:S02:T001",
+            "R01:S03:T005",
+            "cc-train-episode-218519:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P02:T005",
+              "R01:S02:T001",
+              "R01:S03:T005",
+              "cc-train-episode-218519:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "Events discussed in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did James do to support Emily in different parts of the dialogue?",
+          "options": {
+            "A": "Offered to help with math problems.",
+            "B": "Reassured her she wasn't in trouble.",
+            "C": "Suggested swimming lessons.",
+            "D": "Offered to drive her to her friend's house.",
+            "E": "Offered to stay with her after she saw the woman."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T004",
+            "R01:S02:T002",
+            "R01:S01:T006",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T004",
+              "R01:S02:T002",
+              "R01:S01:T006",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "James's supportive actions",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they were mentioned in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily was anxious about calling James.",
+            "I2": "Emily went for a swim in the lake.",
+            "I3": "Emily saw a woman in a white dress.",
+            "I4": "Emily and James planned to meet for math help."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P03:T001",
+            "R01:S01:T001",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P03:T001",
+              "R01:S01:T001",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentioned she was driving to her friend's house.",
+            "I2": "Emily said she saw a woman in a white dress.",
+            "I3": "James offered to help Emily with math.",
+            "I4": "James reassured Emily he wasn't upset with her."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T003",
+            "R01:S01:T001",
+            "R01:S03:T001",
+            "cc-train-episode-218519:P01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P02:T003",
+              "R01:S01:T001",
+              "R01:S03:T001",
+              "cc-train-episode-218519:P01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of statements in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-218519-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"anxiety triggers\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-218519:P02:T011\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-218519:P02:T012\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-218519:P02:T015\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"anxiety triggers\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.\ncc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?\ncc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.\ncc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.\ncc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.\ncc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.\ncc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.\ncc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?\ncc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.\ncc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.\ncc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?\ncc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.\ncc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.\ncc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?\ncc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?\ncc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.\ncc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?\ncc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.\ncc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.\ncc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.\ncc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.\ncc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?\ncc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.\ncc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?\ncc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?\ncc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.\ncc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.\ncc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.\ncc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.\ncc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.\ncc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?\ncc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.\ncc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?\ncc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.\ncc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.\ncc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?\ncc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? \ncc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.\ncc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.\ncc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.\ncc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.\ncc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.\ncc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.\ncc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.\ncc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.\ncc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.\ncc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.\ncc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.\ncc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?\ncc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.\ncc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.\ncc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.\ncc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?\ncc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.\ncc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?\ncc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.\ncc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.\ncc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.\ncc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.\nR01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.\nR01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.\nR01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.\nR01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.\nR01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.\nR01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.\nR01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.\nR01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.\nR01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?\nR01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.\nR01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.\nR01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.\nR01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.\nR01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.\nR01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.\nR01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.\nR01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.\nR01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.\nR01:S02:T005 | Emily | Yes, please. I’d really appreciate that.\nR01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?\nR01:S02:T007 | Emily | If you don’t mind, that would be amazing.\nR01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.\nR01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.\nR01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.\nR01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?\nR01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.\nR01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.\nR01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.\nR01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.\nR01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?\nR01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.\nR01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.\nR01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.\nR01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.\nR01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.\nR01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.\nR01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.\nR01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.",
+      "prompt_sha256": "82802121612bd4769d4a908a070c5f898ed968509ab74fc3fc343cdc54fcacf3",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily felt anxious about calling James in the conversation?",
+          "options": {
+            "A": "She was worried James might not pick up the phone.",
+            "B": "She was afraid of the math class discussion.",
+            "C": "She was nervous about driving long distances.",
+            "D": "She was scared of the woman in the white dress."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P01:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-218519:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "anxiety triggers",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of anxiety triggers mentioned in the dialogue?",
+          "options": {
+            "A": "Fear of flying",
+            "B": "Driving long distances",
+            "C": "Math class struggles",
+            "D": "Seeing a stranger in a white dress",
+            "E": "Not being able to find a job"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T005",
+            "cc-train-episode-218519:P02:T007",
+            "cc-train-episode-218519:P05:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P02:T005",
+              "cc-train-episode-218519:P02:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-218519:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "anxiety triggers",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in the dialogue, based on the timeline of Emily's anxiety triggers.",
+          "options": {},
+          "items": {
+            "I1": "Emily felt anxious about calling James.",
+            "I2": "Emily mentioned her fear of flying.",
+            "I3": "Emily saw a woman in a white dress and felt scared.",
+            "I4": "Emily was nervous about driving long distances."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P02:T005",
+            "cc-train-episode-218519:P02:T007",
+            "cc-train-episode-218519:P05:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P02:T005",
+              "cc-train-episode-218519:P02:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-218519:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "anxiety triggers",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is an example of a causal chain involving Emily's anxiety?",
+          "options": {
+            "A": "Emily felt anxious about calling James because she thought he might be upset with her.",
+            "B": "Emily was nervous about driving because she saw a woman in a white dress.",
+            "C": "Emily felt scared during the swim because she was worried about math class.",
+            "D": "Emily was anxious about the job interview because she was nervous about driving."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-218519:P02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "anxiety triggers",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-218519-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.\ncc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?\ncc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.\ncc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.\ncc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.\ncc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.\ncc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.\ncc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?\ncc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.\ncc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.\ncc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?\ncc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.\ncc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.\ncc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?\ncc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?\ncc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.\ncc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?\ncc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.\ncc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.\ncc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.\ncc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.\ncc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?\ncc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.\ncc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?\ncc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?\ncc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.\ncc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.\ncc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.\ncc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.\ncc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.\ncc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?\ncc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.\ncc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?\ncc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.\ncc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.\ncc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?\ncc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? \ncc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.\ncc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.\ncc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.\ncc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.\ncc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.\ncc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.\ncc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.\ncc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.\ncc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.\ncc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.\ncc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.\ncc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?\ncc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.\ncc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.\ncc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.\ncc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?\ncc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.\ncc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?\ncc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.\ncc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.\ncc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.\ncc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.\nR01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.\nR01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.\nR01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.\nR01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.\nR01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.\nR01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.\nR01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.\nR01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.\nR01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?\nR01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.\nR01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.\nR01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.\nR01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.\nR01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.\nR01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.\nR01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.\nR01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.\nR01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.\nR01:S02:T005 | Emily | Yes, please. I’d really appreciate that.\nR01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?\nR01:S02:T007 | Emily | If you don’t mind, that would be amazing.\nR01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.\nR01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.\nR01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.\nR01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?\nR01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.\nR01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.\nR01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.\nR01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.\nR01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?\nR01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.\nR01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.\nR01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.\nR01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.\nR01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.\nR01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.\nR01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.\nR01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.",
+      "prompt_sha256": "a0d831cd582b7b0d4e6b448abe6153fd550e1fc8770e02f189cd7a4018f71856",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary reason Emily felt anxious about calling James in the first conversation?",
+          "options": {
+            "A": "She thought James might be upset with her.",
+            "B": "She was nervous about driving long distances.",
+            "C": "She was afraid of flying.",
+            "D": "She was worried about her math class."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T003",
+              "cc-train-episode-218519:P01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's anxiety about calling James",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a reason Emily prefers driving over flying?",
+          "options": {
+            "A": "She finds it more relaxing.",
+            "B": "She is afraid of flying.",
+            "C": "She doesn't like the noise on planes.",
+            "D": "She thinks driving is faster."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T005",
+            "cc-train-episode-218519:P03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P02:T005",
+              "cc-train-episode-218519:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Emily's preference for driving over flying",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What event did Emily mention that occurred a few years after she was anxious about calling James?",
+          "options": {
+            "A": "She went swimming in the lake.",
+            "B": "She started a new job.",
+            "C": "She moved to a new city.",
+            "D": "She started driving long distances."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P04:T007",
+            "cc-train-episode-218519:P05:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P04:T007",
+              "cc-train-episode-218519:P05:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Timeline of events related to Emily's anxiety",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did James suggest to help Emily overcome her fear of being in the water?",
+          "options": {
+            "A": "He suggested she take a math class.",
+            "B": "He suggested she take swimming lessons with a professional instructor.",
+            "C": "He suggested she avoid the lake.",
+            "D": "He suggested she fly instead of drive."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T002",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T002",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's suggestion to help Emily with her fear of water",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following events did Emily and James discuss in the dialogue?",
+          "options": {
+            "A": "Emily's fear of flying",
+            "B": "Emily's job interview",
+            "C": "James's fear of math",
+            "D": "Emily's experience swimming in the lake",
+            "E": "James's fear of driving"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T005",
+            "cc-train-episode-218519:P04:T002",
+            "cc-train-episode-218519:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T003",
+              "cc-train-episode-218519:P02:T005",
+              "cc-train-episode-218519:P04:T002",
+              "cc-train-episode-218519:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I002",
+          "discriminative_variable": "Events discussed in the dialogue",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how James has supported Emily in the dialogue?",
+          "options": {
+            "A": "He helped her with math problems.",
+            "B": "He offered to drive her to her friend's house.",
+            "C": "He reassured her when she was anxious about calling him.",
+            "D": "He suggested she take swimming lessons.",
+            "E": "He helped her with her job interview."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T004",
+            "R01:S02:T002",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T004",
+              "R01:S02:T002",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I002",
+          "discriminative_variable": "James's acts of support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they were mentioned in the dialogue: (I1) Emily went swimming in the lake, (I2) Emily was anxious about calling James, (I3) Emily mentioned driving to her friend's house, (I4) James offered to help her with math.",
+          "options": {},
+          "items": {
+            "I1": "Emily went swimming in the lake",
+            "I2": "Emily was anxious about calling James",
+            "I3": "Emily mentioned driving to her friend's house",
+            "I4": "James offered to help her with math"
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T003",
+            "cc-train-episode-218519:P04:T007",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T003",
+              "cc-train-episode-218519:P02:T003",
+              "cc-train-episode-218519:P04:T007",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Timeline of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they were mentioned in the dialogue: (I1) Emily saw a woman in a white dress, (I2) Emily mentioned driving to her friend's house, (I3) Emily was nervous about calling James, (I4) James offered to help her with math.",
+          "options": {},
+          "items": {
+            "I1": "Emily saw a woman in a white dress",
+            "I2": "Emily mentioned driving to her friend's house",
+            "I3": "Emily was nervous about calling James",
+            "I4": "James offered to help her with math"
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T003",
+            "cc-train-episode-218519:P05:T001",
+            "R01:S03:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T003",
+              "cc-train-episode-218519:P02:T003",
+              "cc-train-episode-218519:P05:T001",
+              "R01:S03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "Timeline of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-218519-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"friendship support over time\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-218519:P03:T007\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-218519:P04:T007\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-218519:P05:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship support over time\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.\ncc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?\ncc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.\ncc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.\ncc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.\ncc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.\ncc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.\ncc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?\ncc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.\ncc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.\ncc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?\ncc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.\ncc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.\ncc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?\ncc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?\ncc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.\ncc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?\ncc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.\ncc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.\ncc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.\ncc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.\ncc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?\ncc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.\ncc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?\ncc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?\ncc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.\ncc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.\ncc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.\ncc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.\ncc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.\ncc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?\ncc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.\ncc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?\ncc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.\ncc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.\ncc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?\ncc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? \ncc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.\ncc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.\ncc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.\ncc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.\ncc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.\ncc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.\ncc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.\ncc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.\ncc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.\ncc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.\ncc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.\ncc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?\ncc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.\ncc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.\ncc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.\ncc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?\ncc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.\ncc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?\ncc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.\ncc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.\ncc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.\ncc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.\nR01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.\nR01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.\nR01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.\nR01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.\nR01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.\nR01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.\nR01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.\nR01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.\nR01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?\nR01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.\nR01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.\nR01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.\nR01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.\nR01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.\nR01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.\nR01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.\nR01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.\nR01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.\nR01:S02:T005 | Emily | Yes, please. I’d really appreciate that.\nR01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?\nR01:S02:T007 | Emily | If you don’t mind, that would be amazing.\nR01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.\nR01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.\nR01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.\nR01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?\nR01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.\nR01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.\nR01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.\nR01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.\nR01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?\nR01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.\nR01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.\nR01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.\nR01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.\nR01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.\nR01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.\nR01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.\nR01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.",
+      "prompt_sha256": "8fd2e5375015f7367732e6d01273dc0fa9dc2d3b2325c06566a85bd9f58aea5e",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "How did Emily's anxiety about calling James change over time?",
+          "options": {
+            "A": "It decreased as James consistently showed support and reassurance.",
+            "B": "It increased because James was not always available to talk.",
+            "C": "It remained the same throughout their conversations.",
+            "D": "It was never an issue because Emily never felt anxious."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T007",
+            "cc-train-episode-218519:P02:T015",
+            "cc-train-episode-218519:P05:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-218519:P05:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily felt anxious about calling James in the beginning?",
+          "options": {
+            "A": "She was afraid of being ignored or misunderstood.",
+            "B": "She was worried about her job interview.",
+            "C": "She was afraid of driving long distances.",
+            "D": "She was scared of the woman in the white dress."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P01:T003",
+              "cc-train-episode-218519:P02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following show how Emily's perception of James's support evolved over time?",
+          "options": {
+            "A": "Emily initially felt unsure if James would be available or upset with her.",
+            "B": "Emily later expressed gratitude for James's consistent presence and help.",
+            "C": "Emily became more confident in driving long distances due to James's support.",
+            "D": "Emily began to feel more comfortable in the water after James's encouragement.",
+            "E": "Emily started to feel more confident in math after James's help."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T007",
+            "cc-train-episode-218519:P05:T011",
+            "cc-train-episode-218519:P04:T007",
+            "cc-train-episode-218519:P05:T009",
+            "cc-train-episode-218519:P04:T005",
+            "cc-train-episode-218519:P04:T006",
+            "cc-train-episode-218519:P04:T007",
+            "R01:S02:T009",
+            "R01:S03:T005",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T007",
+              "cc-train-episode-218519:P02:T013",
+              "cc-train-episode-218519:P02:T015"
+            ],
+            "after_state": [
+              "cc-train-episode-218519:P05:T011",
+              "R01:S02:T009",
+              "R01:S03:T005",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": true
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the timeline of Emily's evolving anxiety and James's support.",
+          "options": {},
+          "items": {
+            "I1": "Emily was anxious about calling James due to fear of being upset or ignored.",
+            "I2": "Emily mentioned her fear of flying and driving long distances.",
+            "I3": "Emily expressed gratitude for James's support and help with math.",
+            "I4": "Emily felt scared when she saw a woman in a white dress and needed James's presence."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P03:T007",
+            "R01:S03:T005",
+            "R01:S01:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P03:T007"
+            ],
+            "after_state": [
+              "R01:S01:T001",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 3,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {
+          "multi_select": 1
+        },
+        "accepted": false,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-218519-contract_guided-repair-I003",
+    "repair_of": "cc-train-episode-218519-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_repair_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"friendship support over time\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-218519:P03:T007\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-218519:P04:T007\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-218519:P05:T011\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship support over time\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.\ncc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?\ncc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.\ncc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.\ncc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.\ncc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.\ncc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.\ncc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?\ncc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.\ncc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.\ncc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?\ncc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.\ncc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.\ncc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?\ncc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?\ncc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.\ncc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?\ncc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.\ncc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.\ncc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.\ncc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.\ncc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?\ncc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.\ncc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?\ncc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?\ncc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.\ncc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.\ncc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.\ncc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.\ncc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.\ncc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?\ncc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.\ncc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?\ncc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.\ncc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.\ncc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?\ncc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? \ncc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.\ncc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.\ncc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.\ncc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.\ncc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.\ncc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.\ncc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.\ncc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.\ncc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.\ncc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.\ncc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.\ncc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?\ncc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.\ncc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.\ncc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.\ncc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?\ncc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.\ncc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?\ncc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.\ncc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.\ncc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.\ncc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.\nR01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.\nR01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.\nR01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.\nR01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.\nR01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.\nR01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.\nR01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.\nR01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.\nR01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?\nR01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.\nR01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.\nR01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.\nR01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.\nR01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.\nR01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.\nR01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.\nR01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.\nR01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.\nR01:S02:T005 | Emily | Yes, please. I’d really appreciate that.\nR01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?\nR01:S02:T007 | Emily | If you don’t mind, that would be amazing.\nR01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.\nR01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.\nR01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.\nR01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?\nR01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.\nR01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.\nR01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.\nR01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.\nR01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?\nR01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.\nR01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.\nR01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.\nR01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.\nR01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.\nR01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.\nR01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.\nR01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.\nREPAIR THE FOLLOWING BATCH TO THE EXACT COUNTS AND STRUCTURAL SCHEMA. Preserve content where possible. SOURCE=contract_guided.\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"How did Emily's anxiety about calling James change over time?\", \"options\": {\"A\": \"It decreased as James consistently showed support and reassurance.\", \"B\": \"It increased because James was not always available to talk.\", \"C\": \"It remained the same throughout their conversations.\", \"D\": \"It was never an issue because Emily never felt anxious.\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"cc-train-episode-218519:P01:T007\", \"cc-train-episode-218519:P02:T015\", \"cc-train-episode-218519:P05:T011\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-218519:P01:T007\"], \"after_state\": [\"cc-train-episode-218519:P05:T011\"]}, \"reasoning_groups_used\": [\"before_state\", \"after_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship support over time\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"single_choice\", \"question\": \"What was the main reason Emily felt anxious about calling James in the beginning?\", \"options\": {\"A\": \"She was afraid of being ignored or misunderstood.\", \"B\": \"She was worried about her job interview.\", \"C\": \"She was afraid of driving long distances.\", \"D\": \"She was scared of the woman in the white dress.\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"cc-train-episode-218519:P01:T001\", \"cc-train-episode-218519:P01:T003\", \"cc-train-episode-218519:P02:T013\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-218519:P01:T001\", \"cc-train-episode-218519:P01:T003\", \"cc-train-episode-218519:P02:T013\"]}, \"reasoning_groups_used\": [\"before_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship support over time\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"multi_select\", \"question\": \"Which of the following show how Emily's perception of James's support evolved over time?\", \"options\": {\"A\": \"Emily initially felt unsure if James would be available or upset with her.\", \"B\": \"Emily later expressed gratitude for James's consistent presence and help.\", \"C\": \"Emily became more confident in driving long distances due to James's support.\", \"D\": \"Emily began to feel more comfortable in the water after James's encouragement.\", \"E\": \"Emily started to feel more confident in math after James's help.\"}, \"correct_option\": \"B\", \"gold\": [\"A\", \"B\", \"D\", \"E\"], \"evidence_refs\": [\"cc-train-episode-218519:P01:T007\", \"cc-train-episode-218519:P05:T011\", \"cc-train-episode-218519:P04:T007\", \"cc-train-episode-218519:P05:T009\", \"cc-train-episode-218519:P04:T005\", \"cc-train-episode-218519:P04:T006\", \"cc-train-episode-218519:P04:T007\", \"R01:S02:T009\", \"R01:S03:T005\", \"R01:S03:T011\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-218519:P01:T007\", \"cc-train-episode-218519:P02:T013\", \"cc-train-episode-218519:P02:T015\"], \"after_state\": [\"cc-train-episode-218519:P05:T011\", \"R01:S02:T009\", \"R01:S03:T005\", \"R01:S03:T011\"]}, \"reasoning_groups_used\": [\"before_state\", \"after_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship support over time\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}, {\"question_type\": \"ordering\", \"question\": \"Order the following events in the timeline of Emily's evolving anxiety and James's support.\", \"options\": {\"I1\": \"Emily was anxious about calling James due to fear of being upset or ignored.\", \"I2\": \"Emily mentioned her fear of flying and driving long distances.\", \"I3\": \"Emily expressed gratitude for James's support and help with math.\", \"I4\": \"Emily felt scared when she saw a woman in a white dress and needed James's presence.\"}, \"correct_option\": \"I1,I2,I3,I4\", \"gold\": [\"I1\", \"I2\", \"I3\", \"I4\"], \"evidence_refs\": [\"cc-train-episode-218519:P01:T001\", \"cc-train-episode-218519:P03:T007\", \"R01:S03:T005\", \"R01:S01:T001\"], \"evidence_groups\": {\"before_state\": [\"cc-train-episode-218519:P01:T001\", \"cc-train-episode-218519:P03:T007\"], \"after_state\": [\"R01:S01:T001\", \"R01:S03:T005\"]}, \"reasoning_groups_used\": [\"before_state\", \"after_state\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"friendship support over time\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}",
+      "prompt_sha256": "71f4a8098507afd81114fe067a1f857baae26fe60737e7710baf0425ee1c753d",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "How did Emily's anxiety about calling James change over time?",
+          "options": {
+            "A": "It decreased as James consistently showed support and reassurance.",
+            "B": "It increased because James was not always available to talk.",
+            "C": "It remained the same throughout their conversations.",
+            "D": "It was never an issue because Emily never felt anxious."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T007",
+            "cc-train-episode-218519:P02:T015",
+            "cc-train-episode-218519:P05:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-218519:P05:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was the main reason Emily felt anxious about calling James in the beginning?",
+          "options": {
+            "A": "She was afraid of being ignored or misunderstood.",
+            "B": "She was worried about her job interview.",
+            "C": "She was afraid of driving long distances.",
+            "D": "She was scared of the woman in the white dress."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P01:T003",
+            "cc-train-episode-218519:P02:T013"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P01:T003",
+              "cc-train-episode-218519:P02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following show how Emily's perception of James's support evolved over time?",
+          "options": {
+            "A": "Emily initially felt unsure if James would be available or upset with her.",
+            "B": "Emily later expressed gratitude for James's consistent presence and help.",
+            "C": "Emily became more confident in driving long distances due to James's support.",
+            "D": "Emily began to feel more comfortable in the water after James's encouragement.",
+            "E": "Emily started to feel more confident in math after James's help."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T007",
+            "cc-train-episode-218519:P05:T011",
+            "cc-train-episode-218519:P04:T007",
+            "cc-train-episode-218519:P05:T009",
+            "R01:S03:T005",
+            "R01:S03:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T007",
+              "cc-train-episode-218519:P04:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-218519:P05:T011",
+              "R01:S03:T005",
+              "R01:S03:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the timeline of Emily's evolving anxiety and James's support.",
+          "options": {},
+          "items": {
+            "I1": "Emily was anxious about calling James due to fear of being upset or ignored.",
+            "I2": "Emily mentioned her fear of flying and driving long distances.",
+            "I3": "Emily expressed gratitude for James's support and help with math.",
+            "I4": "Emily felt scared when she saw a woman in a white dress and needed James's presence."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P03:T007",
+            "R01:S01:T001",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P03:T007"
+            ],
+            "after_state": [
+              "R01:S01:T001",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "friendship support over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    },
+    "repair_raw_sha256": "af9a63786e791fbf6467f8356bae588195d00a17a8ccc4d2aaeb8c8b20e57e72"
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-218519-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"temporal_evolution\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-218519:P01:T001 | Emily | Hey, it's me. I know we talked about catching up today, but I'm feeling really anxious about calling you.\ncc-train-episode-218519:P01:T002 | James | Hey, don't worry about it! What's making you anxious?\ncc-train-episode-218519:P01:T003 | Emily | I don't know, I just feel like you might not pick up or that you're upset with me about something.\ncc-train-episode-218519:P01:T004 | James | I can assure you, I am not upset with you about anything. And if I don't pick up, it's probably because I can't at the moment. It's all good.\ncc-train-episode-218519:P01:T005 | Emily | Thanks, I needed to hear that. I don't know why I get so anxious about these kinds of things.\ncc-train-episode-218519:P01:T006 | James | It's okay, we all have our triggers. Just take some deep breaths and remember I'm always here to talk.\ncc-train-episode-218519:P01:T007 | Emily | Yeah, you're right. Thanks for being such a supportive friend.\ncc-train-episode-218519:P01:T008 | James | No problem, we all need someone to lean on sometimes. So, what did you want to catch up about today? Any news to share?\ncc-train-episode-218519:P01:T009 | Emily | Actually, yeah! Remember that project we worked on in our history class last semester? I'm using some of the research we did for it in a job interview tomorrow.\ncc-train-episode-218519:P01:T010 | James | Wow, that's great to hear! You'll have to tell me how it goes.\ncc-train-episode-218519:P01:T011 | Emily | Absolutely, thanks for always being interested in what I'm up to. How about you, any exciting things going on?\ncc-train-episode-218519:P01:T012 | James | Not much, just trying to get through this semester. But speaking of history class, did you hear about the group project we're doing next month? I think we should start brainstorming ideas soon.\ncc-train-episode-218519:P01:T013 | Emily | Oh right, I almost forgot about that. Yeah, let's definitely start thinking about it. I'm looking forward to working with you again.\ncc-train-episode-218519:P02:T001 | Emily | Hey, how's it going?\ncc-train-episode-218519:P02:T002 | James | Good, thanks. How about you?\ncc-train-episode-218519:P02:T003 | Emily | Not too bad. I'm actually driving to my friend's house right now.\ncc-train-episode-218519:P02:T004 | James | Oh cool, how far away is it?\ncc-train-episode-218519:P02:T005 | Emily | A few hours, actually. I don't like flying, so I always just drive.\ncc-train-episode-218519:P02:T006 | James | That's understandable. I get a little nervous on planes too.\ncc-train-episode-218519:P02:T007 | Emily | Yeah, it's just not my thing. But I'm always a little nervous driving long distances too. You never know what could happen on the road.\ncc-train-episode-218519:P02:T008 | James | That's true, but as long as you take your time and stay safe, everything should be okay.\ncc-train-episode-218519:P02:T009 | Emily | Definitely. I always make sure to take frequent breaks and stay alert. But enough about me, how's everything going with you?\ncc-train-episode-218519:P02:T010 | James | Not too bad. Just been busy with work and school. But overall, things are pretty good.\ncc-train-episode-218519:P02:T011 | Emily | That's great to hear. Hey, do you remember a few weeks ago when I was feeling really anxious about calling you?\ncc-train-episode-218519:P02:T012 | James | Oh yeah, I remember that. What was that all about?\ncc-train-episode-218519:P02:T013 | Emily | Honestly, I'm not sure. I just felt like maybe I had done something to upset you and I didn't want to make things worse.\ncc-train-episode-218519:P02:T014 | James | No, I don't remember anything like that. But I appreciate you reaching out and checking in with me.\ncc-train-episode-218519:P02:T015 | Emily | Of course. I just wanted to make sure everything was okay between us.\ncc-train-episode-218519:P02:T016 | James | Yeah, everything's good. No need to worry.\ncc-train-episode-218519:P03:T001 | Emily | I went for a swim in the lake today.\ncc-train-episode-218519:P03:T002 | James | That sounds refreshing. How was the water?\ncc-train-episode-218519:P03:T003 | Emily | It was cold at first, but I got used to it. It felt amazing to swim and be surrounded by nature.\ncc-train-episode-218519:P03:T004 | James | I bet it was a nice break from driving, huh?\ncc-train-episode-218519:P03:T005 | Emily | Yeah, I don't mind driving, but it can get tiring after a while. I remember driving to my friend's house a few years ago. It took me a few hours, but I got there safely.\ncc-train-episode-218519:P03:T006 | James | That's good to hear. I'm not a big fan of flying either, so I understand why you would choose to drive.\ncc-train-episode-218519:P03:T007 | Emily | Yeah, flying can be stressful for me. But it's been a while since we talked about my fear of flying. Do you remember when I was anxious about calling you a few weeks ago?\ncc-train-episode-218519:P03:T008 | James | Oh yeah, I remember. But don't worry, I'm always here to pick up the phone and talk. Is there anything else on your mind? \ncc-train-episode-218519:P03:T009 | Emily | No, I just wanted to catch up and chat about my day. Thanks for being there for me, it means a lot.\ncc-train-episode-218519:P04:T001 | Emily | , is everything okay? You seem troubled.\ncc-train-episode-218519:P04:T002 | James | To be honest, I'm struggling in my math class. I just don't understand some of the concepts.\ncc-train-episode-218519:P04:T003 | Emily | Don't worry, I'm here to help. Let's go over some of your math problems together.\ncc-train-episode-218519:P04:T004 | James | Thank you so much,. I really appreciate it.\ncc-train-episode-218519:P04:T005 | Emily | Of course, we all need a little help sometimes. Remember when I was anxious about calling you a few years ago? You were there for me and helped calm my nerves.\ncc-train-episode-218519:P04:T006 | James | Yeah, I do remember that. And then a couple of weeks later we talked about how you preferred driving instead of flying to your friend's house.\ncc-train-episode-218519:P04:T007 | Emily | Exactly. And a few years after that we talked about how I went swimming in the lake.\ncc-train-episode-218519:P04:T008 | James | Yeah, it's crazy how time flies. But I'm so grateful we're still here for each other.\ncc-train-episode-218519:P04:T009 | Emily | Me too. And now let's focus on your math problems. Show me what you're struggling with and we'll tackle it together.\ncc-train-episode-218519:P05:T001 | Emily | I was walking down the street earlier and saw a woman in a white dress. She had long black hair and was looking right at me. I got scared and ran home.\ncc-train-episode-218519:P05:T002 | James | That sounds terrifying! Did you recognize her?\ncc-train-episode-218519:P05:T003 | Emily | No, I've never seen her before. It was like she was just standing there waiting for me to pass by.\ncc-train-episode-218519:P05:T004 | James | Maybe she was lost or needed help. Or maybe she just happened to be standing there and wasn't really looking at you.\ncc-train-episode-218519:P05:T005 | Emily | I don't know, it just felt really creepy.\ncc-train-episode-218519:P05:T006 | James | I understand. Do you want me to come over and stay with you for a bit?\ncc-train-episode-218519:P05:T007 | Emily | That would be really great, thanks. It reminded me of that time when I went swimming in the lake a few years ago.\ncc-train-episode-218519:P05:T008 | James | Oh yeah, I remember when you told me about that. You love swimming, right?\ncc-train-episode-218519:P05:T009 | Emily | Yeah, I do. It's just something about being in the water that feels so good. But that time, I felt like something was pulling me under and I got really scared.\ncc-train-episode-218519:P05:T010 | James | That sounds rough. But you made it through, right? And you even got better at math with my help a couple of years ago.\ncc-train-episode-218519:P05:T011 | Emily | That's true. Sometimes it just takes a little push from someone else to get through tough situations. Thanks for always being there for me.\ncc-train-episode-218519:P05:T012 | James | Of course, that's what friends are for. And if you ever need anything in the future, don't hesitate to reach out.\nR01:S01:T001 | James | Hey, Emily. I'm here now. I heard what happened, and I'm really glad I could come over.\nR01:S01:T002 | Emily | Thanks, James. I didn't think I'd feel this relieved, but I do. It's just... I don't know how to explain it.\nR01:S01:T003 | James | You don't have to explain it. I'm here to listen if you want to talk, or just sit with you if that's what you need.\nR01:S01:T004 | Emily | I think I need to sit with you for a while. It's been a long day, and I just want to feel safe.\nR01:S01:T005 | James | Of course. I brought some tea, if you want it. It might help you relax a bit.\nR01:S01:T006 | Emily | That would be nice. I've been so on edge since I saw her.\nR01:S01:T007 | James | I get it. That kind of thing can really mess with your head. I'm not going anywhere, so take your time.\nR01:S01:T008 | Emily | You're so good to me, James. I don't know what I'd do without you.\nR01:S01:T009 | James | You'd be fine. But I'm glad I can be here for you. Let's just sit in silence for a while, okay?\nR01:S01:T010 | Emily | Yeah, that sounds good. I just need to feel... grounded.\nR01:S01:T011 | James | I can do that. I'll sit here with you until you're ready to talk or until you feel better.\nR01:S01:T012 | Emily | Thanks. I think I just needed someone to be here, even if I can't explain what happened.\nR01:S01:T013 | James | You don't have to. I'm just glad I could be that person for you. We can talk about anything you want later.\nR01:S01:T014 | Emily | I appreciate that. Just knowing you're here is enough for now.\nR01:S02:T001 | Emily | I’ve been trying to get better at swimming, but I still feel really nervous when I’m in the water.\nR01:S02:T002 | James | Maybe you could take a lesson with a professional instructor? They can help you build confidence step by step.\nR01:S02:T003 | Emily | That sounds like a good idea. I’ve never had formal lessons before, so I’m not sure where to start.\nR01:S02:T004 | James | There’s a community center nearby that offers beginner classes. I can help you look up the schedule if you want.\nR01:S02:T005 | Emily | Yes, please. I’d really appreciate that.\nR01:S02:T006 | James | Let me check my phone. Oh, they have a session starting next week. Would you like me to sign you up?\nR01:S02:T007 | Emily | If you don’t mind, that would be amazing.\nR01:S02:T008 | James | Done. You’re all set for your first lesson on Thursday at 3 PM.\nR01:S02:T009 | Emily | Thank you, James. I feel more hopeful about getting better now.\nR01:S02:T010 | James | You’ll do great, Emily. Just take it one step at a time.\nR01:S03:T001 | Emily | Hey, James. I was thinking about what you said earlier. Maybe we can meet this Saturday afternoon to go over your math problems?\nR01:S03:T002 | James | Saturday afternoon? That sounds perfect. I can get my notes ready and bring them over.\nR01:S03:T003 | Emily | Great. I'll make sure I'm free then. I can help you work through the stuff you're struggling with.\nR01:S03:T004 | James | Thanks, Emily. I really appreciate you offering to help. I'm not great at math, and it's been stressing me out.\nR01:S03:T005 | Emily | I know. You're not alone in this. I remember when I was nervous about calling you a few years ago, and you helped me through that.\nR01:S03:T006 | James | Yeah, and now you're helping me. It's kind of a full circle moment, isn't it?\nR01:S03:T007 | Emily | It is. I think we both need a little support now and then. Saturday afternoon it is then.\nR01:S03:T008 | James | Saturday afternoon it is. I'll bring my notes, and we can go over them together. I'm looking forward to it.\nR01:S03:T009 | Emily | Me too. I think it will help you feel more confident in your class. You're doing great, James.\nR01:S03:T010 | James | Thanks, Emily. I don't know what I'd do without you. You're always there for me.\nR01:S03:T011 | Emily | That's what friends are for. I'm glad I can be there for you, just like you've always been there for me.\nR01:S03:T012 | James | You're right. I'm lucky to have you. I'll see you Saturday, then.\nR01:S03:T013 | Emily | See you Saturday. I'll bring some snacks, just in case we get hungry while we work.\nR01:S03:T014 | James | That's a great idea. I'll bring the notes, and you bring the snacks. Sounds like a plan.",
+      "prompt_sha256": "42fe2958acfc973b38b657dbfd1ff27c5eb7653edcf5a7a7d72029be8b5d8708",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "When did Emily first express anxiety about calling James?",
+          "options": {
+            "A": "A few years ago",
+            "B": "A few weeks ago",
+            "C": "Last semester",
+            "D": "Next month"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "time of anxiety expression",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the reason Emily gave for preferring driving over flying?",
+          "options": {
+            "A": "She enjoys the scenery",
+            "B": "She doesn't like planes",
+            "C": "She is afraid of traffic",
+            "D": "She is a professional driver"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T005",
+            "cc-train-episode-218519:P03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P02:T005",
+              "cc-train-episode-218519:P03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "preference for driving over flying",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What event did Emily mention that happened a few years after she was anxious about calling James?",
+          "options": {
+            "A": "She went for a swim in the lake",
+            "B": "She drove to her friend's house",
+            "C": "She saw a woman in a white dress",
+            "D": "She started a new job"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P04:T007",
+            "cc-train-episode-218519:P05:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P04:T007",
+              "cc-train-episode-218519:P05:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event after anxiety about calling",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Emily say she needed to feel after seeing the woman in the white dress?",
+          "options": {
+            "A": "A sense of adventure",
+            "B": "A sense of safety",
+            "C": "A sense of accomplishment",
+            "D": "A sense of freedom"
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T010",
+            "R01:S01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T010",
+              "R01:S01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "need after a scary event",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following events did Emily mention in the context of time evolution?",
+          "options": {
+            "A": "She was anxious about calling James a few weeks ago",
+            "B": "She drove to her friend's house a few years ago",
+            "C": "She went swimming in the lake a few years ago",
+            "D": "She saw a woman in a white dress last week",
+            "E": "She was nervous about driving long distances a few years ago"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T011",
+            "cc-train-episode-218519:P03:T005",
+            "cc-train-episode-218519:P04:T007",
+            "cc-train-episode-218519:P05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P02:T011",
+              "cc-train-episode-218519:P03:T005",
+              "cc-train-episode-218519:P04:T007",
+              "cc-train-episode-218519:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "events mentioned with time references",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following did James offer to help with?",
+          "options": {
+            "A": "Emily's math class",
+            "B": "Emily's fear of flying",
+            "C": "Emily's job interview",
+            "D": "Emily's history class project",
+            "E": "Emily's swimming lessons"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T002",
+            "R01:S03:T001",
+            "cc-train-episode-218519:P01:T009",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T002",
+              "R01:S03:T001",
+              "cc-train-episode-218519:P01:T009",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "help offered over time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they were mentioned in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily was anxious about calling James",
+            "I2": "Emily went for a swim in the lake",
+            "I3": "Emily drove to her friend's house",
+            "I4": "Emily saw a woman in a white dress"
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P01:T001",
+            "cc-train-episode-218519:P03:T005",
+            "cc-train-episode-218519:P05:T001",
+            "cc-train-episode-218519:P02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P01:T001",
+              "cc-train-episode-218519:P03:T005",
+              "cc-train-episode-218519:P02:T003",
+              "cc-train-episode-218519:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily said she needed to feel grounded.",
+            "I2": "James offered to help Emily with her math class.",
+            "I3": "Emily mentioned she was driving to her friend's house.",
+            "I4": "James said he was glad to be there for Emily."
+          },
+          "correct_option": null,
+          "gold": [
+            "I3",
+            "I2",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-218519:P02:T003",
+            "R01:S02:T002",
+            "R01:S01:T010",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-218519:P02:T003",
+              "R01:S02:T002",
+              "R01:S01:T010",
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

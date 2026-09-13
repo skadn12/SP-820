@@ -1,0 +1,138 @@
+ROLE: H4 hybrid QA mining free-exploration generator.
+Generate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.
+Explore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.
+Do not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.
+Answers must be unique, distractors plausible, and the question must not copy an option verbatim.
+Record hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.
+Return JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.
+INTENT LABEL ONLY:
+{"intent_id": "I001", "intent_type": "state_transition"}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": ["valid-turn-ref"], "evidence_groups": {"evidence": ["valid-turn-ref"]}, "reasoning_groups_used": ["..."], "hypothesized_reasoning_type": "causal|temporal|decision|multi-hop|unknown", "intent_reference": "I001", "discriminative_variable": "...", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-231899:P01:T001 | Micah | Hey there, I wanted to tell you something exciting. I created my own blog recently where I write about personal finance and investing.
+cc-train-episode-231899:P01:T002 | Phoenix | Wow, that's great! What inspired you to start writing about those topics on your blog?
+cc-train-episode-231899:P01:T003 | Micah | Well, I have always been interested in managing my finances and investments. Plus, I thought it would be helpful to share my knowledge and experiences with others.
+cc-train-episode-231899:P01:T004 | Phoenix | That's a great idea. Have you thought about monetizing your blog in any way?
+cc-train-episode-231899:P01:T005 | Micah | Yes, actually. I just set up a PayPal account so that people can donate money to me if they find my content valuable.
+cc-train-episode-231899:P01:T006 | Phoenix | That's smart. Do you plan on trying to make a living solely from your blog?
+cc-train-episode-231899:P01:T007 | Micah | While it would be nice, I don't think that's realistic at this point. But even if I can make a little bit of extra income from it, that would be a nice bonus.
+cc-train-episode-231899:P01:T008 | Phoenix | That's a good mindset to have. I'm sure your readers appreciate the valuable advice and insights you offer on your blog.
+cc-train-episode-231899:P01:T009 | Micah | Thanks! And hey, speaking of finance, have you made any progress on your own financial goals that we talked about last time?
+cc-train-episode-231899:P01:T010 | Phoenix | Yes, actually. I've started following some of your advice and have been putting more money into my savings account. It's a slow process, but I finally feel like I'm taking control of my finances. Thanks for the help!
+cc-train-episode-231899:P01:T011 | Micah | No problem, always happy to help out a friend. Let me know if you have any other questions or need any more advice.
+cc-train-episode-231899:P02:T001 | Micah | Hey there, Phoenix! How's it going?
+cc-train-episode-231899:P02:T002 | Phoenix | Not bad, thanks. How about you?
+cc-train-episode-231899:P02:T003 | Micah | I'm doing really well. I wanted to talk to you about something that's been on my mind. 
+cc-train-episode-231899:P02:T004 | Phoenix | Okay, sure. What's up?
+cc-train-episode-231899:P02:T005 | Micah | I was really moved when I saw how much you love music. You always seem to be so passionate about it, and it's clear that it's something that means a lot to you. 
+cc-train-episode-231899:P02:T006 | Phoenix | Yeah, music has always been a huge part of my life. It's a way for me to express myself and connect with others. 
+cc-train-episode-231899:P02:T007 | Micah | I wanted to encourage that passion of yours, so I decided to buy you a new guitar. I hope that you like it and that it helps you continue to pursue your love of music. 
+cc-train-episode-231899:P02:T008 | Phoenix | Wow, that's really kind of you. I don't even know what to say. Thank you so much. It means a lot to me. 
+cc-train-episode-231899:P02:T009 | Micah | Of course! You deserve it, and I know that you'll put it to good use. Maybe you could even play a song for me sometime? 
+cc-train-episode-231899:P02:T010 | Phoenix | Absolutely! I'd love to. Maybe we could even jam together sometime. 
+cc-train-episode-231899:P02:T011 | Micah | That sounds like a great idea! I'm looking forward to it. It's always nice to share our passions with others. 
+cc-train-episode-231899:P02:T012 | Phoenix | Yeah, for sure. Speaking of passions, how's your blog going? I remember you were telling me about it last time we talked. 
+cc-train-episode-231899:P02:T013 | Micah | It's actually been going really well! I've had quite a few people reach out to me and tell me that they've found my advice helpful. And I even got a few donations on my PayPal account the other day. It's been really encouraging. 
+cc-train-episode-231899:P02:T014 | Phoenix | That's awesome! I'm so glad to hear that. Keep up the good work. 
+cc-train-episode-231899:P02:T015 | Micah | Thanks, I will! And thanks again for being such a great neighbor and friend. I really appreciate it. 
+cc-train-episode-231899:P02:T016 | Phoenix | Of course, anytime. That's what neighbors are for, right?
+cc-train-episode-231899:P03:T001 | Micah | Hey there, how's it going?
+cc-train-episode-231899:P03:T002 | Phoenix | Hey, I'm doing well. How about you?
+cc-train-episode-231899:P03:T003 | Micah | I'm good. I just wanted to thank you for coming to my blog launch party. It really meant a lot to have you there.
+cc-train-episode-231899:P03:T004 | Phoenix | Of course! I'm happy for you and I'm excited to read your posts.
+cc-train-episode-231899:P03:T005 | Micah | Thanks, I appreciate it. So, I wanted to talk to you about something else. Remember how you mentioned your love for music a while back?
+cc-train-episode-231899:P03:T006 | Phoenix | Yeah, I remember. What about it?
+cc-train-episode-231899:P03:T007 | Micah | Well, I wanted to do something nice for you to encourage your passion. So I bought you a new guitar.
+cc-train-episode-231899:P03:T008 | Phoenix | Wow, really? That's incredibly kind of you. Thank you so much!
+cc-train-episode-231899:P03:T009 | Micah | Of course, you deserve it. You're always such a good friend to me, and I wanted to show my appreciation for you.
+cc-train-episode-231899:P03:T010 | Phoenix | That means a lot to me, thank you. Speaking of friendship, I wanted to tell you how much I appreciate yours. You always make me feel included and valued.
+cc-train-episode-231899:P03:T011 | Micah | Thank you, that's really sweet of you to say. I'm glad that I can be there for you when you need me.
+cc-train-episode-231899:P03:T012 | Phoenix | You definitely are. You're a great friend.
+cc-train-episode-231899:P03:T013 | Micah | So are you. Do you want to hang out sometime this week?
+cc-train-episode-231899:P03:T014 | Phoenix | Sure, that sounds like a plan. Maybe we can even jam on our guitars together!
+cc-train-episode-231899:P03:T015 | Micah | That sounds perfect. Let's do it.
+cc-train-episode-231899:P04:T001 | Micah | Sorry about that, my mom gets really upset when I leave the door open.
+cc-train-episode-231899:P04:T002 | Phoenix | It's alright, I'll just grab a blanket. So, how have you been?
+cc-train-episode-231899:P04:T003 | Micah | I've been good, still working on my blog about personal finance and investing. How about you, still playing guitar?
+cc-train-episode-231899:P04:T004 | Phoenix | Yes, I am. Actually, that guitar you got me a couple of years back is still my favorite one to play.
+cc-train-episode-231899:P04:T005 | Micah | I'm glad to hear that. You know, I've been thinking about starting a YouTube channel to go along with my blog. Do you have any experience with video editing?
+cc-train-episode-231899:P04:T006 | Phoenix | Actually, I do. I've been making videos of myself playing guitar and posting them online. I could help you out with that if you want.
+cc-train-episode-231899:P04:T007 | Micah | That would be amazing, thank you. It's great that we can support each other in our passions.
+cc-train-episode-231899:P04:T008 | Phoenix | Definitely. And by the way, thanks again for that guitar. It's been a big inspiration for me and has helped me become a better musician.
+cc-train-episode-231899:P04:T009 | Micah | Of course, I knew how much you loved music and wanted to encourage that. That's what friends are for, right?
+cc-train-episode-231899:P05:T001 | Micah | Hey, I wanted to talk to you about something.
+cc-train-episode-231899:P05:T002 | Phoenix | Sure, what's up?
+cc-train-episode-231899:P05:T003 | Micah | I've been thinking a lot lately about wanting to be more independent.
+cc-train-episode-231899:P05:T004 | Phoenix | That's great! What do you mean by that exactly?
+cc-train-episode-231899:P05:T005 | Micah | Well, I want to start doing things on my own without relying on others. Like, getting around by myself without always needing someone to give me a ride.
+cc-train-episode-231899:P05:T006 | Phoenix | I understand. Is there anything I can do to help?
+cc-train-episode-231899:P05:T007 | Micah | Actually, I wanted to start taking the bus or maybe even looking into getting my own car.
+cc-train-episode-231899:P05:T008 | Phoenix | That's a big step, but I'm sure you can do it. It'll give you a sense of accomplishment to be able to do things on your own.
+cc-train-episode-231899:P05:T009 | Micah | That's exactly what I was thinking. Plus, I feel like I've been relying on others for too long and it's time for me to take charge of my own life.
+cc-train-episode-231899:P05:T010 | Phoenix | I totally get that. It's important to have that level of independence.
+cc-train-episode-231899:P05:T011 | Micah | Yeah, and it'll also make me feel like I have more control over my own schedule and what I want to do with my time.
+cc-train-episode-231899:P05:T012 | Phoenix | I can see how that would be important. Do you need any help figuring out how to use the bus routes or researching some car options?
+cc-train-episode-231899:P05:T013 | Micah | Actually, that would be really helpful. Thanks for being supportive and encouraging me to make this change.
+cc-train-episode-231899:P05:T014 | Phoenix | Of course! That's what friends are for. And remember, if you ever need a ride or anything, I'm always here for you.
+cc-train-episode-231899:P05:T015 | Micah | I appreciate that. You've always been such a great friend to me.
+cc-train-episode-231899:P05:T016 | Phoenix | Same to you, Micah. It's been amazing to see how much you've grown and become more independent over the years.
+cc-train-episode-231899:P05:T017 | Micah | Thanks, Phoenix. It means a lot to have your support.
+R01:S01:T001 | Phoenix | Hey, Micah. I was just thinking about that YouTube channel you mentioned. How's the footage coming along for your first video?
+R01:S01:T002 | Micah | It's actually ready! I recorded a short intro explaining the blog and some tips on budgeting. I'm excited to see how it turns out with your help.
+R01:S01:T003 | Phoenix | Great! Let me know when you're ready to send it over. I'll get started right away.
+R01:S01:T004 | Micah | I just sent it to you. I hope it's not too rough. I'm still learning how to present things on camera.
+R01:S01:T005 | Phoenix | No worries, it's all part of the process. I'll make sure it's polished and ready for upload.
+R01:S01:T006 | Micah | Thanks, Phoenix. I really appreciate you taking the time to help me out with this.
+R01:S01:T007 | Phoenix | Of course! I'm glad we can support each other like this. Let me watch it now.
+R01:S01:T008 | Micah | I'm going to go grab a snack while you work on it. Feel free to ask if you need anything.
+R01:S01:T009 | Phoenix | Will do. I'll let you know when I'm done with the first edit. Maybe we can review it together?
+R01:S01:T010 | Micah | That would be awesome. I'd love to see what you come up with and give you my thoughts too.
+R01:S01:T011 | Phoenix | I think you'll be really happy with it. I added some background music and cleaned up the audio a bit.
+R01:S01:T012 | Micah | That's perfect! I was worried about the sound quality. You're a lifesaver.
+R01:S01:T013 | Phoenix | You're welcome. I'm just getting started, but I'm already looking forward to working on more videos with you.
+R01:S01:T014 | Micah | Me too. This is going to be a great way to grow the blog and connect with people even more.
+R01:S01:T015 | Phoenix | Alright, I've finished the first edit. The video looks good, and I think it's ready for upload. Let me know when you're free to review it together.
+R01:S01:T016 | Micah | I'm free right now! Let me hop back over. I can't wait to see it.
+R01:S01:T017 | Phoenix | I'll put it on the screen. Let me know when you're ready to start the review.
+R01:S01:T018 | Micah | I'm ready. Let's take a look!
+R01:S01:T019 | Phoenix | Okay, here it is. I think it's a solid start, and I'm happy with how it turned out.
+R01:S01:T020 | Micah | Wow, Phoenix, it's amazing! The music and visuals really complement each other. I'm impressed with how you've put it all together.
+R01:S01:T021 | Phoenix | Thanks, Micah. I'm glad you like it. I'm excited to see how the audience responds.
+R01:S01:T022 | Micah | Me too. This is going to be a hit!
+R01:S02:T001 | Micah | Hey, I've been thinking about how to take my blog to the next level, and I think a live Q&A session would be a great way to do it.
+R01:S02:T002 | Phoenix | That sounds like a cool idea. You could answer questions in real time and make it more personal for your readers.
+R01:S02:T003 | Micah | Exactly. I want to give them a chance to ask me anything about personal finance or investing. It'll help build a stronger connection.
+R01:S02:T004 | Phoenix | I'm sure they'd love that. When are you planning to do it?
+R01:S02:T005 | Micah | I was thinking maybe next Tuesday. I need to set a time and make sure I can be available.
+R01:S02:T006 | Phoenix | That's a solid date. I'll keep an eye out for the announcement.
+R01:S02:T007 | Micah | I just posted the announcement on my blog and social media. I'm setting it for 7 PM next Tuesday.
+R01:S02:T008 | Phoenix | Nice! I hope it goes well. You've got a lot of people interested in what you have to say.
+R01:S02:T009 | Micah | Thanks, Phoenix. I'm a bit nervous, but I'm also really excited. It's a new challenge.
+R01:S02:T010 | Phoenix | You've got this. I've seen how much you've grown with your blog, and this is just another step forward.
+R01:S02:T011 | Micah | I'm going to start preparing some notes and common questions I might get. I want to make sure I'm ready.
+R01:S02:T012 | Phoenix | That's smart. You could even do a quick run-through with me before the session if you want.
+R01:S02:T013 | Micah | I might take you up on that. It would be good to have someone to bounce ideas off of.
+R01:S02:T014 | Phoenix | Absolutely. I'm here for you, and I'm sure your audience will be too.
+R01:S03:T001 | Phoenix | Hey, Micah. I just finished recording a video of me playing a song on the guitar you gave me. I thought you'd want to see it.
+R01:S03:T002 | Micah | That's amazing, Phoenix. I'm going to watch it right now. I can't wait to see how you're doing with it.
+R01:S03:T003 | Phoenix | I hope you like it. I tried to play something that's meaningful to me, and I added some visuals of the guitar and my setup.
+R01:S03:T004 | Micah | You're really making the most of it. I can see how much you've been practicing. It's beautiful.
+R01:S03:T005 | Phoenix | Thank you so much. I've been working on it a lot, and I really appreciate your support.
+R01:S03:T006 | Micah | You're very welcome. I knew you'd make the most of it. I'm so proud of you.
+R01:S03:T007 | Phoenix | I'm glad you think so. I've been thinking about posting it online, but I wanted to get your feedback first.
+R01:S03:T008 | Micah | I'd be happy to give you feedback. Let me watch it again and take some notes.
+R01:S03:T009 | Phoenix | Take your time. I just wanted to share it with you before I post it anywhere else.
+R01:S03:T010 | Micah | That's really thoughtful of you. I'm going to give you some detailed thoughts once I've watched it.
+R01:S03:T011 | Phoenix | I can't wait to hear what you think. It's always good to have someone who knows what they're doing give you a hand.
+R01:S03:T012 | Micah | You're doing great, Phoenix. I think your video will be really inspiring to others who are into music.
+R01:S03:T013 | Phoenix | Thanks, Micah. I hope it helps people feel motivated to pursue their own passions, just like you've done with your blog.
+R01:S03:T014 | Micah | I'm going to watch it again now. I'll let you know what I think soon.
+R01:S03:T015 | Micah | Hey, Phoenix. I watched your video again, and I have some thoughts to share.
+R01:S03:T016 | Phoenix | Great! I'm all ears. What did you think?
+R01:S03:T017 | Micah | Your performance was really smooth, and the visuals added a nice touch. I think it's going to resonate well with people.
+R01:S03:T018 | Phoenix | That means a lot, Micah. I'm glad you saw the effort I put into it.
+R01:S03:T019 | Micah | I did. I think you're on the right track. Maybe consider adding some captions or text overlays to highlight the key points of the song.
+R01:S03:T020 | Phoenix | That's a great suggestion. I'll add those and make a few other tweaks before posting it.
+R01:S03:T021 | Micah | Perfect. I can't wait to see the final version.
+R01:S03:T022 | Phoenix | Thanks for the feedback, Micah. I'll send you the final version once it's done.

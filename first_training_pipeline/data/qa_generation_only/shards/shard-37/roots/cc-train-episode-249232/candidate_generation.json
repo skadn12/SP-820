@@ -1,0 +1,2131 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-249232-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-249232:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-249232:P03:T008\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-249232:P05:T003\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-249232:P01:T001 | Emily | I have to say, my intelligence has definitely helped me climb the ranks in this company.\ncc-train-episode-249232:P01:T002 | David | I can see that. You always seem to understand new concepts quickly.\ncc-train-episode-249232:P01:T003 | Emily | Yes, and that's why I've been promoted so many times in such a short amount of time.\ncc-train-episode-249232:P01:T004 | David | Well, it's not just your intelligence. You also work hard and are a great leader.\ncc-train-episode-249232:P01:T005 | Emily | Thank you, I appreciate that. But I do think my intelligence gives me an advantage.\ncc-train-episode-249232:P01:T006 | David | I don't doubt that. But there are plenty of intelligent people who don't achieve as much success as you have in their careers.\ncc-train-episode-249232:P01:T007 | Emily | That's true. It's all about how you use your strengths and skills to your advantage.\ncc-train-episode-249232:P01:T008 | David | Absolutely. And I've learned a lot from watching you use your strengths to lead our team.\ncc-train-episode-249232:P01:T009 | Emily | That means a lot, thank you. It's important to recognize and utilize our strengths in the workplace.\ncc-train-episode-249232:P02:T001 | David | Hey, have you heard? I'm going on holiday to the beach next week!\ncc-train-episode-249232:P02:T002 | Emily | Really? That sounds amazing! Which beach are you going to?\ncc-train-episode-249232:P02:T003 | David | I'm going to Bali, actually. I can't wait to just relax and soak up the sun.\ncc-train-episode-249232:P02:T004 | Emily | That sounds like my kind of vacation. You know, I love the beach too. Do you think there's any chance I could join you?\ncc-train-episode-249232:P02:T005 | David | Oh, I don't know. It's kind of a trip for my family and friends. I'm not sure how that would work.\ncc-train-episode-249232:P02:T006 | Emily | That's okay, I understand. Maybe we can plan a beach trip together sometime in the future?\ncc-train-episode-249232:P02:T007 | David | Yeah, that would be great! I'm sure we could find a time that works. \ncc-train-episode-249232:P02:T008 | Emily | Awesome, I'll start looking into some destinations. By the way, have you ever been to Hawaii?\ncc-train-episode-249232:P02:T009 | David | No, I haven't. But it's definitely on my travel list. You've been there before, right?\ncc-train-episode-249232:P02:T010 | Emily | Yeah, a few years ago. It was incredible. The beaches there are unlike any other I've seen.\ncc-train-episode-249232:P02:T011 | David | That sounds amazing. Maybe Hawaii can be our next beach adventure!\ncc-train-episode-249232:P03:T001 | Emily | I just can't stop thinking about him. He was everything I thought I wanted in a partner.\ncc-train-episode-249232:P03:T002 | David | I'm so sorry, Emily. Breakups are never easy. Would you like to talk about it?\ncc-train-episode-249232:P03:T003 | Emily | I don't even know where to start. I just feel so sad and alone.\ncc-train-episode-249232:P03:T004 | David | Have you been taking care of yourself? Going out, seeing friends, doing things you enjoy?\ncc-train-episode-249232:P03:T005 | Emily | Not really. I've just been moping around at home.\ncc-train-episode-249232:P03:T006 | David | Maybe you should take some time off and do something fun for yourself. Like a trip to the beach, for example.\ncc-train-episode-249232:P03:T007 | Emily | That's not a bad idea. I do love the beach. Hey, do you still have plans to go there soon?\ncc-train-episode-249232:P03:T008 | David | Yeah, I'm leaving next week. Why don't you come with me? It could be a nice change of scenery.\ncc-train-episode-249232:P03:T009 | Emily | That sounds perfect. I could definitely use a break from all of this. Thank you for inviting me, David.\ncc-train-episode-249232:P03:T010 | David | Of course, anytime. And maybe while we're there, you can talk to me more about what's been on your mind. Sometimes it helps to just get things off your chest.\ncc-train-episode-249232:P04:T001 | Emily | I finally found my calling in life and I'm so happy about it.\ncc-train-episode-249232:P04:T002 | David | That's great to hear! What made you decide to become a doctor?\ncc-train-episode-249232:P04:T003 | Emily | Well, after going through my own struggles and healing myself, I realized that I wanted to help others do the same. There's no better feeling than knowing you've made a positive impact on someone's life.\ncc-train-episode-249232:P04:T004 | David | That's a noble profession for sure. It takes a lot of dedication and hard work.\ncc-train-episode-249232:P04:T005 | Emily | Yes, it definitely does. It's been a challenging journey but it's also been incredibly rewarding.\ncc-train-episode-249232:P04:T006 | David | I'm sure it has been. It's amazing to see you pursuing your passion and making a difference in people's lives.\ncc-train-episode-249232:P04:T007 | Emily | Thank you, I appreciate that. It's something I've always been interested in, and I'm glad I finally took the leap and pursued it.\ncc-train-episode-249232:P04:T008 | David | It takes a lot of courage to follow your dreams, but it seems like it's paid off for you. I'm proud of you!\ncc-train-episode-249232:P04:T009 | Emily | Thanks, it means a lot to hear that from you. I'm happy with where I am in life right now, and I just hope I can continue to have a positive impact on those around me.\ncc-train-episode-249232:P05:T001 | Emily | You know what? I've always been confident in myself.\ncc-train-episode-249232:P05:T002 | David | Yeah, I've noticed that about you. It's a great quality to have.\ncc-train-episode-249232:P05:T003 | Emily | Thanks! It's just important to me to know my worth and not be afraid to show it.\ncc-train-episode-249232:P05:T004 | David | Absolutely. Confidence can take you far in life.\ncc-train-episode-249232:P05:T005 | Emily | Speaking of which, remember when we talked about me becoming a doctor?\ncc-train-episode-249232:P05:T006 | David | Of course! Did you end up pursuing that career?\ncc-train-episode-249232:P05:T007 | Emily | Yes, I did. It was definitely a challenge, but I love being able to help others and make a difference in their lives.\ncc-train-episode-249232:P05:T008 | David | That's amazing! You've always been so intelligent and compassionate, so it's no surprise that you're excelling in your career.\ncc-train-episode-249232:P05:T009 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-249232:P05:T010 | David | So, what's next for you in your career?\ncc-train-episode-249232:P05:T011 | Emily | I'm considering specializing in a certain area, but I'm still exploring my options. The possibilities are endless, and I love that about my career.\ncc-train-episode-249232:P05:T012 | David | That's great! Keep striving for your goals, you're truly an inspiration.\nR01:S01:T001 | David | So, you mentioned you're considering specializing in a certain area. I'm curious, what's on your mind now?\nR01:S01:T002 | Emily | Actually, I've narrowed it down to pediatric care. I think I want to focus on that.\nR01:S01:T003 | David | Pediatric care? That's a big decision. Why that field specifically?\nR01:S01:T004 | Emily | I've always felt a strong connection to children. They're so resilient, and it's rewarding to help them and their families through tough times.\nR01:S01:T005 | David | That's a beautiful reason. I can see how your compassion would shine in that role.\nR01:S01:T006 | Emily | Yeah, I think I'd be really good at it. Plus, I remember how much I needed support during my own healing journey, and I want to be that support for others.\nR01:S01:T007 | David | You're already doing that, Emily. Just by being there for your friends and even for me.\nR01:S01:T008 | Emily | Thank you, David. I know I'm lucky to have people like you in my life.\nR01:S01:T009 | David | So, are you going to apply for any pediatric programs soon?\nR01:S01:T010 | Emily | I'm looking into a few options. I want to make sure I choose the right path.\nR01:S01:T011 | David | That's smart. You're not rushing into it. I admire your thoughtfulness.\nR01:S01:T012 | Emily | I do want to be sure. It's a big step, but I feel ready for it.\nR01:S01:T013 | David | You've always been ready for challenges. I have no doubt you'll excel in that specialty.\nR01:S01:T014 | Emily | I hope so. I just know that this is where I'm meant to be.\nR01:S01:T015 | Emily | I think I'll start applying next week. There's a program at the local university that seems perfect for me.\nR01:S01:T016 | David | That sounds like a great plan. I'm sure you'll do amazing there.\nR01:S01:T017 | Emily | Thanks, David. I'm really excited about this next step.\nR01:S01:T018 | David | You deserve all the excitement. Pediatric care is such an important field, and you're going to make a difference.\nR01:S02:T001 | Emily | I'm really excited about the trip, David. I haven't been to Bali before, but I've heard it's stunning.\nR01:S02:T002 | David | I've already booked a flight and a hotel for you. Everything's set for when you're ready to go.\nR01:S02:T003 | Emily | You did? That's amazing. I didn't expect you to go through the trouble of booking for me.\nR01:S02:T004 | David | It's the least I can do. You've been through a lot lately, and I think this trip will do you some good.\nR01:S02:T005 | Emily | I really appreciate that. I think I need this more than I realized.\nR01:S02:T006 | David | I'm glad. I've been meaning to take some time off, and it'll be nice to have someone to talk to while I'm there.\nR01:S02:T007 | Emily | You know I'm always here for you, David. This is going to be a great way to recharge.\nR01:S02:T008 | David | Exactly. I'm going to make sure we have time to relax and also to talk about whatever's on your mind.\nR01:S02:T009 | Emily | That means a lot. I think I'll be able to sort through some things with your help.\nR01:S02:T010 | David | You're not alone in this, Emily. I'm here for you, no matter what.\nR01:S02:T011 | Emily | Thank you. I'm really looking forward to it. It's going to be a much-needed escape.\nR01:S02:T012 | David | I'm sure it will. I'll send you the details of the flight and hotel as soon as I get them.\nR01:S02:T013 | Emily | Please do. I'll start packing right away. I can't wait to see the beaches and just be away from everything.\nR01:S02:T014 | David | You're going to love it. I promise you'll come back feeling refreshed and ready for anything.\nR01:S03:T001 | David | So, what do you think about going to Hawaii next? I've never been, but I'd love to see it with you.\nR01:S03:T002 | Emily | I'd be up for that. I can help you research the best times to go and what to expect.\nR01:S03:T003 | David | That would be great. I'm not sure when I can go, but I'm definitely interested.\nR01:S03:T004 | Emily | I can look into flight deals and maybe even some local guides or recommendations.\nR01:S03:T005 | David | You're a lifesaver, Emily. I'll take whatever you find.\nR01:S03:T006 | Emily | I think we should check travel forums too. They often have tips about the best seasons to visit.\nR01:S03:T007 | David | Yeah, that makes sense. I don't want to miss the best weather or events.\nR01:S03:T008 | Emily | I remember the beaches in Hawaii were so different from anywhere else I've been. It's a place that feels like paradise.\nR01:S03:T009 | David | I can't wait to see that. Maybe we can even plan a few activities there.\nR01:S03:T010 | Emily | Absolutely. I can help you find some good spots for snorkeling or hiking.\nR01:S03:T011 | David | That sounds perfect. I'm really looking forward to this, Emily.\nR01:S03:T012 | Emily | Me too. It'll be nice to have a trip planned that we can both enjoy.\nR01:S03:T013 | David | I'm glad you're excited. I'll start looking into dates and let you know when I can go.\nR01:S03:T014 | Emily | I'll be ready. Just promise me we'll take a lot of pictures and enjoy every moment.",
+      "prompt_sha256": "4e690380e619dc508ced4e2c6950a9f1d11f6104775224e6d36aae51156226e0",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily feels confident about her career path?",
+          "options": {
+            "A": "She has always been confident in herself and values knowing her worth.",
+            "B": "She is going on a trip to Bali with David.",
+            "C": "She is planning to specialize in pediatric care.",
+            "D": "She is considering a new destination for a future trip."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P05:T003",
+            "R01:S01:T014"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P05:T003"
+            ],
+            "after_state": [
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily is excited about her future?",
+          "options": {
+            "A": "She is considering specializing in pediatric care.",
+            "B": "She is going on a trip to Bali with David.",
+            "C": "She is planning a future trip to Hawaii with David.",
+            "D": "She is confident in her abilities and career choices.",
+            "E": "She is looking into new travel destinations."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S03:T001",
+            "R01:S01:T014"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "R01:S01:T002",
+              "R01:S01:T014",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions her confidence in herself.",
+            "I2": "David invites Emily to join him on a trip to Bali.",
+            "I3": "Emily discusses her decision to specialize in pediatric care.",
+            "I4": "David expresses admiration for Emily's career choice."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P05:T001",
+            "cc-train-episode-249232:P03:T008",
+            "R01:S01:T002",
+            "R01:S01:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P05:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-249232:P03:T008"
+            ],
+            "after_state": [
+              "R01:S01:T002",
+              "R01:S01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents a transition in Emily's state of mind?",
+          "options": {
+            "A": "She transitions from being sad and alone to feeling confident and excited about her future.",
+            "B": "She transitions from being busy at work to taking a vacation.",
+            "C": "She transitions from being unsure about her career to being certain about it.",
+            "D": "She transitions from being focused on her work to being focused on travel."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P03:T003",
+            "R01:S01:T014",
+            "R01:S02:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P03:T003"
+            ],
+            "after_state": [
+              "R01:S01:T014",
+              "R01:S02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-249232-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-249232:P01:T001 | Emily | I have to say, my intelligence has definitely helped me climb the ranks in this company.\ncc-train-episode-249232:P01:T002 | David | I can see that. You always seem to understand new concepts quickly.\ncc-train-episode-249232:P01:T003 | Emily | Yes, and that's why I've been promoted so many times in such a short amount of time.\ncc-train-episode-249232:P01:T004 | David | Well, it's not just your intelligence. You also work hard and are a great leader.\ncc-train-episode-249232:P01:T005 | Emily | Thank you, I appreciate that. But I do think my intelligence gives me an advantage.\ncc-train-episode-249232:P01:T006 | David | I don't doubt that. But there are plenty of intelligent people who don't achieve as much success as you have in their careers.\ncc-train-episode-249232:P01:T007 | Emily | That's true. It's all about how you use your strengths and skills to your advantage.\ncc-train-episode-249232:P01:T008 | David | Absolutely. And I've learned a lot from watching you use your strengths to lead our team.\ncc-train-episode-249232:P01:T009 | Emily | That means a lot, thank you. It's important to recognize and utilize our strengths in the workplace.\ncc-train-episode-249232:P02:T001 | David | Hey, have you heard? I'm going on holiday to the beach next week!\ncc-train-episode-249232:P02:T002 | Emily | Really? That sounds amazing! Which beach are you going to?\ncc-train-episode-249232:P02:T003 | David | I'm going to Bali, actually. I can't wait to just relax and soak up the sun.\ncc-train-episode-249232:P02:T004 | Emily | That sounds like my kind of vacation. You know, I love the beach too. Do you think there's any chance I could join you?\ncc-train-episode-249232:P02:T005 | David | Oh, I don't know. It's kind of a trip for my family and friends. I'm not sure how that would work.\ncc-train-episode-249232:P02:T006 | Emily | That's okay, I understand. Maybe we can plan a beach trip together sometime in the future?\ncc-train-episode-249232:P02:T007 | David | Yeah, that would be great! I'm sure we could find a time that works. \ncc-train-episode-249232:P02:T008 | Emily | Awesome, I'll start looking into some destinations. By the way, have you ever been to Hawaii?\ncc-train-episode-249232:P02:T009 | David | No, I haven't. But it's definitely on my travel list. You've been there before, right?\ncc-train-episode-249232:P02:T010 | Emily | Yeah, a few years ago. It was incredible. The beaches there are unlike any other I've seen.\ncc-train-episode-249232:P02:T011 | David | That sounds amazing. Maybe Hawaii can be our next beach adventure!\ncc-train-episode-249232:P03:T001 | Emily | I just can't stop thinking about him. He was everything I thought I wanted in a partner.\ncc-train-episode-249232:P03:T002 | David | I'm so sorry, Emily. Breakups are never easy. Would you like to talk about it?\ncc-train-episode-249232:P03:T003 | Emily | I don't even know where to start. I just feel so sad and alone.\ncc-train-episode-249232:P03:T004 | David | Have you been taking care of yourself? Going out, seeing friends, doing things you enjoy?\ncc-train-episode-249232:P03:T005 | Emily | Not really. I've just been moping around at home.\ncc-train-episode-249232:P03:T006 | David | Maybe you should take some time off and do something fun for yourself. Like a trip to the beach, for example.\ncc-train-episode-249232:P03:T007 | Emily | That's not a bad idea. I do love the beach. Hey, do you still have plans to go there soon?\ncc-train-episode-249232:P03:T008 | David | Yeah, I'm leaving next week. Why don't you come with me? It could be a nice change of scenery.\ncc-train-episode-249232:P03:T009 | Emily | That sounds perfect. I could definitely use a break from all of this. Thank you for inviting me, David.\ncc-train-episode-249232:P03:T010 | David | Of course, anytime. And maybe while we're there, you can talk to me more about what's been on your mind. Sometimes it helps to just get things off your chest.\ncc-train-episode-249232:P04:T001 | Emily | I finally found my calling in life and I'm so happy about it.\ncc-train-episode-249232:P04:T002 | David | That's great to hear! What made you decide to become a doctor?\ncc-train-episode-249232:P04:T003 | Emily | Well, after going through my own struggles and healing myself, I realized that I wanted to help others do the same. There's no better feeling than knowing you've made a positive impact on someone's life.\ncc-train-episode-249232:P04:T004 | David | That's a noble profession for sure. It takes a lot of dedication and hard work.\ncc-train-episode-249232:P04:T005 | Emily | Yes, it definitely does. It's been a challenging journey but it's also been incredibly rewarding.\ncc-train-episode-249232:P04:T006 | David | I'm sure it has been. It's amazing to see you pursuing your passion and making a difference in people's lives.\ncc-train-episode-249232:P04:T007 | Emily | Thank you, I appreciate that. It's something I've always been interested in, and I'm glad I finally took the leap and pursued it.\ncc-train-episode-249232:P04:T008 | David | It takes a lot of courage to follow your dreams, but it seems like it's paid off for you. I'm proud of you!\ncc-train-episode-249232:P04:T009 | Emily | Thanks, it means a lot to hear that from you. I'm happy with where I am in life right now, and I just hope I can continue to have a positive impact on those around me.\ncc-train-episode-249232:P05:T001 | Emily | You know what? I've always been confident in myself.\ncc-train-episode-249232:P05:T002 | David | Yeah, I've noticed that about you. It's a great quality to have.\ncc-train-episode-249232:P05:T003 | Emily | Thanks! It's just important to me to know my worth and not be afraid to show it.\ncc-train-episode-249232:P05:T004 | David | Absolutely. Confidence can take you far in life.\ncc-train-episode-249232:P05:T005 | Emily | Speaking of which, remember when we talked about me becoming a doctor?\ncc-train-episode-249232:P05:T006 | David | Of course! Did you end up pursuing that career?\ncc-train-episode-249232:P05:T007 | Emily | Yes, I did. It was definitely a challenge, but I love being able to help others and make a difference in their lives.\ncc-train-episode-249232:P05:T008 | David | That's amazing! You've always been so intelligent and compassionate, so it's no surprise that you're excelling in your career.\ncc-train-episode-249232:P05:T009 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-249232:P05:T010 | David | So, what's next for you in your career?\ncc-train-episode-249232:P05:T011 | Emily | I'm considering specializing in a certain area, but I'm still exploring my options. The possibilities are endless, and I love that about my career.\ncc-train-episode-249232:P05:T012 | David | That's great! Keep striving for your goals, you're truly an inspiration.\nR01:S01:T001 | David | So, you mentioned you're considering specializing in a certain area. I'm curious, what's on your mind now?\nR01:S01:T002 | Emily | Actually, I've narrowed it down to pediatric care. I think I want to focus on that.\nR01:S01:T003 | David | Pediatric care? That's a big decision. Why that field specifically?\nR01:S01:T004 | Emily | I've always felt a strong connection to children. They're so resilient, and it's rewarding to help them and their families through tough times.\nR01:S01:T005 | David | That's a beautiful reason. I can see how your compassion would shine in that role.\nR01:S01:T006 | Emily | Yeah, I think I'd be really good at it. Plus, I remember how much I needed support during my own healing journey, and I want to be that support for others.\nR01:S01:T007 | David | You're already doing that, Emily. Just by being there for your friends and even for me.\nR01:S01:T008 | Emily | Thank you, David. I know I'm lucky to have people like you in my life.\nR01:S01:T009 | David | So, are you going to apply for any pediatric programs soon?\nR01:S01:T010 | Emily | I'm looking into a few options. I want to make sure I choose the right path.\nR01:S01:T011 | David | That's smart. You're not rushing into it. I admire your thoughtfulness.\nR01:S01:T012 | Emily | I do want to be sure. It's a big step, but I feel ready for it.\nR01:S01:T013 | David | You've always been ready for challenges. I have no doubt you'll excel in that specialty.\nR01:S01:T014 | Emily | I hope so. I just know that this is where I'm meant to be.\nR01:S01:T015 | Emily | I think I'll start applying next week. There's a program at the local university that seems perfect for me.\nR01:S01:T016 | David | That sounds like a great plan. I'm sure you'll do amazing there.\nR01:S01:T017 | Emily | Thanks, David. I'm really excited about this next step.\nR01:S01:T018 | David | You deserve all the excitement. Pediatric care is such an important field, and you're going to make a difference.\nR01:S02:T001 | Emily | I'm really excited about the trip, David. I haven't been to Bali before, but I've heard it's stunning.\nR01:S02:T002 | David | I've already booked a flight and a hotel for you. Everything's set for when you're ready to go.\nR01:S02:T003 | Emily | You did? That's amazing. I didn't expect you to go through the trouble of booking for me.\nR01:S02:T004 | David | It's the least I can do. You've been through a lot lately, and I think this trip will do you some good.\nR01:S02:T005 | Emily | I really appreciate that. I think I need this more than I realized.\nR01:S02:T006 | David | I'm glad. I've been meaning to take some time off, and it'll be nice to have someone to talk to while I'm there.\nR01:S02:T007 | Emily | You know I'm always here for you, David. This is going to be a great way to recharge.\nR01:S02:T008 | David | Exactly. I'm going to make sure we have time to relax and also to talk about whatever's on your mind.\nR01:S02:T009 | Emily | That means a lot. I think I'll be able to sort through some things with your help.\nR01:S02:T010 | David | You're not alone in this, Emily. I'm here for you, no matter what.\nR01:S02:T011 | Emily | Thank you. I'm really looking forward to it. It's going to be a much-needed escape.\nR01:S02:T012 | David | I'm sure it will. I'll send you the details of the flight and hotel as soon as I get them.\nR01:S02:T013 | Emily | Please do. I'll start packing right away. I can't wait to see the beaches and just be away from everything.\nR01:S02:T014 | David | You're going to love it. I promise you'll come back feeling refreshed and ready for anything.\nR01:S03:T001 | David | So, what do you think about going to Hawaii next? I've never been, but I'd love to see it with you.\nR01:S03:T002 | Emily | I'd be up for that. I can help you research the best times to go and what to expect.\nR01:S03:T003 | David | That would be great. I'm not sure when I can go, but I'm definitely interested.\nR01:S03:T004 | Emily | I can look into flight deals and maybe even some local guides or recommendations.\nR01:S03:T005 | David | You're a lifesaver, Emily. I'll take whatever you find.\nR01:S03:T006 | Emily | I think we should check travel forums too. They often have tips about the best seasons to visit.\nR01:S03:T007 | David | Yeah, that makes sense. I don't want to miss the best weather or events.\nR01:S03:T008 | Emily | I remember the beaches in Hawaii were so different from anywhere else I've been. It's a place that feels like paradise.\nR01:S03:T009 | David | I can't wait to see that. Maybe we can even plan a few activities there.\nR01:S03:T010 | Emily | Absolutely. I can help you find some good spots for snorkeling or hiking.\nR01:S03:T011 | David | That sounds perfect. I'm really looking forward to this, Emily.\nR01:S03:T012 | Emily | Me too. It'll be nice to have a trip planned that we can both enjoy.\nR01:S03:T013 | David | I'm glad you're excited. I'll start looking into dates and let you know when I can go.\nR01:S03:T014 | Emily | I'll be ready. Just promise me we'll take a lot of pictures and enjoy every moment.",
+      "prompt_sha256": "06604a6bf8b1e972c558b8e5de23ef2caec0e5fc4cac6f50d9fc4aab4bbd6b1e",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily chose to specialize in pediatric care?",
+          "options": {
+            "A": "She felt a strong connection to children and their families.",
+            "B": "She wanted to travel to Bali and Hawaii.",
+            "C": "She was inspired by David's advice.",
+            "D": "She needed a break from her current job."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S01:T004"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "specialization choice",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S01:T004"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason David gave for believing Emily would excel in her career?",
+          "options": {
+            "A": "Her intelligence.",
+            "B": "Her compassion.",
+            "C": "Her ability to work hard.",
+            "D": "Her love for the beach."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S01:T008",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S01:T008",
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S01:T007",
+            "R01:S01:T008",
+            "R01:S01:T013"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "career success factors",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S01:T007",
+            "R01:S01:T008",
+            "R01:S01:T013"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gave for being excited about the trip to Bali?",
+          "options": {
+            "A": "She loves the beach.",
+            "B": "She wants to relax and recharge.",
+            "C": "She wants to talk to David about her personal life.",
+            "D": "She wants to research pediatric programs.",
+            "E": "She needs a break from her recent breakup."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T005",
+            "R01:S02:T008",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T001",
+              "R01:S02:T005",
+              "R01:S02:T008",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S02:T001",
+            "R01:S02:T005",
+            "R01:S02:T008",
+            "R01:S02:T009"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "excitement for the trip",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S02:T001",
+            "R01:S02:T005",
+            "R01:S02:T008",
+            "R01:S02:T009"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily and David plan to do during their trip to Bali?",
+          "options": {
+            "A": "Relax and soak up the sun.",
+            "B": "Go snorkeling.",
+            "C": "Talk about personal matters.",
+            "D": "Attend a pediatric training program.",
+            "E": "Explore the local culture."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S02:T008",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S02:T008",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S02:T003",
+            "R01:S02:T008",
+            "R01:S02:T013"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "trip planning",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S02:T003",
+            "R01:S02:T008",
+            "R01:S02:T013"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she's considering specializing in pediatric care.",
+            "I2": "David invites Emily to join him on his trip to Bali.",
+            "I3": "Emily accepts the invitation and starts packing.",
+            "I4": "David promises to send her the flight and hotel details."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T010",
+            "R01:S02:T008",
+            "R01:S02:T013",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T010",
+              "R01:S02:T008",
+              "R01:S02:T013",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S01:T010",
+            "R01:S02:T008",
+            "R01:S02:T013",
+            "R01:S02:T012"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S01:T010",
+            "R01:S02:T008",
+            "R01:S02:T013",
+            "R01:S02:T012"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "David says he's going on holiday to Bali.",
+            "I2": "Emily asks if she can join David on the trip.",
+            "I3": "David says it's a trip for his family and friends.",
+            "I4": "Emily says she hasn't been to Bali before but heard it's stunning."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S02:T001",
+            "R01:S02:T004",
+            "R01:S02:T005",
+            "R01:S02:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T001",
+              "R01:S02:T004",
+              "R01:S02:T005",
+              "R01:S02:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S02:T001",
+            "R01:S02:T004",
+            "R01:S02:T005",
+            "R01:S02:T001"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "dialogue sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S02:T001",
+            "R01:S02:T004",
+            "R01:S02:T005",
+            "R01:S02:T001"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does David suggest Emily do to help her with her career decision?",
+          "options": {
+            "A": "Take a trip to the beach.",
+            "B": "Talk to her friends.",
+            "C": "Apply for a program at the local university.",
+            "D": "Take some time off from work."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S02:T006"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "career decision support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S02:T006"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason David gave for believing Emily would be a good doctor?",
+          "options": {
+            "A": "Her intelligence.",
+            "B": "Her compassion.",
+            "C": "Her ability to lead.",
+            "D": "Her love for the beach."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S01:T008",
+            "R01:S01:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S01:T008",
+              "R01:S01:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "R01:S01:T007",
+            "R01:S01:T008",
+            "R01:S01:T013"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "qualities of a good doctor",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "R01:S01:T007",
+            "R01:S01:T008",
+            "R01:S01:T013"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 1,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-249232-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"emotional recovery\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-249232:P03:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-249232:P03:T008\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-249232:P03:T010\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"emotional recovery\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-249232:P01:T001 | Emily | I have to say, my intelligence has definitely helped me climb the ranks in this company.\ncc-train-episode-249232:P01:T002 | David | I can see that. You always seem to understand new concepts quickly.\ncc-train-episode-249232:P01:T003 | Emily | Yes, and that's why I've been promoted so many times in such a short amount of time.\ncc-train-episode-249232:P01:T004 | David | Well, it's not just your intelligence. You also work hard and are a great leader.\ncc-train-episode-249232:P01:T005 | Emily | Thank you, I appreciate that. But I do think my intelligence gives me an advantage.\ncc-train-episode-249232:P01:T006 | David | I don't doubt that. But there are plenty of intelligent people who don't achieve as much success as you have in their careers.\ncc-train-episode-249232:P01:T007 | Emily | That's true. It's all about how you use your strengths and skills to your advantage.\ncc-train-episode-249232:P01:T008 | David | Absolutely. And I've learned a lot from watching you use your strengths to lead our team.\ncc-train-episode-249232:P01:T009 | Emily | That means a lot, thank you. It's important to recognize and utilize our strengths in the workplace.\ncc-train-episode-249232:P02:T001 | David | Hey, have you heard? I'm going on holiday to the beach next week!\ncc-train-episode-249232:P02:T002 | Emily | Really? That sounds amazing! Which beach are you going to?\ncc-train-episode-249232:P02:T003 | David | I'm going to Bali, actually. I can't wait to just relax and soak up the sun.\ncc-train-episode-249232:P02:T004 | Emily | That sounds like my kind of vacation. You know, I love the beach too. Do you think there's any chance I could join you?\ncc-train-episode-249232:P02:T005 | David | Oh, I don't know. It's kind of a trip for my family and friends. I'm not sure how that would work.\ncc-train-episode-249232:P02:T006 | Emily | That's okay, I understand. Maybe we can plan a beach trip together sometime in the future?\ncc-train-episode-249232:P02:T007 | David | Yeah, that would be great! I'm sure we could find a time that works. \ncc-train-episode-249232:P02:T008 | Emily | Awesome, I'll start looking into some destinations. By the way, have you ever been to Hawaii?\ncc-train-episode-249232:P02:T009 | David | No, I haven't. But it's definitely on my travel list. You've been there before, right?\ncc-train-episode-249232:P02:T010 | Emily | Yeah, a few years ago. It was incredible. The beaches there are unlike any other I've seen.\ncc-train-episode-249232:P02:T011 | David | That sounds amazing. Maybe Hawaii can be our next beach adventure!\ncc-train-episode-249232:P03:T001 | Emily | I just can't stop thinking about him. He was everything I thought I wanted in a partner.\ncc-train-episode-249232:P03:T002 | David | I'm so sorry, Emily. Breakups are never easy. Would you like to talk about it?\ncc-train-episode-249232:P03:T003 | Emily | I don't even know where to start. I just feel so sad and alone.\ncc-train-episode-249232:P03:T004 | David | Have you been taking care of yourself? Going out, seeing friends, doing things you enjoy?\ncc-train-episode-249232:P03:T005 | Emily | Not really. I've just been moping around at home.\ncc-train-episode-249232:P03:T006 | David | Maybe you should take some time off and do something fun for yourself. Like a trip to the beach, for example.\ncc-train-episode-249232:P03:T007 | Emily | That's not a bad idea. I do love the beach. Hey, do you still have plans to go there soon?\ncc-train-episode-249232:P03:T008 | David | Yeah, I'm leaving next week. Why don't you come with me? It could be a nice change of scenery.\ncc-train-episode-249232:P03:T009 | Emily | That sounds perfect. I could definitely use a break from all of this. Thank you for inviting me, David.\ncc-train-episode-249232:P03:T010 | David | Of course, anytime. And maybe while we're there, you can talk to me more about what's been on your mind. Sometimes it helps to just get things off your chest.\ncc-train-episode-249232:P04:T001 | Emily | I finally found my calling in life and I'm so happy about it.\ncc-train-episode-249232:P04:T002 | David | That's great to hear! What made you decide to become a doctor?\ncc-train-episode-249232:P04:T003 | Emily | Well, after going through my own struggles and healing myself, I realized that I wanted to help others do the same. There's no better feeling than knowing you've made a positive impact on someone's life.\ncc-train-episode-249232:P04:T004 | David | That's a noble profession for sure. It takes a lot of dedication and hard work.\ncc-train-episode-249232:P04:T005 | Emily | Yes, it definitely does. It's been a challenging journey but it's also been incredibly rewarding.\ncc-train-episode-249232:P04:T006 | David | I'm sure it has been. It's amazing to see you pursuing your passion and making a difference in people's lives.\ncc-train-episode-249232:P04:T007 | Emily | Thank you, I appreciate that. It's something I've always been interested in, and I'm glad I finally took the leap and pursued it.\ncc-train-episode-249232:P04:T008 | David | It takes a lot of courage to follow your dreams, but it seems like it's paid off for you. I'm proud of you!\ncc-train-episode-249232:P04:T009 | Emily | Thanks, it means a lot to hear that from you. I'm happy with where I am in life right now, and I just hope I can continue to have a positive impact on those around me.\ncc-train-episode-249232:P05:T001 | Emily | You know what? I've always been confident in myself.\ncc-train-episode-249232:P05:T002 | David | Yeah, I've noticed that about you. It's a great quality to have.\ncc-train-episode-249232:P05:T003 | Emily | Thanks! It's just important to me to know my worth and not be afraid to show it.\ncc-train-episode-249232:P05:T004 | David | Absolutely. Confidence can take you far in life.\ncc-train-episode-249232:P05:T005 | Emily | Speaking of which, remember when we talked about me becoming a doctor?\ncc-train-episode-249232:P05:T006 | David | Of course! Did you end up pursuing that career?\ncc-train-episode-249232:P05:T007 | Emily | Yes, I did. It was definitely a challenge, but I love being able to help others and make a difference in their lives.\ncc-train-episode-249232:P05:T008 | David | That's amazing! You've always been so intelligent and compassionate, so it's no surprise that you're excelling in your career.\ncc-train-episode-249232:P05:T009 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-249232:P05:T010 | David | So, what's next for you in your career?\ncc-train-episode-249232:P05:T011 | Emily | I'm considering specializing in a certain area, but I'm still exploring my options. The possibilities are endless, and I love that about my career.\ncc-train-episode-249232:P05:T012 | David | That's great! Keep striving for your goals, you're truly an inspiration.\nR01:S01:T001 | David | So, you mentioned you're considering specializing in a certain area. I'm curious, what's on your mind now?\nR01:S01:T002 | Emily | Actually, I've narrowed it down to pediatric care. I think I want to focus on that.\nR01:S01:T003 | David | Pediatric care? That's a big decision. Why that field specifically?\nR01:S01:T004 | Emily | I've always felt a strong connection to children. They're so resilient, and it's rewarding to help them and their families through tough times.\nR01:S01:T005 | David | That's a beautiful reason. I can see how your compassion would shine in that role.\nR01:S01:T006 | Emily | Yeah, I think I'd be really good at it. Plus, I remember how much I needed support during my own healing journey, and I want to be that support for others.\nR01:S01:T007 | David | You're already doing that, Emily. Just by being there for your friends and even for me.\nR01:S01:T008 | Emily | Thank you, David. I know I'm lucky to have people like you in my life.\nR01:S01:T009 | David | So, are you going to apply for any pediatric programs soon?\nR01:S01:T010 | Emily | I'm looking into a few options. I want to make sure I choose the right path.\nR01:S01:T011 | David | That's smart. You're not rushing into it. I admire your thoughtfulness.\nR01:S01:T012 | Emily | I do want to be sure. It's a big step, but I feel ready for it.\nR01:S01:T013 | David | You've always been ready for challenges. I have no doubt you'll excel in that specialty.\nR01:S01:T014 | Emily | I hope so. I just know that this is where I'm meant to be.\nR01:S01:T015 | Emily | I think I'll start applying next week. There's a program at the local university that seems perfect for me.\nR01:S01:T016 | David | That sounds like a great plan. I'm sure you'll do amazing there.\nR01:S01:T017 | Emily | Thanks, David. I'm really excited about this next step.\nR01:S01:T018 | David | You deserve all the excitement. Pediatric care is such an important field, and you're going to make a difference.\nR01:S02:T001 | Emily | I'm really excited about the trip, David. I haven't been to Bali before, but I've heard it's stunning.\nR01:S02:T002 | David | I've already booked a flight and a hotel for you. Everything's set for when you're ready to go.\nR01:S02:T003 | Emily | You did? That's amazing. I didn't expect you to go through the trouble of booking for me.\nR01:S02:T004 | David | It's the least I can do. You've been through a lot lately, and I think this trip will do you some good.\nR01:S02:T005 | Emily | I really appreciate that. I think I need this more than I realized.\nR01:S02:T006 | David | I'm glad. I've been meaning to take some time off, and it'll be nice to have someone to talk to while I'm there.\nR01:S02:T007 | Emily | You know I'm always here for you, David. This is going to be a great way to recharge.\nR01:S02:T008 | David | Exactly. I'm going to make sure we have time to relax and also to talk about whatever's on your mind.\nR01:S02:T009 | Emily | That means a lot. I think I'll be able to sort through some things with your help.\nR01:S02:T010 | David | You're not alone in this, Emily. I'm here for you, no matter what.\nR01:S02:T011 | Emily | Thank you. I'm really looking forward to it. It's going to be a much-needed escape.\nR01:S02:T012 | David | I'm sure it will. I'll send you the details of the flight and hotel as soon as I get them.\nR01:S02:T013 | Emily | Please do. I'll start packing right away. I can't wait to see the beaches and just be away from everything.\nR01:S02:T014 | David | You're going to love it. I promise you'll come back feeling refreshed and ready for anything.\nR01:S03:T001 | David | So, what do you think about going to Hawaii next? I've never been, but I'd love to see it with you.\nR01:S03:T002 | Emily | I'd be up for that. I can help you research the best times to go and what to expect.\nR01:S03:T003 | David | That would be great. I'm not sure when I can go, but I'm definitely interested.\nR01:S03:T004 | Emily | I can look into flight deals and maybe even some local guides or recommendations.\nR01:S03:T005 | David | You're a lifesaver, Emily. I'll take whatever you find.\nR01:S03:T006 | Emily | I think we should check travel forums too. They often have tips about the best seasons to visit.\nR01:S03:T007 | David | Yeah, that makes sense. I don't want to miss the best weather or events.\nR01:S03:T008 | Emily | I remember the beaches in Hawaii were so different from anywhere else I've been. It's a place that feels like paradise.\nR01:S03:T009 | David | I can't wait to see that. Maybe we can even plan a few activities there.\nR01:S03:T010 | Emily | Absolutely. I can help you find some good spots for snorkeling or hiking.\nR01:S03:T011 | David | That sounds perfect. I'm really looking forward to this, Emily.\nR01:S03:T012 | Emily | Me too. It'll be nice to have a trip planned that we can both enjoy.\nR01:S03:T013 | David | I'm glad you're excited. I'll start looking into dates and let you know when I can go.\nR01:S03:T014 | Emily | I'll be ready. Just promise me we'll take a lot of pictures and enjoy every moment.",
+      "prompt_sha256": "111a69d2436f61ff074777fae06a05c91fe1dd722350b96c3118fcc544789fdf",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is considering a career in pediatric care?",
+          "options": {
+            "A": "She wants to help children and their families during difficult times.",
+            "B": "She is looking for a more challenging field than general medicine.",
+            "C": "She is inspired by her own experience with emotional recovery.",
+            "D": "She is trying to find a field that pays better than her current job."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P03:T001"
+            ],
+            "trigger": [
+              "R01:S01:T005"
+            ],
+            "after_state": [
+              "R01:S01:T007",
+              "R01:S01:T014"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional recovery",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are mentioned as ways Emily might recover emotionally?",
+          "options": {
+            "A": "Going on a trip to the beach",
+            "B": "Specializing in pediatric care",
+            "C": "Talking to David about her feelings",
+            "D": "Taking time off work",
+            "E": "Learning new concepts quickly"
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P03:T006",
+            "cc-train-episode-249232:P03:T010"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P03:T001",
+              "cc-train-episode-249232:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-249232:P03:T008"
+            ],
+            "after_state": [
+              "cc-train-episode-249232:P03:T009",
+              "R01:S02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional recovery",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Emily's emotional recovery process.",
+          "options": {},
+          "items": {
+            "I1": "She felt sad and alone after a breakup.",
+            "I2": "David suggested a trip to the beach.",
+            "I3": "She accepted the invitation and felt ready to move forward.",
+            "I4": "She started applying for pediatric programs."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P03:T001",
+            "cc-train-episode-249232:P03:T008",
+            "R01:S02:T005",
+            "R01:S01:T015"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P03:T001",
+              "cc-train-episode-249232:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-249232:P03:T008"
+            ],
+            "after_state": [
+              "R01:S02:T005",
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional recovery",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the most direct cause of Emily's emotional recovery according to the dialogue?",
+          "options": {
+            "A": "Her decision to become a doctor.",
+            "B": "Her confidence in herself.",
+            "C": "David's suggestion to go on a beach trip.",
+            "D": "Her ability to understand new concepts quickly."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P03:T006",
+            "cc-train-episode-249232:P03:T008",
+            "R01:S02:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P03:T001",
+              "cc-train-episode-249232:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-249232:P03:T008"
+            ],
+            "after_state": [
+              "R01:S02:T005",
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal_chain",
+          "intent_reference": "I002",
+          "discriminative_variable": "emotional recovery",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-249232-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-249232:P01:T001 | Emily | I have to say, my intelligence has definitely helped me climb the ranks in this company.\ncc-train-episode-249232:P01:T002 | David | I can see that. You always seem to understand new concepts quickly.\ncc-train-episode-249232:P01:T003 | Emily | Yes, and that's why I've been promoted so many times in such a short amount of time.\ncc-train-episode-249232:P01:T004 | David | Well, it's not just your intelligence. You also work hard and are a great leader.\ncc-train-episode-249232:P01:T005 | Emily | Thank you, I appreciate that. But I do think my intelligence gives me an advantage.\ncc-train-episode-249232:P01:T006 | David | I don't doubt that. But there are plenty of intelligent people who don't achieve as much success as you have in their careers.\ncc-train-episode-249232:P01:T007 | Emily | That's true. It's all about how you use your strengths and skills to your advantage.\ncc-train-episode-249232:P01:T008 | David | Absolutely. And I've learned a lot from watching you use your strengths to lead our team.\ncc-train-episode-249232:P01:T009 | Emily | That means a lot, thank you. It's important to recognize and utilize our strengths in the workplace.\ncc-train-episode-249232:P02:T001 | David | Hey, have you heard? I'm going on holiday to the beach next week!\ncc-train-episode-249232:P02:T002 | Emily | Really? That sounds amazing! Which beach are you going to?\ncc-train-episode-249232:P02:T003 | David | I'm going to Bali, actually. I can't wait to just relax and soak up the sun.\ncc-train-episode-249232:P02:T004 | Emily | That sounds like my kind of vacation. You know, I love the beach too. Do you think there's any chance I could join you?\ncc-train-episode-249232:P02:T005 | David | Oh, I don't know. It's kind of a trip for my family and friends. I'm not sure how that would work.\ncc-train-episode-249232:P02:T006 | Emily | That's okay, I understand. Maybe we can plan a beach trip together sometime in the future?\ncc-train-episode-249232:P02:T007 | David | Yeah, that would be great! I'm sure we could find a time that works. \ncc-train-episode-249232:P02:T008 | Emily | Awesome, I'll start looking into some destinations. By the way, have you ever been to Hawaii?\ncc-train-episode-249232:P02:T009 | David | No, I haven't. But it's definitely on my travel list. You've been there before, right?\ncc-train-episode-249232:P02:T010 | Emily | Yeah, a few years ago. It was incredible. The beaches there are unlike any other I've seen.\ncc-train-episode-249232:P02:T011 | David | That sounds amazing. Maybe Hawaii can be our next beach adventure!\ncc-train-episode-249232:P03:T001 | Emily | I just can't stop thinking about him. He was everything I thought I wanted in a partner.\ncc-train-episode-249232:P03:T002 | David | I'm so sorry, Emily. Breakups are never easy. Would you like to talk about it?\ncc-train-episode-249232:P03:T003 | Emily | I don't even know where to start. I just feel so sad and alone.\ncc-train-episode-249232:P03:T004 | David | Have you been taking care of yourself? Going out, seeing friends, doing things you enjoy?\ncc-train-episode-249232:P03:T005 | Emily | Not really. I've just been moping around at home.\ncc-train-episode-249232:P03:T006 | David | Maybe you should take some time off and do something fun for yourself. Like a trip to the beach, for example.\ncc-train-episode-249232:P03:T007 | Emily | That's not a bad idea. I do love the beach. Hey, do you still have plans to go there soon?\ncc-train-episode-249232:P03:T008 | David | Yeah, I'm leaving next week. Why don't you come with me? It could be a nice change of scenery.\ncc-train-episode-249232:P03:T009 | Emily | That sounds perfect. I could definitely use a break from all of this. Thank you for inviting me, David.\ncc-train-episode-249232:P03:T010 | David | Of course, anytime. And maybe while we're there, you can talk to me more about what's been on your mind. Sometimes it helps to just get things off your chest.\ncc-train-episode-249232:P04:T001 | Emily | I finally found my calling in life and I'm so happy about it.\ncc-train-episode-249232:P04:T002 | David | That's great to hear! What made you decide to become a doctor?\ncc-train-episode-249232:P04:T003 | Emily | Well, after going through my own struggles and healing myself, I realized that I wanted to help others do the same. There's no better feeling than knowing you've made a positive impact on someone's life.\ncc-train-episode-249232:P04:T004 | David | That's a noble profession for sure. It takes a lot of dedication and hard work.\ncc-train-episode-249232:P04:T005 | Emily | Yes, it definitely does. It's been a challenging journey but it's also been incredibly rewarding.\ncc-train-episode-249232:P04:T006 | David | I'm sure it has been. It's amazing to see you pursuing your passion and making a difference in people's lives.\ncc-train-episode-249232:P04:T007 | Emily | Thank you, I appreciate that. It's something I've always been interested in, and I'm glad I finally took the leap and pursued it.\ncc-train-episode-249232:P04:T008 | David | It takes a lot of courage to follow your dreams, but it seems like it's paid off for you. I'm proud of you!\ncc-train-episode-249232:P04:T009 | Emily | Thanks, it means a lot to hear that from you. I'm happy with where I am in life right now, and I just hope I can continue to have a positive impact on those around me.\ncc-train-episode-249232:P05:T001 | Emily | You know what? I've always been confident in myself.\ncc-train-episode-249232:P05:T002 | David | Yeah, I've noticed that about you. It's a great quality to have.\ncc-train-episode-249232:P05:T003 | Emily | Thanks! It's just important to me to know my worth and not be afraid to show it.\ncc-train-episode-249232:P05:T004 | David | Absolutely. Confidence can take you far in life.\ncc-train-episode-249232:P05:T005 | Emily | Speaking of which, remember when we talked about me becoming a doctor?\ncc-train-episode-249232:P05:T006 | David | Of course! Did you end up pursuing that career?\ncc-train-episode-249232:P05:T007 | Emily | Yes, I did. It was definitely a challenge, but I love being able to help others and make a difference in their lives.\ncc-train-episode-249232:P05:T008 | David | That's amazing! You've always been so intelligent and compassionate, so it's no surprise that you're excelling in your career.\ncc-train-episode-249232:P05:T009 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-249232:P05:T010 | David | So, what's next for you in your career?\ncc-train-episode-249232:P05:T011 | Emily | I'm considering specializing in a certain area, but I'm still exploring my options. The possibilities are endless, and I love that about my career.\ncc-train-episode-249232:P05:T012 | David | That's great! Keep striving for your goals, you're truly an inspiration.\nR01:S01:T001 | David | So, you mentioned you're considering specializing in a certain area. I'm curious, what's on your mind now?\nR01:S01:T002 | Emily | Actually, I've narrowed it down to pediatric care. I think I want to focus on that.\nR01:S01:T003 | David | Pediatric care? That's a big decision. Why that field specifically?\nR01:S01:T004 | Emily | I've always felt a strong connection to children. They're so resilient, and it's rewarding to help them and their families through tough times.\nR01:S01:T005 | David | That's a beautiful reason. I can see how your compassion would shine in that role.\nR01:S01:T006 | Emily | Yeah, I think I'd be really good at it. Plus, I remember how much I needed support during my own healing journey, and I want to be that support for others.\nR01:S01:T007 | David | You're already doing that, Emily. Just by being there for your friends and even for me.\nR01:S01:T008 | Emily | Thank you, David. I know I'm lucky to have people like you in my life.\nR01:S01:T009 | David | So, are you going to apply for any pediatric programs soon?\nR01:S01:T010 | Emily | I'm looking into a few options. I want to make sure I choose the right path.\nR01:S01:T011 | David | That's smart. You're not rushing into it. I admire your thoughtfulness.\nR01:S01:T012 | Emily | I do want to be sure. It's a big step, but I feel ready for it.\nR01:S01:T013 | David | You've always been ready for challenges. I have no doubt you'll excel in that specialty.\nR01:S01:T014 | Emily | I hope so. I just know that this is where I'm meant to be.\nR01:S01:T015 | Emily | I think I'll start applying next week. There's a program at the local university that seems perfect for me.\nR01:S01:T016 | David | That sounds like a great plan. I'm sure you'll do amazing there.\nR01:S01:T017 | Emily | Thanks, David. I'm really excited about this next step.\nR01:S01:T018 | David | You deserve all the excitement. Pediatric care is such an important field, and you're going to make a difference.\nR01:S02:T001 | Emily | I'm really excited about the trip, David. I haven't been to Bali before, but I've heard it's stunning.\nR01:S02:T002 | David | I've already booked a flight and a hotel for you. Everything's set for when you're ready to go.\nR01:S02:T003 | Emily | You did? That's amazing. I didn't expect you to go through the trouble of booking for me.\nR01:S02:T004 | David | It's the least I can do. You've been through a lot lately, and I think this trip will do you some good.\nR01:S02:T005 | Emily | I really appreciate that. I think I need this more than I realized.\nR01:S02:T006 | David | I'm glad. I've been meaning to take some time off, and it'll be nice to have someone to talk to while I'm there.\nR01:S02:T007 | Emily | You know I'm always here for you, David. This is going to be a great way to recharge.\nR01:S02:T008 | David | Exactly. I'm going to make sure we have time to relax and also to talk about whatever's on your mind.\nR01:S02:T009 | Emily | That means a lot. I think I'll be able to sort through some things with your help.\nR01:S02:T010 | David | You're not alone in this, Emily. I'm here for you, no matter what.\nR01:S02:T011 | Emily | Thank you. I'm really looking forward to it. It's going to be a much-needed escape.\nR01:S02:T012 | David | I'm sure it will. I'll send you the details of the flight and hotel as soon as I get them.\nR01:S02:T013 | Emily | Please do. I'll start packing right away. I can't wait to see the beaches and just be away from everything.\nR01:S02:T014 | David | You're going to love it. I promise you'll come back feeling refreshed and ready for anything.\nR01:S03:T001 | David | So, what do you think about going to Hawaii next? I've never been, but I'd love to see it with you.\nR01:S03:T002 | Emily | I'd be up for that. I can help you research the best times to go and what to expect.\nR01:S03:T003 | David | That would be great. I'm not sure when I can go, but I'm definitely interested.\nR01:S03:T004 | Emily | I can look into flight deals and maybe even some local guides or recommendations.\nR01:S03:T005 | David | You're a lifesaver, Emily. I'll take whatever you find.\nR01:S03:T006 | Emily | I think we should check travel forums too. They often have tips about the best seasons to visit.\nR01:S03:T007 | David | Yeah, that makes sense. I don't want to miss the best weather or events.\nR01:S03:T008 | Emily | I remember the beaches in Hawaii were so different from anywhere else I've been. It's a place that feels like paradise.\nR01:S03:T009 | David | I can't wait to see that. Maybe we can even plan a few activities there.\nR01:S03:T010 | Emily | Absolutely. I can help you find some good spots for snorkeling or hiking.\nR01:S03:T011 | David | That sounds perfect. I'm really looking forward to this, Emily.\nR01:S03:T012 | Emily | Me too. It'll be nice to have a trip planned that we can both enjoy.\nR01:S03:T013 | David | I'm glad you're excited. I'll start looking into dates and let you know when I can go.\nR01:S03:T014 | Emily | I'll be ready. Just promise me we'll take a lot of pictures and enjoy every moment.",
+      "prompt_sha256": "a9b4214ffdc9d4bad54f9ac807aebf4159d77893dc278f2d00faea383aef281a",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily chose to specialize in pediatric care?",
+          "options": {
+            "A": "She felt a strong connection to children and wanted to help them and their families during tough times.",
+            "B": "She wanted to take a break from her current job and travel to Bali.",
+            "C": "She was inspired by David's suggestion to focus on a field that would make a difference.",
+            "D": "She needed to prove her intelligence to her colleagues."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "specialization choice",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason David gave for believing Emily would excel in her career?",
+          "options": {
+            "A": "Her intelligence and compassion.",
+            "B": "Her ability to work hard and be a great leader.",
+            "C": "Her experience in healing herself and helping others.",
+            "D": "Her frequent trips to the beach."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T008",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T008",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "career success factors",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the most likely reason Emily is considering a trip to Bali?",
+          "options": {
+            "A": "She wants to research pediatric programs.",
+            "B": "She needs a break from personal struggles and wants to recharge.",
+            "C": "She is planning a future trip to Hawaii.",
+            "D": "She wants to prove her leadership skills to David."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S02:T004"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S02:T004"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "trip motivation",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a key factor that David attributes to Emily's career success?",
+          "options": {
+            "A": "Her frequent trips to the beach.",
+            "B": "Her confidence and self-awareness.",
+            "C": "Her ability to relax and enjoy life.",
+            "D": "Her interest in travel and adventure."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T008",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T008",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "career success factors",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily believes she has been successful in her career?",
+          "options": {
+            "A": "Her intelligence and ability to understand new concepts quickly.",
+            "B": "Her frequent trips to the beach.",
+            "C": "Her compassion and desire to help others.",
+            "D": "Her confidence in herself.",
+            "E": "Her ability to work hard and be a great leader."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P01:T001",
+            "R01:S01:T004",
+            "R01:S01:T003",
+            "R01:S01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-249232:P01:T001",
+              "R01:S01:T004",
+              "R01:S01:T003",
+              "R01:S01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "career success factors",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily and David plan to do during their trip to Bali?",
+          "options": {
+            "A": "Relax and enjoy the beaches.",
+            "B": "Attend a local medical conference.",
+            "C": "Talk about personal matters and emotions.",
+            "D": "Research pediatric programs.",
+            "E": "Explore travel forums for future trips."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "trip activities",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is considering specializing in pediatric care.",
+            "I2": "David invites Emily to join him on his trip to Bali.",
+            "I3": "Emily accepts the invitation and starts packing.",
+            "I4": "David mentions he has already booked a flight and hotel for Emily."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T009",
+            "R01:S02:T001",
+            "R01:S02:T013",
+            "R01:S02:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T009",
+              "R01:S02:T001",
+              "R01:S02:T013",
+              "R01:S02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she has always been confident in herself.",
+            "I2": "David says confidence can take you far in life.",
+            "I3": "Emily mentions she is considering specializing in pediatric care.",
+            "I4": "David asks Emily why she chose pediatric care."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T002",
+            "R01:S01:T009",
+            "R01:S01:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T002",
+              "R01:S01:T009",
+              "R01:S01:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-249232-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"career specialization\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-249232:P04:T001\"\n    ],\n    \"trigger\": [\n      \"R01:S01:T002\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T015\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"career specialization\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-249232:P01:T001 | Emily | I have to say, my intelligence has definitely helped me climb the ranks in this company.\ncc-train-episode-249232:P01:T002 | David | I can see that. You always seem to understand new concepts quickly.\ncc-train-episode-249232:P01:T003 | Emily | Yes, and that's why I've been promoted so many times in such a short amount of time.\ncc-train-episode-249232:P01:T004 | David | Well, it's not just your intelligence. You also work hard and are a great leader.\ncc-train-episode-249232:P01:T005 | Emily | Thank you, I appreciate that. But I do think my intelligence gives me an advantage.\ncc-train-episode-249232:P01:T006 | David | I don't doubt that. But there are plenty of intelligent people who don't achieve as much success as you have in their careers.\ncc-train-episode-249232:P01:T007 | Emily | That's true. It's all about how you use your strengths and skills to your advantage.\ncc-train-episode-249232:P01:T008 | David | Absolutely. And I've learned a lot from watching you use your strengths to lead our team.\ncc-train-episode-249232:P01:T009 | Emily | That means a lot, thank you. It's important to recognize and utilize our strengths in the workplace.\ncc-train-episode-249232:P02:T001 | David | Hey, have you heard? I'm going on holiday to the beach next week!\ncc-train-episode-249232:P02:T002 | Emily | Really? That sounds amazing! Which beach are you going to?\ncc-train-episode-249232:P02:T003 | David | I'm going to Bali, actually. I can't wait to just relax and soak up the sun.\ncc-train-episode-249232:P02:T004 | Emily | That sounds like my kind of vacation. You know, I love the beach too. Do you think there's any chance I could join you?\ncc-train-episode-249232:P02:T005 | David | Oh, I don't know. It's kind of a trip for my family and friends. I'm not sure how that would work.\ncc-train-episode-249232:P02:T006 | Emily | That's okay, I understand. Maybe we can plan a beach trip together sometime in the future?\ncc-train-episode-249232:P02:T007 | David | Yeah, that would be great! I'm sure we could find a time that works. \ncc-train-episode-249232:P02:T008 | Emily | Awesome, I'll start looking into some destinations. By the way, have you ever been to Hawaii?\ncc-train-episode-249232:P02:T009 | David | No, I haven't. But it's definitely on my travel list. You've been there before, right?\ncc-train-episode-249232:P02:T010 | Emily | Yeah, a few years ago. It was incredible. The beaches there are unlike any other I've seen.\ncc-train-episode-249232:P02:T011 | David | That sounds amazing. Maybe Hawaii can be our next beach adventure!\ncc-train-episode-249232:P03:T001 | Emily | I just can't stop thinking about him. He was everything I thought I wanted in a partner.\ncc-train-episode-249232:P03:T002 | David | I'm so sorry, Emily. Breakups are never easy. Would you like to talk about it?\ncc-train-episode-249232:P03:T003 | Emily | I don't even know where to start. I just feel so sad and alone.\ncc-train-episode-249232:P03:T004 | David | Have you been taking care of yourself? Going out, seeing friends, doing things you enjoy?\ncc-train-episode-249232:P03:T005 | Emily | Not really. I've just been moping around at home.\ncc-train-episode-249232:P03:T006 | David | Maybe you should take some time off and do something fun for yourself. Like a trip to the beach, for example.\ncc-train-episode-249232:P03:T007 | Emily | That's not a bad idea. I do love the beach. Hey, do you still have plans to go there soon?\ncc-train-episode-249232:P03:T008 | David | Yeah, I'm leaving next week. Why don't you come with me? It could be a nice change of scenery.\ncc-train-episode-249232:P03:T009 | Emily | That sounds perfect. I could definitely use a break from all of this. Thank you for inviting me, David.\ncc-train-episode-249232:P03:T010 | David | Of course, anytime. And maybe while we're there, you can talk to me more about what's been on your mind. Sometimes it helps to just get things off your chest.\ncc-train-episode-249232:P04:T001 | Emily | I finally found my calling in life and I'm so happy about it.\ncc-train-episode-249232:P04:T002 | David | That's great to hear! What made you decide to become a doctor?\ncc-train-episode-249232:P04:T003 | Emily | Well, after going through my own struggles and healing myself, I realized that I wanted to help others do the same. There's no better feeling than knowing you've made a positive impact on someone's life.\ncc-train-episode-249232:P04:T004 | David | That's a noble profession for sure. It takes a lot of dedication and hard work.\ncc-train-episode-249232:P04:T005 | Emily | Yes, it definitely does. It's been a challenging journey but it's also been incredibly rewarding.\ncc-train-episode-249232:P04:T006 | David | I'm sure it has been. It's amazing to see you pursuing your passion and making a difference in people's lives.\ncc-train-episode-249232:P04:T007 | Emily | Thank you, I appreciate that. It's something I've always been interested in, and I'm glad I finally took the leap and pursued it.\ncc-train-episode-249232:P04:T008 | David | It takes a lot of courage to follow your dreams, but it seems like it's paid off for you. I'm proud of you!\ncc-train-episode-249232:P04:T009 | Emily | Thanks, it means a lot to hear that from you. I'm happy with where I am in life right now, and I just hope I can continue to have a positive impact on those around me.\ncc-train-episode-249232:P05:T001 | Emily | You know what? I've always been confident in myself.\ncc-train-episode-249232:P05:T002 | David | Yeah, I've noticed that about you. It's a great quality to have.\ncc-train-episode-249232:P05:T003 | Emily | Thanks! It's just important to me to know my worth and not be afraid to show it.\ncc-train-episode-249232:P05:T004 | David | Absolutely. Confidence can take you far in life.\ncc-train-episode-249232:P05:T005 | Emily | Speaking of which, remember when we talked about me becoming a doctor?\ncc-train-episode-249232:P05:T006 | David | Of course! Did you end up pursuing that career?\ncc-train-episode-249232:P05:T007 | Emily | Yes, I did. It was definitely a challenge, but I love being able to help others and make a difference in their lives.\ncc-train-episode-249232:P05:T008 | David | That's amazing! You've always been so intelligent and compassionate, so it's no surprise that you're excelling in your career.\ncc-train-episode-249232:P05:T009 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-249232:P05:T010 | David | So, what's next for you in your career?\ncc-train-episode-249232:P05:T011 | Emily | I'm considering specializing in a certain area, but I'm still exploring my options. The possibilities are endless, and I love that about my career.\ncc-train-episode-249232:P05:T012 | David | That's great! Keep striving for your goals, you're truly an inspiration.\nR01:S01:T001 | David | So, you mentioned you're considering specializing in a certain area. I'm curious, what's on your mind now?\nR01:S01:T002 | Emily | Actually, I've narrowed it down to pediatric care. I think I want to focus on that.\nR01:S01:T003 | David | Pediatric care? That's a big decision. Why that field specifically?\nR01:S01:T004 | Emily | I've always felt a strong connection to children. They're so resilient, and it's rewarding to help them and their families through tough times.\nR01:S01:T005 | David | That's a beautiful reason. I can see how your compassion would shine in that role.\nR01:S01:T006 | Emily | Yeah, I think I'd be really good at it. Plus, I remember how much I needed support during my own healing journey, and I want to be that support for others.\nR01:S01:T007 | David | You're already doing that, Emily. Just by being there for your friends and even for me.\nR01:S01:T008 | Emily | Thank you, David. I know I'm lucky to have people like you in my life.\nR01:S01:T009 | David | So, are you going to apply for any pediatric programs soon?\nR01:S01:T010 | Emily | I'm looking into a few options. I want to make sure I choose the right path.\nR01:S01:T011 | David | That's smart. You're not rushing into it. I admire your thoughtfulness.\nR01:S01:T012 | Emily | I do want to be sure. It's a big step, but I feel ready for it.\nR01:S01:T013 | David | You've always been ready for challenges. I have no doubt you'll excel in that specialty.\nR01:S01:T014 | Emily | I hope so. I just know that this is where I'm meant to be.\nR01:S01:T015 | Emily | I think I'll start applying next week. There's a program at the local university that seems perfect for me.\nR01:S01:T016 | David | That sounds like a great plan. I'm sure you'll do amazing there.\nR01:S01:T017 | Emily | Thanks, David. I'm really excited about this next step.\nR01:S01:T018 | David | You deserve all the excitement. Pediatric care is such an important field, and you're going to make a difference.\nR01:S02:T001 | Emily | I'm really excited about the trip, David. I haven't been to Bali before, but I've heard it's stunning.\nR01:S02:T002 | David | I've already booked a flight and a hotel for you. Everything's set for when you're ready to go.\nR01:S02:T003 | Emily | You did? That's amazing. I didn't expect you to go through the trouble of booking for me.\nR01:S02:T004 | David | It's the least I can do. You've been through a lot lately, and I think this trip will do you some good.\nR01:S02:T005 | Emily | I really appreciate that. I think I need this more than I realized.\nR01:S02:T006 | David | I'm glad. I've been meaning to take some time off, and it'll be nice to have someone to talk to while I'm there.\nR01:S02:T007 | Emily | You know I'm always here for you, David. This is going to be a great way to recharge.\nR01:S02:T008 | David | Exactly. I'm going to make sure we have time to relax and also to talk about whatever's on your mind.\nR01:S02:T009 | Emily | That means a lot. I think I'll be able to sort through some things with your help.\nR01:S02:T010 | David | You're not alone in this, Emily. I'm here for you, no matter what.\nR01:S02:T011 | Emily | Thank you. I'm really looking forward to it. It's going to be a much-needed escape.\nR01:S02:T012 | David | I'm sure it will. I'll send you the details of the flight and hotel as soon as I get them.\nR01:S02:T013 | Emily | Please do. I'll start packing right away. I can't wait to see the beaches and just be away from everything.\nR01:S02:T014 | David | You're going to love it. I promise you'll come back feeling refreshed and ready for anything.\nR01:S03:T001 | David | So, what do you think about going to Hawaii next? I've never been, but I'd love to see it with you.\nR01:S03:T002 | Emily | I'd be up for that. I can help you research the best times to go and what to expect.\nR01:S03:T003 | David | That would be great. I'm not sure when I can go, but I'm definitely interested.\nR01:S03:T004 | Emily | I can look into flight deals and maybe even some local guides or recommendations.\nR01:S03:T005 | David | You're a lifesaver, Emily. I'll take whatever you find.\nR01:S03:T006 | Emily | I think we should check travel forums too. They often have tips about the best seasons to visit.\nR01:S03:T007 | David | Yeah, that makes sense. I don't want to miss the best weather or events.\nR01:S03:T008 | Emily | I remember the beaches in Hawaii were so different from anywhere else I've been. It's a place that feels like paradise.\nR01:S03:T009 | David | I can't wait to see that. Maybe we can even plan a few activities there.\nR01:S03:T010 | Emily | Absolutely. I can help you find some good spots for snorkeling or hiking.\nR01:S03:T011 | David | That sounds perfect. I'm really looking forward to this, Emily.\nR01:S03:T012 | Emily | Me too. It'll be nice to have a trip planned that we can both enjoy.\nR01:S03:T013 | David | I'm glad you're excited. I'll start looking into dates and let you know when I can go.\nR01:S03:T014 | Emily | I'll be ready. Just promise me we'll take a lot of pictures and enjoy every moment.",
+      "prompt_sha256": "a9e5137f801f1fd9ad5914c782c2f4e201ccc79981c7ccfdfaa3cf4324a2d7e4",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What career specialization is Emily considering based on the conversation?",
+          "options": {
+            "A": "Pediatric care",
+            "B": "Corporate leadership",
+            "C": "Travel planning",
+            "D": "Psychology"
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S01:T015"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P04:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ],
+            "after_state": [
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "career specialization",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for considering a career in pediatric care?",
+          "options": {
+            "A": "She feels a strong connection to children.",
+            "B": "She wants to travel to Bali.",
+            "C": "She wants to be a support system for others.",
+            "D": "She is interested in corporate leadership.",
+            "E": "She finds it rewarding to help children and their families."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T006",
+            "R01:S01:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P04:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ],
+            "after_state": [
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "career specialization",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they appear in the conversation regarding Emily's career specialization.",
+          "options": {},
+          "items": {
+            "I1": "I've always felt a strong connection to children.",
+            "I2": "I'm considering specializing in a certain area.",
+            "I3": "I think I'll start applying next week.",
+            "I4": "There's no better feeling than knowing you've made a positive impact on someone's life."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T002",
+            "R01:S01:T004",
+            "R01:S01:T007",
+            "R01:S01:T015"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P04:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ],
+            "after_state": [
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "career specialization",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is a key factor that influenced Emily's decision to specialize in a particular career area?",
+          "options": {
+            "A": "Her interest in corporate leadership",
+            "B": "Her desire to travel to Bali",
+            "C": "Her personal healing journey and desire to help others",
+            "D": "Her interest in psychology"
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T006",
+            "cc-train-episode-249232:P04:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-249232:P04:T001"
+            ],
+            "trigger": [
+              "R01:S01:T002"
+            ],
+            "after_state": [
+              "R01:S01:T015"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "career specialization",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-249232-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-249232:P01:T001 | Emily | I have to say, my intelligence has definitely helped me climb the ranks in this company.\ncc-train-episode-249232:P01:T002 | David | I can see that. You always seem to understand new concepts quickly.\ncc-train-episode-249232:P01:T003 | Emily | Yes, and that's why I've been promoted so many times in such a short amount of time.\ncc-train-episode-249232:P01:T004 | David | Well, it's not just your intelligence. You also work hard and are a great leader.\ncc-train-episode-249232:P01:T005 | Emily | Thank you, I appreciate that. But I do think my intelligence gives me an advantage.\ncc-train-episode-249232:P01:T006 | David | I don't doubt that. But there are plenty of intelligent people who don't achieve as much success as you have in their careers.\ncc-train-episode-249232:P01:T007 | Emily | That's true. It's all about how you use your strengths and skills to your advantage.\ncc-train-episode-249232:P01:T008 | David | Absolutely. And I've learned a lot from watching you use your strengths to lead our team.\ncc-train-episode-249232:P01:T009 | Emily | That means a lot, thank you. It's important to recognize and utilize our strengths in the workplace.\ncc-train-episode-249232:P02:T001 | David | Hey, have you heard? I'm going on holiday to the beach next week!\ncc-train-episode-249232:P02:T002 | Emily | Really? That sounds amazing! Which beach are you going to?\ncc-train-episode-249232:P02:T003 | David | I'm going to Bali, actually. I can't wait to just relax and soak up the sun.\ncc-train-episode-249232:P02:T004 | Emily | That sounds like my kind of vacation. You know, I love the beach too. Do you think there's any chance I could join you?\ncc-train-episode-249232:P02:T005 | David | Oh, I don't know. It's kind of a trip for my family and friends. I'm not sure how that would work.\ncc-train-episode-249232:P02:T006 | Emily | That's okay, I understand. Maybe we can plan a beach trip together sometime in the future?\ncc-train-episode-249232:P02:T007 | David | Yeah, that would be great! I'm sure we could find a time that works. \ncc-train-episode-249232:P02:T008 | Emily | Awesome, I'll start looking into some destinations. By the way, have you ever been to Hawaii?\ncc-train-episode-249232:P02:T009 | David | No, I haven't. But it's definitely on my travel list. You've been there before, right?\ncc-train-episode-249232:P02:T010 | Emily | Yeah, a few years ago. It was incredible. The beaches there are unlike any other I've seen.\ncc-train-episode-249232:P02:T011 | David | That sounds amazing. Maybe Hawaii can be our next beach adventure!\ncc-train-episode-249232:P03:T001 | Emily | I just can't stop thinking about him. He was everything I thought I wanted in a partner.\ncc-train-episode-249232:P03:T002 | David | I'm so sorry, Emily. Breakups are never easy. Would you like to talk about it?\ncc-train-episode-249232:P03:T003 | Emily | I don't even know where to start. I just feel so sad and alone.\ncc-train-episode-249232:P03:T004 | David | Have you been taking care of yourself? Going out, seeing friends, doing things you enjoy?\ncc-train-episode-249232:P03:T005 | Emily | Not really. I've just been moping around at home.\ncc-train-episode-249232:P03:T006 | David | Maybe you should take some time off and do something fun for yourself. Like a trip to the beach, for example.\ncc-train-episode-249232:P03:T007 | Emily | That's not a bad idea. I do love the beach. Hey, do you still have plans to go there soon?\ncc-train-episode-249232:P03:T008 | David | Yeah, I'm leaving next week. Why don't you come with me? It could be a nice change of scenery.\ncc-train-episode-249232:P03:T009 | Emily | That sounds perfect. I could definitely use a break from all of this. Thank you for inviting me, David.\ncc-train-episode-249232:P03:T010 | David | Of course, anytime. And maybe while we're there, you can talk to me more about what's been on your mind. Sometimes it helps to just get things off your chest.\ncc-train-episode-249232:P04:T001 | Emily | I finally found my calling in life and I'm so happy about it.\ncc-train-episode-249232:P04:T002 | David | That's great to hear! What made you decide to become a doctor?\ncc-train-episode-249232:P04:T003 | Emily | Well, after going through my own struggles and healing myself, I realized that I wanted to help others do the same. There's no better feeling than knowing you've made a positive impact on someone's life.\ncc-train-episode-249232:P04:T004 | David | That's a noble profession for sure. It takes a lot of dedication and hard work.\ncc-train-episode-249232:P04:T005 | Emily | Yes, it definitely does. It's been a challenging journey but it's also been incredibly rewarding.\ncc-train-episode-249232:P04:T006 | David | I'm sure it has been. It's amazing to see you pursuing your passion and making a difference in people's lives.\ncc-train-episode-249232:P04:T007 | Emily | Thank you, I appreciate that. It's something I've always been interested in, and I'm glad I finally took the leap and pursued it.\ncc-train-episode-249232:P04:T008 | David | It takes a lot of courage to follow your dreams, but it seems like it's paid off for you. I'm proud of you!\ncc-train-episode-249232:P04:T009 | Emily | Thanks, it means a lot to hear that from you. I'm happy with where I am in life right now, and I just hope I can continue to have a positive impact on those around me.\ncc-train-episode-249232:P05:T001 | Emily | You know what? I've always been confident in myself.\ncc-train-episode-249232:P05:T002 | David | Yeah, I've noticed that about you. It's a great quality to have.\ncc-train-episode-249232:P05:T003 | Emily | Thanks! It's just important to me to know my worth and not be afraid to show it.\ncc-train-episode-249232:P05:T004 | David | Absolutely. Confidence can take you far in life.\ncc-train-episode-249232:P05:T005 | Emily | Speaking of which, remember when we talked about me becoming a doctor?\ncc-train-episode-249232:P05:T006 | David | Of course! Did you end up pursuing that career?\ncc-train-episode-249232:P05:T007 | Emily | Yes, I did. It was definitely a challenge, but I love being able to help others and make a difference in their lives.\ncc-train-episode-249232:P05:T008 | David | That's amazing! You've always been so intelligent and compassionate, so it's no surprise that you're excelling in your career.\ncc-train-episode-249232:P05:T009 | Emily | Thank you, that means a lot coming from you.\ncc-train-episode-249232:P05:T010 | David | So, what's next for you in your career?\ncc-train-episode-249232:P05:T011 | Emily | I'm considering specializing in a certain area, but I'm still exploring my options. The possibilities are endless, and I love that about my career.\ncc-train-episode-249232:P05:T012 | David | That's great! Keep striving for your goals, you're truly an inspiration.\nR01:S01:T001 | David | So, you mentioned you're considering specializing in a certain area. I'm curious, what's on your mind now?\nR01:S01:T002 | Emily | Actually, I've narrowed it down to pediatric care. I think I want to focus on that.\nR01:S01:T003 | David | Pediatric care? That's a big decision. Why that field specifically?\nR01:S01:T004 | Emily | I've always felt a strong connection to children. They're so resilient, and it's rewarding to help them and their families through tough times.\nR01:S01:T005 | David | That's a beautiful reason. I can see how your compassion would shine in that role.\nR01:S01:T006 | Emily | Yeah, I think I'd be really good at it. Plus, I remember how much I needed support during my own healing journey, and I want to be that support for others.\nR01:S01:T007 | David | You're already doing that, Emily. Just by being there for your friends and even for me.\nR01:S01:T008 | Emily | Thank you, David. I know I'm lucky to have people like you in my life.\nR01:S01:T009 | David | So, are you going to apply for any pediatric programs soon?\nR01:S01:T010 | Emily | I'm looking into a few options. I want to make sure I choose the right path.\nR01:S01:T011 | David | That's smart. You're not rushing into it. I admire your thoughtfulness.\nR01:S01:T012 | Emily | I do want to be sure. It's a big step, but I feel ready for it.\nR01:S01:T013 | David | You've always been ready for challenges. I have no doubt you'll excel in that specialty.\nR01:S01:T014 | Emily | I hope so. I just know that this is where I'm meant to be.\nR01:S01:T015 | Emily | I think I'll start applying next week. There's a program at the local university that seems perfect for me.\nR01:S01:T016 | David | That sounds like a great plan. I'm sure you'll do amazing there.\nR01:S01:T017 | Emily | Thanks, David. I'm really excited about this next step.\nR01:S01:T018 | David | You deserve all the excitement. Pediatric care is such an important field, and you're going to make a difference.\nR01:S02:T001 | Emily | I'm really excited about the trip, David. I haven't been to Bali before, but I've heard it's stunning.\nR01:S02:T002 | David | I've already booked a flight and a hotel for you. Everything's set for when you're ready to go.\nR01:S02:T003 | Emily | You did? That's amazing. I didn't expect you to go through the trouble of booking for me.\nR01:S02:T004 | David | It's the least I can do. You've been through a lot lately, and I think this trip will do you some good.\nR01:S02:T005 | Emily | I really appreciate that. I think I need this more than I realized.\nR01:S02:T006 | David | I'm glad. I've been meaning to take some time off, and it'll be nice to have someone to talk to while I'm there.\nR01:S02:T007 | Emily | You know I'm always here for you, David. This is going to be a great way to recharge.\nR01:S02:T008 | David | Exactly. I'm going to make sure we have time to relax and also to talk about whatever's on your mind.\nR01:S02:T009 | Emily | That means a lot. I think I'll be able to sort through some things with your help.\nR01:S02:T010 | David | You're not alone in this, Emily. I'm here for you, no matter what.\nR01:S02:T011 | Emily | Thank you. I'm really looking forward to it. It's going to be a much-needed escape.\nR01:S02:T012 | David | I'm sure it will. I'll send you the details of the flight and hotel as soon as I get them.\nR01:S02:T013 | Emily | Please do. I'll start packing right away. I can't wait to see the beaches and just be away from everything.\nR01:S02:T014 | David | You're going to love it. I promise you'll come back feeling refreshed and ready for anything.\nR01:S03:T001 | David | So, what do you think about going to Hawaii next? I've never been, but I'd love to see it with you.\nR01:S03:T002 | Emily | I'd be up for that. I can help you research the best times to go and what to expect.\nR01:S03:T003 | David | That would be great. I'm not sure when I can go, but I'm definitely interested.\nR01:S03:T004 | Emily | I can look into flight deals and maybe even some local guides or recommendations.\nR01:S03:T005 | David | You're a lifesaver, Emily. I'll take whatever you find.\nR01:S03:T006 | Emily | I think we should check travel forums too. They often have tips about the best seasons to visit.\nR01:S03:T007 | David | Yeah, that makes sense. I don't want to miss the best weather or events.\nR01:S03:T008 | Emily | I remember the beaches in Hawaii were so different from anywhere else I've been. It's a place that feels like paradise.\nR01:S03:T009 | David | I can't wait to see that. Maybe we can even plan a few activities there.\nR01:S03:T010 | Emily | Absolutely. I can help you find some good spots for snorkeling or hiking.\nR01:S03:T011 | David | That sounds perfect. I'm really looking forward to this, Emily.\nR01:S03:T012 | Emily | Me too. It'll be nice to have a trip planned that we can both enjoy.\nR01:S03:T013 | David | I'm glad you're excited. I'll start looking into dates and let you know when I can go.\nR01:S03:T014 | Emily | I'll be ready. Just promise me we'll take a lot of pictures and enjoy every moment.",
+      "prompt_sha256": "2fb00496de0da862c1d93b57eff6907261d8b1b07ce072b23626d8d54be820bd",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily is considering specializing in pediatric care?",
+          "options": {
+            "A": "She feels a strong connection to children and wants to help them and their families during tough times.",
+            "B": "She wants to take a break from her current job and travel to Bali.",
+            "C": "She is looking for a more challenging field than her current one.",
+            "D": "She was inspired by David's suggestion to focus on a specific area."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T004",
+            "R01:S01:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T004",
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "specialization choice",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a reason David gives for believing Emily will excel in pediatric care?",
+          "options": {
+            "A": "Her compassion shines through in her role.",
+            "B": "She has a strong connection to children.",
+            "C": "She has a history of helping others through difficult times.",
+            "D": "She has a natural talent for snorkeling and hiking."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S01:T006",
+            "R01:S03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S01:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for success in pediatric care",
+          "distractor_strategy": "irrelevant_topic",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main purpose of Emily's upcoming trip to Bali according to the dialogue?",
+          "options": {
+            "A": "To research pediatric care programs.",
+            "B": "To relax and recharge after a difficult time.",
+            "C": "To plan a future trip to Hawaii.",
+            "D": "To attend a conference on workplace leadership."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S02:T004",
+            "R01:S02:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T004",
+              "R01:S02:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "purpose of the trip",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a factor that David attributes to Emily's career success?",
+          "options": {
+            "A": "Her intelligence.",
+            "B": "Her hard work.",
+            "C": "Her ability to relax and enjoy the beach.",
+            "D": "Her leadership skills."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-249232:P01:T004",
+            "cc-train-episode-249232:P04:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-249232:P01:T004",
+              "cc-train-episode-249232:P04:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "career success factors",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily gives for wanting to go to Bali with David?",
+          "options": {
+            "A": "She needs a break from her current emotional state.",
+            "B": "She wants to research pediatric care programs.",
+            "C": "She is excited about the beaches and the scenery.",
+            "D": "She wants to help David plan a trip to Hawaii.",
+            "E": "She appreciates David's support and wants to spend time with him."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T005",
+            "R01:S02:T008",
+            "R01:S02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T005",
+              "R01:S02:T008",
+              "R01:S02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "reasons for wanting to go to Bali",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are things Emily and David plan to do during their trip to Bali?",
+          "options": {
+            "A": "Relax and enjoy the beaches.",
+            "B": "Attend a conference on workplace leadership.",
+            "C": "Talk about personal and emotional issues.",
+            "D": "Research pediatric care programs.",
+            "E": "Plan a future trip to Hawaii."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S02:T003",
+            "R01:S02:T008",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S02:T003",
+              "R01:S02:T008",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "plans for the Bali trip",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily mentions she is considering specializing in pediatric care.",
+            "I2": "David invites Emily to join him on his trip to Bali.",
+            "I3": "Emily accepts the invitation and says she'll start packing.",
+            "I4": "David mentions he's already booked a flight and hotel for her."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S01:T015",
+            "R01:S02:T001",
+            "R01:S02:T003",
+            "R01:S02:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T015",
+              "R01:S02:T001",
+              "R01:S02:T003",
+              "R01:S02:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of events",
+          "distractor_strategy": "temporal_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she's considering specializing in pediatric care.",
+            "I2": "David asks her why she chose that field.",
+            "I3": "Emily mentions her own healing journey as a reason for her choice.",
+            "I4": "David says he admires her thoughtfulness in not rushing into the decision."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T015",
+            "R01:S01:T016",
+            "R01:S01:T017",
+            "R01:S01:T018"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T015",
+              "R01:S01:T016",
+              "R01:S01:T017",
+              "R01:S01:T018"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of statements",
+          "distractor_strategy": "temporal_order",
+          "required_reasoning": [
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

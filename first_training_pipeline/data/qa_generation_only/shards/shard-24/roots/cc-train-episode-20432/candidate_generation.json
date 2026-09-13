@@ -1,0 +1,2165 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-20432-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-20432:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-20432:P04:T004\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-20432:P05:T002\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-20432:P01:T001 | Emily | I feel guilty about my late hours. I feel like I'm not doing enough, and that's why I'm working so late.\ncc-train-episode-20432:P01:T002 | Liam | Why do you feel like you're not doing enough?\ncc-train-episode-20432:P01:T003 | Emily | Well, I always feel like there's more I could be doing for our family. And when I'm working late, I know I'm not spending time with you and your siblings.\ncc-train-episode-20432:P01:T004 | Liam | I understand why you feel that way, but you do a lot for us already. You work hard to provide for our family, and we appreciate it.\ncc-train-episode-20432:P01:T005 | Emily | Thank you, that means a lot to me. But I still can't help feeling guilty sometimes.\ncc-train-episode-20432:P01:T006 | Liam | Maybe you could try setting some boundaries for work hours? That way, you could have more time to spend with us.\ncc-train-episode-20432:P01:T007 | Emily | That's a good idea. I'll definitely try to set some limits for myself.\ncc-train-episode-20432:P01:T008 | Liam | And don't forget, spending time with us doesn't always mean having to do something big or extravagant. Even just watching a movie or playing a board game together can be special.\ncc-train-episode-20432:P01:T009 | Emily | You're right. I need to remember that. Thanks for your understanding and advice.\ncc-train-episode-20432:P02:T001 | Emily | I can't believe I finally have my own sailboat. It's beautiful!\ncc-train-episode-20432:P02:T002 | Liam | I'm so happy for you, Mom/Dad! You've been wanting one for a while.\ncc-train-episode-20432:P02:T003 | Emily | Yes, and I feel a little guilty for asking for such an expensive gift.\ncc-train-episode-20432:P02:T004 | Liam | Don't feel guilty. You work hard and deserve to treat yourself once in a while.\ncc-train-episode-20432:P02:T005 | Emily | I know, but sometimes I wonder if I'm doing enough. I work such long hours and it makes me feel like I'm not there for you enough.\ncc-train-episode-20432:P02:T006 | Liam | You do so much for me, Mom/Dad. You work hard to provide for our family and I appreciate everything you do.\ncc-train-episode-20432:P02:T007 | Emily | Thank you for saying that. It means a lot to me. I just want to make sure I'm always here for you.\ncc-train-episode-20432:P02:T008 | Liam | I understand, but sometimes you need to take care of yourself too. And if that means taking some time off for sailing, then I support you.\ncc-train-episode-20432:P02:T009 | Emily | You're right. It's important to take care of ourselves too. Thank you for reminding me of that.\ncc-train-episode-20432:P03:T001 | Emily | It's okay, sweetie. You don't need to feel guilty about eating the last cookie. I shouldn't have kept them out if I didn't want anyone to eat them.\ncc-train-episode-20432:P03:T002 | Liam | But I know you were looking forward to having it after dinner. I feel like I ruined it for you.\ncc-train-episode-20432:P03:T003 | Emily | No, you didn't ruin anything. I can always get another cookie. And besides, I'm just happy that you told me the truth. Honesty is important to me.\ncc-train-episode-20432:P03:T004 | Liam | That's good to hear, Mom. I was a little scared to tell you.\ncc-train-episode-20432:P03:T005 | Emily | You don't have to be scared to tell me anything, honey. We can always talk about anything that's on your mind.\ncc-train-episode-20432:P03:T006 | Liam | Remember when you asked for that sailboat a few months ago? I was scared to tell you that I accidentally broke the mast while I was playing with it.\ncc-train-episode-20432:P03:T007 | Emily | Oh yes, I remember. But you told me the truth, and I was able to fix it. That's what's most important.\ncc-train-episode-20432:P03:T008 | Liam | I guess you're right. I just need to remember that honesty is always the best policy.\ncc-train-episode-20432:P03:T009 | Emily | Exactly. And I'm proud of you for telling me the truth about the cookie. That shows a lot of maturity and responsibility.\ncc-train-episode-20432:P04:T001 | Emily | It was so peaceful sitting by the river today. I really needed that break.\ncc-train-episode-20432:P04:T002 | Liam | That sounds nice, Mom. Did you see any fish?\ncc-train-episode-20432:P04:T003 | Emily | No, I didn't see any. But I did see a beautiful sailboat go by.\ncc-train-episode-20432:P04:T004 | Liam | You really love sailboats, don't you?\ncc-train-episode-20432:P04:T005 | Emily | I do. And you know, it's funny. A few months ago, I asked for a specific sailboat and I actually got it.\ncc-train-episode-20432:P04:T006 | Liam | Really?! That's so cool!\ncc-train-episode-20432:P04:T007 | Emily | Yes, it was a wonderful surprise. You know, sometimes I feel guilty for keeping such late hours and not spending enough time with you. But then I realize that I am doing my best and that having passions and interests is important too.\ncc-train-episode-20432:P04:T008 | Liam | I understand, Mom. And I'm glad you have those things that make you happy. \ncc-train-episode-20432:P04:T009 | Emily | And on another note, do you remember when you confessed to eating the last cookie a few months ago? I was really proud of you for telling the truth.\ncc-train-episode-20432:P04:T010 | Liam | Yeah, I remember. I was so scared you'd be mad at me, but you weren't.\ncc-train-episode-20432:P04:T011 | Emily | It's important to tell the truth, even when it's hard. It builds trust and helps us learn from our mistakes.\ncc-train-episode-20432:P04:T012 | Liam | I get it, Mom. And you always make me feel better no matter what.\ncc-train-episode-20432:P04:T013 | Emily | That's because I love you, kiddo. And I always will.\ncc-train-episode-20432:P05:T001 | Emily | Today was such a good day! I was an extra special helper and helped you cook dinner and vacuum the living room.\ncc-train-episode-20432:P05:T002 | Liam | Yeah! You did a really great job helping out today, Mom.\ncc-train-episode-20432:P05:T003 | Emily | Thank you, sweetie. It makes me happy to be able to help out around the house and spend time with you.\ncc-train-episode-20432:P05:T004 | Liam | I love spending time with you too, Mom. You always make everything fun.\ncc-train-episode-20432:P05:T005 | Emily | I try my best! But sometimes, I feel guilty that I'm not doing enough.\ncc-train-episode-20432:P05:T006 | Liam | Why would you say that, Mom?\ncc-train-episode-20432:P05:T007 | Emily | Well, sometimes I have to work late hours and I worry that it's not enough for our family.\ncc-train-episode-20432:P05:T008 | Liam | But you always do everything you can for us, Mom. And you're always there when we need you.\ncc-train-episode-20432:P05:T009 | Emily | That's true. Thank you for reminding me of that, sweetie.\ncc-train-episode-20432:P05:T010 | Liam | Of course, Mom. And remember when you asked for that sailboat and we got it for you?\ncc-train-episode-20432:P05:T011 | Emily | Oh yes, that was such a happy memory. I was so grateful you all got it for me.\ncc-train-episode-20432:P05:T012 | Liam | And when I ate the last cookie and expected to get in trouble, but you hugged me instead?\ncc-train-episode-20432:P05:T013 | Emily | I remember that too. It's important to be honest with each other, even if we make mistakes.\ncc-train-episode-20432:P05:T014 | Liam | And even when you take a break on the bridge, you still take time to appreciate the beauty of the river.\ncc-train-episode-20432:P05:T015 | Emily | Yes, it's a reminder to slow down and appreciate the little things in life.\ncc-train-episode-20432:P05:T016 | Liam | Exactly! And today, your hard work paid off and you got lots of hugs and kisses from me!\ncc-train-episode-20432:P05:T017 | Emily | That's true! And it makes me feel grateful for our family and how we support each other.\nR01:S01:T001 | Liam | I was really nervous when I told you about the cookie, Emily.\nR01:S01:T002 | Emily | I know, sweetie. But you did the right thing by being honest.\nR01:S01:T003 | Liam | I just didn’t want to disappoint you or make you upset.\nR01:S01:T004 | Emily | You never could have disappointed me by being honest. That’s what matters most.\nR01:S01:T005 | Liam | I guess I was just scared of the consequences.\nR01:S01:T006 | Emily | Consequences are part of life, but they’re only meaningful if we learn from them.\nR01:S01:T007 | Liam | You’re right. I feel better now that we talked about it.\nR01:S01:T008 | Emily | That’s what I wanted. I want us to always feel safe talking about anything.\nR01:S01:T009 | Liam | I promise I’ll always tell you the truth, even when it’s hard.\nR01:S01:T010 | Emily | And I promise I’ll always listen, no matter what.\nR01:S01:T011 | Liam | Remember when you told me about the sailboat? I was scared you’d be mad when I broke it.\nR01:S01:T012 | Emily | I remember. But I was proud of you for telling me the truth, even when you were afraid.\nR01:S01:T013 | Liam | I didn’t know how to handle it at first, but you made it okay.\nR01:S01:T014 | Emily | That’s because I believe in open communication. It’s the foundation of trust.\nR01:S02:T001 | Emily | I’m really glad I could help today, Liam. It felt good to be with you.\nR01:S02:T002 | Liam | You did a great job, Emily. I can’t thank you enough.\nR01:S02:T003 | Emily | You’re too kind. I just wanted to make sure I was being helpful.\nR01:S02:T004 | Liam | You were. I think we should do this more often.\nR01:S02:T005 | Emily | I’d love that. It’s nice to spend time together and do something meaningful.\nR01:S02:T006 | Liam | We can take turns helping each other with chores. That way, we both get to contribute.\nR01:S02:T007 | Emily | That’s a great idea. It’ll make things more balanced and fun.\nR01:S02:T008 | Liam | I’ll make sure to do my share next time. Maybe I can cook something for you.\nR01:S02:T009 | Emily | That would be amazing. I’d love to see you in the kitchen.\nR01:S02:T010 | Liam | I’ll try my best. I want to make you proud.\nR01:S02:T011 | Emily | You already make me proud by being honest and kind.\nR01:S02:T012 | Liam | And you make me proud by being there for me and helping out.\nR01:S02:T013 | Emily | We’re a team, Liam. That’s what makes everything better.\nR01:S02:T014 | Liam | Yeah, we’re a team. Let’s keep helping each other like this.\nR01:S03:T001 | Liam | You should take a break this weekend, Emily. Let’s go sailing together.\nR01:S03:T002 | Emily | That sounds perfect. I’ve been meaning to take some time off for myself.\nR01:S03:T003 | Liam | You’ve worked so hard, and it’s time you enjoyed the things you love.\nR01:S03:T004 | Emily | I do love the sailboat. It’s more than just a toy—it’s a reminder of what matters.\nR01:S03:T005 | Liam | I know. And it’s also a chance for us to be together without distractions.\nR01:S03:T006 | Emily | I appreciate that, Liam. It’s important to have time like this.\nR01:S03:T007 | Liam | I’m glad you’re finally taking time for yourself. You’ve been so busy lately.\nR01:S03:T008 | Emily | I know. But I’ve been learning that I need to balance work with life.\nR01:S03:T009 | Liam | You’re doing great, Emily. I think this weekend will be a good start.\nR01:S03:T010 | Emily | I hope so. I’m looking forward to it already.\nR01:S03:T011 | Liam | Me too. We can even talk about how we can keep improving our communication.\nR01:S03:T012 | Emily | That’s a good idea. I think we’ve already made some progress.\nR01:S03:T013 | Liam | Yeah, and I’m proud of us for that. Let’s keep it going.\nR01:S03:T014 | Emily | Absolutely. This weekend will be a chance to reconnect and enjoy each other’s company.",
+      "prompt_sha256": "c7de6214b4e1592a6ea28a1c0836c2d997a41726dc24ae43fd9671517f592cfa",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is a possible reason Emily feels guilty about working late hours?",
+          "options": {
+            "A": "She feels she is not spending enough time with her family.",
+            "B": "She is worried about the cost of the sailboat.",
+            "C": "She is afraid of breaking the mast of the sailboat.",
+            "D": "She is nervous about being honest with Liam."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P02:T003",
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P02:T003",
+              "cc-train-episode-20432:P04:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P05:T007"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following is an example of Emily's workload sustainability being addressed?",
+          "options": {
+            "A": "Liam encourages her to set boundaries for work hours.",
+            "B": "Emily feels guilty about eating the last cookie.",
+            "C": "Liam confesses to breaking the sailboat mast.",
+            "D": "Emily spends time by the river on her sailboat."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T006",
+            "cc-train-episode-20432:P02:T008",
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P02:T003",
+              "cc-train-episode-20432:P04:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P05:T007"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of Emily addressing her feelings of guilt related to workload sustainability?",
+          "options": {
+            "A": "She spends time with Liam by helping around the house.",
+            "B": "She takes a break to enjoy sailing.",
+            "C": "She feels guilty for eating the last cookie.",
+            "D": "She talks about her feelings of guilt with Liam.",
+            "E": "She feels guilty for breaking the sailboat mast."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P05:T001",
+            "cc-train-episode-20432:P05:T007",
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P01:T001"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P02:T003",
+              "cc-train-episode-20432:P04:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P05:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on Emily's feelings of guilt related to workload sustainability.",
+          "options": {},
+          "items": {
+            "I1": "Emily feels guilty for working late hours and not spending enough time with Liam.",
+            "I2": "Liam reassures Emily that she does enough for the family.",
+            "I3": "Emily takes a break to enjoy sailing and reflects on her need for balance.",
+            "I4": "Emily helps Liam with chores and feels grateful for family support."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P01:T004",
+            "cc-train-episode-20432:P05:T001",
+            "cc-train-episode-20432:P05:T007",
+            "cc-train-episode-20432:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P02:T003",
+              "cc-train-episode-20432:P04:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P05:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P05:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-20432-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-20432:P01:T001 | Emily | I feel guilty about my late hours. I feel like I'm not doing enough, and that's why I'm working so late.\ncc-train-episode-20432:P01:T002 | Liam | Why do you feel like you're not doing enough?\ncc-train-episode-20432:P01:T003 | Emily | Well, I always feel like there's more I could be doing for our family. And when I'm working late, I know I'm not spending time with you and your siblings.\ncc-train-episode-20432:P01:T004 | Liam | I understand why you feel that way, but you do a lot for us already. You work hard to provide for our family, and we appreciate it.\ncc-train-episode-20432:P01:T005 | Emily | Thank you, that means a lot to me. But I still can't help feeling guilty sometimes.\ncc-train-episode-20432:P01:T006 | Liam | Maybe you could try setting some boundaries for work hours? That way, you could have more time to spend with us.\ncc-train-episode-20432:P01:T007 | Emily | That's a good idea. I'll definitely try to set some limits for myself.\ncc-train-episode-20432:P01:T008 | Liam | And don't forget, spending time with us doesn't always mean having to do something big or extravagant. Even just watching a movie or playing a board game together can be special.\ncc-train-episode-20432:P01:T009 | Emily | You're right. I need to remember that. Thanks for your understanding and advice.\ncc-train-episode-20432:P02:T001 | Emily | I can't believe I finally have my own sailboat. It's beautiful!\ncc-train-episode-20432:P02:T002 | Liam | I'm so happy for you, Mom/Dad! You've been wanting one for a while.\ncc-train-episode-20432:P02:T003 | Emily | Yes, and I feel a little guilty for asking for such an expensive gift.\ncc-train-episode-20432:P02:T004 | Liam | Don't feel guilty. You work hard and deserve to treat yourself once in a while.\ncc-train-episode-20432:P02:T005 | Emily | I know, but sometimes I wonder if I'm doing enough. I work such long hours and it makes me feel like I'm not there for you enough.\ncc-train-episode-20432:P02:T006 | Liam | You do so much for me, Mom/Dad. You work hard to provide for our family and I appreciate everything you do.\ncc-train-episode-20432:P02:T007 | Emily | Thank you for saying that. It means a lot to me. I just want to make sure I'm always here for you.\ncc-train-episode-20432:P02:T008 | Liam | I understand, but sometimes you need to take care of yourself too. And if that means taking some time off for sailing, then I support you.\ncc-train-episode-20432:P02:T009 | Emily | You're right. It's important to take care of ourselves too. Thank you for reminding me of that.\ncc-train-episode-20432:P03:T001 | Emily | It's okay, sweetie. You don't need to feel guilty about eating the last cookie. I shouldn't have kept them out if I didn't want anyone to eat them.\ncc-train-episode-20432:P03:T002 | Liam | But I know you were looking forward to having it after dinner. I feel like I ruined it for you.\ncc-train-episode-20432:P03:T003 | Emily | No, you didn't ruin anything. I can always get another cookie. And besides, I'm just happy that you told me the truth. Honesty is important to me.\ncc-train-episode-20432:P03:T004 | Liam | That's good to hear, Mom. I was a little scared to tell you.\ncc-train-episode-20432:P03:T005 | Emily | You don't have to be scared to tell me anything, honey. We can always talk about anything that's on your mind.\ncc-train-episode-20432:P03:T006 | Liam | Remember when you asked for that sailboat a few months ago? I was scared to tell you that I accidentally broke the mast while I was playing with it.\ncc-train-episode-20432:P03:T007 | Emily | Oh yes, I remember. But you told me the truth, and I was able to fix it. That's what's most important.\ncc-train-episode-20432:P03:T008 | Liam | I guess you're right. I just need to remember that honesty is always the best policy.\ncc-train-episode-20432:P03:T009 | Emily | Exactly. And I'm proud of you for telling me the truth about the cookie. That shows a lot of maturity and responsibility.\ncc-train-episode-20432:P04:T001 | Emily | It was so peaceful sitting by the river today. I really needed that break.\ncc-train-episode-20432:P04:T002 | Liam | That sounds nice, Mom. Did you see any fish?\ncc-train-episode-20432:P04:T003 | Emily | No, I didn't see any. But I did see a beautiful sailboat go by.\ncc-train-episode-20432:P04:T004 | Liam | You really love sailboats, don't you?\ncc-train-episode-20432:P04:T005 | Emily | I do. And you know, it's funny. A few months ago, I asked for a specific sailboat and I actually got it.\ncc-train-episode-20432:P04:T006 | Liam | Really?! That's so cool!\ncc-train-episode-20432:P04:T007 | Emily | Yes, it was a wonderful surprise. You know, sometimes I feel guilty for keeping such late hours and not spending enough time with you. But then I realize that I am doing my best and that having passions and interests is important too.\ncc-train-episode-20432:P04:T008 | Liam | I understand, Mom. And I'm glad you have those things that make you happy. \ncc-train-episode-20432:P04:T009 | Emily | And on another note, do you remember when you confessed to eating the last cookie a few months ago? I was really proud of you for telling the truth.\ncc-train-episode-20432:P04:T010 | Liam | Yeah, I remember. I was so scared you'd be mad at me, but you weren't.\ncc-train-episode-20432:P04:T011 | Emily | It's important to tell the truth, even when it's hard. It builds trust and helps us learn from our mistakes.\ncc-train-episode-20432:P04:T012 | Liam | I get it, Mom. And you always make me feel better no matter what.\ncc-train-episode-20432:P04:T013 | Emily | That's because I love you, kiddo. And I always will.\ncc-train-episode-20432:P05:T001 | Emily | Today was such a good day! I was an extra special helper and helped you cook dinner and vacuum the living room.\ncc-train-episode-20432:P05:T002 | Liam | Yeah! You did a really great job helping out today, Mom.\ncc-train-episode-20432:P05:T003 | Emily | Thank you, sweetie. It makes me happy to be able to help out around the house and spend time with you.\ncc-train-episode-20432:P05:T004 | Liam | I love spending time with you too, Mom. You always make everything fun.\ncc-train-episode-20432:P05:T005 | Emily | I try my best! But sometimes, I feel guilty that I'm not doing enough.\ncc-train-episode-20432:P05:T006 | Liam | Why would you say that, Mom?\ncc-train-episode-20432:P05:T007 | Emily | Well, sometimes I have to work late hours and I worry that it's not enough for our family.\ncc-train-episode-20432:P05:T008 | Liam | But you always do everything you can for us, Mom. And you're always there when we need you.\ncc-train-episode-20432:P05:T009 | Emily | That's true. Thank you for reminding me of that, sweetie.\ncc-train-episode-20432:P05:T010 | Liam | Of course, Mom. And remember when you asked for that sailboat and we got it for you?\ncc-train-episode-20432:P05:T011 | Emily | Oh yes, that was such a happy memory. I was so grateful you all got it for me.\ncc-train-episode-20432:P05:T012 | Liam | And when I ate the last cookie and expected to get in trouble, but you hugged me instead?\ncc-train-episode-20432:P05:T013 | Emily | I remember that too. It's important to be honest with each other, even if we make mistakes.\ncc-train-episode-20432:P05:T014 | Liam | And even when you take a break on the bridge, you still take time to appreciate the beauty of the river.\ncc-train-episode-20432:P05:T015 | Emily | Yes, it's a reminder to slow down and appreciate the little things in life.\ncc-train-episode-20432:P05:T016 | Liam | Exactly! And today, your hard work paid off and you got lots of hugs and kisses from me!\ncc-train-episode-20432:P05:T017 | Emily | That's true! And it makes me feel grateful for our family and how we support each other.\nR01:S01:T001 | Liam | I was really nervous when I told you about the cookie, Emily.\nR01:S01:T002 | Emily | I know, sweetie. But you did the right thing by being honest.\nR01:S01:T003 | Liam | I just didn’t want to disappoint you or make you upset.\nR01:S01:T004 | Emily | You never could have disappointed me by being honest. That’s what matters most.\nR01:S01:T005 | Liam | I guess I was just scared of the consequences.\nR01:S01:T006 | Emily | Consequences are part of life, but they’re only meaningful if we learn from them.\nR01:S01:T007 | Liam | You’re right. I feel better now that we talked about it.\nR01:S01:T008 | Emily | That’s what I wanted. I want us to always feel safe talking about anything.\nR01:S01:T009 | Liam | I promise I’ll always tell you the truth, even when it’s hard.\nR01:S01:T010 | Emily | And I promise I’ll always listen, no matter what.\nR01:S01:T011 | Liam | Remember when you told me about the sailboat? I was scared you’d be mad when I broke it.\nR01:S01:T012 | Emily | I remember. But I was proud of you for telling me the truth, even when you were afraid.\nR01:S01:T013 | Liam | I didn’t know how to handle it at first, but you made it okay.\nR01:S01:T014 | Emily | That’s because I believe in open communication. It’s the foundation of trust.\nR01:S02:T001 | Emily | I’m really glad I could help today, Liam. It felt good to be with you.\nR01:S02:T002 | Liam | You did a great job, Emily. I can’t thank you enough.\nR01:S02:T003 | Emily | You’re too kind. I just wanted to make sure I was being helpful.\nR01:S02:T004 | Liam | You were. I think we should do this more often.\nR01:S02:T005 | Emily | I’d love that. It’s nice to spend time together and do something meaningful.\nR01:S02:T006 | Liam | We can take turns helping each other with chores. That way, we both get to contribute.\nR01:S02:T007 | Emily | That’s a great idea. It’ll make things more balanced and fun.\nR01:S02:T008 | Liam | I’ll make sure to do my share next time. Maybe I can cook something for you.\nR01:S02:T009 | Emily | That would be amazing. I’d love to see you in the kitchen.\nR01:S02:T010 | Liam | I’ll try my best. I want to make you proud.\nR01:S02:T011 | Emily | You already make me proud by being honest and kind.\nR01:S02:T012 | Liam | And you make me proud by being there for me and helping out.\nR01:S02:T013 | Emily | We’re a team, Liam. That’s what makes everything better.\nR01:S02:T014 | Liam | Yeah, we’re a team. Let’s keep helping each other like this.\nR01:S03:T001 | Liam | You should take a break this weekend, Emily. Let’s go sailing together.\nR01:S03:T002 | Emily | That sounds perfect. I’ve been meaning to take some time off for myself.\nR01:S03:T003 | Liam | You’ve worked so hard, and it’s time you enjoyed the things you love.\nR01:S03:T004 | Emily | I do love the sailboat. It’s more than just a toy—it’s a reminder of what matters.\nR01:S03:T005 | Liam | I know. And it’s also a chance for us to be together without distractions.\nR01:S03:T006 | Emily | I appreciate that, Liam. It’s important to have time like this.\nR01:S03:T007 | Liam | I’m glad you’re finally taking time for yourself. You’ve been so busy lately.\nR01:S03:T008 | Emily | I know. But I’ve been learning that I need to balance work with life.\nR01:S03:T009 | Liam | You’re doing great, Emily. I think this weekend will be a good start.\nR01:S03:T010 | Emily | I hope so. I’m looking forward to it already.\nR01:S03:T011 | Liam | Me too. We can even talk about how we can keep improving our communication.\nR01:S03:T012 | Emily | That’s a good idea. I think we’ve already made some progress.\nR01:S03:T013 | Liam | Yeah, and I’m proud of us for that. Let’s keep it going.\nR01:S03:T014 | Emily | Absolutely. This weekend will be a chance to reconnect and enjoy each other’s company.",
+      "prompt_sha256": "cca22dcdc00b05931ff7d03c2c9e281e0660be63a5e0af616600223d06d0f6ac",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels guilty in the dialogue?",
+          "options": {
+            "A": "She works late hours and feels she isn't spending enough time with Liam.",
+            "B": "She broke the sailboat's mast and didn't tell Liam about it.",
+            "C": "She didn't cook dinner for Liam and his siblings.",
+            "D": "She didn't take time off to enjoy the river."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P01:T003",
+            "cc-train-episode-20432:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P01:T003",
+              "cc-train-episode-20432:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's feelings of guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Liam supports Emily in the dialogue?",
+          "options": {
+            "A": "He encourages her to take time off for sailing.",
+            "B": "He reminds her that honesty is important.",
+            "C": "He tells her he is proud of her for being honest.",
+            "D": "He suggests she should work even longer hours to feel more guilty."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P02:T008",
+            "cc-train-episode-20432:P03:T003",
+            "cc-train-episode-20432:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P02:T008",
+              "cc-train-episode-20432:P03:T003",
+              "cc-train-episode-20432:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Liam's support strategies",
+          "distractor_strategy": "opposite_intent",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily say is the reason she feels guilty about eating the last cookie?",
+          "options": {
+            "A": "She didn't tell Liam the truth about it.",
+            "B": "She didn't ask Liam for permission.",
+            "C": "She didn't share it with her siblings.",
+            "D": "She didn't apologize for eating it."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P03:T002",
+            "cc-train-episode-20432:P03:T003",
+            "cc-train-episode-20432:P04:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P03:T002",
+              "cc-train-episode-20432:P03:T003",
+              "cc-train-episode-20432:P04:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's guilt about the cookie",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Liam suggest Emily do to balance her work and personal life?",
+          "options": {
+            "A": "He suggests she take a break and go sailing with him.",
+            "B": "He suggests she work even more to feel more guilty.",
+            "C": "He suggests she stop helping with chores.",
+            "D": "He suggests she never take time off."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "R01:S03:T003",
+            "R01:S03:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T001",
+              "R01:S03:T003",
+              "R01:S03:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Liam's suggestion for balance",
+          "distractor_strategy": "opposite_intent",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily feels guilty in the dialogue?",
+          "options": {
+            "A": "She works late hours and feels she isn't spending enough time with Liam.",
+            "B": "She broke the sailboat's mast and didn't tell Liam about it.",
+            "C": "She didn't cook dinner for Liam and his siblings.",
+            "D": "She didn't apologize for eating the last cookie.",
+            "E": "She feels she isn't doing enough for the family."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P01:T003",
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P01:T003",
+              "cc-train-episode-20432:P04:T007",
+              "cc-train-episode-20432:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Emily's guilt triggers",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Liam shows appreciation for Emily in the dialogue?",
+          "options": {
+            "A": "He tells her he is proud of her for being honest.",
+            "B": "He suggests she should work even more to feel more guilty.",
+            "C": "He says she does a lot for the family and he appreciates it.",
+            "D": "He says she should never take time off.",
+            "E": "He says she did a great job helping with chores."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P03:T003",
+            "cc-train-episode-20432:P04:T006",
+            "R01:S02:T002",
+            "R01:S02:T012"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P03:T003",
+              "cc-train-episode-20432:P04:T006",
+              "R01:S02:T002",
+              "R01:S02:T012"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "Liam's expressions of appreciation",
+          "distractor_strategy": "opposite_intent",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily feels guilty about working late hours.",
+            "I2": "Liam tells her he is proud of her for being honest.",
+            "I3": "Emily gets a sailboat as a gift.",
+            "I4": "Liam suggests they go sailing together."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P02:T001",
+            "R01:S01:T012",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P02:T001",
+              "R01:S01:T012",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of events",
+          "distractor_strategy": "chronological_misordering",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Liam says he was scared of the consequences of eating the last cookie.",
+            "I2": "Emily says she is proud of Liam for being honest.",
+            "I3": "Liam says he is proud of Emily for being there for him.",
+            "I4": "Emily says she is proud of Liam for being honest and kind."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S01:T012",
+            "R01:S02:T012",
+            "R01:S02:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S01:T012",
+              "R01:S02:T012",
+              "R01:S02:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "Sequence of statements",
+          "distractor_strategy": "chronological_misordering",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-20432-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"honesty and guilt resolution\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-20432:P03:T002\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-20432:P03:T003\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-20432:P03:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"honesty and guilt resolution\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-20432:P01:T001 | Emily | I feel guilty about my late hours. I feel like I'm not doing enough, and that's why I'm working so late.\ncc-train-episode-20432:P01:T002 | Liam | Why do you feel like you're not doing enough?\ncc-train-episode-20432:P01:T003 | Emily | Well, I always feel like there's more I could be doing for our family. And when I'm working late, I know I'm not spending time with you and your siblings.\ncc-train-episode-20432:P01:T004 | Liam | I understand why you feel that way, but you do a lot for us already. You work hard to provide for our family, and we appreciate it.\ncc-train-episode-20432:P01:T005 | Emily | Thank you, that means a lot to me. But I still can't help feeling guilty sometimes.\ncc-train-episode-20432:P01:T006 | Liam | Maybe you could try setting some boundaries for work hours? That way, you could have more time to spend with us.\ncc-train-episode-20432:P01:T007 | Emily | That's a good idea. I'll definitely try to set some limits for myself.\ncc-train-episode-20432:P01:T008 | Liam | And don't forget, spending time with us doesn't always mean having to do something big or extravagant. Even just watching a movie or playing a board game together can be special.\ncc-train-episode-20432:P01:T009 | Emily | You're right. I need to remember that. Thanks for your understanding and advice.\ncc-train-episode-20432:P02:T001 | Emily | I can't believe I finally have my own sailboat. It's beautiful!\ncc-train-episode-20432:P02:T002 | Liam | I'm so happy for you, Mom/Dad! You've been wanting one for a while.\ncc-train-episode-20432:P02:T003 | Emily | Yes, and I feel a little guilty for asking for such an expensive gift.\ncc-train-episode-20432:P02:T004 | Liam | Don't feel guilty. You work hard and deserve to treat yourself once in a while.\ncc-train-episode-20432:P02:T005 | Emily | I know, but sometimes I wonder if I'm doing enough. I work such long hours and it makes me feel like I'm not there for you enough.\ncc-train-episode-20432:P02:T006 | Liam | You do so much for me, Mom/Dad. You work hard to provide for our family and I appreciate everything you do.\ncc-train-episode-20432:P02:T007 | Emily | Thank you for saying that. It means a lot to me. I just want to make sure I'm always here for you.\ncc-train-episode-20432:P02:T008 | Liam | I understand, but sometimes you need to take care of yourself too. And if that means taking some time off for sailing, then I support you.\ncc-train-episode-20432:P02:T009 | Emily | You're right. It's important to take care of ourselves too. Thank you for reminding me of that.\ncc-train-episode-20432:P03:T001 | Emily | It's okay, sweetie. You don't need to feel guilty about eating the last cookie. I shouldn't have kept them out if I didn't want anyone to eat them.\ncc-train-episode-20432:P03:T002 | Liam | But I know you were looking forward to having it after dinner. I feel like I ruined it for you.\ncc-train-episode-20432:P03:T003 | Emily | No, you didn't ruin anything. I can always get another cookie. And besides, I'm just happy that you told me the truth. Honesty is important to me.\ncc-train-episode-20432:P03:T004 | Liam | That's good to hear, Mom. I was a little scared to tell you.\ncc-train-episode-20432:P03:T005 | Emily | You don't have to be scared to tell me anything, honey. We can always talk about anything that's on your mind.\ncc-train-episode-20432:P03:T006 | Liam | Remember when you asked for that sailboat a few months ago? I was scared to tell you that I accidentally broke the mast while I was playing with it.\ncc-train-episode-20432:P03:T007 | Emily | Oh yes, I remember. But you told me the truth, and I was able to fix it. That's what's most important.\ncc-train-episode-20432:P03:T008 | Liam | I guess you're right. I just need to remember that honesty is always the best policy.\ncc-train-episode-20432:P03:T009 | Emily | Exactly. And I'm proud of you for telling me the truth about the cookie. That shows a lot of maturity and responsibility.\ncc-train-episode-20432:P04:T001 | Emily | It was so peaceful sitting by the river today. I really needed that break.\ncc-train-episode-20432:P04:T002 | Liam | That sounds nice, Mom. Did you see any fish?\ncc-train-episode-20432:P04:T003 | Emily | No, I didn't see any. But I did see a beautiful sailboat go by.\ncc-train-episode-20432:P04:T004 | Liam | You really love sailboats, don't you?\ncc-train-episode-20432:P04:T005 | Emily | I do. And you know, it's funny. A few months ago, I asked for a specific sailboat and I actually got it.\ncc-train-episode-20432:P04:T006 | Liam | Really?! That's so cool!\ncc-train-episode-20432:P04:T007 | Emily | Yes, it was a wonderful surprise. You know, sometimes I feel guilty for keeping such late hours and not spending enough time with you. But then I realize that I am doing my best and that having passions and interests is important too.\ncc-train-episode-20432:P04:T008 | Liam | I understand, Mom. And I'm glad you have those things that make you happy. \ncc-train-episode-20432:P04:T009 | Emily | And on another note, do you remember when you confessed to eating the last cookie a few months ago? I was really proud of you for telling the truth.\ncc-train-episode-20432:P04:T010 | Liam | Yeah, I remember. I was so scared you'd be mad at me, but you weren't.\ncc-train-episode-20432:P04:T011 | Emily | It's important to tell the truth, even when it's hard. It builds trust and helps us learn from our mistakes.\ncc-train-episode-20432:P04:T012 | Liam | I get it, Mom. And you always make me feel better no matter what.\ncc-train-episode-20432:P04:T013 | Emily | That's because I love you, kiddo. And I always will.\ncc-train-episode-20432:P05:T001 | Emily | Today was such a good day! I was an extra special helper and helped you cook dinner and vacuum the living room.\ncc-train-episode-20432:P05:T002 | Liam | Yeah! You did a really great job helping out today, Mom.\ncc-train-episode-20432:P05:T003 | Emily | Thank you, sweetie. It makes me happy to be able to help out around the house and spend time with you.\ncc-train-episode-20432:P05:T004 | Liam | I love spending time with you too, Mom. You always make everything fun.\ncc-train-episode-20432:P05:T005 | Emily | I try my best! But sometimes, I feel guilty that I'm not doing enough.\ncc-train-episode-20432:P05:T006 | Liam | Why would you say that, Mom?\ncc-train-episode-20432:P05:T007 | Emily | Well, sometimes I have to work late hours and I worry that it's not enough for our family.\ncc-train-episode-20432:P05:T008 | Liam | But you always do everything you can for us, Mom. And you're always there when we need you.\ncc-train-episode-20432:P05:T009 | Emily | That's true. Thank you for reminding me of that, sweetie.\ncc-train-episode-20432:P05:T010 | Liam | Of course, Mom. And remember when you asked for that sailboat and we got it for you?\ncc-train-episode-20432:P05:T011 | Emily | Oh yes, that was such a happy memory. I was so grateful you all got it for me.\ncc-train-episode-20432:P05:T012 | Liam | And when I ate the last cookie and expected to get in trouble, but you hugged me instead?\ncc-train-episode-20432:P05:T013 | Emily | I remember that too. It's important to be honest with each other, even if we make mistakes.\ncc-train-episode-20432:P05:T014 | Liam | And even when you take a break on the bridge, you still take time to appreciate the beauty of the river.\ncc-train-episode-20432:P05:T015 | Emily | Yes, it's a reminder to slow down and appreciate the little things in life.\ncc-train-episode-20432:P05:T016 | Liam | Exactly! And today, your hard work paid off and you got lots of hugs and kisses from me!\ncc-train-episode-20432:P05:T017 | Emily | That's true! And it makes me feel grateful for our family and how we support each other.\nR01:S01:T001 | Liam | I was really nervous when I told you about the cookie, Emily.\nR01:S01:T002 | Emily | I know, sweetie. But you did the right thing by being honest.\nR01:S01:T003 | Liam | I just didn’t want to disappoint you or make you upset.\nR01:S01:T004 | Emily | You never could have disappointed me by being honest. That’s what matters most.\nR01:S01:T005 | Liam | I guess I was just scared of the consequences.\nR01:S01:T006 | Emily | Consequences are part of life, but they’re only meaningful if we learn from them.\nR01:S01:T007 | Liam | You’re right. I feel better now that we talked about it.\nR01:S01:T008 | Emily | That’s what I wanted. I want us to always feel safe talking about anything.\nR01:S01:T009 | Liam | I promise I’ll always tell you the truth, even when it’s hard.\nR01:S01:T010 | Emily | And I promise I’ll always listen, no matter what.\nR01:S01:T011 | Liam | Remember when you told me about the sailboat? I was scared you’d be mad when I broke it.\nR01:S01:T012 | Emily | I remember. But I was proud of you for telling me the truth, even when you were afraid.\nR01:S01:T013 | Liam | I didn’t know how to handle it at first, but you made it okay.\nR01:S01:T014 | Emily | That’s because I believe in open communication. It’s the foundation of trust.\nR01:S02:T001 | Emily | I’m really glad I could help today, Liam. It felt good to be with you.\nR01:S02:T002 | Liam | You did a great job, Emily. I can’t thank you enough.\nR01:S02:T003 | Emily | You’re too kind. I just wanted to make sure I was being helpful.\nR01:S02:T004 | Liam | You were. I think we should do this more often.\nR01:S02:T005 | Emily | I’d love that. It’s nice to spend time together and do something meaningful.\nR01:S02:T006 | Liam | We can take turns helping each other with chores. That way, we both get to contribute.\nR01:S02:T007 | Emily | That’s a great idea. It’ll make things more balanced and fun.\nR01:S02:T008 | Liam | I’ll make sure to do my share next time. Maybe I can cook something for you.\nR01:S02:T009 | Emily | That would be amazing. I’d love to see you in the kitchen.\nR01:S02:T010 | Liam | I’ll try my best. I want to make you proud.\nR01:S02:T011 | Emily | You already make me proud by being honest and kind.\nR01:S02:T012 | Liam | And you make me proud by being there for me and helping out.\nR01:S02:T013 | Emily | We’re a team, Liam. That’s what makes everything better.\nR01:S02:T014 | Liam | Yeah, we’re a team. Let’s keep helping each other like this.\nR01:S03:T001 | Liam | You should take a break this weekend, Emily. Let’s go sailing together.\nR01:S03:T002 | Emily | That sounds perfect. I’ve been meaning to take some time off for myself.\nR01:S03:T003 | Liam | You’ve worked so hard, and it’s time you enjoyed the things you love.\nR01:S03:T004 | Emily | I do love the sailboat. It’s more than just a toy—it’s a reminder of what matters.\nR01:S03:T005 | Liam | I know. And it’s also a chance for us to be together without distractions.\nR01:S03:T006 | Emily | I appreciate that, Liam. It’s important to have time like this.\nR01:S03:T007 | Liam | I’m glad you’re finally taking time for yourself. You’ve been so busy lately.\nR01:S03:T008 | Emily | I know. But I’ve been learning that I need to balance work with life.\nR01:S03:T009 | Liam | You’re doing great, Emily. I think this weekend will be a good start.\nR01:S03:T010 | Emily | I hope so. I’m looking forward to it already.\nR01:S03:T011 | Liam | Me too. We can even talk about how we can keep improving our communication.\nR01:S03:T012 | Emily | That’s a good idea. I think we’ve already made some progress.\nR01:S03:T013 | Liam | Yeah, and I’m proud of us for that. Let’s keep it going.\nR01:S03:T014 | Emily | Absolutely. This weekend will be a chance to reconnect and enjoy each other’s company.",
+      "prompt_sha256": "912602d932c02a06f15986421cf7870c224e0387d74321c670a9c67ff9842cbe",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is the main reason Emily feels guilty in the conversation?",
+          "options": {
+            "A": "She works late hours and feels she isn't spending enough time with Liam.",
+            "B": "She broke the sailboat mast and didn't tell Liam about it.",
+            "C": "She didn't help Liam with his chores.",
+            "D": "She didn't take a break and enjoy sailing."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P03:T002",
+            "cc-train-episode-20432:P04:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P03:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "honesty and guilt resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Emily and Liam resolve guilt in the dialogue?",
+          "options": {
+            "A": "Emily reassures Liam that honesty is more important than the cookie.",
+            "B": "Liam admits to eating the last cookie and is forgiven.",
+            "C": "Emily feels guilty for not spending enough time with Liam and works late hours.",
+            "D": "Liam supports Emily in taking time off for sailing.",
+            "E": "Emily feels guilty for breaking the sailboat mast and asks for forgiveness."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P03:T003",
+            "cc-train-episode-20432:P03:T009",
+            "cc-train-episode-20432:P04:T008"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P03:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "honesty and guilt resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occur in the dialogue related to guilt and honesty.",
+          "options": {},
+          "items": {
+            "I1": "Liam eats the last cookie and feels guilty.",
+            "I2": "Emily reassures Liam that honesty is more important than the cookie.",
+            "I3": "Liam confesses to Emily about eating the cookie.",
+            "I4": "Emily praises Liam for being honest."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P03:T001",
+            "cc-train-episode-20432:P03:T002",
+            "cc-train-episode-20432:P03:T003",
+            "cc-train-episode-20432:P03:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P03:T001"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P03:T002"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "honesty and guilt resolution",
+          "distractor_strategy": "",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What does Emily emphasize as a way to resolve guilt in the conversation?",
+          "options": {
+            "A": "Working harder to make up for lost time.",
+            "B": "Being honest and open about mistakes.",
+            "C": "Buying more cookies to make up for the last one.",
+            "D": "Taking more time off from work."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P03:T003",
+            "cc-train-episode-20432:P04:T011"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P03:T002"
+            ],
+            "trigger": [
+              "cc-train-episode-20432:P03:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "honesty and guilt resolution",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-20432-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-20432:P01:T001 | Emily | I feel guilty about my late hours. I feel like I'm not doing enough, and that's why I'm working so late.\ncc-train-episode-20432:P01:T002 | Liam | Why do you feel like you're not doing enough?\ncc-train-episode-20432:P01:T003 | Emily | Well, I always feel like there's more I could be doing for our family. And when I'm working late, I know I'm not spending time with you and your siblings.\ncc-train-episode-20432:P01:T004 | Liam | I understand why you feel that way, but you do a lot for us already. You work hard to provide for our family, and we appreciate it.\ncc-train-episode-20432:P01:T005 | Emily | Thank you, that means a lot to me. But I still can't help feeling guilty sometimes.\ncc-train-episode-20432:P01:T006 | Liam | Maybe you could try setting some boundaries for work hours? That way, you could have more time to spend with us.\ncc-train-episode-20432:P01:T007 | Emily | That's a good idea. I'll definitely try to set some limits for myself.\ncc-train-episode-20432:P01:T008 | Liam | And don't forget, spending time with us doesn't always mean having to do something big or extravagant. Even just watching a movie or playing a board game together can be special.\ncc-train-episode-20432:P01:T009 | Emily | You're right. I need to remember that. Thanks for your understanding and advice.\ncc-train-episode-20432:P02:T001 | Emily | I can't believe I finally have my own sailboat. It's beautiful!\ncc-train-episode-20432:P02:T002 | Liam | I'm so happy for you, Mom/Dad! You've been wanting one for a while.\ncc-train-episode-20432:P02:T003 | Emily | Yes, and I feel a little guilty for asking for such an expensive gift.\ncc-train-episode-20432:P02:T004 | Liam | Don't feel guilty. You work hard and deserve to treat yourself once in a while.\ncc-train-episode-20432:P02:T005 | Emily | I know, but sometimes I wonder if I'm doing enough. I work such long hours and it makes me feel like I'm not there for you enough.\ncc-train-episode-20432:P02:T006 | Liam | You do so much for me, Mom/Dad. You work hard to provide for our family and I appreciate everything you do.\ncc-train-episode-20432:P02:T007 | Emily | Thank you for saying that. It means a lot to me. I just want to make sure I'm always here for you.\ncc-train-episode-20432:P02:T008 | Liam | I understand, but sometimes you need to take care of yourself too. And if that means taking some time off for sailing, then I support you.\ncc-train-episode-20432:P02:T009 | Emily | You're right. It's important to take care of ourselves too. Thank you for reminding me of that.\ncc-train-episode-20432:P03:T001 | Emily | It's okay, sweetie. You don't need to feel guilty about eating the last cookie. I shouldn't have kept them out if I didn't want anyone to eat them.\ncc-train-episode-20432:P03:T002 | Liam | But I know you were looking forward to having it after dinner. I feel like I ruined it for you.\ncc-train-episode-20432:P03:T003 | Emily | No, you didn't ruin anything. I can always get another cookie. And besides, I'm just happy that you told me the truth. Honesty is important to me.\ncc-train-episode-20432:P03:T004 | Liam | That's good to hear, Mom. I was a little scared to tell you.\ncc-train-episode-20432:P03:T005 | Emily | You don't have to be scared to tell me anything, honey. We can always talk about anything that's on your mind.\ncc-train-episode-20432:P03:T006 | Liam | Remember when you asked for that sailboat a few months ago? I was scared to tell you that I accidentally broke the mast while I was playing with it.\ncc-train-episode-20432:P03:T007 | Emily | Oh yes, I remember. But you told me the truth, and I was able to fix it. That's what's most important.\ncc-train-episode-20432:P03:T008 | Liam | I guess you're right. I just need to remember that honesty is always the best policy.\ncc-train-episode-20432:P03:T009 | Emily | Exactly. And I'm proud of you for telling me the truth about the cookie. That shows a lot of maturity and responsibility.\ncc-train-episode-20432:P04:T001 | Emily | It was so peaceful sitting by the river today. I really needed that break.\ncc-train-episode-20432:P04:T002 | Liam | That sounds nice, Mom. Did you see any fish?\ncc-train-episode-20432:P04:T003 | Emily | No, I didn't see any. But I did see a beautiful sailboat go by.\ncc-train-episode-20432:P04:T004 | Liam | You really love sailboats, don't you?\ncc-train-episode-20432:P04:T005 | Emily | I do. And you know, it's funny. A few months ago, I asked for a specific sailboat and I actually got it.\ncc-train-episode-20432:P04:T006 | Liam | Really?! That's so cool!\ncc-train-episode-20432:P04:T007 | Emily | Yes, it was a wonderful surprise. You know, sometimes I feel guilty for keeping such late hours and not spending enough time with you. But then I realize that I am doing my best and that having passions and interests is important too.\ncc-train-episode-20432:P04:T008 | Liam | I understand, Mom. And I'm glad you have those things that make you happy. \ncc-train-episode-20432:P04:T009 | Emily | And on another note, do you remember when you confessed to eating the last cookie a few months ago? I was really proud of you for telling the truth.\ncc-train-episode-20432:P04:T010 | Liam | Yeah, I remember. I was so scared you'd be mad at me, but you weren't.\ncc-train-episode-20432:P04:T011 | Emily | It's important to tell the truth, even when it's hard. It builds trust and helps us learn from our mistakes.\ncc-train-episode-20432:P04:T012 | Liam | I get it, Mom. And you always make me feel better no matter what.\ncc-train-episode-20432:P04:T013 | Emily | That's because I love you, kiddo. And I always will.\ncc-train-episode-20432:P05:T001 | Emily | Today was such a good day! I was an extra special helper and helped you cook dinner and vacuum the living room.\ncc-train-episode-20432:P05:T002 | Liam | Yeah! You did a really great job helping out today, Mom.\ncc-train-episode-20432:P05:T003 | Emily | Thank you, sweetie. It makes me happy to be able to help out around the house and spend time with you.\ncc-train-episode-20432:P05:T004 | Liam | I love spending time with you too, Mom. You always make everything fun.\ncc-train-episode-20432:P05:T005 | Emily | I try my best! But sometimes, I feel guilty that I'm not doing enough.\ncc-train-episode-20432:P05:T006 | Liam | Why would you say that, Mom?\ncc-train-episode-20432:P05:T007 | Emily | Well, sometimes I have to work late hours and I worry that it's not enough for our family.\ncc-train-episode-20432:P05:T008 | Liam | But you always do everything you can for us, Mom. And you're always there when we need you.\ncc-train-episode-20432:P05:T009 | Emily | That's true. Thank you for reminding me of that, sweetie.\ncc-train-episode-20432:P05:T010 | Liam | Of course, Mom. And remember when you asked for that sailboat and we got it for you?\ncc-train-episode-20432:P05:T011 | Emily | Oh yes, that was such a happy memory. I was so grateful you all got it for me.\ncc-train-episode-20432:P05:T012 | Liam | And when I ate the last cookie and expected to get in trouble, but you hugged me instead?\ncc-train-episode-20432:P05:T013 | Emily | I remember that too. It's important to be honest with each other, even if we make mistakes.\ncc-train-episode-20432:P05:T014 | Liam | And even when you take a break on the bridge, you still take time to appreciate the beauty of the river.\ncc-train-episode-20432:P05:T015 | Emily | Yes, it's a reminder to slow down and appreciate the little things in life.\ncc-train-episode-20432:P05:T016 | Liam | Exactly! And today, your hard work paid off and you got lots of hugs and kisses from me!\ncc-train-episode-20432:P05:T017 | Emily | That's true! And it makes me feel grateful for our family and how we support each other.\nR01:S01:T001 | Liam | I was really nervous when I told you about the cookie, Emily.\nR01:S01:T002 | Emily | I know, sweetie. But you did the right thing by being honest.\nR01:S01:T003 | Liam | I just didn’t want to disappoint you or make you upset.\nR01:S01:T004 | Emily | You never could have disappointed me by being honest. That’s what matters most.\nR01:S01:T005 | Liam | I guess I was just scared of the consequences.\nR01:S01:T006 | Emily | Consequences are part of life, but they’re only meaningful if we learn from them.\nR01:S01:T007 | Liam | You’re right. I feel better now that we talked about it.\nR01:S01:T008 | Emily | That’s what I wanted. I want us to always feel safe talking about anything.\nR01:S01:T009 | Liam | I promise I’ll always tell you the truth, even when it’s hard.\nR01:S01:T010 | Emily | And I promise I’ll always listen, no matter what.\nR01:S01:T011 | Liam | Remember when you told me about the sailboat? I was scared you’d be mad when I broke it.\nR01:S01:T012 | Emily | I remember. But I was proud of you for telling me the truth, even when you were afraid.\nR01:S01:T013 | Liam | I didn’t know how to handle it at first, but you made it okay.\nR01:S01:T014 | Emily | That’s because I believe in open communication. It’s the foundation of trust.\nR01:S02:T001 | Emily | I’m really glad I could help today, Liam. It felt good to be with you.\nR01:S02:T002 | Liam | You did a great job, Emily. I can’t thank you enough.\nR01:S02:T003 | Emily | You’re too kind. I just wanted to make sure I was being helpful.\nR01:S02:T004 | Liam | You were. I think we should do this more often.\nR01:S02:T005 | Emily | I’d love that. It’s nice to spend time together and do something meaningful.\nR01:S02:T006 | Liam | We can take turns helping each other with chores. That way, we both get to contribute.\nR01:S02:T007 | Emily | That’s a great idea. It’ll make things more balanced and fun.\nR01:S02:T008 | Liam | I’ll make sure to do my share next time. Maybe I can cook something for you.\nR01:S02:T009 | Emily | That would be amazing. I’d love to see you in the kitchen.\nR01:S02:T010 | Liam | I’ll try my best. I want to make you proud.\nR01:S02:T011 | Emily | You already make me proud by being honest and kind.\nR01:S02:T012 | Liam | And you make me proud by being there for me and helping out.\nR01:S02:T013 | Emily | We’re a team, Liam. That’s what makes everything better.\nR01:S02:T014 | Liam | Yeah, we’re a team. Let’s keep helping each other like this.\nR01:S03:T001 | Liam | You should take a break this weekend, Emily. Let’s go sailing together.\nR01:S03:T002 | Emily | That sounds perfect. I’ve been meaning to take some time off for myself.\nR01:S03:T003 | Liam | You’ve worked so hard, and it’s time you enjoyed the things you love.\nR01:S03:T004 | Emily | I do love the sailboat. It’s more than just a toy—it’s a reminder of what matters.\nR01:S03:T005 | Liam | I know. And it’s also a chance for us to be together without distractions.\nR01:S03:T006 | Emily | I appreciate that, Liam. It’s important to have time like this.\nR01:S03:T007 | Liam | I’m glad you’re finally taking time for yourself. You’ve been so busy lately.\nR01:S03:T008 | Emily | I know. But I’ve been learning that I need to balance work with life.\nR01:S03:T009 | Liam | You’re doing great, Emily. I think this weekend will be a good start.\nR01:S03:T010 | Emily | I hope so. I’m looking forward to it already.\nR01:S03:T011 | Liam | Me too. We can even talk about how we can keep improving our communication.\nR01:S03:T012 | Emily | That’s a good idea. I think we’ve already made some progress.\nR01:S03:T013 | Liam | Yeah, and I’m proud of us for that. Let’s keep it going.\nR01:S03:T014 | Emily | Absolutely. This weekend will be a chance to reconnect and enjoy each other’s company.",
+      "prompt_sha256": "ec0cc25b975b8e18617cae3bad05b78bfc6f6da8acb30060f257a873b52752d0",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily feels guilty in the dialogue?",
+          "options": {
+            "A": "She works late hours and feels she isn't spending enough time with Liam.",
+            "B": "She broke the sailboat mast and didn't tell Liam immediately.",
+            "C": "She didn't help Liam with his chores.",
+            "D": "She didn't take time off to enjoy the sailboat."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P01:T003",
+            "cc-train-episode-20432:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P01:T003",
+              "cc-train-episode-20432:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Liam helps Emily feel less guilty?",
+          "options": {
+            "A": "He reminds her that she works hard to provide for the family.",
+            "B": "He suggests she take a break and go sailing with him.",
+            "C": "He tells her that honesty is important and she should not feel guilty for her passions.",
+            "D": "He encourages her to set boundaries for work hours."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T004",
+            "cc-train-episode-20432:P03:T007",
+            "cc-train-episode-20432:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T004",
+              "cc-train-episode-20432:P03:T007",
+              "cc-train-episode-20432:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "guilt_reduction",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily say is the reason she feels guilty about working late hours?",
+          "options": {
+            "A": "She feels she is not doing enough for the family.",
+            "B": "She feels she is not spending enough time with Liam.",
+            "C": "She feels she is not being honest with Liam.",
+            "D": "She feels she is not enjoying her sailboat enough."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P04:T007",
+              "cc-train-episode-20432:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "guilt_cause",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is a consequence of Emily's late work hours, according to the dialogue?",
+          "options": {
+            "A": "She feels guilty for not spending enough time with Liam.",
+            "B": "She feels guilty for eating the last cookie.",
+            "C": "She feels guilty for not helping with chores.",
+            "D": "She feels guilty for not being honest with Liam."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P01:T003",
+            "cc-train-episode-20432:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P01:T003",
+              "cc-train-episode-20432:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "consequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily feels guilty in the dialogue?",
+          "options": {
+            "A": "She works late hours and feels she isn't spending enough time with Liam.",
+            "B": "She broke the sailboat mast and didn't tell Liam immediately.",
+            "C": "She feels she is not being honest with Liam.",
+            "D": "She feels she is not doing enough for the family.",
+            "E": "She feels guilty about eating the last cookie."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P01:T003",
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P01:T003",
+              "cc-train-episode-20432:P04:T007",
+              "cc-train-episode-20432:P05:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "guilt_causes",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are ways Liam supports Emily in the dialogue?",
+          "options": {
+            "A": "He reminds her that she works hard to provide for the family.",
+            "B": "He encourages her to take time off for sailing.",
+            "C": "He tells her that honesty is important and she should not feel guilty for her passions.",
+            "D": "He suggests she set boundaries for work hours.",
+            "E": "He tells her that she should not feel guilty for eating the last cookie."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T004",
+            "cc-train-episode-20432:P03:T007",
+            "cc-train-episode-20432:P04:T008",
+            "cc-train-episode-20432:P06:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T004",
+              "cc-train-episode-20432:P03:T007",
+              "cc-train-episode-20432:P04:T008",
+              "cc-train-episode-20432:P06:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "support_strategies",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily feels guilty about working late hours.",
+            "I2": "Liam suggests she set boundaries for work hours.",
+            "I3": "Emily feels guilty about eating the last cookie.",
+            "I4": "Liam confesses to eating the last cookie."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P06:T006",
+            "cc-train-episode-20432:P03:T002",
+            "cc-train-episode-20432:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P06:T006",
+              "cc-train-episode-20432:P03:T002",
+              "cc-train-episode-20432:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "event_order",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_group_ref_unknown",
+            "evidence_ref_unknown"
+          ],
+          "schema_valid": false,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the sequence they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily feels guilty for not spending enough time with Liam.",
+            "I2": "Liam tells her that honesty is important.",
+            "I3": "Emily feels guilty for asking for an expensive sailboat.",
+            "I4": "Liam suggests she take a break and go sailing."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I2",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P02:T003",
+            "cc-train-episode-20432:P03:T004",
+            "cc-train-episode-20432:P03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P02:T003",
+              "cc-train-episode-20432:P03:T004",
+              "cc-train-episode-20432:P03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_chain"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "statement_order",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "temporal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 6,
+        "invalid_candidate_count": 2,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-20432-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"decision_boundary\",\n  \"discriminative_variable\": \"self-care and family support\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-20432:P04:T001\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-20432:P04:T007\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-20432:P05:T015\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"self-care and family support\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-20432:P01:T001 | Emily | I feel guilty about my late hours. I feel like I'm not doing enough, and that's why I'm working so late.\ncc-train-episode-20432:P01:T002 | Liam | Why do you feel like you're not doing enough?\ncc-train-episode-20432:P01:T003 | Emily | Well, I always feel like there's more I could be doing for our family. And when I'm working late, I know I'm not spending time with you and your siblings.\ncc-train-episode-20432:P01:T004 | Liam | I understand why you feel that way, but you do a lot for us already. You work hard to provide for our family, and we appreciate it.\ncc-train-episode-20432:P01:T005 | Emily | Thank you, that means a lot to me. But I still can't help feeling guilty sometimes.\ncc-train-episode-20432:P01:T006 | Liam | Maybe you could try setting some boundaries for work hours? That way, you could have more time to spend with us.\ncc-train-episode-20432:P01:T007 | Emily | That's a good idea. I'll definitely try to set some limits for myself.\ncc-train-episode-20432:P01:T008 | Liam | And don't forget, spending time with us doesn't always mean having to do something big or extravagant. Even just watching a movie or playing a board game together can be special.\ncc-train-episode-20432:P01:T009 | Emily | You're right. I need to remember that. Thanks for your understanding and advice.\ncc-train-episode-20432:P02:T001 | Emily | I can't believe I finally have my own sailboat. It's beautiful!\ncc-train-episode-20432:P02:T002 | Liam | I'm so happy for you, Mom/Dad! You've been wanting one for a while.\ncc-train-episode-20432:P02:T003 | Emily | Yes, and I feel a little guilty for asking for such an expensive gift.\ncc-train-episode-20432:P02:T004 | Liam | Don't feel guilty. You work hard and deserve to treat yourself once in a while.\ncc-train-episode-20432:P02:T005 | Emily | I know, but sometimes I wonder if I'm doing enough. I work such long hours and it makes me feel like I'm not there for you enough.\ncc-train-episode-20432:P02:T006 | Liam | You do so much for me, Mom/Dad. You work hard to provide for our family and I appreciate everything you do.\ncc-train-episode-20432:P02:T007 | Emily | Thank you for saying that. It means a lot to me. I just want to make sure I'm always here for you.\ncc-train-episode-20432:P02:T008 | Liam | I understand, but sometimes you need to take care of yourself too. And if that means taking some time off for sailing, then I support you.\ncc-train-episode-20432:P02:T009 | Emily | You're right. It's important to take care of ourselves too. Thank you for reminding me of that.\ncc-train-episode-20432:P03:T001 | Emily | It's okay, sweetie. You don't need to feel guilty about eating the last cookie. I shouldn't have kept them out if I didn't want anyone to eat them.\ncc-train-episode-20432:P03:T002 | Liam | But I know you were looking forward to having it after dinner. I feel like I ruined it for you.\ncc-train-episode-20432:P03:T003 | Emily | No, you didn't ruin anything. I can always get another cookie. And besides, I'm just happy that you told me the truth. Honesty is important to me.\ncc-train-episode-20432:P03:T004 | Liam | That's good to hear, Mom. I was a little scared to tell you.\ncc-train-episode-20432:P03:T005 | Emily | You don't have to be scared to tell me anything, honey. We can always talk about anything that's on your mind.\ncc-train-episode-20432:P03:T006 | Liam | Remember when you asked for that sailboat a few months ago? I was scared to tell you that I accidentally broke the mast while I was playing with it.\ncc-train-episode-20432:P03:T007 | Emily | Oh yes, I remember. But you told me the truth, and I was able to fix it. That's what's most important.\ncc-train-episode-20432:P03:T008 | Liam | I guess you're right. I just need to remember that honesty is always the best policy.\ncc-train-episode-20432:P03:T009 | Emily | Exactly. And I'm proud of you for telling me the truth about the cookie. That shows a lot of maturity and responsibility.\ncc-train-episode-20432:P04:T001 | Emily | It was so peaceful sitting by the river today. I really needed that break.\ncc-train-episode-20432:P04:T002 | Liam | That sounds nice, Mom. Did you see any fish?\ncc-train-episode-20432:P04:T003 | Emily | No, I didn't see any. But I did see a beautiful sailboat go by.\ncc-train-episode-20432:P04:T004 | Liam | You really love sailboats, don't you?\ncc-train-episode-20432:P04:T005 | Emily | I do. And you know, it's funny. A few months ago, I asked for a specific sailboat and I actually got it.\ncc-train-episode-20432:P04:T006 | Liam | Really?! That's so cool!\ncc-train-episode-20432:P04:T007 | Emily | Yes, it was a wonderful surprise. You know, sometimes I feel guilty for keeping such late hours and not spending enough time with you. But then I realize that I am doing my best and that having passions and interests is important too.\ncc-train-episode-20432:P04:T008 | Liam | I understand, Mom. And I'm glad you have those things that make you happy. \ncc-train-episode-20432:P04:T009 | Emily | And on another note, do you remember when you confessed to eating the last cookie a few months ago? I was really proud of you for telling the truth.\ncc-train-episode-20432:P04:T010 | Liam | Yeah, I remember. I was so scared you'd be mad at me, but you weren't.\ncc-train-episode-20432:P04:T011 | Emily | It's important to tell the truth, even when it's hard. It builds trust and helps us learn from our mistakes.\ncc-train-episode-20432:P04:T012 | Liam | I get it, Mom. And you always make me feel better no matter what.\ncc-train-episode-20432:P04:T013 | Emily | That's because I love you, kiddo. And I always will.\ncc-train-episode-20432:P05:T001 | Emily | Today was such a good day! I was an extra special helper and helped you cook dinner and vacuum the living room.\ncc-train-episode-20432:P05:T002 | Liam | Yeah! You did a really great job helping out today, Mom.\ncc-train-episode-20432:P05:T003 | Emily | Thank you, sweetie. It makes me happy to be able to help out around the house and spend time with you.\ncc-train-episode-20432:P05:T004 | Liam | I love spending time with you too, Mom. You always make everything fun.\ncc-train-episode-20432:P05:T005 | Emily | I try my best! But sometimes, I feel guilty that I'm not doing enough.\ncc-train-episode-20432:P05:T006 | Liam | Why would you say that, Mom?\ncc-train-episode-20432:P05:T007 | Emily | Well, sometimes I have to work late hours and I worry that it's not enough for our family.\ncc-train-episode-20432:P05:T008 | Liam | But you always do everything you can for us, Mom. And you're always there when we need you.\ncc-train-episode-20432:P05:T009 | Emily | That's true. Thank you for reminding me of that, sweetie.\ncc-train-episode-20432:P05:T010 | Liam | Of course, Mom. And remember when you asked for that sailboat and we got it for you?\ncc-train-episode-20432:P05:T011 | Emily | Oh yes, that was such a happy memory. I was so grateful you all got it for me.\ncc-train-episode-20432:P05:T012 | Liam | And when I ate the last cookie and expected to get in trouble, but you hugged me instead?\ncc-train-episode-20432:P05:T013 | Emily | I remember that too. It's important to be honest with each other, even if we make mistakes.\ncc-train-episode-20432:P05:T014 | Liam | And even when you take a break on the bridge, you still take time to appreciate the beauty of the river.\ncc-train-episode-20432:P05:T015 | Emily | Yes, it's a reminder to slow down and appreciate the little things in life.\ncc-train-episode-20432:P05:T016 | Liam | Exactly! And today, your hard work paid off and you got lots of hugs and kisses from me!\ncc-train-episode-20432:P05:T017 | Emily | That's true! And it makes me feel grateful for our family and how we support each other.\nR01:S01:T001 | Liam | I was really nervous when I told you about the cookie, Emily.\nR01:S01:T002 | Emily | I know, sweetie. But you did the right thing by being honest.\nR01:S01:T003 | Liam | I just didn’t want to disappoint you or make you upset.\nR01:S01:T004 | Emily | You never could have disappointed me by being honest. That’s what matters most.\nR01:S01:T005 | Liam | I guess I was just scared of the consequences.\nR01:S01:T006 | Emily | Consequences are part of life, but they’re only meaningful if we learn from them.\nR01:S01:T007 | Liam | You’re right. I feel better now that we talked about it.\nR01:S01:T008 | Emily | That’s what I wanted. I want us to always feel safe talking about anything.\nR01:S01:T009 | Liam | I promise I’ll always tell you the truth, even when it’s hard.\nR01:S01:T010 | Emily | And I promise I’ll always listen, no matter what.\nR01:S01:T011 | Liam | Remember when you told me about the sailboat? I was scared you’d be mad when I broke it.\nR01:S01:T012 | Emily | I remember. But I was proud of you for telling me the truth, even when you were afraid.\nR01:S01:T013 | Liam | I didn’t know how to handle it at first, but you made it okay.\nR01:S01:T014 | Emily | That’s because I believe in open communication. It’s the foundation of trust.\nR01:S02:T001 | Emily | I’m really glad I could help today, Liam. It felt good to be with you.\nR01:S02:T002 | Liam | You did a great job, Emily. I can’t thank you enough.\nR01:S02:T003 | Emily | You’re too kind. I just wanted to make sure I was being helpful.\nR01:S02:T004 | Liam | You were. I think we should do this more often.\nR01:S02:T005 | Emily | I’d love that. It’s nice to spend time together and do something meaningful.\nR01:S02:T006 | Liam | We can take turns helping each other with chores. That way, we both get to contribute.\nR01:S02:T007 | Emily | That’s a great idea. It’ll make things more balanced and fun.\nR01:S02:T008 | Liam | I’ll make sure to do my share next time. Maybe I can cook something for you.\nR01:S02:T009 | Emily | That would be amazing. I’d love to see you in the kitchen.\nR01:S02:T010 | Liam | I’ll try my best. I want to make you proud.\nR01:S02:T011 | Emily | You already make me proud by being honest and kind.\nR01:S02:T012 | Liam | And you make me proud by being there for me and helping out.\nR01:S02:T013 | Emily | We’re a team, Liam. That’s what makes everything better.\nR01:S02:T014 | Liam | Yeah, we’re a team. Let’s keep helping each other like this.\nR01:S03:T001 | Liam | You should take a break this weekend, Emily. Let’s go sailing together.\nR01:S03:T002 | Emily | That sounds perfect. I’ve been meaning to take some time off for myself.\nR01:S03:T003 | Liam | You’ve worked so hard, and it’s time you enjoyed the things you love.\nR01:S03:T004 | Emily | I do love the sailboat. It’s more than just a toy—it’s a reminder of what matters.\nR01:S03:T005 | Liam | I know. And it’s also a chance for us to be together without distractions.\nR01:S03:T006 | Emily | I appreciate that, Liam. It’s important to have time like this.\nR01:S03:T007 | Liam | I’m glad you’re finally taking time for yourself. You’ve been so busy lately.\nR01:S03:T008 | Emily | I know. But I’ve been learning that I need to balance work with life.\nR01:S03:T009 | Liam | You’re doing great, Emily. I think this weekend will be a good start.\nR01:S03:T010 | Emily | I hope so. I’m looking forward to it already.\nR01:S03:T011 | Liam | Me too. We can even talk about how we can keep improving our communication.\nR01:S03:T012 | Emily | That’s a good idea. I think we’ve already made some progress.\nR01:S03:T013 | Liam | Yeah, and I’m proud of us for that. Let’s keep it going.\nR01:S03:T014 | Emily | Absolutely. This weekend will be a chance to reconnect and enjoy each other’s company.",
+      "prompt_sha256": "c7a797fdf29e7c5721f73c84b0b81ac64c9c00fcbf868885aa46fd7c5349919f",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What is Emily's main concern regarding her late hours?",
+          "options": {
+            "A": "She feels guilty for not spending enough time with her family.",
+            "B": "She is worried about the cost of the sailboat.",
+            "C": "She is concerned about Liam's honesty.",
+            "D": "She is afraid of breaking the sailboat again."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P04:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P05:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "self-care and family support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What does Emily believe is important for maintaining a healthy relationship with Liam?",
+          "options": {
+            "A": "Setting boundaries for work hours.",
+            "B": "Always doing big and extravagant things for the family.",
+            "C": "Avoiding mistakes altogether.",
+            "D": "Never feeling guilty about anything."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T006",
+            "cc-train-episode-20432:P04:T007"
+          ],
+          "evidence_groups": {
+            "trigger": [
+              "cc-train-episode-20432:P01:T006"
+            ],
+            "before_state": [
+              "cc-train-episode-20432:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "trigger",
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "self-care and family support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "trigger",
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "trigger": false,
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Emily and Liam support each other?",
+          "options": {
+            "A": "Emily helps Liam with chores.",
+            "B": "Liam encourages Emily to take breaks and enjoy her passions.",
+            "C": "Emily feels guilty about working late.",
+            "D": "Liam confesses to eating the last cookie.",
+            "E": "Emily praises Liam for being honest."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P05:T001",
+            "cc-train-episode-20432:P03:T002",
+            "R01:S01:T002"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "cc-train-episode-20432:P05:T001",
+              "R01:S01:T002"
+            ],
+            "before_state": [
+              "cc-train-episode-20432:P03:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "after_state",
+            "before_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "self-care and family support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "after_state",
+            "before_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false,
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue, based on the conversation about Emily's guilt and family support.",
+          "options": {},
+          "items": {
+            "I1": "Emily feels guilty for working late and not spending enough time with Liam.",
+            "I2": "Liam encourages Emily to take breaks and enjoy her passions.",
+            "I3": "Emily and Liam talk about the importance of honesty and communication.",
+            "I4": "Emily helps Liam with chores and feels appreciated."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I3",
+            "I4",
+            "I2"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P04:T007",
+            "R01:S01:T001",
+            "cc-train-episode-20432:P05:T001",
+            "R01:S03:T003"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-20432:P04:T007"
+            ],
+            "trigger": [
+              "R01:S01:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-20432:P05:T001",
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "self-care and family support",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-20432-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"decision_boundary\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-20432:P01:T001 | Emily | I feel guilty about my late hours. I feel like I'm not doing enough, and that's why I'm working so late.\ncc-train-episode-20432:P01:T002 | Liam | Why do you feel like you're not doing enough?\ncc-train-episode-20432:P01:T003 | Emily | Well, I always feel like there's more I could be doing for our family. And when I'm working late, I know I'm not spending time with you and your siblings.\ncc-train-episode-20432:P01:T004 | Liam | I understand why you feel that way, but you do a lot for us already. You work hard to provide for our family, and we appreciate it.\ncc-train-episode-20432:P01:T005 | Emily | Thank you, that means a lot to me. But I still can't help feeling guilty sometimes.\ncc-train-episode-20432:P01:T006 | Liam | Maybe you could try setting some boundaries for work hours? That way, you could have more time to spend with us.\ncc-train-episode-20432:P01:T007 | Emily | That's a good idea. I'll definitely try to set some limits for myself.\ncc-train-episode-20432:P01:T008 | Liam | And don't forget, spending time with us doesn't always mean having to do something big or extravagant. Even just watching a movie or playing a board game together can be special.\ncc-train-episode-20432:P01:T009 | Emily | You're right. I need to remember that. Thanks for your understanding and advice.\ncc-train-episode-20432:P02:T001 | Emily | I can't believe I finally have my own sailboat. It's beautiful!\ncc-train-episode-20432:P02:T002 | Liam | I'm so happy for you, Mom/Dad! You've been wanting one for a while.\ncc-train-episode-20432:P02:T003 | Emily | Yes, and I feel a little guilty for asking for such an expensive gift.\ncc-train-episode-20432:P02:T004 | Liam | Don't feel guilty. You work hard and deserve to treat yourself once in a while.\ncc-train-episode-20432:P02:T005 | Emily | I know, but sometimes I wonder if I'm doing enough. I work such long hours and it makes me feel like I'm not there for you enough.\ncc-train-episode-20432:P02:T006 | Liam | You do so much for me, Mom/Dad. You work hard to provide for our family and I appreciate everything you do.\ncc-train-episode-20432:P02:T007 | Emily | Thank you for saying that. It means a lot to me. I just want to make sure I'm always here for you.\ncc-train-episode-20432:P02:T008 | Liam | I understand, but sometimes you need to take care of yourself too. And if that means taking some time off for sailing, then I support you.\ncc-train-episode-20432:P02:T009 | Emily | You're right. It's important to take care of ourselves too. Thank you for reminding me of that.\ncc-train-episode-20432:P03:T001 | Emily | It's okay, sweetie. You don't need to feel guilty about eating the last cookie. I shouldn't have kept them out if I didn't want anyone to eat them.\ncc-train-episode-20432:P03:T002 | Liam | But I know you were looking forward to having it after dinner. I feel like I ruined it for you.\ncc-train-episode-20432:P03:T003 | Emily | No, you didn't ruin anything. I can always get another cookie. And besides, I'm just happy that you told me the truth. Honesty is important to me.\ncc-train-episode-20432:P03:T004 | Liam | That's good to hear, Mom. I was a little scared to tell you.\ncc-train-episode-20432:P03:T005 | Emily | You don't have to be scared to tell me anything, honey. We can always talk about anything that's on your mind.\ncc-train-episode-20432:P03:T006 | Liam | Remember when you asked for that sailboat a few months ago? I was scared to tell you that I accidentally broke the mast while I was playing with it.\ncc-train-episode-20432:P03:T007 | Emily | Oh yes, I remember. But you told me the truth, and I was able to fix it. That's what's most important.\ncc-train-episode-20432:P03:T008 | Liam | I guess you're right. I just need to remember that honesty is always the best policy.\ncc-train-episode-20432:P03:T009 | Emily | Exactly. And I'm proud of you for telling me the truth about the cookie. That shows a lot of maturity and responsibility.\ncc-train-episode-20432:P04:T001 | Emily | It was so peaceful sitting by the river today. I really needed that break.\ncc-train-episode-20432:P04:T002 | Liam | That sounds nice, Mom. Did you see any fish?\ncc-train-episode-20432:P04:T003 | Emily | No, I didn't see any. But I did see a beautiful sailboat go by.\ncc-train-episode-20432:P04:T004 | Liam | You really love sailboats, don't you?\ncc-train-episode-20432:P04:T005 | Emily | I do. And you know, it's funny. A few months ago, I asked for a specific sailboat and I actually got it.\ncc-train-episode-20432:P04:T006 | Liam | Really?! That's so cool!\ncc-train-episode-20432:P04:T007 | Emily | Yes, it was a wonderful surprise. You know, sometimes I feel guilty for keeping such late hours and not spending enough time with you. But then I realize that I am doing my best and that having passions and interests is important too.\ncc-train-episode-20432:P04:T008 | Liam | I understand, Mom. And I'm glad you have those things that make you happy. \ncc-train-episode-20432:P04:T009 | Emily | And on another note, do you remember when you confessed to eating the last cookie a few months ago? I was really proud of you for telling the truth.\ncc-train-episode-20432:P04:T010 | Liam | Yeah, I remember. I was so scared you'd be mad at me, but you weren't.\ncc-train-episode-20432:P04:T011 | Emily | It's important to tell the truth, even when it's hard. It builds trust and helps us learn from our mistakes.\ncc-train-episode-20432:P04:T012 | Liam | I get it, Mom. And you always make me feel better no matter what.\ncc-train-episode-20432:P04:T013 | Emily | That's because I love you, kiddo. And I always will.\ncc-train-episode-20432:P05:T001 | Emily | Today was such a good day! I was an extra special helper and helped you cook dinner and vacuum the living room.\ncc-train-episode-20432:P05:T002 | Liam | Yeah! You did a really great job helping out today, Mom.\ncc-train-episode-20432:P05:T003 | Emily | Thank you, sweetie. It makes me happy to be able to help out around the house and spend time with you.\ncc-train-episode-20432:P05:T004 | Liam | I love spending time with you too, Mom. You always make everything fun.\ncc-train-episode-20432:P05:T005 | Emily | I try my best! But sometimes, I feel guilty that I'm not doing enough.\ncc-train-episode-20432:P05:T006 | Liam | Why would you say that, Mom?\ncc-train-episode-20432:P05:T007 | Emily | Well, sometimes I have to work late hours and I worry that it's not enough for our family.\ncc-train-episode-20432:P05:T008 | Liam | But you always do everything you can for us, Mom. And you're always there when we need you.\ncc-train-episode-20432:P05:T009 | Emily | That's true. Thank you for reminding me of that, sweetie.\ncc-train-episode-20432:P05:T010 | Liam | Of course, Mom. And remember when you asked for that sailboat and we got it for you?\ncc-train-episode-20432:P05:T011 | Emily | Oh yes, that was such a happy memory. I was so grateful you all got it for me.\ncc-train-episode-20432:P05:T012 | Liam | And when I ate the last cookie and expected to get in trouble, but you hugged me instead?\ncc-train-episode-20432:P05:T013 | Emily | I remember that too. It's important to be honest with each other, even if we make mistakes.\ncc-train-episode-20432:P05:T014 | Liam | And even when you take a break on the bridge, you still take time to appreciate the beauty of the river.\ncc-train-episode-20432:P05:T015 | Emily | Yes, it's a reminder to slow down and appreciate the little things in life.\ncc-train-episode-20432:P05:T016 | Liam | Exactly! And today, your hard work paid off and you got lots of hugs and kisses from me!\ncc-train-episode-20432:P05:T017 | Emily | That's true! And it makes me feel grateful for our family and how we support each other.\nR01:S01:T001 | Liam | I was really nervous when I told you about the cookie, Emily.\nR01:S01:T002 | Emily | I know, sweetie. But you did the right thing by being honest.\nR01:S01:T003 | Liam | I just didn’t want to disappoint you or make you upset.\nR01:S01:T004 | Emily | You never could have disappointed me by being honest. That’s what matters most.\nR01:S01:T005 | Liam | I guess I was just scared of the consequences.\nR01:S01:T006 | Emily | Consequences are part of life, but they’re only meaningful if we learn from them.\nR01:S01:T007 | Liam | You’re right. I feel better now that we talked about it.\nR01:S01:T008 | Emily | That’s what I wanted. I want us to always feel safe talking about anything.\nR01:S01:T009 | Liam | I promise I’ll always tell you the truth, even when it’s hard.\nR01:S01:T010 | Emily | And I promise I’ll always listen, no matter what.\nR01:S01:T011 | Liam | Remember when you told me about the sailboat? I was scared you’d be mad when I broke it.\nR01:S01:T012 | Emily | I remember. But I was proud of you for telling me the truth, even when you were afraid.\nR01:S01:T013 | Liam | I didn’t know how to handle it at first, but you made it okay.\nR01:S01:T014 | Emily | That’s because I believe in open communication. It’s the foundation of trust.\nR01:S02:T001 | Emily | I’m really glad I could help today, Liam. It felt good to be with you.\nR01:S02:T002 | Liam | You did a great job, Emily. I can’t thank you enough.\nR01:S02:T003 | Emily | You’re too kind. I just wanted to make sure I was being helpful.\nR01:S02:T004 | Liam | You were. I think we should do this more often.\nR01:S02:T005 | Emily | I’d love that. It’s nice to spend time together and do something meaningful.\nR01:S02:T006 | Liam | We can take turns helping each other with chores. That way, we both get to contribute.\nR01:S02:T007 | Emily | That’s a great idea. It’ll make things more balanced and fun.\nR01:S02:T008 | Liam | I’ll make sure to do my share next time. Maybe I can cook something for you.\nR01:S02:T009 | Emily | That would be amazing. I’d love to see you in the kitchen.\nR01:S02:T010 | Liam | I’ll try my best. I want to make you proud.\nR01:S02:T011 | Emily | You already make me proud by being honest and kind.\nR01:S02:T012 | Liam | And you make me proud by being there for me and helping out.\nR01:S02:T013 | Emily | We’re a team, Liam. That’s what makes everything better.\nR01:S02:T014 | Liam | Yeah, we’re a team. Let’s keep helping each other like this.\nR01:S03:T001 | Liam | You should take a break this weekend, Emily. Let’s go sailing together.\nR01:S03:T002 | Emily | That sounds perfect. I’ve been meaning to take some time off for myself.\nR01:S03:T003 | Liam | You’ve worked so hard, and it’s time you enjoyed the things you love.\nR01:S03:T004 | Emily | I do love the sailboat. It’s more than just a toy—it’s a reminder of what matters.\nR01:S03:T005 | Liam | I know. And it’s also a chance for us to be together without distractions.\nR01:S03:T006 | Emily | I appreciate that, Liam. It’s important to have time like this.\nR01:S03:T007 | Liam | I’m glad you’re finally taking time for yourself. You’ve been so busy lately.\nR01:S03:T008 | Emily | I know. But I’ve been learning that I need to balance work with life.\nR01:S03:T009 | Liam | You’re doing great, Emily. I think this weekend will be a good start.\nR01:S03:T010 | Emily | I hope so. I’m looking forward to it already.\nR01:S03:T011 | Liam | Me too. We can even talk about how we can keep improving our communication.\nR01:S03:T012 | Emily | That’s a good idea. I think we’ve already made some progress.\nR01:S03:T013 | Liam | Yeah, and I’m proud of us for that. Let’s keep it going.\nR01:S03:T014 | Emily | Absolutely. This weekend will be a chance to reconnect and enjoy each other’s company.",
+      "prompt_sha256": "f51d1a3ed4b88958fd8de8ad0ba80c007bcb81e1bc0024fbf02cba988eaa5a00",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What is the primary reason Emily feels guilty in the dialogue?",
+          "options": {
+            "A": "She works late hours and feels she isn't spending enough time with Liam.",
+            "B": "She broke the sailboat mast and didn't tell Liam immediately.",
+            "C": "She didn't cook dinner for Liam and his siblings.",
+            "D": "She didn't take time off to enjoy the sailboat."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P01:T003",
+            "cc-train-episode-20432:P04:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P01:T003",
+              "cc-train-episode-20432:P04:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's feelings of guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Liam suggests Emily can spend time with the family?",
+          "options": {
+            "A": "Watching a movie together.",
+            "B": "Playing a board game.",
+            "C": "Cooking dinner.",
+            "D": "Working late hours."
+          },
+          "items": {},
+          "correct_option": "D",
+          "gold": [
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T008",
+            "cc-train-episode-20432:P05:T001",
+            "cc-train-episode-20432:P05:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T008",
+              "cc-train-episode-20432:P05:T001",
+              "cc-train-episode-20432:P05:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I003",
+          "discriminative_variable": "Liam's suggestions for spending time",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Emily say is the reason she feels guilty about eating the last cookie?",
+          "options": {
+            "A": "She didn't tell Liam the truth about it.",
+            "B": "She didn't ask Liam for permission.",
+            "C": "She felt like she ruined Liam's plans.",
+            "D": "She didn't share it with the rest of the family."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P03:T002",
+            "cc-train-episode-20432:P03:T009",
+            "cc-train-episode-20432:P04:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P03:T002",
+              "cc-train-episode-20432:P03:T009",
+              "cc-train-episode-20432:P04:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's guilt about the cookie",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What does Liam say is the most important thing when Emily feels guilty about her work hours?",
+          "options": {
+            "A": "She should take more time off.",
+            "B": "She should work even harder.",
+            "C": "She should remember that she is doing her best.",
+            "D": "She should buy a sailboat."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T008",
+            "cc-train-episode-20432:P05:T013"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P04:T007",
+              "cc-train-episode-20432:P05:T008",
+              "cc-train-episode-20432:P05:T013"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Liam's response to Emily's guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are reasons Emily feels guilty in the dialogue?",
+          "options": {
+            "A": "She works late hours and feels she isn't spending enough time with Liam.",
+            "B": "She broke the sailboat mast.",
+            "C": "She didn't tell Liam the truth about the cookie.",
+            "D": "She didn't take time off for herself.",
+            "E": "She didn't cook dinner for the family."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P04:T007",
+            "cc-train-episode-20432:P05:T007",
+            "cc-train-episode-20432:P05:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P04:T007",
+              "cc-train-episode-20432:P05:T007",
+              "cc-train-episode-20432:P05:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal",
+            "decision"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Emily's sources of guilt",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal",
+            "decision"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Liam and Emily support each other?",
+          "options": {
+            "A": "Liam encourages Emily to take time off for herself.",
+            "B": "Emily praises Liam for being honest about the cookie.",
+            "C": "Liam works late hours to support Emily's career.",
+            "D": "Emily helps Liam with chores and feels proud of him.",
+            "E": "Liam tells Emily he is proud of her for being honest."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P02:T008",
+            "cc-train-episode-20432:P03:T009",
+            "cc-train-episode-20432:P05:T012",
+            "cc-train-episode-20432:P05:T013",
+            "cc-train-episode-20432:P05:T017",
+            "R01:S01:T012",
+            "R01:S02:T011",
+            "R01:S03:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P02:T008",
+              "cc-train-episode-20432:P03:T009",
+              "cc-train-episode-20432:P05:T012",
+              "cc-train-episode-20432:P05:T013",
+              "cc-train-episode-20432:P05:T017",
+              "R01:S01:T012",
+              "R01:S02:T011",
+              "R01:S03:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "decision",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Support mechanisms between Emily and Liam",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "decision",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily feels guilty about working late hours.",
+            "I2": "Liam eats the last cookie and tells Emily the truth.",
+            "I3": "Emily receives a sailboat as a gift.",
+            "I4": "Liam and Emily agree to take turns helping with chores."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "cc-train-episode-20432:P03:T002",
+            "cc-train-episode-20432:P02:T001",
+            "R01:S02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "cc-train-episode-20432:P03:T002",
+              "cc-train-episode-20432:P02:T001",
+              "R01:S02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Sequence of events",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following statements in the order they were made in the dialogue.",
+          "options": {},
+          "items": {
+            "I1": "Emily says she feels guilty for not spending enough time with Liam.",
+            "I2": "Liam says he was scared to tell Emily about the cookie.",
+            "I3": "Emily says she is proud of Liam for being honest.",
+            "I4": "Liam suggests they take turns helping with chores."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-20432:P01:T001",
+            "R01:S01:T001",
+            "R01:S01:T004",
+            "R01:S02:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-20432:P01:T001",
+              "R01:S01:T001",
+              "R01:S01:T004",
+              "R01:S02:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "Dialogue sequence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]

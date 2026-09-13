@@ -1,0 +1,138 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-229160:P01:T001 | Emily | Hey, have you ever been to that gift shop on Main Street?
+2 | cc-train-episode-229160:P01:T002 | James | Which one? There are so many gift shops around there.
+3 | cc-train-episode-229160:P01:T003 | Emily | I think it's called "Gifted" or something like that.
+4 | cc-train-episode-229160:P01:T004 | James | Oh yeah, I've been there a few times. What did you find there?
+5 | cc-train-episode-229160:P01:T005 | Emily | I actually found a beautiful necklace for my sister's birthday. It's really unique and I think she'll love it.
+6 | cc-train-episode-229160:P01:T006 | James | That's great! What's the pendant on it?
+7 | cc-train-episode-229160:P01:T007 | Emily | It's a small rose made out of wire and beads. It's really pretty and delicate.
+8 | cc-train-episode-229160:P01:T008 | James | I'm sure she'll love it. You always find the best gifts for people.
+9 | cc-train-episode-229160:P01:T009 | Emily | Thanks! I just want to make sure that they feel special and loved on their special day.
+10 | cc-train-episode-229160:P01:T010 | James | Speaking of gifts, have you finished your Christmas shopping yet?
+11 | cc-train-episode-229160:P01:T011 | Emily | Nope, not yet. I still have a few people left on my list. How about you?
+12 | cc-train-episode-229160:P01:T012 | James | I finished last month! I like to get it all done early so I can relax and enjoy the holidays.
+13 | cc-train-episode-229160:P01:T013 | Emily | That's a smart idea. Maybe I should start earlier next year.
+14 | cc-train-episode-229160:P01:T014 | James | Definitely. And next time you go to "Gifted", let me know. I might need to pick up some gifts for my family too.
+15 | cc-train-episode-229160:P02:T001 | Emily | Hey, I was thinking of going to the park to swing. Want to come with me?
+16 | cc-train-episode-229160:P02:T002 | James | Yeah, that sounds like fun! What else do you want to do at the park?
+17 | cc-train-episode-229160:P02:T003 | Emily | Hmm, maybe we could have a picnic or play some frisbee.
+18 | cc-train-episode-229160:P02:T004 | James | Those are both great ideas! Do you have a frisbee?
+19 | cc-train-episode-229160:P02:T005 | Emily | No, I don't have one with me, but I'm sure we could find one at the park.
+20 | cc-train-episode-229160:P02:T006 | James | Sounds good to me! Let's go swing first though, I used to love that as a kid.
+21 | cc-train-episode-229160:P02:T007 | Emily | Me too, it's so relaxing. I actually bought a necklace for my sister from that shop we went to a few months ago. She loved it.
+22 | cc-train-episode-229160:P02:T008 | James | Oh yeah, I remember that shop. What kind of necklace did you get?
+23 | cc-train-episode-229160:P02:T009 | Emily | It was a really pretty silver one with a small diamond. I think it suited her style perfectly.
+24 | cc-train-episode-229160:P02:T010 | James | That sounds lovely. Maybe we can go back there sometime and I can pick something out for my mom's birthday.
+25 | cc-train-episode-229160:P02:T011 | Emily | Definitely! I'm sure you'll find something great. But for now, let's go enjoy the park.
+26 | cc-train-episode-229160:P03:T001 | Emily | , I have some news to share with you. I became a naturalized citizen last year and I decided to join the Army Reserve. I want to give back to the country that has given me so much.
+27 | cc-train-episode-229160:P03:T002 | James | Wow, that's a big decision,. I admire your dedication and commitment to serving our country and community.
+28 | cc-train-episode-229160:P03:T003 | Emily | Thank you,. It was a tough decision, but I feel it's the right thing to do.
+29 | cc-train-episode-229160:P03:T004 | James | How did your family and friends react to your decision?
+30 | cc-train-episode-229160:P03:T005 | Emily | Some were surprised, but everyone has been supportive. They understand my reasoning behind it and I'm happy to have their support.
+31 | cc-train-episode-229160:P03:T006 | James | That's great to hear. I'm sure you'll make a great soldier and serve our country well.
+32 | cc-train-episode-229160:P03:T007 | Emily | I hope so,. It's a big responsibility, but I'm ready for the challenge.
+33 | cc-train-episode-229160:P03:T008 | James | You're a strong and capable person,. I have no doubt that you'll do great in the Army Reserve.
+34 | cc-train-episode-229160:P03:T009 | Emily | Thank you,. I appreciate your support and encouragement.
+35 | cc-train-episode-229160:P03:T010 | Emily | By the way, do you remember when we went to the park and swung on the swings together?
+36 | cc-train-episode-229160:P03:T011 | James | Yes, I do. That was so much fun! Why do you bring that up?
+37 | cc-train-episode-229160:P03:T012 | Emily | Well, I still swing sometimes when I need a break from everything. It's a great stress reliever.
+38 | cc-train-episode-229160:P03:T013 | James | That's a good idea,. Maybe we should plan a trip to the park soon and swing together again.
+39 | cc-train-episode-229160:P03:T014 | Emily | I like that idea,. Maybe we could also have a picnic and enjoy the nice weather.
+40 | cc-train-episode-229160:P03:T015 | James | Yes, that sounds like a perfect way to spend the day. Let's plan on it soon!
+41 | cc-train-episode-229160:P04:T001 | Emily | I just finished my latest piece. It took so much research to get all the details right, but I think it's my best work yet.
+42 | cc-train-episode-229160:P04:T002 | James | Wow, I can't wait to see it! Your attention to detail always pays off in such beautiful pieces. 
+43 | cc-train-episode-229160:P04:T003 | Emily | Thank you! I just feel like it's important to do the research and make sure everything is accurate. 
+44 | cc-train-episode-229160:P04:T004 | James | Definitely, it really shows in the final product. Have you thought about doing a gallery show soon? 
+45 | cc-train-episode-229160:P04:T005 | Emily | Actually, yes! I'm in the process of putting together a portfolio for some galleries I'm interested in. 
+46 | cc-train-episode-229160:P04:T006 | James | That's so exciting! I know you'll find a great gallery to showcase your amazing work. 
+47 | cc-train-episode-229160:P04:T007 | Emily | Thanks, I really hope so. It's just nerve-wracking to put yourself out there like that. 
+48 | cc-train-episode-229160:P04:T008 | James | I completely understand, but I have no doubt that your talent and hard work will speak for itself. 
+49 | cc-train-episode-229160:P04:T009 | Emily | Thanks for the support, it really means a lot. 
+50 | cc-train-episode-229160:P04:T010 | James | Of course, I'm always here to support you. Remember when we went to the park and you were showing me your sketches? That was such a fun day. 
+51 | cc-train-episode-229160:P04:T011 | Emily | Yes! I remember that. It's always great to share my work with friends. 
+52 | cc-train-episode-229160:P04:T012 | James | And I remember when you told me about joining the Army Reserve. That was a big decision, but I know you're passionate about giving back. 
+53 | cc-train-episode-229160:P04:T013 | Emily | Absolutely, it's an honor to serve my community and my country. It's just another way for me to use my skills and make a difference. 
+54 | cc-train-episode-229160:P04:T014 | James | I admire your dedication to making a positive impact. It's truly inspiring. 
+55 | cc-train-episode-229160:P04:T015 | Emily | Thank you, that means a lot coming from you.
+56 | cc-train-episode-229160:P05:T001 | Emily | Hey, do you want to grab lunch together?
+57 | cc-train-episode-229160:P05:T002 | James | Sure, that sounds great. Where do you want to go?
+58 | cc-train-episode-229160:P05:T003 | Emily | How about the park? We can swing and have a picnic.
+59 | cc-train-episode-229160:P05:T004 | James | Sounds like a plan. I'll bring sandwiches and you can bring drinks.
+60 | cc-train-episode-229160:P05:T005 | Emily | Perfect. I'm excited to swing. It's been a while.
+61 | cc-train-episode-229160:P05:T006 | James | Me too. We can also play frisbee or kick a ball around.
+62 | cc-train-episode-229160:P05:T007 | Emily | That sounds like fun! I've been meaning to tell you something, but I'm not sure how to say it.
+63 | cc-train-episode-229160:P05:T008 | James | What is it?
+64 | cc-train-episode-229160:P05:T009 | Emily | I have a crush on you.
+65 | cc-train-episode-229160:P05:T010 | James | Oh wow, I had no idea.
+66 | cc-train-episode-229160:P05:T011 | Emily | Yeah, I've been too shy to tell you. I just hope it doesn't make things awkward between us.
+67 | cc-train-episode-229160:P05:T012 | James | Don't worry, it won't be awkward. I really appreciate your honesty. 
+68 | cc-train-episode-229160:P05:T013 | Emily | Thanks, that means a lot. I'm glad we can still be friends.
+69 | cc-train-episode-229160:P05:T014 | James | Of course we can. And who knows? Maybe in the future we can see where this goes.
+70 | cc-train-episode-229160:P05:T015 | Emily | That sounds like a plan. But for now, let's just enjoy our lunch and the park.
+71 | R01:S01:T001 | Emily | Hey James, I just got the confirmation that my first training session is next week. I'm actually really excited about it.
+72 | R01:S01:T002 | James | That's fantastic, Emily! I knew you'd be ready for this. I can drive you there if you'd like.
+73 | R01:S01:T003 | Emily | You would? That would be so helpful. I was actually wondering if you could help me with some logistics too.
+74 | R01:S01:T004 | James | Of course. What do you need? I'm happy to help in any way I can.
+75 | R01:S01:T005 | Emily | Well, I need to know what to bring and if there's anything I should prepare for beforehand.
+76 | R01:S01:T006 | James | Let me check my notes from when I joined. I remember they gave us a list of essentials. I can share that with you.
+77 | R01:S01:T007 | Emily | That would be amazing. I want to make sure I'm not unprepared, especially since I'm new to this.
+78 | R01:S01:T008 | James | You're not new to being strong and capable, Emily. You've got this. I'm just glad I can be part of your support system.
+79 | R01:S01:T009 | Emily | Thank you for saying that. I know it's a big step, but I feel like this is where I'm meant to be.
+80 | R01:S01:T010 | James | I believe in you. You've always been driven and passionate about helping others. This is a great fit for you.
+81 | R01:S01:T011 | Emily | I just hope I can live up to the expectations I've set for myself. It's a lot to take on.
+82 | R01:S01:T012 | James | You're already doing great. Just take it one step at a time, and don't hesitate to ask for help when you need it.
+83 | R01:S01:T013 | Emily | I'll keep that in mind. I'm really looking forward to starting next week. It feels like the beginning of something new.
+84 | R01:S01:T014 | James | That's the spirit. I can't wait to see where this journey takes you. Let me know if you need anything else.
+85 | R01:S01:T015 | Emily | Next week is here! I'm at the training center now, and it's everything I imagined. Thank you for driving me, James.
+86 | R01:S01:T016 | James | You're welcome, Emily. I'm proud of you for taking this step. How's the first day going so far?
+87 | R01:S01:T017 | Emily | It's intense, but I'm handling it. They went over basic drills and introduced us to the team. I feel like I'm finally where I'm meant to be.
+88 | R01:S01:T018 | James | That's exactly what I hoped to hear. You're going to do great, and I'm here if you need anything.
+89 | R01:S02:T001 | Emily | Hey James, I just got something in the mail. Let me read it to you.
+90 | R01:S02:T002 | James | Sure, what is it?
+91 | R01:S02:T003 | Emily | It says, 'Congratulations, Emily Carter. Your enrollment in the Army Reserve has been officially confirmed. You are now a member of the United States Army Reserve.'
+92 | R01:S02:T004 | James | Wow, that’s amazing! I’m so proud of you for taking this step.
+93 | R01:S02:T005 | Emily | Thanks, James. I’m really excited. It feels like everything’s finally clicking into place.
+94 | R01:S02:T006 | James | That’s great to hear. I know this is a big commitment, but I believe in you.
+95 | R01:S02:T007 | Emily | I appreciate that. By the way, are you free next weekend? I have my first training session, and I’d love to have you there.
+96 | R01:S02:T008 | James | Next weekend? Let me check my schedule. I think I can make it. That sounds like a good way to support you.
+97 | R01:S02:T009 | Emily | Really? That would mean a lot. I’ll send you the details as soon as I get them.
+98 | R01:S02:T010 | James | Looking forward to it. You’re going to do great, Emily.
+99 | R01:S02:T011 | Emily | Thanks again, James. I couldn’t have done this without your encouragement.
+100 | R01:S02:T012 | James | You’re very welcome. Let me know if there’s anything else I can help with.
+Return JSON only.

@@ -1,0 +1,110 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-239287:P01:T001 | Nadia | Leon, I'm so glad I was able to heal that man who was blind. He was overjoyed when he could see again.
+2 | cc-train-episode-239287:P01:T002 | Leon | That's great news, Nadia. You have a gift for healing and helping others.
+3 | cc-train-episode-239287:P01:T003 | Nadia | Thank you, Leon. I feel really fulfilled when I can make a difference like that.
+4 | cc-train-episode-239287:P01:T004 | Leon | You should be proud of yourself, Nadia. Using your abilities to help others is a noble thing to do. It's important that you continue to cultivate your gift and use it wisely.
+5 | cc-train-episode-239287:P01:T005 | Nadia | I completely agree, Leon. I want to make sure that I'm doing the most good that I can with my abilities.
+6 | cc-train-episode-239287:P01:T006 | Leon | Good attitude, Nadia. And remember, with great power comes great responsibility. So just make sure you're using your gift for the betterment of society.
+7 | cc-train-episode-239287:P01:T007 | Nadia | Absolutely, Leon. I will always keep that in mind.
+8 | cc-train-episode-239287:P02:T001 | Nadia | Leon, I joined the YMCA a few weeks ago and have been working out at the gym every day. I feel great and have never had more energy!
+9 | cc-train-episode-239287:P02:T002 | Leon | That's fantastic, Nadia! I'm glad you're taking care of yourself and making your health a priority. Do you have a specific fitness goal in mind?
+10 | cc-train-episode-239287:P02:T003 | Nadia | Yes, I want to build more muscle and improve my overall strength. I also want to increase my endurance and be able to run a 5k.
+11 | cc-train-episode-239287:P02:T004 | Leon | Those are great goals! Have you considered working with a personal trainer at the gym to help you achieve them?
+12 | cc-train-episode-239287:P02:T005 | Nadia | Yes, I have actually met with a trainer and we developed a workout plan tailored to my specific goals. It's been challenging, but I'm proud of myself for sticking with it.
+13 | cc-train-episode-239287:P02:T006 | Leon | You should be proud, Nadia! Consistency is key when it comes to achieving fitness goals. How does your workout routine compare to your other daily responsibilities and commitments?
+14 | cc-train-episode-239287:P02:T007 | Nadia | It's definitely a bit of a balancing act, but I've found that working out in the morning before my day gets busy helps me stay committed. Plus, the energy I gain from my workouts helps me tackle my other tasks more efficiently.
+15 | cc-train-episode-239287:P02:T008 | Leon | That's a great strategy, Nadia. It's important to prioritize your health and fitness, but also to balance it with your other commitments. I'm proud of you for making it work.
+16 | cc-train-episode-239287:P03:T001 | Nadia | Leon, I offered a prayer for your guidance and promised to make a sacrifice that would please the angel. I'm glad I did it as it made me feel even closer to the divine.
+17 | cc-train-episode-239287:P03:T002 | Leon | That's great to hear, Nadia. I believe that when we offer a sincere prayer and make a sacrifice for a noble cause, we receive blessings from the divine.
+18 | cc-train-episode-239287:P03:T003 | Nadia | Yes, I feel blessed and grateful for the opportunity to serve others, even in small gestures like a sincere prayer.
+19 | cc-train-episode-239287:P03:T004 | Leon | Speaking of serving others, how is your fitness routine going? Are you still going to the gym every day?
+20 | cc-train-episode-239287:P03:T005 | Nadia | Yes, I am. Thanks to the regular workouts, I feel more energized and focused on my goals. It's amazing how taking care of our health can make a big difference in every aspect of life.
+21 | cc-train-episode-239287:P03:T006 | Leon | Absolutely. When we prioritize our physical and mental well-being, we are better equipped to handle life's challenges with resilience and positivity.
+22 | cc-train-episode-239287:P03:T007 | Nadia | That's true. I also try to spread this message to others and encourage them to take care of themselves, too.
+23 | cc-train-episode-239287:P03:T008 | Leon | That's a great attitude, Nadia. Keep inspiring and guiding others with your actions and words.
+24 | cc-train-episode-239287:P04:T001 | Nadia | Leon, I wanted to talk to you about something important. I am planning a fundraiser for you to help cover some of the costs for your cancer treatments.
+25 | cc-train-episode-239287:P04:T002 | Leon | Oh my, that is such a kind offer, Nadia. But I couldn't possibly let you do that.
+26 | cc-train-episode-239287:P04:T003 | Nadia | Please, Leon. I want to do this for you. You've been such a great help in my life, and I want to show my appreciation.
+27 | cc-train-episode-239287:P04:T004 | Leon | I really appreciate your kindness, Nadia. But I don't want to burden you or anyone else.
+28 | cc-train-episode-239287:P04:T005 | Nadia | It won't be a burden, Leon. I wouldn't suggest it if I thought it would be too much. We'll hold a bake sale, raffle, and yard sale at my house. We'll get the community involved, and I think it will be a great success.
+29 | cc-train-episode-239287:P04:T006 | Leon | I don't know what to say, Nadia. You really are a wonderful person. Thank you for doing this for me.
+30 | cc-train-episode-239287:P04:T007 | Nadia | It's the least I can do, Leon. We'll make sure to spread the word so that as many people as possible can come out and support the cause.
+31 | cc-train-episode-239287:P04:T008 | Leon | You know, Nadia, this reminds me of the time we talked about sacrifice and prayer. You made a sacrifice that pleased the angel, and now you're doing the same thing for me. You truly are a model of selflessness and kindness.
+32 | cc-train-episode-239287:P04:T009 | Nadia | Thank you, Leon. I just want you to know that I'm here for you, and I'll do whatever it takes to make sure you're okay.
+33 | cc-train-episode-239287:P05:T001 | Nadia | Leon, lately I've been feeling like I'm not getting enough attention from others.
+34 | cc-train-episode-239287:P05:T002 | Leon | What do you mean, Nadia?
+35 | cc-train-episode-239287:P05:T003 | Nadia | I don't know, I feel like people are always busy or don't want to spend time with me. It's making me feel really down.
+36 | cc-train-episode-239287:P05:T004 | Leon | I understand how you feel, Nadia. But sometimes, we have to remember that everyone has their own lives and responsibilities. It's not always about us.
+37 | cc-train-episode-239287:P05:T005 | Nadia | I know, but I just can't help feeling this way. What can I do to get more attention from others?
+38 | cc-train-episode-239287:P05:T006 | Leon | Well, you could try reaching out to people and making plans with them. Or perhaps finding a new hobby or activity that you enjoy and can do with others.
+39 | cc-train-episode-239287:P05:T007 | Nadia | That's a good idea. Maybe I'll try that. But I don't want to come off as needy or desperate for attention.
+40 | cc-train-episode-239287:P05:T008 | Leon | Just be yourself, Nadia. People will appreciate you for who you are. And remember, it's okay to ask for help or support when you need it.
+41 | cc-train-episode-239287:P05:T009 | Nadia | You're right. Maybe I've just been too focused on myself and not paying attention to others.
+42 | cc-train-episode-239287:P05:T010 | Leon | It happens to all of us sometimes. Just remember that we all need each other and that we can find love and attention in different ways.
+43 | cc-train-episode-239287:P05:T011 | Nadia | Thanks for listening and for the advice, Leon. You always know just what to say.
+44 | cc-train-episode-239287:P05:T012 | Leon | You're welcome, Nadia. I'm always here to support you.
+45 | R01:S01:T001 | Nadia | Leon, I've been thinking about what you said. I realized I've been too focused on myself and not enough on others. I need to change that.
+46 | R01:S01:T002 | Leon | That's a great realization, Nadia. It's a step forward to acknowledge that. I know it's not easy, but you're already on the right path.
+47 | R01:S01:T003 | Nadia | I'm trying to reach out more. Yesterday, I called my cousin and asked her to meet for coffee. She said yes, and I felt a little better.
+48 | R01:S01:T004 | Leon | That's wonderful. Small steps like that can lead to big changes. I remember a time when I felt just like you, isolated and unsure how to connect with others.
+49 | R01:S01:T005 | Nadia | You felt that way too? I didn't know that. How did you overcome it?
+50 | R01:S01:T006 | Leon | I started by joining a support group. It was hard at first, but once I began sharing my own struggles, others started opening up to me.
+51 | R01:S01:T007 | Nadia | That sounds like something I could try. Maybe I can find a group where I can talk about my feelings and not feel so alone.
+52 | R01:S01:T008 | Leon | I think that would be a good idea. You don't have to do it alone, Nadia. I'm here for you, and so are others in your life.
+53 | R01:S01:T009 | Nadia | I know, Leon. I just need to take the first step. I've scheduled a meeting with a close friend this weekend to talk about how I've been feeling.
+54 | R01:S01:T010 | Leon | That's a brave move, Nadia. I'm proud of you for taking initiative. You're showing the kind of strength and self-awareness that others can learn from.
+55 | R01:S01:T011 | Nadia | Thank you for saying that. I was worried I'd come off as needing too much attention, but I think this is the right thing to do.
+56 | R01:S01:T012 | Leon | You're not needing attention, Nadia. You're offering connection and support. That's a gift, not a burden.
+57 | R01:S01:T013 | Nadia | I'm going to try to be more open and not hold back. I want to build stronger relationships with the people around me.
+58 | R01:S01:T014 | Leon | That's exactly what I hope to see. You're not only healing others, but you're healing yourself. Keep going, Nadia.
+59 | R01:S03:T001 | Nadia | Marco, I noticed you at the gym a few times. I'm Nadia, the neighbor from across the street. I wanted to introduce myself.
+60 | R01:S03:T002 | Marco | Oh, hi Nadia! I've seen you around. You're always working out, aren't you? I admire that.
+61 | R01:S03:T003 | Nadia | Thanks, Marco. I've been trying to stay healthy and focused. It's been a tough time emotionally, but I'm working through it.
+62 | R01:S03:T004 | Marco | I'm sorry to hear that. I can tell you're strong, though. I've been thinking about starting a fitness routine myself, but I haven't had the motivation.
+63 | R01:S03:T005 | Nadia | Maybe I can help you with that. I've been following a plan that's helped me a lot. It's not too hard to get started.
+64 | R01:S03:T006 | Marco | That sounds good. I'd love to learn more about it. I think I could use some guidance.
+65 | R01:S03:T007 | Nadia | I'd be happy to share it with you. I'm also organizing a fundraiser for Leon, and I was wondering if you'd be interested in helping out or coming to support it.
+66 | R01:S03:T008 | Marco | A fundraiser for Leon? That's really kind of you, Nadia. I'd be honored to help out and come to the event.
+67 | R01:S03:T009 | Nadia | Thank you, Marco. I think it's important to support people who are making a difference, and Leon has been a huge part of that for me.
+68 | R01:S03:T010 | Marco | I can see that. You're clearly someone who cares deeply about others. I'd be happy to attend and help out if I can.
+69 | R01:S03:T011 | Nadia | That means a lot. I'm glad you're interested in the fitness routine too. Maybe we can work out together sometime.
+70 | R01:S03:T012 | Marco | I'd like that. It's always good to have a workout buddy. I think I'll start tomorrow.
+71 | R01:S03:T013 | Nadia | That's great to hear. I'll send you my plan and we can start together. It's going to be a good way to stay connected and motivated.
+72 | R01:S03:T014 | Marco | I'm looking forward to it, Nadia. And I'm glad we're getting to know each other. It's nice to have someone like you as a neighbor.
+Return JSON only.

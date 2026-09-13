@@ -1,0 +1,137 @@
+ROLE: H4 hybrid QA mining contract-guided explorer.
+Generate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.
+Use the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.
+Every candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.
+Do not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.
+Single options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.
+Return JSON only with one top-level key candidates.
+CONTRACT GUIDANCE:
+{
+  "intent_id": "I003",
+  "intent_type": "temporal_evolution",
+  "discriminative_variable": "personal growth over time",
+  "required_evidence_groups": {
+    "before_state": [
+      "cc-train-episode-210046:P02:T001"
+    ],
+    "trigger": [
+      "cc-train-episode-210046:P02:T007"
+    ],
+    "after_state": [
+      "cc-train-episode-210046:P04:T007"
+    ]
+  }
+}
+OUTPUT SHAPE:
+{"candidates": [{"question_type": "single_choice", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "correct_option": "A", "gold": ["A"], "evidence_refs": [], "evidence_groups": {}, "reasoning_groups_used": ["before_state", "trigger"], "intent_reference": "I003", "discriminative_variable": "personal growth over time", "hypothesized_reasoning_type": "causal", "distractor_strategy": "same_topic_wrong_relation"}]}
+DIALOGUE:
+cc-train-episode-210046:P01:T001 | Emily | I feel terrible. I made a big deal out of something my friend said, and now I feel guilty.
+cc-train-episode-210046:P01:T002 | David | What did she say?
+cc-train-episode-210046:P01:T003 | Emily | She made a comment about my outfit, and I took it personally. I was really offended, and I let her know it.
+cc-train-episode-210046:P01:T004 | David | Hmm, I can see why you might be upset, but it's just an outfit. Maybe it was just a miscommunication.
+cc-train-episode-210046:P01:T005 | Emily | I know, but I always make a big deal out of things like this. I don't know why I do it.
+cc-train-episode-210046:P01:T006 | David | Do you think it's because you're insecure about yourself?
+cc-train-episode-210046:P01:T007 | Emily | Maybe. I just feel like I need to defend myself at all times.
+cc-train-episode-210046:P01:T008 | David | I understand. But maybe it's time to work on feeling more confident and secure in yourself. That way, you won't have to make a big deal out of everything.
+cc-train-episode-210046:P01:T009 | Emily | Yeah, I guess you're right. That's something I need to work on.
+cc-train-episode-210046:P01:T010 | David | Don't worry, we all have things to work on. Remember when I used to get defensive every time someone criticized my work?
+cc-train-episode-210046:P01:T011 | Emily | Oh yeah, I remember that. You've definitely come a long way since then.
+cc-train-episode-210046:P01:T012 | David | Thanks, it wasn't easy, but it was worth it. And I know you can do it too.
+cc-train-episode-210046:P02:T001 | Emily | I can't believe I did it. I set fire to your office, David. I feel terrible.
+cc-train-episode-210046:P02:T002 | David | What?! You set fire to my office?! Why would you do that?
+cc-train-episode-210046:P02:T003 | Emily | It wasn't intentional, I was just trying to light a candle and I accidentally knocked it over onto a pile of papers.
+cc-train-episode-210046:P02:T004 | David | You always make a big deal out of little things, but this isn't little. This is serious. I could have lost everything.
+cc-train-episode-210046:P02:T005 | Emily | I know, I'm sorry. I'll do whatever it takes to make it up to you. I can help you clean up and replace anything that was damaged.
+cc-train-episode-210046:P02:T006 | David | This is going to take a lot more than just cleaning up and replacing a few things. You really need to be more careful in the future.
+cc-train-episode-210046:P02:T007 | Emily | I know, I know. I'll try to be more mindful. I've already learned my lesson from this.
+cc-train-episode-210046:P02:T008 | David | I hope so. Remember when you made a big deal out of something your friend said a few weeks ago? That was nothing compared to this.
+cc-train-episode-210046:P02:T009 | Emily | I know, I tend to overreact. But I promise to take responsibility and make things right.
+cc-train-episode-210046:P02:T010 | David | Alright, let's start by putting out the fire. After that, we can talk about next steps.
+cc-train-episode-210046:P03:T001 | Emily | I can't believe I got in trouble with my parents for losing my temper at work.
+cc-train-episode-210046:P03:T002 | David | What happened?
+cc-train-episode-210046:P03:T003 | Emily | I just couldn't take it anymore. You were pushing all my buttons and I just exploded.
+cc-train-episode-210046:P03:T004 | David | I didn't mean to upset you. I'm sorry.
+cc-train-episode-210046:P03:T005 | Emily | It's not about you. I need to find a way to control my anger.
+cc-train-episode-210046:P03:T006 | David | Maybe you should try some anger management techniques.
+cc-train-episode-210046:P03:T007 | Emily | That's a good idea. I'll look into it. It's just that, I don't want to end up like the time I set fire to your office. I still feel bad about that.
+cc-train-episode-210046:P03:T008 | David | Don't worry about it. It was just a mistake and we're both okay now.
+cc-train-episode-210046:P03:T009 | Emily | Yeah, but I need to learn to control my impulses better. And speaking of feeling bad, I feel terrible about how I reacted to something my friend said. I made such a big deal out of it and now I feel guilty.
+cc-train-episode-210046:P03:T010 | David | Maybe you should talk to your friend and apologize.
+cc-train-episode-210046:P03:T011 | Emily | I think I will. It's just hard sometimes, you know?
+cc-train-episode-210046:P03:T012 | David | Yeah, but it's important to take ownership of your actions and try to make things right. 
+cc-train-episode-210046:P03:T013 | Emily | You're right. I'll work on handling my emotions better and making things right with my friend. Thanks for listening and giving me advice.
+cc-train-episode-210046:P04:T001 | Emily | I've been thinking a lot about my future lately.
+cc-train-episode-210046:P04:T002 | David | What's been on your mind?
+cc-train-episode-210046:P04:T003 | Emily | Well, I really want to save up enough money to buy a house and a car. And I also want to travel the world and retire early.
+cc-train-episode-210046:P04:T004 | David | That's a lot to accomplish.
+cc-train-episode-210046:P04:T005 | Emily | Yeah, I know. But I think if I start saving now and make a plan, I can make it happen.
+cc-train-episode-210046:P04:T006 | David | That's a good attitude to have. Remember when you set fire to my office a few years ago? You felt really bad about it afterwards.
+cc-train-episode-210046:P04:T007 | Emily | Yeah, that was a big mistake. I learned my lesson and I'm trying to be more responsible now.
+cc-train-episode-210046:P04:T008 | David | And when you exploded and started throwing things a few days after that, you got in trouble with your parents.
+cc-train-episode-210046:P04:T009 | Emily | That was a low point for me. I never want to lose control like that again.
+cc-train-episode-210046:P04:T010 | David | It sounds like you're really trying to turn your life around.
+cc-train-episode-210046:P04:T011 | Emily | I am. I want to create a better future for myself and for those around me. And I think these goals will motivate me to keep going.
+cc-train-episode-210046:P05:T001 | Emily | Hey, I was thinking that your company is doing some really important work. I want to contribute and help out, so I was wondering if there are any open positions available?
+cc-train-episode-210046:P05:T002 | David | Actually, there are a few openings that we're looking to fill. Why don't you fill out an application and see if it's a good fit for you?
+cc-train-episode-210046:P05:T003 | Emily | That sounds great! I'll definitely fill out an application. I want to be a part of something meaningful and make a difference.
+cc-train-episode-210046:P05:T004 | David | I think you'll be a great fit for the team. It's always good to have passionate individuals who truly care about the work we're doing.
+cc-train-episode-210046:P05:T005 | Emily | I really do care about making a difference. It's something I've been thinking about a lot lately.
+cc-train-episode-210046:P05:T006 | David | That reminds me of when you talked about saving money to buy a house and travel the world. Do you still have those plans?
+cc-train-episode-210046:P05:T007 | Emily | Yeah, those plans are still in the works. I'm trying to be responsible with my finances so I can achieve those goals.
+cc-train-episode-210046:P05:T008 | David | That's great. It takes a lot of discipline and hard work to save for big goals like that.
+cc-train-episode-210046:P05:T009 | Emily | Definitely. Speaking of discipline, I remember when I lost my temper and exploded at you a few days ago. I really regret that.
+cc-train-episode-210046:P05:T010 | David | It's okay, we all have our moments. What matters is that we learn from them and grow as individuals.
+cc-train-episode-210046:P05:T011 | Emily | Agreed. I also remember when I accidentally set fire to your office a few months ago. I still feel guilty about that.
+cc-train-episode-210046:P05:T012 | David | It's water under the bridge, don't worry about it. Let's focus on the present and the positive steps you're taking to better yourself and contribute to our cause.
+cc-train-episode-210046:P05:T013 | Emily | You're right, I'm excited to start this new job and make a difference. Thanks for the opportunity!
+cc-train-episode-210046:P05:T014 | David | Of course, welcome to the team!
+R01:S01:T001 | David | Welcome to the team, Emily. I've sent you a detailed email with your first day schedule and orientation details.
+R01:S01:T002 | Emily | Thank you so much, David. I just checked my inbox and saw the email. I'll be there on time, I promise.
+R01:S01:T003 | David | That's great to hear. I'll make sure to introduce you to the team during orientation. They're all excited to meet you.
+R01:S01:T004 | Emily | I'm really looking forward to it. I want to make sure I do well and contribute meaningfully.
+R01:S01:T005 | David | You already have the right mindset. I think you'll fit in perfectly here. Let me know if you need any help getting settled.
+R01:S01:T006 | Emily | I will, thanks. I'm just a bit nervous about starting something new.
+R01:S01:T007 | David | Nervousness is normal, but I know you'll handle it. You've already shown a lot of determination and responsibility.
+R01:S01:T008 | Emily | I hope so. I really want to prove myself and make up for past mistakes.
+R01:S01:T009 | David | You're already on the right path, Emily. I'm confident in your ability to grow and succeed here.
+R01:S01:T010 | Emily | That means a lot coming from you. I'll do my best to stay focused and learn quickly.
+R01:S01:T011 | David | I'm sure you will. Let's get you started on the first day. I'll see you then.
+R01:S01:T012 | Emily | I'll be there. Thanks again for the opportunity, David.
+R01:S01:T013 | David | You're welcome. I'm glad you're here. If you ever need advice or support, don't hesitate to ask.
+R01:S01:T014 | Emily | I'll keep that in mind. I'm ready to make a difference.
+R01:S01:T015 | Emily | I'm just heading into the office now. The email had all the details, so I think I've got everything covered.
+R01:S01:T016 | David | Perfect, Emily. I'll be waiting in the lobby to greet you. Let me know if you need anything before you arrive.
+R01:S01:T017 | Emily | I'll let you know if I run into any issues. Thanks again for the support, David.
+R01:S01:T018 | David | No problem at all. I'm looking forward to seeing you in action today.
+R01:S01:T019 | Emily | I'm ready. See you soon!
+R01:S01:T020 | David | See you soon, Emily. Welcome to the team!
+R01:S01:T021 | Emily | I'm officially here! Let's make this work.
+R01:S01:T022 | David | That's the spirit. Let's get started.
+R01:S02:T001 | Emily | I've been thinking about what you said, David. I found a local anger management course and I want to enroll.
+R01:S02:T002 | David | That's a great first step, Emily. I'm proud of you for taking initiative. It shows you're serious about changing.
+R01:S02:T003 | Emily | I'm ready to do better. I don't want to lose control again, especially not in a professional setting.
+R01:S02:T004 | David | Exactly. I think that course will help a lot. If you need any help finding more resources, I'm here for you.
+R01:S02:T005 | Emily | Thanks, I really appreciate that. I've already signed up and will attend the first session next week.
+R01:S02:T006 | David | That's fantastic. I'm glad you're taking this seriously. Let me know how it goes.
+R01:S02:T007 | Emily | I will. I'm a bit nervous about it, but I know it's necessary for me to grow.
+R01:S02:T008 | David | Nervousness is natural, but it's a sign you're ready to change. You've come a long way, Emily.
+R01:S02:T009 | Emily | I know, and I want to keep moving forward. I owe it to myself and to everyone around me.
+R01:S02:T010 | David | You're doing the right thing by taking responsibility. That's what makes a great team player.
+R01:S02:T011 | Emily | I want to be a great team player. I don't want to let anyone down, especially not you.
+R01:S02:T012 | David | You won't. I believe in you, Emily. This is just the beginning of your journey toward self-improvement.
+R01:S02:T013 | Emily | I'm ready to start that journey. I'll keep you updated on my progress.
+R01:S02:T014 | David | I look forward to hearing from you. Take care, and I'll see you at orientation.
+R01:S03:T001 | Emily | I want to take more steps to make up for the fire, David. I feel like I need to do something more formal to show I'm sorry.
+R01:S03:T002 | David | That's a good attitude, Emily. I've been thinking about how to help you make it right in a meaningful way.
+R01:S03:T003 | Emily | What did you have in mind? I'm open to any suggestions you have.
+R01:S03:T004 | David | I was considering donating to a fire safety organization in your name. It would be a way to turn this incident into something positive.
+R01:S03:T005 | Emily | That sounds like a great idea. I can do that. I want to make sure this mistake doesn't happen again.
+R01:S03:T006 | David | I'm glad you're on board. I'll help you find a reputable organization that supports fire safety education and prevention.
+R01:S03:T007 | Emily | Thanks, I really appreciate your support. I'll make the donation as soon as I can.
+R01:S03:T008 | David | Take your time, but I'm proud of you for wanting to make amends in such a thoughtful way.
+R01:S03:T009 | Emily | I just want to be more mindful and responsible. I don't want to let you or anyone else down.
+R01:S03:T010 | David | You're already showing that you're learning from your mistakes. That's what matters most.
+R01:S03:T011 | Emily | I've made the donation, David. I sent you the receipt as well. I hope it helps.
+R01:S03:T012 | David | I received it, and I'm really grateful, Emily. This is a meaningful step toward making things right.
+R01:S03:T013 | Emily | I'm glad it helps. I want to make sure I'm better prepared for the future, both personally and professionally.
+R01:S03:T014 | David | You're doing exactly that. I'm confident you'll continue to grow and contribute positively to everything you're involved in.

@@ -1,0 +1,149 @@
+ROLE: H4 QA intent miner.
+The numbered expanded dialogue is the only factual source.
+Find exactly three distinct, transcript-grounded reasoning intents.
+Do not write questions, options, answers, distractors, or explanations.
+Each accepted intent must support all three Phase-0 families: two single-choice, one multi-select, and one ordering candidate.
+Use 1-based dialogue positions in reasoning_chain; the program will map positions to canonical turn_refs.
+The three chain groups must be non-empty, disjoint, and together express a real relation.
+discriminative_variable must name the distinction a question must test, not a topic.
+Allowed intent_type values: causal_chain, decision_boundary, necessary_evidence, state_transition, temporal_evolution
+Allowed reasoning_chain keys: before_state, trigger, after_state
+Return exactly one JSON object with this shape:
+{
+  "intents": [
+    {
+      "intent_id": "I001",
+      "intent_type": "state_transition",
+      "reasoning_chain": {
+        "before_state": [
+          12
+        ],
+        "trigger": [
+          31
+        ],
+        "after_state": [
+          42
+        ]
+      },
+      "discriminative_variable": "workload sustainability",
+      "candidate_question_types": [
+        "single_choice",
+        "multi_select",
+        "ordering"
+      ]
+    }
+  ]
+}
+NUMBERED AUTHORITATIVE DIALOGUE:
+1 | cc-train-episode-98090:P01:T001 | Emily | I just fought with the others. I am so angry right now and want to be left alone.
+2 | cc-train-episode-98090:P01:T002 | James | Oh no, what happened? Do you want to talk about it?
+3 | cc-train-episode-98090:P01:T003 | Emily | No, I don't want to talk about it. I just need some space right now.
+4 | cc-train-episode-98090:P01:T004 | James | That's understandable. Is there anything I can do to help?
+5 | cc-train-episode-98090:P01:T005 | Emily | No, I appreciate your offer, but I just need some time to cool off.
+6 | cc-train-episode-98090:P01:T006 | James | Okay, well if you need anything, just let me know. Remember, we're here for you.
+7 | cc-train-episode-98090:P01:T007 | Emily | Thanks, I appreciate it. 
+8 | cc-train-episode-98090:P01:T008 | James | Do you want to talk about something else to take your mind off of it?
+9 | cc-train-episode-98090:P01:T009 | Emily | Not really, but I remember when we went to the amusement park last summer. That was really fun.
+10 | cc-train-episode-98090:P01:T010 | James | Yeah, I remember that too. Remember when we went on the roller coaster and you screamed the whole time?
+11 | cc-train-episode-98090:P01:T011 | Emily | Haha, yeah I was so scared! But that was a great day.
+12 | cc-train-episode-98090:P01:T012 | James | It was. I think we should plan another outing like that once things calm down a bit.
+13 | cc-train-episode-98090:P01:T013 | Emily | Definitely. That sounds like a good idea. Thanks for distracting me for a bit.
+14 | cc-train-episode-98090:P02:T001 | Emily |  I can't believe what happened to me the other day.
+15 | cc-train-episode-98090:P02:T002 | James | What happened? You look upset.
+16 | cc-train-episode-98090:P02:T003 | Emily | I was walking on the rocks by the river and I slipped. I felt a sharp pain in my leg and knew I had hurt myself.
+17 | cc-train-episode-98090:P02:T004 | James | Oh no! Are you okay? Did you go to see a doctor?
+18 | cc-train-episode-98090:P02:T005 | Emily | Yeah, I did. The doctor said it was just a sprain and that I'll need to rest it for a few weeks.
+19 | cc-train-episode-98090:P02:T006 | James | That's too bad. You should be more careful next time.
+20 | cc-train-episode-98090:P02:T007 | Emily | I know, I will be. But it's just frustrating because this injury will keep me from doing a lot of things I enjoy.
+21 | cc-train-episode-98090:P02:T008 | James | I understand. But you'll get better soon. Just take it easy for now.
+22 | cc-train-episode-98090:P02:T009 | Emily | Yeah, you're right. Thanks for listening.
+23 | cc-train-episode-98090:P02:T010 | James | No problem. Hey, remember that time when we tried to climb that mountain and you were the only one who made it to the top?
+24 | cc-train-episode-98090:P02:T011 | Emily |  Yeah, I remember. That was a great moment.
+25 | cc-train-episode-98090:P03:T001 | Emily | I really don't like change.
+26 | cc-train-episode-98090:P03:T002 | James | What do you mean?
+27 | cc-train-episode-98090:P03:T003 | Emily | I mean, I like having everything in its place and knowing what to expect every day.
+28 | cc-train-episode-98090:P03:T004 | James | But change can be good sometimes. It can bring new opportunities and experiences.
+29 | cc-train-episode-98090:P03:T005 | Emily | I understand that, but I prefer to stick with what I know. It's just more comfortable for me.
+30 | cc-train-episode-98090:P03:T006 | James | Have you ever tried stepping out of your comfort zone and trying something new?
+31 | cc-train-episode-98090:P03:T007 | Emily | Not really. I've always been content with my current surroundings.
+32 | cc-train-episode-98090:P03:T008 | James | Well, maybe it's time to try something new. You never know, you might enjoy it.
+33 | cc-train-episode-98090:P03:T009 | Emily | I'll think about it, but I don't want to make any drastic changes.
+34 | cc-train-episode-98090:P03:T010 | James | That's understandable. It's important to take things at your own pace.
+35 | cc-train-episode-98090:P03:T011 | Emily | Yeah, I just don't want to deal with the hassle of change.
+36 | cc-train-episode-98090:P03:T012 | James | I get it. But sometimes, change can bring growth and new perspectives. It's worth considering.
+37 | cc-train-episode-98090:P03:T013 | Emily | Maybe you're right. I'll keep that in mind. 
+38 | cc-train-episode-98090:P03:T014 | James | Remember when you hurt your leg while walking on the rocks by the river a few years ago? You had to adjust your routine for a while until you were fully healed.
+39 | cc-train-episode-98090:P03:T015 | Emily | Yeah, that was tough. But I had to make some changes to accommodate my injury.
+40 | cc-train-episode-98090:P03:T016 | James | Sometimes, change is necessary for our well-being.
+41 | cc-train-episode-98090:P03:T017 | Emily | That's true. I'll think about it some more. Thanks for the perspective.
+42 | cc-train-episode-98090:P04:T001 | Emily | I sometimes wonder if my intelligence is a gift or a curse.
+43 | cc-train-episode-98090:P04:T002 | James | What do you mean by that?
+44 | cc-train-episode-98090:P04:T003 | Emily | Well, sometimes I feel like people expect too much from me, just because they think I'm smart.
+45 | cc-train-episode-98090:P04:T004 | James | Yeah, I can see how that could be a burden. But at the same time, it's a pretty good problem to have, isn't it?
+46 | cc-train-episode-98090:P04:T005 | Emily | I suppose so. It's just that sometimes I wish I could just blend in with the crowd instead of always standing out.
+47 | cc-train-episode-98090:P04:T006 | James | I get what you mean. But I think it's important to embrace who we are, even if that means standing out.
+48 | cc-train-episode-98090:P04:T007 | Emily | I know you're right. It's just hard sometimes, you know?
+49 | cc-train-episode-98090:P04:T008 | James | Of course. But just remember that your intelligence is a valuable asset, and it's something to be proud of.
+50 | cc-train-episode-98090:P04:T009 | Emily | Thanks, that means a lot coming from you.
+51 | cc-train-episode-98090:P04:T010 | James | No problem. So, have you had any interesting experiences lately at work that showcase your intelligence?
+52 | cc-train-episode-98090:P04:T011 | Emily | Actually, yes. I presented a really innovative idea to my team, and they were all really impressed. It was a great feeling.
+53 | cc-train-episode-98090:P04:T012 | James | That's awesome! See, your intelligence is a real asset in the workplace.
+54 | cc-train-episode-98090:P04:T013 | Emily | Thanks for saying that. It's just nice to have someone who understands.
+55 | cc-train-episode-98090:P05:T001 | Emily |  I just feel so down lately. I quit working out and I miss the feeling of accomplishment it gave me.
+56 | cc-train-episode-98090:P05:T002 | James |  I'm sorry to hear that. Why did you stop working out?
+57 | cc-train-episode-98090:P05:T003 | Emily |  I don't really know. It just became too much of a hassle to fit into my schedule, and I got lazy.
+58 | cc-train-episode-98090:P05:T004 | James |  I understand. It's hard to keep up with a routine sometimes. Have you thought about finding a different type of exercise that you enjoy more?
+59 | cc-train-episode-98090:P05:T005 | Emily |  Not really. I just want to get back into working out again, but I feel discouraged.
+60 | cc-train-episode-98090:P05:T006 | James |  I think you should start small, maybe go for a walk or jog a couple of times a week to start. And remember, progress takes time.
+61 | cc-train-episode-98090:P05:T007 | Emily |  You're right. I just need to take it one step at a time. I don't want to gain all the weight back I lost.
+62 | cc-train-episode-98090:P05:T008 | James |  I understand. But you should focus on how working out made you feel, not just the physical benefits. It can help improve your mood and energy levels too.
+63 | cc-train-episode-98090:P05:T009 | Emily |  That's a good point. I shouldn't just focus on the weight loss. Thanks for the advice, it's really helpful.
+64 | cc-train-episode-98090:P05:T010 | Emily |  I got the promotion I was hoping for, but now I'm feeling really overwhelmed with all the new responsibilities.
+65 | cc-train-episode-98090:P05:T011 | James |  Congratulations on the promotion! I understand that it can be scary to take on new responsibilities, but I have faith in you.
+66 | cc-train-episode-98090:P05:T012 | Emily |  Thanks. I just feel like there's so much to learn and I don't want to let anyone down.
+67 | cc-train-episode-98090:P05:T013 | James |  It's okay to ask for help or guidance. You don't have to know everything right away. And remember, everyone makes mistakes.
+68 | cc-train-episode-98090:P05:T014 | Emily |  That's true. I think I just need to take it one day at a time and not put too much pressure on myself.
+69 | cc-train-episode-98090:P05:T015 | James |  Exactly, just focus on doing your best and everything else will fall into place.
+70 | R01:S01:T001 | Emily | I've been trying to keep up with all the new tasks, but it's just too much. I made a list of everything I need to do this week, but I feel like I'm missing something.
+71 | R01:S01:T002 | James | That's a good start. A task list can help you stay organized. Just remember, it's okay to adjust it as you go.
+72 | R01:S01:T003 | Emily | I know, but I'm worried I won't be able to handle it all. I don't want to make mistakes or let the team down.
+73 | R01:S01:T004 | James | You're not alone in this. I've seen people in your position struggle at first, but they all got through it with time and support.
+74 | R01:S01:T005 | Emily | I guess I just need to take it one step at a time. I'll start with the most important tasks first.
+75 | R01:S01:T006 | James | Exactly. And if you ever feel stuck, don't hesitate to reach out to someone. You don't have to do this all by yourself.
+76 | R01:S01:T007 | Emily | I know, but I'm not sure who to ask. I don't want to bother anyone.
+77 | R01:S01:T008 | James | You won't be bothering anyone. In fact, I think you should talk to Sarah. She's been in this role longer and might be able to guide you.
+78 | R01:S01:T009 | Emily | Sarah? I haven't spoken to her much since the promotion. I'll give her a call later today.
+79 | R01:S01:T010 | James | That's a great move. She's a good resource and will be happy to help. You're doing the right thing by reaching out.
+80 | R01:S01:T011 | Emily | Thanks, James. I feel a little better knowing I can ask for help. I just need to take it slow and not rush myself.
+81 | R01:S01:T012 | James | You're already on the right track. And if you ever need a break, just take it. You don't have to be perfect right away.
+82 | R01:S01:T013 | Emily | I'll try that. I think I can manage this week's tasks with the list and a few questions to Sarah.
+83 | R01:S01:T014 | James | That sounds like a solid plan. I'm proud of you for taking the first step.
+84 | R01:S02:T001 | Emily | I've been thinking about that idea I shared with the team. I really believe it could make a big difference if we give it a shot.
+85 | R01:S02:T002 | James | That's great to hear. You were really passionate about it, and that's a good sign. But how do you plan to move it forward?
+86 | R01:S02:T003 | Emily | I was thinking of forming a small team to work on it. Maybe three or four people who are open to trying new things.
+87 | R01:S02:T004 | James | That's a smart approach. A small team can be more focused and efficient. Who do you have in mind?
+88 | R01:S02:T005 | Emily | I was thinking of Sarah, Mark, and maybe Tom. They all seem interested in innovation and have the skills to help out.
+89 | R01:S02:T006 | James | Those are solid choices. I think they'd be excited to be part of something new. What's the timeline you're thinking of?
+90 | R01:S02:T007 | Emily | I was planning to start the pilot in the next quarter. That gives us enough time to prepare and test it out.
+91 | R01:S02:T008 | James | That's a reasonable timeframe. It gives you room to refine the idea before rolling it out more broadly.
+92 | R01:S02:T009 | Emily | I think that's the way to go. I'll set up a meeting with them this week to discuss it further.
+93 | R01:S02:T010 | James | Good. Let me know how it goes. I'm confident this will be a success, especially with your leadership.
+94 | R01:S02:T011 | Emily | Thanks, James. I'm excited to see how it turns out. It's a bit nerve-wracking, but I feel ready to take this on.
+95 | R01:S02:T012 | James | You're more than ready. And if you ever need feedback or support, I'm here. Just don't hesitate to ask.
+96 | R01:S02:T013 | Emily | I'll keep that in mind. I'm going to send out an email to Sarah, Mark, and Tom this afternoon.
+97 | R01:S02:T014 | James | That's a great first step. I can't wait to see what you come up with.
+98 | R01:S03:T001 | Emily | I've been thinking about what the doctor said. I need to rest my leg for a few weeks, but I don't want to be inactive for that long.
+99 | R01:S03:T002 | James | I understand. Rest is important, but staying active in a different way can help with recovery and your mental health.
+100 | R01:S03:T003 | Emily | What do you suggest? I can't run or do anything too intense, but I need to keep moving.
+101 | R01:S03:T004 | James | Swimming is a great low-impact exercise. It's gentle on the joints and still gets your body moving.
+102 | R01:S03:T005 | Emily | Swimming? I haven't done that in a while. I used to go to the community pool every weekend.
+103 | R01:S03:T006 | James | That's perfect. You can start with a few short sessions and build up from there. It's also a good way to clear your head.
+104 | R01:S03:T007 | Emily | I like that idea. I'll check the pool schedule and see if I can get a few slots in the next couple of weeks.
+105 | R01:S03:T008 | James | That's a solid plan. If you need help finding the schedule or getting started, just let me know.
+106 | R01:S03:T009 | Emily | Thanks, James. I think I'll give it a try. It's better than sitting around and feeling like I'm losing ground.
+107 | R01:S03:T010 | James | Exactly. And if you ever need a workout buddy, I'm always up for a swim. Just don't make me do laps.
+108 | R01:S03:T011 | Emily | Deal. I'll let you know when I get back into the routine. It's good to have someone to keep me accountable.
+109 | R01:S03:T012 | James | You're welcome. I'm glad you're taking this seriously. Your health is important, and I know you'll come back stronger.
+110 | R01:S03:T013 | Emily | I hope so. I'm going to start with a couple of sessions a week and see how it goes.
+111 | R01:S03:T014 | James | That's the way to go. Take it easy, stay consistent, and don't forget to enjoy the process.
+Return JSON only.

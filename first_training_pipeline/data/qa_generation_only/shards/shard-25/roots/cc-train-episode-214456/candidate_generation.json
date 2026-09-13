@@ -1,0 +1,2098 @@
+[
+  {
+    "intent_id": "I001",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-214456-contract_guided-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I001\",\n  \"intent_type\": \"state_transition\",\n  \"discriminative_variable\": \"workload sustainability\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-214456:P02:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-214456:P04:T002\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-214456:P05:T002\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I001\", \"discriminative_variable\": \"workload sustainability\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-214456:P01:T001 | Iris | Hi Malcolm. I wanted to update you on my work project. \ncc-train-episode-214456:P01:T002 | Malcolm | Sure, how's it going?\ncc-train-episode-214456:P01:T003 | Iris | It's going well, but I had to file a report on how I plan to become familiar with the task since I was assigned to something outside of my expertise.\ncc-train-episode-214456:P01:T004 | Malcolm | That sounds like a great idea. What steps are you planning to take to get familiar with the task?\ncc-train-episode-214456:P01:T005 | Iris | Well, I did some research on the topic to get a basic understanding. Then, I reached out to some colleagues who have experience in this area and scheduled meetings with them to learn more.\ncc-train-episode-214456:P01:T006 | Malcolm | That's a good approach. It's always helpful to learn from others who have experience. Is there anything else you need help with?\ncc-train-episode-214456:P01:T007 | Iris | Not at the moment, but thank you for asking. I feel confident that I can successfully complete the task with the plan I have in place.\ncc-train-episode-214456:P01:T008 | Malcolm | That's great to hear. Keep me updated on your progress and don't hesitate to reach out if you need any assistance. \ncc-train-episode-214456:P01:T009 | Iris | Will do. Thanks, Malcolm.\ncc-train-episode-214456:P02:T001 | Malcolm | Good morning, class. Let's start with our discussion for today's topic. Has anyone seen Iris? I can't seem to find her.\ncc-train-episode-214456:P02:T002 | Iris | Sorry, Malcolm. I wasn't able to come to school today.\ncc-train-episode-214456:P02:T003 | Malcolm | Oh, that's alright. Is everything okay?\ncc-train-episode-214456:P02:T004 | Iris | Yes, everything's fine. I just had some personal matters to attend to.\ncc-train-episode-214456:P02:T005 | Malcolm | Okay, well, just make sure to catch up on what you missed. Now, going back to our topic from last time, have you made progress with your project at work?\ncc-train-episode-214456:P02:T006 | Iris | Yes, I have. I filed a report and outlined my plan to become familiar with the task and complete it successfully. It took some time, but I've been able to make some headway.\ncc-train-episode-214456:P02:T007 | Malcolm | That's great to hear. Remember to keep working hard and never hesitate to ask for help if you need it.\ncc-train-episode-214456:P02:T008 | Iris | I will definitely keep that in mind, Malcolm. Thank you for the advice. \ncc-train-episode-214456:P02:T009 | Malcolm | You're welcome, Iris. Now, let's move forward with today's class discussion.\ncc-train-episode-214456:P03:T001 | Iris | Malcolm, I attended a talk yesterday and it was really informative. I learned a lot from it.\ncc-train-episode-214456:P03:T002 | Malcolm | That's great to hear, Iris. What was the topic of the talk?\ncc-train-episode-214456:P03:T003 | Iris | It was about leadership skills and how to improve them. I jumped at the opportunity to attend because I've always been interested in becoming a better leader.\ncc-train-episode-214456:P03:T004 | Malcolm | That's wonderful. What did you learn from the talk?\ncc-train-episode-214456:P03:T005 | Iris | The speaker talked about different leadership styles and how to communicate effectively with team members. I took a lot of notes and I feel like I have a better understanding of what it takes to be an effective leader now.\ncc-train-episode-214456:P03:T006 | Malcolm | That's fantastic, Iris. It sounds like you were really engaged and eager to learn during the talk.\ncc-train-episode-214456:P03:T007 | Iris | Definitely! I think it's important to always be learning and growing in our careers. It reminds me of when I was assigned a new project at work a few months ago and filed a report on my plan to become familiar with the task and complete it successfully.\ncc-train-episode-214456:P03:T008 | Malcolm | I remember that. It's great to see how eager you are to take on new challenges and learn from them.\ncc-train-episode-214456:P03:T009 | Iris | Thank you, Malcolm. And speaking of learning, unfortunately, I wasn't able to come to school yesterday because I wasn't feeling well.\ncc-train-episode-214456:P03:T010 | Malcolm | I hope you're feeling better now, Iris. Is there anything you missed that you need to catch up on?\ncc-train-episode-214456:P03:T011 | Iris | No, I don't think so. I made sure to review the class notes and materials online to make sure I didn't fall behind.\ncc-train-episode-214456:P04:T001 | Iris | Good morning, Malcolm. I'm sorry I'm a few minutes late. I was up late studying for my classes.\ncc-train-episode-214456:P04:T002 | Malcolm | No problem, Iris. I'm glad to see your dedication to your studies. How can I assist you today?\ncc-train-episode-214456:P04:T003 | Iris | I just wanted to update you on my progress. I've been taking extra classes to prepare for college, as well as studying every day. I'm confident that I will do well on my exams and get into a good school.\ncc-train-episode-214456:P04:T004 | Malcolm | That's great to hear, Iris. It's important to stay focused and motivated, especially when working towards a long-term goal. Have you considered applying for any scholarships or extracurricular programs to make yourself stand out to colleges?\ncc-train-episode-214456:P04:T005 | Iris | Yes, I have, actually. I've been researching different opportunities and have talked to my guidance counselor about them.\ncc-train-episode-214456:P04:T006 | Malcolm | Excellent. It's important to take advantage of any opportunities that can enhance your college application. Keep up the hard work, Iris. I have no doubt that you will achieve your goal.\ncc-train-episode-214456:P04:T007 | Iris | Thank you, Malcolm. I appreciate your support and guidance. By the way, speaking of opportunities, do you remember that talk I attended a few months ago?\ncc-train-episode-214456:P04:T008 | Malcolm | Yes, I do. You were very engaged and eager to learn. Did you apply any of what you learned to your studies?\ncc-train-episode-214456:P04:T009 | Iris | Definitely. I used some of the techniques the speaker suggested, and I was able to improve my test-taking skills. It's amazing how much of a difference little changes can make.\ncc-train-episode-214456:P04:T010 | Malcolm | That's wonderful, Iris. Learning is not just about acquiring knowledge, but also about applying that knowledge to make a positive impact. I'm proud of you for taking that initiative.\ncc-train-episode-214456:P04:T011 | Iris | Thank you again, Malcolm. I'll continue to work hard and strive for success.\ncc-train-episode-214456:P05:T001 | Iris | Hi, Malcolm.\ncc-train-episode-214456:P05:T002 | Malcolm | Hello, Iris. How are you doing?\ncc-train-episode-214456:P05:T003 | Iris | I'm doing better actually. I joined a support group last week, and it's been really helpful.\ncc-train-episode-214456:P05:T004 | Malcolm | That's great to hear. Can you tell me more about the support group?\ncc-train-episode-214456:P05:T005 | Iris | Sure! It's a group for people who are going through similar experiences as me. We talk about our feelings and share advice on how to cope with the challenges we face.\ncc-train-episode-214456:P05:T006 | Malcolm | That's wonderful. It's important to have a support system during tough times. How has it been helping you so far?\ncc-train-episode-214456:P05:T007 | Iris | It's been really comforting to know that I'm not alone. Hearing other people's stories and how they've overcome similar challenges has given me hope and motivation to keep pushing forward.\ncc-train-episode-214456:P05:T008 | Malcolm | I'm glad to hear that. It sounds like you're making progress in taking care of yourself. Remember, it's important to prioritize your mental health and well-being.\ncc-train-episode-214456:P05:T009 | Iris | I will. Thanks for always being supportive, Malcolm.\ncc-train-episode-214456:P05:T010 | Malcolm | Of course, that's what I'm here for. And if you ever need anything, don't hesitate to reach out.\nR01:S01:T001 | Iris | Hey Malcolm, I was thinking about how I can apply the communication techniques I learned from the leadership talk to my team project.\nR01:S01:T002 | Malcolm | That's a great idea, Iris. What kind of techniques are you considering?\nR01:S01:T003 | Iris | The speaker talked a lot about active listening and giving constructive feedback. I think those would really help me work better with my team.\nR01:S01:T004 | Malcolm | Active listening and constructive feedback are essential. Have you had a chance to practice them yet?\nR01:S01:T005 | Iris | Not exactly, but I've been trying to be more present during meetings and ask more thoughtful questions.\nR01:S01:T006 | Malcolm | That's a solid start. Why don't you take the lead in the next team meeting and try implementing those techniques?\nR01:S01:T007 | Iris | I'd be happy to. I think it would be a good opportunity to put what I learned into practice.\nR01:S01:T008 | Malcolm | Perfect. How about you set the date for the meeting and let me know when you're ready to go over it?\nR01:S01:T009 | Iris | Sure, I'll let you know by Friday. I want to make sure I'm fully prepared.\nR01:S01:T010 | Malcolm | That sounds reasonable. I'm confident you'll do well, Iris. Just remember to stay open-minded and patient with your team.\nR01:S01:T011 | Iris | I will. I'm excited to try this out and see how it goes.\nR01:S01:T012 | Malcolm | I'm proud of you for taking initiative. Let me know if you need any help setting up the meeting or preparing your notes.\nR01:S01:T013 | Iris | Thanks, Malcolm. I'll definitely reach out if I need anything. I think this will help me grow as a leader.\nR01:S01:T014 | Malcolm | Absolutely. Keep up the great work, and I'll be here to support you every step of the way.\nR01:S02:T001 | Iris | Hi, Elena. I'm Iris, the new neighbor. I just wanted to introduce myself and maybe share something I learned recently.\nR01:S02:T002 | Elena | Oh, nice to meet you, Iris. I've been meaning to talk to you too. What did you learn?\nR01:S02:T003 | Iris | I attended a talk on leadership skills, and it was really eye-opening. One of the things that stuck with me was the importance of active listening in team settings.\nR01:S02:T004 | Elena | Active listening? That sounds useful. How does it work exactly?\nR01:S02:T005 | Iris | Well, the speaker said it's about fully focusing on the person speaking, not just waiting to respond. It helps build trust and understanding.\nR01:S02:T006 | Elena | That makes sense. I've noticed that sometimes people don't listen properly, and it causes misunderstandings.\nR01:S02:T007 | Iris | Exactly. I've been trying to use it in my work meetings, and it's made a big difference in how my team communicates.\nR01:S02:T008 | Elena | I'd love to hear more. Maybe you could help me with that too? I work with a lot of people, and I could use some better communication skills.\nR01:S02:T009 | Iris | Of course! I'd be happy to help. It's something I'm still learning myself, but I think we can both benefit from it.\nR01:S02:T010 | Elena | That's really kind of you, Iris. I'm glad we're neighbors now. I feel like I've got a good resource in you.\nR01:S02:T011 | Iris | I'm glad to be of help. Maybe we can meet up sometime and go over some examples or practice it together.\nR01:S02:T012 | Elena | That would be great. I'm free most afternoons. Let me know when you're available.\nR01:S02:T013 | Iris | I'll send you a message this week. I think it could be a good way for us to both improve our communication skills.\nR01:S02:T014 | Elena | Looking forward to it. Thanks again for the introduction and the tip, Iris.\nR01:S03:T001 | Malcolm | Iris, I was thinking about how you've been interested in leadership techniques. Why don't we try a mock scenario to help you practice?\nR01:S03:T002 | Iris | That sounds like a good idea. How would that work?\nR01:S03:T003 | Malcolm | We can simulate a team meeting where you take on a leadership role. I'll play a team member, and you can try using active listening and feedback methods.\nR01:S03:T004 | Iris | I'd be up for that. I think it would help me get more comfortable with leading.\nR01:S03:T005 | Malcolm | Perfect. Let's set it up for next week. I'll bring some notes on the scenario and what I expect from you.\nR01:S03:T006 | Iris | That sounds good. I'll make sure to review the techniques I learned from the talk before we do it.\nR01:S03:T007 | Malcolm | I'm sure you'll be ready. Just remember, the goal is to practice, not to perform. We can take it at your pace.\nR01:S03:T008 | Iris | Thanks for being so encouraging, Malcolm. I feel like I can really learn from this.\nR01:S03:T009 | Malcolm | You're welcome. I've seen how much you've grown, and I want to help you keep moving forward.\nR01:S03:T010 | Iris | I appreciate that. I'm going to take this seriously and try to apply everything I can.\nR01:S03:T011 | Malcolm | That's the attitude I like to see. I'll be here to guide you through the process.\nR01:S03:T012 | Iris | I'm looking forward to it. I think this will be a great step in my leadership journey.\nR01:S03:T013 | Malcolm | I'm confident it will be. Just remember, leadership is about growth, not perfection. You're doing great so far.\nR01:S03:T014 | Iris | Thank you, Malcolm. I'll see you next week for the mock scenario.",
+      "prompt_sha256": "e62ef050624fcee2b01bb739542d0f23bc8bb50b6cae3e4634d71b73c3d75fdc",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-C-Q01",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What action did Iris take to improve her understanding of a new task at work?",
+          "options": {
+            "A": "She filed a report and reached out to colleagues for guidance.",
+            "B": "She joined a support group to manage stress.",
+            "C": "She attended a talk on leadership skills.",
+            "D": "She practiced communication techniques with her team."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P01:T005"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-C-Q02",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes how Iris handled the challenge of being assigned a task outside her expertise?",
+          "options": {
+            "A": "She filed a report and sought guidance from experienced colleagues.",
+            "B": "She avoided the task and focused on personal matters.",
+            "C": "She relied solely on online resources to learn.",
+            "D": "She delegated the task to someone else."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P01:T005"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-C-Q03",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "What steps did Iris take to become familiar with a new task at work?",
+          "options": {
+            "A": "She filed a report outlining her plan.",
+            "B": "She joined a support group.",
+            "C": "She attended a leadership talk.",
+            "D": "She reached out to colleagues with experience.",
+            "E": "She practiced communication techniques with her team."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T005"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P01:T005"
+            ],
+            "after_state": []
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-C-Q04",
+          "intent_id": "I001",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's process of becoming familiar with a new task at work.",
+          "options": {},
+          "items": {
+            "I1": "She filed a report on her plan.",
+            "I2": "She reached out to colleagues for guidance.",
+            "I3": "She felt confident in completing the task.",
+            "I4": "She conducted research on the topic."
+          },
+          "correct_option": null,
+          "gold": [
+            "I4",
+            "I1",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P01:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P01:T005"
+            ],
+            "after_state": [
+              "cc-train-episode-214456:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "workload sustainability",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I001",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-214456-free_exploration-generator-I001",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I001\", \"intent_type\": \"state_transition\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I001\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-214456:P01:T001 | Iris | Hi Malcolm. I wanted to update you on my work project. \ncc-train-episode-214456:P01:T002 | Malcolm | Sure, how's it going?\ncc-train-episode-214456:P01:T003 | Iris | It's going well, but I had to file a report on how I plan to become familiar with the task since I was assigned to something outside of my expertise.\ncc-train-episode-214456:P01:T004 | Malcolm | That sounds like a great idea. What steps are you planning to take to get familiar with the task?\ncc-train-episode-214456:P01:T005 | Iris | Well, I did some research on the topic to get a basic understanding. Then, I reached out to some colleagues who have experience in this area and scheduled meetings with them to learn more.\ncc-train-episode-214456:P01:T006 | Malcolm | That's a good approach. It's always helpful to learn from others who have experience. Is there anything else you need help with?\ncc-train-episode-214456:P01:T007 | Iris | Not at the moment, but thank you for asking. I feel confident that I can successfully complete the task with the plan I have in place.\ncc-train-episode-214456:P01:T008 | Malcolm | That's great to hear. Keep me updated on your progress and don't hesitate to reach out if you need any assistance. \ncc-train-episode-214456:P01:T009 | Iris | Will do. Thanks, Malcolm.\ncc-train-episode-214456:P02:T001 | Malcolm | Good morning, class. Let's start with our discussion for today's topic. Has anyone seen Iris? I can't seem to find her.\ncc-train-episode-214456:P02:T002 | Iris | Sorry, Malcolm. I wasn't able to come to school today.\ncc-train-episode-214456:P02:T003 | Malcolm | Oh, that's alright. Is everything okay?\ncc-train-episode-214456:P02:T004 | Iris | Yes, everything's fine. I just had some personal matters to attend to.\ncc-train-episode-214456:P02:T005 | Malcolm | Okay, well, just make sure to catch up on what you missed. Now, going back to our topic from last time, have you made progress with your project at work?\ncc-train-episode-214456:P02:T006 | Iris | Yes, I have. I filed a report and outlined my plan to become familiar with the task and complete it successfully. It took some time, but I've been able to make some headway.\ncc-train-episode-214456:P02:T007 | Malcolm | That's great to hear. Remember to keep working hard and never hesitate to ask for help if you need it.\ncc-train-episode-214456:P02:T008 | Iris | I will definitely keep that in mind, Malcolm. Thank you for the advice. \ncc-train-episode-214456:P02:T009 | Malcolm | You're welcome, Iris. Now, let's move forward with today's class discussion.\ncc-train-episode-214456:P03:T001 | Iris | Malcolm, I attended a talk yesterday and it was really informative. I learned a lot from it.\ncc-train-episode-214456:P03:T002 | Malcolm | That's great to hear, Iris. What was the topic of the talk?\ncc-train-episode-214456:P03:T003 | Iris | It was about leadership skills and how to improve them. I jumped at the opportunity to attend because I've always been interested in becoming a better leader.\ncc-train-episode-214456:P03:T004 | Malcolm | That's wonderful. What did you learn from the talk?\ncc-train-episode-214456:P03:T005 | Iris | The speaker talked about different leadership styles and how to communicate effectively with team members. I took a lot of notes and I feel like I have a better understanding of what it takes to be an effective leader now.\ncc-train-episode-214456:P03:T006 | Malcolm | That's fantastic, Iris. It sounds like you were really engaged and eager to learn during the talk.\ncc-train-episode-214456:P03:T007 | Iris | Definitely! I think it's important to always be learning and growing in our careers. It reminds me of when I was assigned a new project at work a few months ago and filed a report on my plan to become familiar with the task and complete it successfully.\ncc-train-episode-214456:P03:T008 | Malcolm | I remember that. It's great to see how eager you are to take on new challenges and learn from them.\ncc-train-episode-214456:P03:T009 | Iris | Thank you, Malcolm. And speaking of learning, unfortunately, I wasn't able to come to school yesterday because I wasn't feeling well.\ncc-train-episode-214456:P03:T010 | Malcolm | I hope you're feeling better now, Iris. Is there anything you missed that you need to catch up on?\ncc-train-episode-214456:P03:T011 | Iris | No, I don't think so. I made sure to review the class notes and materials online to make sure I didn't fall behind.\ncc-train-episode-214456:P04:T001 | Iris | Good morning, Malcolm. I'm sorry I'm a few minutes late. I was up late studying for my classes.\ncc-train-episode-214456:P04:T002 | Malcolm | No problem, Iris. I'm glad to see your dedication to your studies. How can I assist you today?\ncc-train-episode-214456:P04:T003 | Iris | I just wanted to update you on my progress. I've been taking extra classes to prepare for college, as well as studying every day. I'm confident that I will do well on my exams and get into a good school.\ncc-train-episode-214456:P04:T004 | Malcolm | That's great to hear, Iris. It's important to stay focused and motivated, especially when working towards a long-term goal. Have you considered applying for any scholarships or extracurricular programs to make yourself stand out to colleges?\ncc-train-episode-214456:P04:T005 | Iris | Yes, I have, actually. I've been researching different opportunities and have talked to my guidance counselor about them.\ncc-train-episode-214456:P04:T006 | Malcolm | Excellent. It's important to take advantage of any opportunities that can enhance your college application. Keep up the hard work, Iris. I have no doubt that you will achieve your goal.\ncc-train-episode-214456:P04:T007 | Iris | Thank you, Malcolm. I appreciate your support and guidance. By the way, speaking of opportunities, do you remember that talk I attended a few months ago?\ncc-train-episode-214456:P04:T008 | Malcolm | Yes, I do. You were very engaged and eager to learn. Did you apply any of what you learned to your studies?\ncc-train-episode-214456:P04:T009 | Iris | Definitely. I used some of the techniques the speaker suggested, and I was able to improve my test-taking skills. It's amazing how much of a difference little changes can make.\ncc-train-episode-214456:P04:T010 | Malcolm | That's wonderful, Iris. Learning is not just about acquiring knowledge, but also about applying that knowledge to make a positive impact. I'm proud of you for taking that initiative.\ncc-train-episode-214456:P04:T011 | Iris | Thank you again, Malcolm. I'll continue to work hard and strive for success.\ncc-train-episode-214456:P05:T001 | Iris | Hi, Malcolm.\ncc-train-episode-214456:P05:T002 | Malcolm | Hello, Iris. How are you doing?\ncc-train-episode-214456:P05:T003 | Iris | I'm doing better actually. I joined a support group last week, and it's been really helpful.\ncc-train-episode-214456:P05:T004 | Malcolm | That's great to hear. Can you tell me more about the support group?\ncc-train-episode-214456:P05:T005 | Iris | Sure! It's a group for people who are going through similar experiences as me. We talk about our feelings and share advice on how to cope with the challenges we face.\ncc-train-episode-214456:P05:T006 | Malcolm | That's wonderful. It's important to have a support system during tough times. How has it been helping you so far?\ncc-train-episode-214456:P05:T007 | Iris | It's been really comforting to know that I'm not alone. Hearing other people's stories and how they've overcome similar challenges has given me hope and motivation to keep pushing forward.\ncc-train-episode-214456:P05:T008 | Malcolm | I'm glad to hear that. It sounds like you're making progress in taking care of yourself. Remember, it's important to prioritize your mental health and well-being.\ncc-train-episode-214456:P05:T009 | Iris | I will. Thanks for always being supportive, Malcolm.\ncc-train-episode-214456:P05:T010 | Malcolm | Of course, that's what I'm here for. And if you ever need anything, don't hesitate to reach out.\nR01:S01:T001 | Iris | Hey Malcolm, I was thinking about how I can apply the communication techniques I learned from the leadership talk to my team project.\nR01:S01:T002 | Malcolm | That's a great idea, Iris. What kind of techniques are you considering?\nR01:S01:T003 | Iris | The speaker talked a lot about active listening and giving constructive feedback. I think those would really help me work better with my team.\nR01:S01:T004 | Malcolm | Active listening and constructive feedback are essential. Have you had a chance to practice them yet?\nR01:S01:T005 | Iris | Not exactly, but I've been trying to be more present during meetings and ask more thoughtful questions.\nR01:S01:T006 | Malcolm | That's a solid start. Why don't you take the lead in the next team meeting and try implementing those techniques?\nR01:S01:T007 | Iris | I'd be happy to. I think it would be a good opportunity to put what I learned into practice.\nR01:S01:T008 | Malcolm | Perfect. How about you set the date for the meeting and let me know when you're ready to go over it?\nR01:S01:T009 | Iris | Sure, I'll let you know by Friday. I want to make sure I'm fully prepared.\nR01:S01:T010 | Malcolm | That sounds reasonable. I'm confident you'll do well, Iris. Just remember to stay open-minded and patient with your team.\nR01:S01:T011 | Iris | I will. I'm excited to try this out and see how it goes.\nR01:S01:T012 | Malcolm | I'm proud of you for taking initiative. Let me know if you need any help setting up the meeting or preparing your notes.\nR01:S01:T013 | Iris | Thanks, Malcolm. I'll definitely reach out if I need anything. I think this will help me grow as a leader.\nR01:S01:T014 | Malcolm | Absolutely. Keep up the great work, and I'll be here to support you every step of the way.\nR01:S02:T001 | Iris | Hi, Elena. I'm Iris, the new neighbor. I just wanted to introduce myself and maybe share something I learned recently.\nR01:S02:T002 | Elena | Oh, nice to meet you, Iris. I've been meaning to talk to you too. What did you learn?\nR01:S02:T003 | Iris | I attended a talk on leadership skills, and it was really eye-opening. One of the things that stuck with me was the importance of active listening in team settings.\nR01:S02:T004 | Elena | Active listening? That sounds useful. How does it work exactly?\nR01:S02:T005 | Iris | Well, the speaker said it's about fully focusing on the person speaking, not just waiting to respond. It helps build trust and understanding.\nR01:S02:T006 | Elena | That makes sense. I've noticed that sometimes people don't listen properly, and it causes misunderstandings.\nR01:S02:T007 | Iris | Exactly. I've been trying to use it in my work meetings, and it's made a big difference in how my team communicates.\nR01:S02:T008 | Elena | I'd love to hear more. Maybe you could help me with that too? I work with a lot of people, and I could use some better communication skills.\nR01:S02:T009 | Iris | Of course! I'd be happy to help. It's something I'm still learning myself, but I think we can both benefit from it.\nR01:S02:T010 | Elena | That's really kind of you, Iris. I'm glad we're neighbors now. I feel like I've got a good resource in you.\nR01:S02:T011 | Iris | I'm glad to be of help. Maybe we can meet up sometime and go over some examples or practice it together.\nR01:S02:T012 | Elena | That would be great. I'm free most afternoons. Let me know when you're available.\nR01:S02:T013 | Iris | I'll send you a message this week. I think it could be a good way for us to both improve our communication skills.\nR01:S02:T014 | Elena | Looking forward to it. Thanks again for the introduction and the tip, Iris.\nR01:S03:T001 | Malcolm | Iris, I was thinking about how you've been interested in leadership techniques. Why don't we try a mock scenario to help you practice?\nR01:S03:T002 | Iris | That sounds like a good idea. How would that work?\nR01:S03:T003 | Malcolm | We can simulate a team meeting where you take on a leadership role. I'll play a team member, and you can try using active listening and feedback methods.\nR01:S03:T004 | Iris | I'd be up for that. I think it would help me get more comfortable with leading.\nR01:S03:T005 | Malcolm | Perfect. Let's set it up for next week. I'll bring some notes on the scenario and what I expect from you.\nR01:S03:T006 | Iris | That sounds good. I'll make sure to review the techniques I learned from the talk before we do it.\nR01:S03:T007 | Malcolm | I'm sure you'll be ready. Just remember, the goal is to practice, not to perform. We can take it at your pace.\nR01:S03:T008 | Iris | Thanks for being so encouraging, Malcolm. I feel like I can really learn from this.\nR01:S03:T009 | Malcolm | You're welcome. I've seen how much you've grown, and I want to help you keep moving forward.\nR01:S03:T010 | Iris | I appreciate that. I'm going to take this seriously and try to apply everything I can.\nR01:S03:T011 | Malcolm | That's the attitude I like to see. I'll be here to guide you through the process.\nR01:S03:T012 | Iris | I'm looking forward to it. I think this will be a great step in my leadership journey.\nR01:S03:T013 | Malcolm | I'm confident it will be. Just remember, leadership is about growth, not perfection. You're doing great so far.\nR01:S03:T014 | Iris | Thank you, Malcolm. I'll see you next week for the mock scenario.",
+      "prompt_sha256": "35ef63f78ffc32e36fa2045fdc83a0f92db95f9b69df43d435e9d443ffe9c89e",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": false,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I001-F-Q01",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary reason Iris was unable to attend school on the day Malcolm asked about her progress?",
+          "options": {
+            "A": "She had personal matters to attend to.",
+            "B": "She was preparing for college exams.",
+            "C": "She was attending a leadership talk.",
+            "D": "She was participating in a mock scenario."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P02:T004",
+            "cc-train-episode-214456:P02:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P02:T004",
+              "cc-train-episode-214456:P02:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason for absence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I001-F-Q02",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the outcome of Iris applying the communication techniques she learned from the leadership talk?",
+          "options": {
+            "A": "She improved her test-taking skills.",
+            "B": "She was able to better understand her team members.",
+            "C": "She became more confident in her work project.",
+            "D": "She joined a support group."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "application of leadership techniques",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I001-F-Q03",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the steps Iris took to become familiar with her work task?",
+          "options": {
+            "A": "She filed a report on her plan.",
+            "B": "She attended a leadership talk.",
+            "C": "She reached out to colleagues for advice.",
+            "D": "She joined a support group.",
+            "E": "She did some research on the topic."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T003",
+              "cc-train-episode-214456:P01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "steps to become familiar with task",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [
+            "evidence_refs_invalid"
+          ],
+          "schema_valid": false,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I001-F-Q04",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the ways Iris has been improving her communication skills?",
+          "options": {
+            "A": "She practiced active listening.",
+            "B": "She joined a support group.",
+            "C": "She scheduled meetings with colleagues.",
+            "D": "She attended a leadership talk.",
+            "E": "She used constructive feedback techniques."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "cc-train-episode-214456:P01:T005",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "cc-train-episode-214456:P01:T005",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "multi-hop",
+          "intent_reference": "I001",
+          "discriminative_variable": "communication skill improvement methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I001-F-Q05",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's conversation with Malcolm regarding her work project.",
+          "options": {},
+          "items": {
+            "I1": "Iris filed a report on her plan to become familiar with the task.",
+            "I2": "Malcolm asked Iris what steps she was planning to take.",
+            "I3": "Iris mentioned she had done research on the topic.",
+            "I4": "Malcolm praised her approach and encouraged her to keep working."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T004",
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P01:T006",
+            "cc-train-episode-214456:P01:T008"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T004",
+              "cc-train-episode-214456:P01:T005",
+              "cc-train-episode-214456:P01:T006",
+              "cc-train-episode-214456:P01:T008"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of events in work project discussion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I001-F-Q06",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's conversation with Malcolm about her leadership talk and its impact.",
+          "options": {},
+          "items": {
+            "I1": "Iris mentioned she attended a leadership talk.",
+            "I2": "Malcolm asked what she learned from the talk.",
+            "I3": "Iris explained the importance of active listening.",
+            "I4": "Malcolm encouraged her to apply the techniques in a mock scenario."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T004",
+            "R01:S01:T005",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T004",
+              "R01:S01:T005",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I001",
+          "discriminative_variable": "sequence of events in leadership talk discussion",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I001-F-Q07",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Iris say was the reason she was not feeling well enough to attend school?",
+          "options": {
+            "A": "She had personal matters to attend to.",
+            "B": "She was preparing for college exams.",
+            "C": "She was attending a leadership talk.",
+            "D": "She was participating in a mock scenario."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P03:T009",
+            "cc-train-episode-214456:P03:T010"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P03:T009",
+              "cc-train-episode-214456:P03:T010"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I001",
+          "discriminative_variable": "reason for absence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I001-F-Q08",
+          "intent_id": "I001",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is NOT a way Iris has been improving her leadership skills?",
+          "options": {
+            "A": "She practiced active listening.",
+            "B": "She joined a support group.",
+            "C": "She scheduled meetings with colleagues.",
+            "D": "She attended a leadership talk."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T005",
+            "R01:S02:T001",
+            "R01:S02:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T005",
+              "R01:S02:T001",
+              "R01:S02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "state_transition"
+          ],
+          "hypothesized_reasoning_type": "decision",
+          "intent_reference": "I001",
+          "discriminative_variable": "leadership skill improvement methods",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "state_transition"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 7,
+        "invalid_candidate_count": 1,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-214456-contract_guided-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I002\",\n  \"intent_type\": \"causal_chain\",\n  \"discriminative_variable\": \"application of knowledge\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-214456:P03:T003\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-214456:P03:T009\"\n    ],\n    \"after_state\": [\n      \"cc-train-episode-214456:P04:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I002\", \"discriminative_variable\": \"application of knowledge\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-214456:P01:T001 | Iris | Hi Malcolm. I wanted to update you on my work project. \ncc-train-episode-214456:P01:T002 | Malcolm | Sure, how's it going?\ncc-train-episode-214456:P01:T003 | Iris | It's going well, but I had to file a report on how I plan to become familiar with the task since I was assigned to something outside of my expertise.\ncc-train-episode-214456:P01:T004 | Malcolm | That sounds like a great idea. What steps are you planning to take to get familiar with the task?\ncc-train-episode-214456:P01:T005 | Iris | Well, I did some research on the topic to get a basic understanding. Then, I reached out to some colleagues who have experience in this area and scheduled meetings with them to learn more.\ncc-train-episode-214456:P01:T006 | Malcolm | That's a good approach. It's always helpful to learn from others who have experience. Is there anything else you need help with?\ncc-train-episode-214456:P01:T007 | Iris | Not at the moment, but thank you for asking. I feel confident that I can successfully complete the task with the plan I have in place.\ncc-train-episode-214456:P01:T008 | Malcolm | That's great to hear. Keep me updated on your progress and don't hesitate to reach out if you need any assistance. \ncc-train-episode-214456:P01:T009 | Iris | Will do. Thanks, Malcolm.\ncc-train-episode-214456:P02:T001 | Malcolm | Good morning, class. Let's start with our discussion for today's topic. Has anyone seen Iris? I can't seem to find her.\ncc-train-episode-214456:P02:T002 | Iris | Sorry, Malcolm. I wasn't able to come to school today.\ncc-train-episode-214456:P02:T003 | Malcolm | Oh, that's alright. Is everything okay?\ncc-train-episode-214456:P02:T004 | Iris | Yes, everything's fine. I just had some personal matters to attend to.\ncc-train-episode-214456:P02:T005 | Malcolm | Okay, well, just make sure to catch up on what you missed. Now, going back to our topic from last time, have you made progress with your project at work?\ncc-train-episode-214456:P02:T006 | Iris | Yes, I have. I filed a report and outlined my plan to become familiar with the task and complete it successfully. It took some time, but I've been able to make some headway.\ncc-train-episode-214456:P02:T007 | Malcolm | That's great to hear. Remember to keep working hard and never hesitate to ask for help if you need it.\ncc-train-episode-214456:P02:T008 | Iris | I will definitely keep that in mind, Malcolm. Thank you for the advice. \ncc-train-episode-214456:P02:T009 | Malcolm | You're welcome, Iris. Now, let's move forward with today's class discussion.\ncc-train-episode-214456:P03:T001 | Iris | Malcolm, I attended a talk yesterday and it was really informative. I learned a lot from it.\ncc-train-episode-214456:P03:T002 | Malcolm | That's great to hear, Iris. What was the topic of the talk?\ncc-train-episode-214456:P03:T003 | Iris | It was about leadership skills and how to improve them. I jumped at the opportunity to attend because I've always been interested in becoming a better leader.\ncc-train-episode-214456:P03:T004 | Malcolm | That's wonderful. What did you learn from the talk?\ncc-train-episode-214456:P03:T005 | Iris | The speaker talked about different leadership styles and how to communicate effectively with team members. I took a lot of notes and I feel like I have a better understanding of what it takes to be an effective leader now.\ncc-train-episode-214456:P03:T006 | Malcolm | That's fantastic, Iris. It sounds like you were really engaged and eager to learn during the talk.\ncc-train-episode-214456:P03:T007 | Iris | Definitely! I think it's important to always be learning and growing in our careers. It reminds me of when I was assigned a new project at work a few months ago and filed a report on my plan to become familiar with the task and complete it successfully.\ncc-train-episode-214456:P03:T008 | Malcolm | I remember that. It's great to see how eager you are to take on new challenges and learn from them.\ncc-train-episode-214456:P03:T009 | Iris | Thank you, Malcolm. And speaking of learning, unfortunately, I wasn't able to come to school yesterday because I wasn't feeling well.\ncc-train-episode-214456:P03:T010 | Malcolm | I hope you're feeling better now, Iris. Is there anything you missed that you need to catch up on?\ncc-train-episode-214456:P03:T011 | Iris | No, I don't think so. I made sure to review the class notes and materials online to make sure I didn't fall behind.\ncc-train-episode-214456:P04:T001 | Iris | Good morning, Malcolm. I'm sorry I'm a few minutes late. I was up late studying for my classes.\ncc-train-episode-214456:P04:T002 | Malcolm | No problem, Iris. I'm glad to see your dedication to your studies. How can I assist you today?\ncc-train-episode-214456:P04:T003 | Iris | I just wanted to update you on my progress. I've been taking extra classes to prepare for college, as well as studying every day. I'm confident that I will do well on my exams and get into a good school.\ncc-train-episode-214456:P04:T004 | Malcolm | That's great to hear, Iris. It's important to stay focused and motivated, especially when working towards a long-term goal. Have you considered applying for any scholarships or extracurricular programs to make yourself stand out to colleges?\ncc-train-episode-214456:P04:T005 | Iris | Yes, I have, actually. I've been researching different opportunities and have talked to my guidance counselor about them.\ncc-train-episode-214456:P04:T006 | Malcolm | Excellent. It's important to take advantage of any opportunities that can enhance your college application. Keep up the hard work, Iris. I have no doubt that you will achieve your goal.\ncc-train-episode-214456:P04:T007 | Iris | Thank you, Malcolm. I appreciate your support and guidance. By the way, speaking of opportunities, do you remember that talk I attended a few months ago?\ncc-train-episode-214456:P04:T008 | Malcolm | Yes, I do. You were very engaged and eager to learn. Did you apply any of what you learned to your studies?\ncc-train-episode-214456:P04:T009 | Iris | Definitely. I used some of the techniques the speaker suggested, and I was able to improve my test-taking skills. It's amazing how much of a difference little changes can make.\ncc-train-episode-214456:P04:T010 | Malcolm | That's wonderful, Iris. Learning is not just about acquiring knowledge, but also about applying that knowledge to make a positive impact. I'm proud of you for taking that initiative.\ncc-train-episode-214456:P04:T011 | Iris | Thank you again, Malcolm. I'll continue to work hard and strive for success.\ncc-train-episode-214456:P05:T001 | Iris | Hi, Malcolm.\ncc-train-episode-214456:P05:T002 | Malcolm | Hello, Iris. How are you doing?\ncc-train-episode-214456:P05:T003 | Iris | I'm doing better actually. I joined a support group last week, and it's been really helpful.\ncc-train-episode-214456:P05:T004 | Malcolm | That's great to hear. Can you tell me more about the support group?\ncc-train-episode-214456:P05:T005 | Iris | Sure! It's a group for people who are going through similar experiences as me. We talk about our feelings and share advice on how to cope with the challenges we face.\ncc-train-episode-214456:P05:T006 | Malcolm | That's wonderful. It's important to have a support system during tough times. How has it been helping you so far?\ncc-train-episode-214456:P05:T007 | Iris | It's been really comforting to know that I'm not alone. Hearing other people's stories and how they've overcome similar challenges has given me hope and motivation to keep pushing forward.\ncc-train-episode-214456:P05:T008 | Malcolm | I'm glad to hear that. It sounds like you're making progress in taking care of yourself. Remember, it's important to prioritize your mental health and well-being.\ncc-train-episode-214456:P05:T009 | Iris | I will. Thanks for always being supportive, Malcolm.\ncc-train-episode-214456:P05:T010 | Malcolm | Of course, that's what I'm here for. And if you ever need anything, don't hesitate to reach out.\nR01:S01:T001 | Iris | Hey Malcolm, I was thinking about how I can apply the communication techniques I learned from the leadership talk to my team project.\nR01:S01:T002 | Malcolm | That's a great idea, Iris. What kind of techniques are you considering?\nR01:S01:T003 | Iris | The speaker talked a lot about active listening and giving constructive feedback. I think those would really help me work better with my team.\nR01:S01:T004 | Malcolm | Active listening and constructive feedback are essential. Have you had a chance to practice them yet?\nR01:S01:T005 | Iris | Not exactly, but I've been trying to be more present during meetings and ask more thoughtful questions.\nR01:S01:T006 | Malcolm | That's a solid start. Why don't you take the lead in the next team meeting and try implementing those techniques?\nR01:S01:T007 | Iris | I'd be happy to. I think it would be a good opportunity to put what I learned into practice.\nR01:S01:T008 | Malcolm | Perfect. How about you set the date for the meeting and let me know when you're ready to go over it?\nR01:S01:T009 | Iris | Sure, I'll let you know by Friday. I want to make sure I'm fully prepared.\nR01:S01:T010 | Malcolm | That sounds reasonable. I'm confident you'll do well, Iris. Just remember to stay open-minded and patient with your team.\nR01:S01:T011 | Iris | I will. I'm excited to try this out and see how it goes.\nR01:S01:T012 | Malcolm | I'm proud of you for taking initiative. Let me know if you need any help setting up the meeting or preparing your notes.\nR01:S01:T013 | Iris | Thanks, Malcolm. I'll definitely reach out if I need anything. I think this will help me grow as a leader.\nR01:S01:T014 | Malcolm | Absolutely. Keep up the great work, and I'll be here to support you every step of the way.\nR01:S02:T001 | Iris | Hi, Elena. I'm Iris, the new neighbor. I just wanted to introduce myself and maybe share something I learned recently.\nR01:S02:T002 | Elena | Oh, nice to meet you, Iris. I've been meaning to talk to you too. What did you learn?\nR01:S02:T003 | Iris | I attended a talk on leadership skills, and it was really eye-opening. One of the things that stuck with me was the importance of active listening in team settings.\nR01:S02:T004 | Elena | Active listening? That sounds useful. How does it work exactly?\nR01:S02:T005 | Iris | Well, the speaker said it's about fully focusing on the person speaking, not just waiting to respond. It helps build trust and understanding.\nR01:S02:T006 | Elena | That makes sense. I've noticed that sometimes people don't listen properly, and it causes misunderstandings.\nR01:S02:T007 | Iris | Exactly. I've been trying to use it in my work meetings, and it's made a big difference in how my team communicates.\nR01:S02:T008 | Elena | I'd love to hear more. Maybe you could help me with that too? I work with a lot of people, and I could use some better communication skills.\nR01:S02:T009 | Iris | Of course! I'd be happy to help. It's something I'm still learning myself, but I think we can both benefit from it.\nR01:S02:T010 | Elena | That's really kind of you, Iris. I'm glad we're neighbors now. I feel like I've got a good resource in you.\nR01:S02:T011 | Iris | I'm glad to be of help. Maybe we can meet up sometime and go over some examples or practice it together.\nR01:S02:T012 | Elena | That would be great. I'm free most afternoons. Let me know when you're available.\nR01:S02:T013 | Iris | I'll send you a message this week. I think it could be a good way for us to both improve our communication skills.\nR01:S02:T014 | Elena | Looking forward to it. Thanks again for the introduction and the tip, Iris.\nR01:S03:T001 | Malcolm | Iris, I was thinking about how you've been interested in leadership techniques. Why don't we try a mock scenario to help you practice?\nR01:S03:T002 | Iris | That sounds like a good idea. How would that work?\nR01:S03:T003 | Malcolm | We can simulate a team meeting where you take on a leadership role. I'll play a team member, and you can try using active listening and feedback methods.\nR01:S03:T004 | Iris | I'd be up for that. I think it would help me get more comfortable with leading.\nR01:S03:T005 | Malcolm | Perfect. Let's set it up for next week. I'll bring some notes on the scenario and what I expect from you.\nR01:S03:T006 | Iris | That sounds good. I'll make sure to review the techniques I learned from the talk before we do it.\nR01:S03:T007 | Malcolm | I'm sure you'll be ready. Just remember, the goal is to practice, not to perform. We can take it at your pace.\nR01:S03:T008 | Iris | Thanks for being so encouraging, Malcolm. I feel like I can really learn from this.\nR01:S03:T009 | Malcolm | You're welcome. I've seen how much you've grown, and I want to help you keep moving forward.\nR01:S03:T010 | Iris | I appreciate that. I'm going to take this seriously and try to apply everything I can.\nR01:S03:T011 | Malcolm | That's the attitude I like to see. I'll be here to guide you through the process.\nR01:S03:T012 | Iris | I'm looking forward to it. I think this will be a great step in my leadership journey.\nR01:S03:T013 | Malcolm | I'm confident it will be. Just remember, leadership is about growth, not perfection. You're doing great so far.\nR01:S03:T014 | Iris | Thank you, Malcolm. I'll see you next week for the mock scenario.",
+      "prompt_sha256": "5a7dfcf7fd84af3fbd5bbb2e29250e5c25793a50d543d71c4774cbed3d2b3a5c",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-C-Q01",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What did Iris do to become familiar with a task outside of her expertise?",
+          "options": {
+            "A": "She filed a report and outlined a plan to learn about the task.",
+            "B": "She attended a talk on leadership skills.",
+            "C": "She joined a support group.",
+            "D": "She practiced active listening with her team."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P03:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P03:T007"
+            ],
+            "after_state": [
+              "cc-train-episode-214456:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "application of knowledge",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-C-Q02",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following actions did Iris take to apply the knowledge she gained from the leadership talk?",
+          "options": {
+            "A": "She practiced active listening during meetings.",
+            "B": "She joined a support group.",
+            "C": "She scheduled meetings with colleagues to learn more.",
+            "D": "She used techniques to improve her test-taking skills.",
+            "E": "She attended a talk on communication styles."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P04:T005",
+            "cc-train-episode-214456:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003",
+              "cc-train-episode-214456:P03:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P03:T009"
+            ],
+            "after_state": [
+              "cc-train-episode-214456:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "application of knowledge",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": true,
+            "trigger": true,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-C-Q03",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Arrange the following events in the order they occurred in Iris's journey of applying knowledge to her work and personal development.",
+          "options": {},
+          "items": {
+            "I1": "Iris attended a talk on leadership skills.",
+            "I2": "Iris filed a report on her plan to become familiar with a new task.",
+            "I3": "Iris used techniques from the talk to improve her test-taking skills.",
+            "I4": "Iris joined a support group to help with personal challenges."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I1",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P03:T001",
+            "cc-train-episode-214456:P05:T003",
+            "cc-train-episode-214456:P04:T009"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P03:T001"
+            ],
+            "after_state": [
+              "cc-train-episode-214456:P04:T009",
+              "cc-train-episode-214456:P05:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "application of knowledge",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-C-Q04",
+          "intent_id": "I002",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents Iris's application of knowledge from the leadership talk?",
+          "options": {
+            "A": "She filed a report on her work project.",
+            "B": "She used techniques to improve her communication with her team.",
+            "C": "She joined a support group for personal development.",
+            "D": "She scheduled meetings with colleagues about her work."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P04:T009",
+            "R01:S01:T003",
+            "R01:S01:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T003"
+            ],
+            "trigger": [
+              "R01:S01:T003"
+            ],
+            "after_state": [
+              "cc-train-episode-214456:P04:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "application of knowledge",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false,
+            "after_state": true
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I002",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-214456-free_exploration-generator-I002",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I002\", \"intent_type\": \"causal_chain\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I002\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-214456:P01:T001 | Iris | Hi Malcolm. I wanted to update you on my work project. \ncc-train-episode-214456:P01:T002 | Malcolm | Sure, how's it going?\ncc-train-episode-214456:P01:T003 | Iris | It's going well, but I had to file a report on how I plan to become familiar with the task since I was assigned to something outside of my expertise.\ncc-train-episode-214456:P01:T004 | Malcolm | That sounds like a great idea. What steps are you planning to take to get familiar with the task?\ncc-train-episode-214456:P01:T005 | Iris | Well, I did some research on the topic to get a basic understanding. Then, I reached out to some colleagues who have experience in this area and scheduled meetings with them to learn more.\ncc-train-episode-214456:P01:T006 | Malcolm | That's a good approach. It's always helpful to learn from others who have experience. Is there anything else you need help with?\ncc-train-episode-214456:P01:T007 | Iris | Not at the moment, but thank you for asking. I feel confident that I can successfully complete the task with the plan I have in place.\ncc-train-episode-214456:P01:T008 | Malcolm | That's great to hear. Keep me updated on your progress and don't hesitate to reach out if you need any assistance. \ncc-train-episode-214456:P01:T009 | Iris | Will do. Thanks, Malcolm.\ncc-train-episode-214456:P02:T001 | Malcolm | Good morning, class. Let's start with our discussion for today's topic. Has anyone seen Iris? I can't seem to find her.\ncc-train-episode-214456:P02:T002 | Iris | Sorry, Malcolm. I wasn't able to come to school today.\ncc-train-episode-214456:P02:T003 | Malcolm | Oh, that's alright. Is everything okay?\ncc-train-episode-214456:P02:T004 | Iris | Yes, everything's fine. I just had some personal matters to attend to.\ncc-train-episode-214456:P02:T005 | Malcolm | Okay, well, just make sure to catch up on what you missed. Now, going back to our topic from last time, have you made progress with your project at work?\ncc-train-episode-214456:P02:T006 | Iris | Yes, I have. I filed a report and outlined my plan to become familiar with the task and complete it successfully. It took some time, but I've been able to make some headway.\ncc-train-episode-214456:P02:T007 | Malcolm | That's great to hear. Remember to keep working hard and never hesitate to ask for help if you need it.\ncc-train-episode-214456:P02:T008 | Iris | I will definitely keep that in mind, Malcolm. Thank you for the advice. \ncc-train-episode-214456:P02:T009 | Malcolm | You're welcome, Iris. Now, let's move forward with today's class discussion.\ncc-train-episode-214456:P03:T001 | Iris | Malcolm, I attended a talk yesterday and it was really informative. I learned a lot from it.\ncc-train-episode-214456:P03:T002 | Malcolm | That's great to hear, Iris. What was the topic of the talk?\ncc-train-episode-214456:P03:T003 | Iris | It was about leadership skills and how to improve them. I jumped at the opportunity to attend because I've always been interested in becoming a better leader.\ncc-train-episode-214456:P03:T004 | Malcolm | That's wonderful. What did you learn from the talk?\ncc-train-episode-214456:P03:T005 | Iris | The speaker talked about different leadership styles and how to communicate effectively with team members. I took a lot of notes and I feel like I have a better understanding of what it takes to be an effective leader now.\ncc-train-episode-214456:P03:T006 | Malcolm | That's fantastic, Iris. It sounds like you were really engaged and eager to learn during the talk.\ncc-train-episode-214456:P03:T007 | Iris | Definitely! I think it's important to always be learning and growing in our careers. It reminds me of when I was assigned a new project at work a few months ago and filed a report on my plan to become familiar with the task and complete it successfully.\ncc-train-episode-214456:P03:T008 | Malcolm | I remember that. It's great to see how eager you are to take on new challenges and learn from them.\ncc-train-episode-214456:P03:T009 | Iris | Thank you, Malcolm. And speaking of learning, unfortunately, I wasn't able to come to school yesterday because I wasn't feeling well.\ncc-train-episode-214456:P03:T010 | Malcolm | I hope you're feeling better now, Iris. Is there anything you missed that you need to catch up on?\ncc-train-episode-214456:P03:T011 | Iris | No, I don't think so. I made sure to review the class notes and materials online to make sure I didn't fall behind.\ncc-train-episode-214456:P04:T001 | Iris | Good morning, Malcolm. I'm sorry I'm a few minutes late. I was up late studying for my classes.\ncc-train-episode-214456:P04:T002 | Malcolm | No problem, Iris. I'm glad to see your dedication to your studies. How can I assist you today?\ncc-train-episode-214456:P04:T003 | Iris | I just wanted to update you on my progress. I've been taking extra classes to prepare for college, as well as studying every day. I'm confident that I will do well on my exams and get into a good school.\ncc-train-episode-214456:P04:T004 | Malcolm | That's great to hear, Iris. It's important to stay focused and motivated, especially when working towards a long-term goal. Have you considered applying for any scholarships or extracurricular programs to make yourself stand out to colleges?\ncc-train-episode-214456:P04:T005 | Iris | Yes, I have, actually. I've been researching different opportunities and have talked to my guidance counselor about them.\ncc-train-episode-214456:P04:T006 | Malcolm | Excellent. It's important to take advantage of any opportunities that can enhance your college application. Keep up the hard work, Iris. I have no doubt that you will achieve your goal.\ncc-train-episode-214456:P04:T007 | Iris | Thank you, Malcolm. I appreciate your support and guidance. By the way, speaking of opportunities, do you remember that talk I attended a few months ago?\ncc-train-episode-214456:P04:T008 | Malcolm | Yes, I do. You were very engaged and eager to learn. Did you apply any of what you learned to your studies?\ncc-train-episode-214456:P04:T009 | Iris | Definitely. I used some of the techniques the speaker suggested, and I was able to improve my test-taking skills. It's amazing how much of a difference little changes can make.\ncc-train-episode-214456:P04:T010 | Malcolm | That's wonderful, Iris. Learning is not just about acquiring knowledge, but also about applying that knowledge to make a positive impact. I'm proud of you for taking that initiative.\ncc-train-episode-214456:P04:T011 | Iris | Thank you again, Malcolm. I'll continue to work hard and strive for success.\ncc-train-episode-214456:P05:T001 | Iris | Hi, Malcolm.\ncc-train-episode-214456:P05:T002 | Malcolm | Hello, Iris. How are you doing?\ncc-train-episode-214456:P05:T003 | Iris | I'm doing better actually. I joined a support group last week, and it's been really helpful.\ncc-train-episode-214456:P05:T004 | Malcolm | That's great to hear. Can you tell me more about the support group?\ncc-train-episode-214456:P05:T005 | Iris | Sure! It's a group for people who are going through similar experiences as me. We talk about our feelings and share advice on how to cope with the challenges we face.\ncc-train-episode-214456:P05:T006 | Malcolm | That's wonderful. It's important to have a support system during tough times. How has it been helping you so far?\ncc-train-episode-214456:P05:T007 | Iris | It's been really comforting to know that I'm not alone. Hearing other people's stories and how they've overcome similar challenges has given me hope and motivation to keep pushing forward.\ncc-train-episode-214456:P05:T008 | Malcolm | I'm glad to hear that. It sounds like you're making progress in taking care of yourself. Remember, it's important to prioritize your mental health and well-being.\ncc-train-episode-214456:P05:T009 | Iris | I will. Thanks for always being supportive, Malcolm.\ncc-train-episode-214456:P05:T010 | Malcolm | Of course, that's what I'm here for. And if you ever need anything, don't hesitate to reach out.\nR01:S01:T001 | Iris | Hey Malcolm, I was thinking about how I can apply the communication techniques I learned from the leadership talk to my team project.\nR01:S01:T002 | Malcolm | That's a great idea, Iris. What kind of techniques are you considering?\nR01:S01:T003 | Iris | The speaker talked a lot about active listening and giving constructive feedback. I think those would really help me work better with my team.\nR01:S01:T004 | Malcolm | Active listening and constructive feedback are essential. Have you had a chance to practice them yet?\nR01:S01:T005 | Iris | Not exactly, but I've been trying to be more present during meetings and ask more thoughtful questions.\nR01:S01:T006 | Malcolm | That's a solid start. Why don't you take the lead in the next team meeting and try implementing those techniques?\nR01:S01:T007 | Iris | I'd be happy to. I think it would be a good opportunity to put what I learned into practice.\nR01:S01:T008 | Malcolm | Perfect. How about you set the date for the meeting and let me know when you're ready to go over it?\nR01:S01:T009 | Iris | Sure, I'll let you know by Friday. I want to make sure I'm fully prepared.\nR01:S01:T010 | Malcolm | That sounds reasonable. I'm confident you'll do well, Iris. Just remember to stay open-minded and patient with your team.\nR01:S01:T011 | Iris | I will. I'm excited to try this out and see how it goes.\nR01:S01:T012 | Malcolm | I'm proud of you for taking initiative. Let me know if you need any help setting up the meeting or preparing your notes.\nR01:S01:T013 | Iris | Thanks, Malcolm. I'll definitely reach out if I need anything. I think this will help me grow as a leader.\nR01:S01:T014 | Malcolm | Absolutely. Keep up the great work, and I'll be here to support you every step of the way.\nR01:S02:T001 | Iris | Hi, Elena. I'm Iris, the new neighbor. I just wanted to introduce myself and maybe share something I learned recently.\nR01:S02:T002 | Elena | Oh, nice to meet you, Iris. I've been meaning to talk to you too. What did you learn?\nR01:S02:T003 | Iris | I attended a talk on leadership skills, and it was really eye-opening. One of the things that stuck with me was the importance of active listening in team settings.\nR01:S02:T004 | Elena | Active listening? That sounds useful. How does it work exactly?\nR01:S02:T005 | Iris | Well, the speaker said it's about fully focusing on the person speaking, not just waiting to respond. It helps build trust and understanding.\nR01:S02:T006 | Elena | That makes sense. I've noticed that sometimes people don't listen properly, and it causes misunderstandings.\nR01:S02:T007 | Iris | Exactly. I've been trying to use it in my work meetings, and it's made a big difference in how my team communicates.\nR01:S02:T008 | Elena | I'd love to hear more. Maybe you could help me with that too? I work with a lot of people, and I could use some better communication skills.\nR01:S02:T009 | Iris | Of course! I'd be happy to help. It's something I'm still learning myself, but I think we can both benefit from it.\nR01:S02:T010 | Elena | That's really kind of you, Iris. I'm glad we're neighbors now. I feel like I've got a good resource in you.\nR01:S02:T011 | Iris | I'm glad to be of help. Maybe we can meet up sometime and go over some examples or practice it together.\nR01:S02:T012 | Elena | That would be great. I'm free most afternoons. Let me know when you're available.\nR01:S02:T013 | Iris | I'll send you a message this week. I think it could be a good way for us to both improve our communication skills.\nR01:S02:T014 | Elena | Looking forward to it. Thanks again for the introduction and the tip, Iris.\nR01:S03:T001 | Malcolm | Iris, I was thinking about how you've been interested in leadership techniques. Why don't we try a mock scenario to help you practice?\nR01:S03:T002 | Iris | That sounds like a good idea. How would that work?\nR01:S03:T003 | Malcolm | We can simulate a team meeting where you take on a leadership role. I'll play a team member, and you can try using active listening and feedback methods.\nR01:S03:T004 | Iris | I'd be up for that. I think it would help me get more comfortable with leading.\nR01:S03:T005 | Malcolm | Perfect. Let's set it up for next week. I'll bring some notes on the scenario and what I expect from you.\nR01:S03:T006 | Iris | That sounds good. I'll make sure to review the techniques I learned from the talk before we do it.\nR01:S03:T007 | Malcolm | I'm sure you'll be ready. Just remember, the goal is to practice, not to perform. We can take it at your pace.\nR01:S03:T008 | Iris | Thanks for being so encouraging, Malcolm. I feel like I can really learn from this.\nR01:S03:T009 | Malcolm | You're welcome. I've seen how much you've grown, and I want to help you keep moving forward.\nR01:S03:T010 | Iris | I appreciate that. I'm going to take this seriously and try to apply everything I can.\nR01:S03:T011 | Malcolm | That's the attitude I like to see. I'll be here to guide you through the process.\nR01:S03:T012 | Iris | I'm looking forward to it. I think this will be a great step in my leadership journey.\nR01:S03:T013 | Malcolm | I'm confident it will be. Just remember, leadership is about growth, not perfection. You're doing great so far.\nR01:S03:T014 | Iris | Thank you, Malcolm. I'll see you next week for the mock scenario.",
+      "prompt_sha256": "ee500a3f7b40e6eefb17d7ea6f2383b4045af5c3a618229e37f3b8eb599da046",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I002-F-Q01",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary reason Iris felt confident about completing her work project?",
+          "options": {
+            "A": "She filed a report and outlined a clear plan to become familiar with the task.",
+            "B": "She attended a talk on leadership skills.",
+            "C": "She joined a support group to improve her mental health.",
+            "D": "She practiced active listening in her team meetings."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T007",
+            "cc-train-episode-214456:P03:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T007",
+              "cc-train-episode-214456:P03:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "confidence in completing the task",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I002-F-Q02",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes how Iris plans to apply the leadership techniques she learned?",
+          "options": {
+            "A": "She will lead a team meeting and practice active listening and constructive feedback.",
+            "B": "She will use them to improve her test-taking skills for college.",
+            "C": "She will use them to help her colleagues with their projects.",
+            "D": "She will use them to improve her communication with her guidance counselor."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T007",
+            "R01:S03:T003"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T007",
+              "R01:S03:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "application of leadership techniques",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I002-F-Q03",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What are the key steps Iris took to become familiar with her work task?",
+          "options": {
+            "A": "She filed a report outlining her plan.",
+            "B": "She attended a talk on leadership skills.",
+            "C": "She reached out to colleagues with experience.",
+            "D": "She joined a support group.",
+            "E": "She did some research on the topic."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "C",
+            "E"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T003",
+              "cc-train-episode-214456:P01:T005",
+              "cc-train-episode-214456:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "steps to become familiar with the task",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I002-F-Q04",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "What actions did Iris take to improve her communication skills after the leadership talk?",
+          "options": {
+            "A": "She practiced active listening during meetings.",
+            "B": "She joined a support group.",
+            "C": "She scheduled meetings with colleagues.",
+            "D": "She tried to ask more thoughtful questions.",
+            "E": "She attended a mock scenario with Malcolm."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D",
+            "E"
+          ],
+          "evidence_refs": [
+            "R01:S01:T005",
+            "R01:S03:T003",
+            "R01:S03:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T005",
+              "R01:S03:T003",
+              "R01:S03:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "communication skill improvement",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I002-F-Q05",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's journey to improve her leadership and communication skills.",
+          "options": {},
+          "items": {
+            "I1": "She attended a talk on leadership skills.",
+            "I2": "She joined a support group.",
+            "I3": "She practiced active listening in her team meetings.",
+            "I4": "She scheduled meetings with colleagues to learn more about her work task."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I2",
+            "I3"
+          ],
+          "evidence_refs": [
+            "R01:S03:T001",
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P05:T001",
+            "R01:S01:T005"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S03:T001",
+              "cc-train-episode-214456:P01:T005",
+              "cc-train-episode-214456:P05:T001",
+              "R01:S01:T005"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of skill development events",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "causal_chain",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I002-F-Q06",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's work project progress.",
+          "options": {},
+          "items": {
+            "I1": "She filed a report on her plan to become familiar with the task.",
+            "I2": "She did some research on the topic.",
+            "I3": "She reached out to colleagues with experience.",
+            "I4": "She outlined her plan to complete the task successfully."
+          },
+          "correct_option": null,
+          "gold": [
+            "I2",
+            "I3",
+            "I1",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T007",
+            "cc-train-episode-214456:P02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T003",
+              "cc-train-episode-214456:P01:T005",
+              "cc-train-episode-214456:P01:T007",
+              "cc-train-episode-214456:P02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain",
+            "temporal"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I002",
+          "discriminative_variable": "sequence of work project steps",
+          "distractor_strategy": "same_topic_wrong_order",
+          "required_reasoning": [
+            "causal_chain",
+            "temporal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I002-F-Q07",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the main purpose of Iris's report on her work project?",
+          "options": {
+            "A": "To outline her plan to become familiar with the task and complete it successfully.",
+            "B": "To apply leadership techniques to her team.",
+            "C": "To improve her communication with her guidance counselor.",
+            "D": "To prepare for a mock scenario with Malcolm."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P02:T006"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T003",
+              "cc-train-episode-214456:P02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "purpose of the report",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I002-F-Q08",
+          "intent_id": "I002",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best explains why Iris felt the leadership talk was helpful?",
+          "options": {
+            "A": "It gave her practical techniques to improve communication with her team.",
+            "B": "It helped her understand how to manage her time better.",
+            "C": "It provided her with a new way to organize her work project.",
+            "D": "It helped her get better grades in her classes."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T009",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T009",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "causal_chain"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I002",
+          "discriminative_variable": "perceived benefit of the talk",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "causal_chain"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "contract_guided",
+    "request_id": "cc-train-episode-214456-contract_guided-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_contract_guided_v1",
+      "prompt": "ROLE: H4 hybrid QA mining contract-guided explorer.\nGenerate exactly 2 single_choice, 1 multi_select, and 1 ordering candidate for this intent.\nUse the contract as guidance, not as a hard semantic filter: you may explore subsets or alternative evidence groups.\nEvery candidate must be structurally grounded: evidence_refs must be real turn refs and evidence_groups must be a subset of them.\nDo not claim semantic validation. Record reasoning_groups_used and hypothesized_reasoning_type as metadata.\nSingle options are A-D; multi-select options A-E with list gold; ordering items I1-I4 with a permutation gold.\nReturn JSON only with one top-level key candidates.\nCONTRACT GUIDANCE:\n{\n  \"intent_id\": \"I003\",\n  \"intent_type\": \"temporal_evolution\",\n  \"discriminative_variable\": \"progress in leadership development\",\n  \"required_evidence_groups\": {\n    \"before_state\": [\n      \"cc-train-episode-214456:P02:T006\"\n    ],\n    \"trigger\": [\n      \"cc-train-episode-214456:P03:T007\"\n    ],\n    \"after_state\": [\n      \"R01:S01:T009\"\n    ]\n  }\n}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [], \"evidence_groups\": {}, \"reasoning_groups_used\": [\"before_state\", \"trigger\"], \"intent_reference\": \"I003\", \"discriminative_variable\": \"progress in leadership development\", \"hypothesized_reasoning_type\": \"causal\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-214456:P01:T001 | Iris | Hi Malcolm. I wanted to update you on my work project. \ncc-train-episode-214456:P01:T002 | Malcolm | Sure, how's it going?\ncc-train-episode-214456:P01:T003 | Iris | It's going well, but I had to file a report on how I plan to become familiar with the task since I was assigned to something outside of my expertise.\ncc-train-episode-214456:P01:T004 | Malcolm | That sounds like a great idea. What steps are you planning to take to get familiar with the task?\ncc-train-episode-214456:P01:T005 | Iris | Well, I did some research on the topic to get a basic understanding. Then, I reached out to some colleagues who have experience in this area and scheduled meetings with them to learn more.\ncc-train-episode-214456:P01:T006 | Malcolm | That's a good approach. It's always helpful to learn from others who have experience. Is there anything else you need help with?\ncc-train-episode-214456:P01:T007 | Iris | Not at the moment, but thank you for asking. I feel confident that I can successfully complete the task with the plan I have in place.\ncc-train-episode-214456:P01:T008 | Malcolm | That's great to hear. Keep me updated on your progress and don't hesitate to reach out if you need any assistance. \ncc-train-episode-214456:P01:T009 | Iris | Will do. Thanks, Malcolm.\ncc-train-episode-214456:P02:T001 | Malcolm | Good morning, class. Let's start with our discussion for today's topic. Has anyone seen Iris? I can't seem to find her.\ncc-train-episode-214456:P02:T002 | Iris | Sorry, Malcolm. I wasn't able to come to school today.\ncc-train-episode-214456:P02:T003 | Malcolm | Oh, that's alright. Is everything okay?\ncc-train-episode-214456:P02:T004 | Iris | Yes, everything's fine. I just had some personal matters to attend to.\ncc-train-episode-214456:P02:T005 | Malcolm | Okay, well, just make sure to catch up on what you missed. Now, going back to our topic from last time, have you made progress with your project at work?\ncc-train-episode-214456:P02:T006 | Iris | Yes, I have. I filed a report and outlined my plan to become familiar with the task and complete it successfully. It took some time, but I've been able to make some headway.\ncc-train-episode-214456:P02:T007 | Malcolm | That's great to hear. Remember to keep working hard and never hesitate to ask for help if you need it.\ncc-train-episode-214456:P02:T008 | Iris | I will definitely keep that in mind, Malcolm. Thank you for the advice. \ncc-train-episode-214456:P02:T009 | Malcolm | You're welcome, Iris. Now, let's move forward with today's class discussion.\ncc-train-episode-214456:P03:T001 | Iris | Malcolm, I attended a talk yesterday and it was really informative. I learned a lot from it.\ncc-train-episode-214456:P03:T002 | Malcolm | That's great to hear, Iris. What was the topic of the talk?\ncc-train-episode-214456:P03:T003 | Iris | It was about leadership skills and how to improve them. I jumped at the opportunity to attend because I've always been interested in becoming a better leader.\ncc-train-episode-214456:P03:T004 | Malcolm | That's wonderful. What did you learn from the talk?\ncc-train-episode-214456:P03:T005 | Iris | The speaker talked about different leadership styles and how to communicate effectively with team members. I took a lot of notes and I feel like I have a better understanding of what it takes to be an effective leader now.\ncc-train-episode-214456:P03:T006 | Malcolm | That's fantastic, Iris. It sounds like you were really engaged and eager to learn during the talk.\ncc-train-episode-214456:P03:T007 | Iris | Definitely! I think it's important to always be learning and growing in our careers. It reminds me of when I was assigned a new project at work a few months ago and filed a report on my plan to become familiar with the task and complete it successfully.\ncc-train-episode-214456:P03:T008 | Malcolm | I remember that. It's great to see how eager you are to take on new challenges and learn from them.\ncc-train-episode-214456:P03:T009 | Iris | Thank you, Malcolm. And speaking of learning, unfortunately, I wasn't able to come to school yesterday because I wasn't feeling well.\ncc-train-episode-214456:P03:T010 | Malcolm | I hope you're feeling better now, Iris. Is there anything you missed that you need to catch up on?\ncc-train-episode-214456:P03:T011 | Iris | No, I don't think so. I made sure to review the class notes and materials online to make sure I didn't fall behind.\ncc-train-episode-214456:P04:T001 | Iris | Good morning, Malcolm. I'm sorry I'm a few minutes late. I was up late studying for my classes.\ncc-train-episode-214456:P04:T002 | Malcolm | No problem, Iris. I'm glad to see your dedication to your studies. How can I assist you today?\ncc-train-episode-214456:P04:T003 | Iris | I just wanted to update you on my progress. I've been taking extra classes to prepare for college, as well as studying every day. I'm confident that I will do well on my exams and get into a good school.\ncc-train-episode-214456:P04:T004 | Malcolm | That's great to hear, Iris. It's important to stay focused and motivated, especially when working towards a long-term goal. Have you considered applying for any scholarships or extracurricular programs to make yourself stand out to colleges?\ncc-train-episode-214456:P04:T005 | Iris | Yes, I have, actually. I've been researching different opportunities and have talked to my guidance counselor about them.\ncc-train-episode-214456:P04:T006 | Malcolm | Excellent. It's important to take advantage of any opportunities that can enhance your college application. Keep up the hard work, Iris. I have no doubt that you will achieve your goal.\ncc-train-episode-214456:P04:T007 | Iris | Thank you, Malcolm. I appreciate your support and guidance. By the way, speaking of opportunities, do you remember that talk I attended a few months ago?\ncc-train-episode-214456:P04:T008 | Malcolm | Yes, I do. You were very engaged and eager to learn. Did you apply any of what you learned to your studies?\ncc-train-episode-214456:P04:T009 | Iris | Definitely. I used some of the techniques the speaker suggested, and I was able to improve my test-taking skills. It's amazing how much of a difference little changes can make.\ncc-train-episode-214456:P04:T010 | Malcolm | That's wonderful, Iris. Learning is not just about acquiring knowledge, but also about applying that knowledge to make a positive impact. I'm proud of you for taking that initiative.\ncc-train-episode-214456:P04:T011 | Iris | Thank you again, Malcolm. I'll continue to work hard and strive for success.\ncc-train-episode-214456:P05:T001 | Iris | Hi, Malcolm.\ncc-train-episode-214456:P05:T002 | Malcolm | Hello, Iris. How are you doing?\ncc-train-episode-214456:P05:T003 | Iris | I'm doing better actually. I joined a support group last week, and it's been really helpful.\ncc-train-episode-214456:P05:T004 | Malcolm | That's great to hear. Can you tell me more about the support group?\ncc-train-episode-214456:P05:T005 | Iris | Sure! It's a group for people who are going through similar experiences as me. We talk about our feelings and share advice on how to cope with the challenges we face.\ncc-train-episode-214456:P05:T006 | Malcolm | That's wonderful. It's important to have a support system during tough times. How has it been helping you so far?\ncc-train-episode-214456:P05:T007 | Iris | It's been really comforting to know that I'm not alone. Hearing other people's stories and how they've overcome similar challenges has given me hope and motivation to keep pushing forward.\ncc-train-episode-214456:P05:T008 | Malcolm | I'm glad to hear that. It sounds like you're making progress in taking care of yourself. Remember, it's important to prioritize your mental health and well-being.\ncc-train-episode-214456:P05:T009 | Iris | I will. Thanks for always being supportive, Malcolm.\ncc-train-episode-214456:P05:T010 | Malcolm | Of course, that's what I'm here for. And if you ever need anything, don't hesitate to reach out.\nR01:S01:T001 | Iris | Hey Malcolm, I was thinking about how I can apply the communication techniques I learned from the leadership talk to my team project.\nR01:S01:T002 | Malcolm | That's a great idea, Iris. What kind of techniques are you considering?\nR01:S01:T003 | Iris | The speaker talked a lot about active listening and giving constructive feedback. I think those would really help me work better with my team.\nR01:S01:T004 | Malcolm | Active listening and constructive feedback are essential. Have you had a chance to practice them yet?\nR01:S01:T005 | Iris | Not exactly, but I've been trying to be more present during meetings and ask more thoughtful questions.\nR01:S01:T006 | Malcolm | That's a solid start. Why don't you take the lead in the next team meeting and try implementing those techniques?\nR01:S01:T007 | Iris | I'd be happy to. I think it would be a good opportunity to put what I learned into practice.\nR01:S01:T008 | Malcolm | Perfect. How about you set the date for the meeting and let me know when you're ready to go over it?\nR01:S01:T009 | Iris | Sure, I'll let you know by Friday. I want to make sure I'm fully prepared.\nR01:S01:T010 | Malcolm | That sounds reasonable. I'm confident you'll do well, Iris. Just remember to stay open-minded and patient with your team.\nR01:S01:T011 | Iris | I will. I'm excited to try this out and see how it goes.\nR01:S01:T012 | Malcolm | I'm proud of you for taking initiative. Let me know if you need any help setting up the meeting or preparing your notes.\nR01:S01:T013 | Iris | Thanks, Malcolm. I'll definitely reach out if I need anything. I think this will help me grow as a leader.\nR01:S01:T014 | Malcolm | Absolutely. Keep up the great work, and I'll be here to support you every step of the way.\nR01:S02:T001 | Iris | Hi, Elena. I'm Iris, the new neighbor. I just wanted to introduce myself and maybe share something I learned recently.\nR01:S02:T002 | Elena | Oh, nice to meet you, Iris. I've been meaning to talk to you too. What did you learn?\nR01:S02:T003 | Iris | I attended a talk on leadership skills, and it was really eye-opening. One of the things that stuck with me was the importance of active listening in team settings.\nR01:S02:T004 | Elena | Active listening? That sounds useful. How does it work exactly?\nR01:S02:T005 | Iris | Well, the speaker said it's about fully focusing on the person speaking, not just waiting to respond. It helps build trust and understanding.\nR01:S02:T006 | Elena | That makes sense. I've noticed that sometimes people don't listen properly, and it causes misunderstandings.\nR01:S02:T007 | Iris | Exactly. I've been trying to use it in my work meetings, and it's made a big difference in how my team communicates.\nR01:S02:T008 | Elena | I'd love to hear more. Maybe you could help me with that too? I work with a lot of people, and I could use some better communication skills.\nR01:S02:T009 | Iris | Of course! I'd be happy to help. It's something I'm still learning myself, but I think we can both benefit from it.\nR01:S02:T010 | Elena | That's really kind of you, Iris. I'm glad we're neighbors now. I feel like I've got a good resource in you.\nR01:S02:T011 | Iris | I'm glad to be of help. Maybe we can meet up sometime and go over some examples or practice it together.\nR01:S02:T012 | Elena | That would be great. I'm free most afternoons. Let me know when you're available.\nR01:S02:T013 | Iris | I'll send you a message this week. I think it could be a good way for us to both improve our communication skills.\nR01:S02:T014 | Elena | Looking forward to it. Thanks again for the introduction and the tip, Iris.\nR01:S03:T001 | Malcolm | Iris, I was thinking about how you've been interested in leadership techniques. Why don't we try a mock scenario to help you practice?\nR01:S03:T002 | Iris | That sounds like a good idea. How would that work?\nR01:S03:T003 | Malcolm | We can simulate a team meeting where you take on a leadership role. I'll play a team member, and you can try using active listening and feedback methods.\nR01:S03:T004 | Iris | I'd be up for that. I think it would help me get more comfortable with leading.\nR01:S03:T005 | Malcolm | Perfect. Let's set it up for next week. I'll bring some notes on the scenario and what I expect from you.\nR01:S03:T006 | Iris | That sounds good. I'll make sure to review the techniques I learned from the talk before we do it.\nR01:S03:T007 | Malcolm | I'm sure you'll be ready. Just remember, the goal is to practice, not to perform. We can take it at your pace.\nR01:S03:T008 | Iris | Thanks for being so encouraging, Malcolm. I feel like I can really learn from this.\nR01:S03:T009 | Malcolm | You're welcome. I've seen how much you've grown, and I want to help you keep moving forward.\nR01:S03:T010 | Iris | I appreciate that. I'm going to take this seriously and try to apply everything I can.\nR01:S03:T011 | Malcolm | That's the attitude I like to see. I'll be here to guide you through the process.\nR01:S03:T012 | Iris | I'm looking forward to it. I think this will be a great step in my leadership journey.\nR01:S03:T013 | Malcolm | I'm confident it will be. Just remember, leadership is about growth, not perfection. You're doing great so far.\nR01:S03:T014 | Iris | Thank you, Malcolm. I'll see you next week for the mock scenario.",
+      "prompt_sha256": "197c343cb67ef1a85fc2c57b38700c1507db1788328f0428345bd7664ecc68db",
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-C-Q01",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "What was Iris's initial step in becoming familiar with a new task at work?",
+          "options": {
+            "A": "She filed a report on her plan to become familiar with the task.",
+            "B": "She joined a support group to improve her mental health.",
+            "C": "She attended a talk on leadership skills.",
+            "D": "She practiced active listening in team meetings."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T007",
+            "cc-train-episode-214456:P02:T006"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P02:T006"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "progress in leadership development",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-C-Q02",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "single_choice",
+          "question": "Which of the following best represents Iris's progress in leadership development?",
+          "options": {
+            "A": "She filed a report on her plan to become familiar with a new task.",
+            "B": "She joined a support group to improve her mental health.",
+            "C": "She practiced active listening and gave constructive feedback in meetings.",
+            "D": "She researched scholarships and extracurricular programs."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T005",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "R01:S01:T003",
+              "R01:S01:T005",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "progress in leadership development",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-C-Q03",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "multi_select",
+          "question": "Which of the following actions did Iris take to improve her leadership skills?",
+          "options": {
+            "A": "She filed a report on her plan to become familiar with a new task.",
+            "B": "She joined a support group to improve her mental health.",
+            "C": "She practiced active listening in team meetings.",
+            "D": "She attended a talk on leadership skills.",
+            "E": "She researched scholarships and extracurricular programs."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "C",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T005",
+            "R01:S02:T003",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "after_state": [
+              "R01:S01:T003",
+              "R01:S01:T005",
+              "R01:S02:T007"
+            ],
+            "before_state": [
+              "R01:S02:T003"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "progress in leadership development",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "after_state": false,
+            "before_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-C-Q04",
+          "intent_id": "I003",
+          "generation_source": "contract_guided",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's leadership development journey.",
+          "options": {},
+          "items": {
+            "I1": "She filed a report on her plan to become familiar with a new task.",
+            "I2": "She attended a talk on leadership skills.",
+            "I3": "She practiced active listening and gave constructive feedback in meetings.",
+            "I4": "She discussed applying leadership techniques with Elena."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I3",
+            "I4"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T007",
+            "cc-train-episode-214456:P03:T007",
+            "R01:S01:T005",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "before_state": [
+              "cc-train-episode-214456:P01:T007"
+            ],
+            "trigger": [
+              "cc-train-episode-214456:P03:T007"
+            ],
+            "after_state": [
+              "R01:S01:T005",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "progress in leadership development",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "before_state",
+            "trigger",
+            "after_state"
+          ],
+          "contract_group_alignment": {
+            "before_state": false,
+            "trigger": true,
+            "after_state": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        }
+      ],
+      "type_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "expected_counts": {
+        "single_choice": 2,
+        "multi_select": 1,
+        "ordering": 1
+      },
+      "minimum_acceptance": {
+        "source": "contract_guided",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 1,
+          "ordering": 1,
+          "single_choice": 2
+        },
+        "valid_candidate_count": 4,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  },
+  {
+    "intent_id": "I003",
+    "generation_source": "free_exploration",
+    "request_id": "cc-train-episode-214456-free_exploration-generator-I003",
+    "prompt": {
+      "prompt_version": "h4_hybrid_free_exploration_v1",
+      "prompt": "ROLE: H4 hybrid QA mining free-exploration generator.\nGenerate exactly 4 single_choice, 2 multi_select, and 2 ordering candidates for the fixed dialogue.\nExplore any grounded question that may expose Solver weaknesses: causal, temporal, decision, multi-hop, counterfactual, or other.\nDo not force the intent contract or before/trigger/after chain. Still provide evidence_refs and evidence_groups using only real turn refs.\nAnswers must be unique, distractors plausible, and the question must not copy an option verbatim.\nRecord hypothesized_reasoning_type and reasoning_groups_used as metadata; these labels are not admission gates.\nReturn JSON only with one top-level key candidates. Single A-D; multi A-E + list gold; ordering I1-I4 + permutation gold.\nINTENT LABEL ONLY:\n{\"intent_id\": \"I003\", \"intent_type\": \"temporal_evolution\"}\nOUTPUT SHAPE:\n{\"candidates\": [{\"question_type\": \"single_choice\", \"question\": \"...\", \"options\": {\"A\": \"...\", \"B\": \"...\", \"C\": \"...\", \"D\": \"...\"}, \"correct_option\": \"A\", \"gold\": [\"A\"], \"evidence_refs\": [\"valid-turn-ref\"], \"evidence_groups\": {\"evidence\": [\"valid-turn-ref\"]}, \"reasoning_groups_used\": [\"...\"], \"hypothesized_reasoning_type\": \"causal|temporal|decision|multi-hop|unknown\", \"intent_reference\": \"I003\", \"discriminative_variable\": \"...\", \"distractor_strategy\": \"same_topic_wrong_relation\"}]}\nDIALOGUE:\ncc-train-episode-214456:P01:T001 | Iris | Hi Malcolm. I wanted to update you on my work project. \ncc-train-episode-214456:P01:T002 | Malcolm | Sure, how's it going?\ncc-train-episode-214456:P01:T003 | Iris | It's going well, but I had to file a report on how I plan to become familiar with the task since I was assigned to something outside of my expertise.\ncc-train-episode-214456:P01:T004 | Malcolm | That sounds like a great idea. What steps are you planning to take to get familiar with the task?\ncc-train-episode-214456:P01:T005 | Iris | Well, I did some research on the topic to get a basic understanding. Then, I reached out to some colleagues who have experience in this area and scheduled meetings with them to learn more.\ncc-train-episode-214456:P01:T006 | Malcolm | That's a good approach. It's always helpful to learn from others who have experience. Is there anything else you need help with?\ncc-train-episode-214456:P01:T007 | Iris | Not at the moment, but thank you for asking. I feel confident that I can successfully complete the task with the plan I have in place.\ncc-train-episode-214456:P01:T008 | Malcolm | That's great to hear. Keep me updated on your progress and don't hesitate to reach out if you need any assistance. \ncc-train-episode-214456:P01:T009 | Iris | Will do. Thanks, Malcolm.\ncc-train-episode-214456:P02:T001 | Malcolm | Good morning, class. Let's start with our discussion for today's topic. Has anyone seen Iris? I can't seem to find her.\ncc-train-episode-214456:P02:T002 | Iris | Sorry, Malcolm. I wasn't able to come to school today.\ncc-train-episode-214456:P02:T003 | Malcolm | Oh, that's alright. Is everything okay?\ncc-train-episode-214456:P02:T004 | Iris | Yes, everything's fine. I just had some personal matters to attend to.\ncc-train-episode-214456:P02:T005 | Malcolm | Okay, well, just make sure to catch up on what you missed. Now, going back to our topic from last time, have you made progress with your project at work?\ncc-train-episode-214456:P02:T006 | Iris | Yes, I have. I filed a report and outlined my plan to become familiar with the task and complete it successfully. It took some time, but I've been able to make some headway.\ncc-train-episode-214456:P02:T007 | Malcolm | That's great to hear. Remember to keep working hard and never hesitate to ask for help if you need it.\ncc-train-episode-214456:P02:T008 | Iris | I will definitely keep that in mind, Malcolm. Thank you for the advice. \ncc-train-episode-214456:P02:T009 | Malcolm | You're welcome, Iris. Now, let's move forward with today's class discussion.\ncc-train-episode-214456:P03:T001 | Iris | Malcolm, I attended a talk yesterday and it was really informative. I learned a lot from it.\ncc-train-episode-214456:P03:T002 | Malcolm | That's great to hear, Iris. What was the topic of the talk?\ncc-train-episode-214456:P03:T003 | Iris | It was about leadership skills and how to improve them. I jumped at the opportunity to attend because I've always been interested in becoming a better leader.\ncc-train-episode-214456:P03:T004 | Malcolm | That's wonderful. What did you learn from the talk?\ncc-train-episode-214456:P03:T005 | Iris | The speaker talked about different leadership styles and how to communicate effectively with team members. I took a lot of notes and I feel like I have a better understanding of what it takes to be an effective leader now.\ncc-train-episode-214456:P03:T006 | Malcolm | That's fantastic, Iris. It sounds like you were really engaged and eager to learn during the talk.\ncc-train-episode-214456:P03:T007 | Iris | Definitely! I think it's important to always be learning and growing in our careers. It reminds me of when I was assigned a new project at work a few months ago and filed a report on my plan to become familiar with the task and complete it successfully.\ncc-train-episode-214456:P03:T008 | Malcolm | I remember that. It's great to see how eager you are to take on new challenges and learn from them.\ncc-train-episode-214456:P03:T009 | Iris | Thank you, Malcolm. And speaking of learning, unfortunately, I wasn't able to come to school yesterday because I wasn't feeling well.\ncc-train-episode-214456:P03:T010 | Malcolm | I hope you're feeling better now, Iris. Is there anything you missed that you need to catch up on?\ncc-train-episode-214456:P03:T011 | Iris | No, I don't think so. I made sure to review the class notes and materials online to make sure I didn't fall behind.\ncc-train-episode-214456:P04:T001 | Iris | Good morning, Malcolm. I'm sorry I'm a few minutes late. I was up late studying for my classes.\ncc-train-episode-214456:P04:T002 | Malcolm | No problem, Iris. I'm glad to see your dedication to your studies. How can I assist you today?\ncc-train-episode-214456:P04:T003 | Iris | I just wanted to update you on my progress. I've been taking extra classes to prepare for college, as well as studying every day. I'm confident that I will do well on my exams and get into a good school.\ncc-train-episode-214456:P04:T004 | Malcolm | That's great to hear, Iris. It's important to stay focused and motivated, especially when working towards a long-term goal. Have you considered applying for any scholarships or extracurricular programs to make yourself stand out to colleges?\ncc-train-episode-214456:P04:T005 | Iris | Yes, I have, actually. I've been researching different opportunities and have talked to my guidance counselor about them.\ncc-train-episode-214456:P04:T006 | Malcolm | Excellent. It's important to take advantage of any opportunities that can enhance your college application. Keep up the hard work, Iris. I have no doubt that you will achieve your goal.\ncc-train-episode-214456:P04:T007 | Iris | Thank you, Malcolm. I appreciate your support and guidance. By the way, speaking of opportunities, do you remember that talk I attended a few months ago?\ncc-train-episode-214456:P04:T008 | Malcolm | Yes, I do. You were very engaged and eager to learn. Did you apply any of what you learned to your studies?\ncc-train-episode-214456:P04:T009 | Iris | Definitely. I used some of the techniques the speaker suggested, and I was able to improve my test-taking skills. It's amazing how much of a difference little changes can make.\ncc-train-episode-214456:P04:T010 | Malcolm | That's wonderful, Iris. Learning is not just about acquiring knowledge, but also about applying that knowledge to make a positive impact. I'm proud of you for taking that initiative.\ncc-train-episode-214456:P04:T011 | Iris | Thank you again, Malcolm. I'll continue to work hard and strive for success.\ncc-train-episode-214456:P05:T001 | Iris | Hi, Malcolm.\ncc-train-episode-214456:P05:T002 | Malcolm | Hello, Iris. How are you doing?\ncc-train-episode-214456:P05:T003 | Iris | I'm doing better actually. I joined a support group last week, and it's been really helpful.\ncc-train-episode-214456:P05:T004 | Malcolm | That's great to hear. Can you tell me more about the support group?\ncc-train-episode-214456:P05:T005 | Iris | Sure! It's a group for people who are going through similar experiences as me. We talk about our feelings and share advice on how to cope with the challenges we face.\ncc-train-episode-214456:P05:T006 | Malcolm | That's wonderful. It's important to have a support system during tough times. How has it been helping you so far?\ncc-train-episode-214456:P05:T007 | Iris | It's been really comforting to know that I'm not alone. Hearing other people's stories and how they've overcome similar challenges has given me hope and motivation to keep pushing forward.\ncc-train-episode-214456:P05:T008 | Malcolm | I'm glad to hear that. It sounds like you're making progress in taking care of yourself. Remember, it's important to prioritize your mental health and well-being.\ncc-train-episode-214456:P05:T009 | Iris | I will. Thanks for always being supportive, Malcolm.\ncc-train-episode-214456:P05:T010 | Malcolm | Of course, that's what I'm here for. And if you ever need anything, don't hesitate to reach out.\nR01:S01:T001 | Iris | Hey Malcolm, I was thinking about how I can apply the communication techniques I learned from the leadership talk to my team project.\nR01:S01:T002 | Malcolm | That's a great idea, Iris. What kind of techniques are you considering?\nR01:S01:T003 | Iris | The speaker talked a lot about active listening and giving constructive feedback. I think those would really help me work better with my team.\nR01:S01:T004 | Malcolm | Active listening and constructive feedback are essential. Have you had a chance to practice them yet?\nR01:S01:T005 | Iris | Not exactly, but I've been trying to be more present during meetings and ask more thoughtful questions.\nR01:S01:T006 | Malcolm | That's a solid start. Why don't you take the lead in the next team meeting and try implementing those techniques?\nR01:S01:T007 | Iris | I'd be happy to. I think it would be a good opportunity to put what I learned into practice.\nR01:S01:T008 | Malcolm | Perfect. How about you set the date for the meeting and let me know when you're ready to go over it?\nR01:S01:T009 | Iris | Sure, I'll let you know by Friday. I want to make sure I'm fully prepared.\nR01:S01:T010 | Malcolm | That sounds reasonable. I'm confident you'll do well, Iris. Just remember to stay open-minded and patient with your team.\nR01:S01:T011 | Iris | I will. I'm excited to try this out and see how it goes.\nR01:S01:T012 | Malcolm | I'm proud of you for taking initiative. Let me know if you need any help setting up the meeting or preparing your notes.\nR01:S01:T013 | Iris | Thanks, Malcolm. I'll definitely reach out if I need anything. I think this will help me grow as a leader.\nR01:S01:T014 | Malcolm | Absolutely. Keep up the great work, and I'll be here to support you every step of the way.\nR01:S02:T001 | Iris | Hi, Elena. I'm Iris, the new neighbor. I just wanted to introduce myself and maybe share something I learned recently.\nR01:S02:T002 | Elena | Oh, nice to meet you, Iris. I've been meaning to talk to you too. What did you learn?\nR01:S02:T003 | Iris | I attended a talk on leadership skills, and it was really eye-opening. One of the things that stuck with me was the importance of active listening in team settings.\nR01:S02:T004 | Elena | Active listening? That sounds useful. How does it work exactly?\nR01:S02:T005 | Iris | Well, the speaker said it's about fully focusing on the person speaking, not just waiting to respond. It helps build trust and understanding.\nR01:S02:T006 | Elena | That makes sense. I've noticed that sometimes people don't listen properly, and it causes misunderstandings.\nR01:S02:T007 | Iris | Exactly. I've been trying to use it in my work meetings, and it's made a big difference in how my team communicates.\nR01:S02:T008 | Elena | I'd love to hear more. Maybe you could help me with that too? I work with a lot of people, and I could use some better communication skills.\nR01:S02:T009 | Iris | Of course! I'd be happy to help. It's something I'm still learning myself, but I think we can both benefit from it.\nR01:S02:T010 | Elena | That's really kind of you, Iris. I'm glad we're neighbors now. I feel like I've got a good resource in you.\nR01:S02:T011 | Iris | I'm glad to be of help. Maybe we can meet up sometime and go over some examples or practice it together.\nR01:S02:T012 | Elena | That would be great. I'm free most afternoons. Let me know when you're available.\nR01:S02:T013 | Iris | I'll send you a message this week. I think it could be a good way for us to both improve our communication skills.\nR01:S02:T014 | Elena | Looking forward to it. Thanks again for the introduction and the tip, Iris.\nR01:S03:T001 | Malcolm | Iris, I was thinking about how you've been interested in leadership techniques. Why don't we try a mock scenario to help you practice?\nR01:S03:T002 | Iris | That sounds like a good idea. How would that work?\nR01:S03:T003 | Malcolm | We can simulate a team meeting where you take on a leadership role. I'll play a team member, and you can try using active listening and feedback methods.\nR01:S03:T004 | Iris | I'd be up for that. I think it would help me get more comfortable with leading.\nR01:S03:T005 | Malcolm | Perfect. Let's set it up for next week. I'll bring some notes on the scenario and what I expect from you.\nR01:S03:T006 | Iris | That sounds good. I'll make sure to review the techniques I learned from the talk before we do it.\nR01:S03:T007 | Malcolm | I'm sure you'll be ready. Just remember, the goal is to practice, not to perform. We can take it at your pace.\nR01:S03:T008 | Iris | Thanks for being so encouraging, Malcolm. I feel like I can really learn from this.\nR01:S03:T009 | Malcolm | You're welcome. I've seen how much you've grown, and I want to help you keep moving forward.\nR01:S03:T010 | Iris | I appreciate that. I'm going to take this seriously and try to apply everything I can.\nR01:S03:T011 | Malcolm | That's the attitude I like to see. I'll be here to guide you through the process.\nR01:S03:T012 | Iris | I'm looking forward to it. I think this will be a great step in my leadership journey.\nR01:S03:T013 | Malcolm | I'm confident it will be. Just remember, leadership is about growth, not perfection. You're doing great so far.\nR01:S03:T014 | Iris | Thank you, Malcolm. I'll see you next week for the mock scenario.",
+      "prompt_sha256": "335645c0cf491a653831813feafab5f345273524fe697be75aaf76701b1a3bd9",
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      }
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "candidates": [
+        {
+          "candidate_id": "I003-F-Q01",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What was the primary reason Iris was unable to attend school on the day Malcolm asked about her progress?",
+          "options": {
+            "A": "She had personal matters to attend to.",
+            "B": "She was preparing for college exams.",
+            "C": "She was attending a leadership talk.",
+            "D": "She was participating in a mock scenario."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P02:T004",
+            "cc-train-episode-214456:P02:T002"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P02:T004",
+              "cc-train-episode-214456:P02:T002"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "reason for absence",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 1
+        },
+        {
+          "candidate_id": "I003-F-Q02",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following best describes the timeline of Iris's actions related to her work project?",
+          "options": {
+            "A": "She filed a report, then scheduled meetings with colleagues, and later felt confident in her plan.",
+            "B": "She scheduled meetings with colleagues, then filed a report, and later felt confident in her plan.",
+            "C": "She felt confident in her plan, then filed a report, and later scheduled meetings with colleagues.",
+            "D": "She filed a report, then felt confident in her plan, and later scheduled meetings with colleagues."
+          },
+          "items": {},
+          "correct_option": "A",
+          "gold": [
+            "A"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T003",
+              "cc-train-episode-214456:P01:T005",
+              "cc-train-episode-214456:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "sequence of actions",
+          "distractor_strategy": "plausible_ordering",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 2
+        },
+        {
+          "candidate_id": "I003-F-Q03",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "What did Iris do after attending the leadership talk to improve her test-taking skills?",
+          "options": {
+            "A": "She joined a support group.",
+            "B": "She practiced active listening and constructive feedback.",
+            "C": "She scheduled meetings with colleagues.",
+            "D": "She filed a report on her work project."
+          },
+          "items": {},
+          "correct_option": "B",
+          "gold": [
+            "B"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T009",
+            "R01:S01:T011"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T009",
+              "R01:S01:T011"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "action after talk",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 3
+        },
+        {
+          "candidate_id": "I003-F-Q04",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "single_choice",
+          "question": "Which of the following is the most accurate description of when Iris started applying leadership techniques to her work?",
+          "options": {
+            "A": "After she joined a support group.",
+            "B": "After she filed a report on her work project.",
+            "C": "After she attended the leadership talk.",
+            "D": "After she scheduled meetings with colleagues."
+          },
+          "items": {},
+          "correct_option": "C",
+          "gold": [
+            "C"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S01:T003",
+            "R01:S01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S01:T003",
+              "R01:S01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "timing of application",
+          "distractor_strategy": "plausible_ordering",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 4
+        },
+        {
+          "candidate_id": "I003-F-Q05",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following actions did Iris take to become familiar with her work task?",
+          "options": {
+            "A": "She filed a report outlining her plan.",
+            "B": "She joined a support group.",
+            "C": "She attended a leadership talk.",
+            "D": "She reached out to colleagues for guidance.",
+            "E": "She practiced active listening in team meetings."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "cc-train-episode-214456:P01:T005",
+            "cc-train-episode-214456:P01:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T003",
+              "cc-train-episode-214456:P01:T005",
+              "cc-train-episode-214456:P01:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "steps to become familiar",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 5
+        },
+        {
+          "candidate_id": "I003-F-Q06",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "multi_select",
+          "question": "Which of the following are examples of how Iris applied what she learned from the leadership talk?",
+          "options": {
+            "A": "She practiced active listening in work meetings.",
+            "B": "She filed a report on her work project.",
+            "C": "She scheduled meetings with colleagues.",
+            "D": "She used techniques to improve her test-taking skills.",
+            "E": "She joined a support group."
+          },
+          "items": {},
+          "correct_option": null,
+          "gold": [
+            "A",
+            "D"
+          ],
+          "evidence_refs": [
+            "R01:S01:T003",
+            "R01:S01:T009",
+            "R01:S01:T011",
+            "R01:S02:T007"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T003",
+              "R01:S01:T009",
+              "R01:S01:T011",
+              "R01:S02:T007"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "hypothesized_reasoning_type": "causal",
+          "intent_reference": "I003",
+          "discriminative_variable": "application of knowledge",
+          "distractor_strategy": "same_topic_wrong_relation",
+          "required_reasoning": [
+            "temporal_evolution",
+            "causal"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 6
+        },
+        {
+          "candidate_id": "I003-F-Q07",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's timeline related to her work project and leadership talk.",
+          "options": {},
+          "items": {
+            "I1": "She filed a report on her plan to become familiar with the task.",
+            "I2": "She attended a leadership talk.",
+            "I3": "She practiced active listening in work meetings.",
+            "I4": "She scheduled meetings with colleagues who have experience in the task."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I2",
+            "I4",
+            "I3"
+          ],
+          "evidence_refs": [
+            "cc-train-episode-214456:P01:T003",
+            "R01:S01:T001",
+            "cc-train-episode-214456:P01:T005",
+            "R01:S01:T009"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "cc-train-episode-214456:P01:T003",
+              "R01:S01:T001",
+              "cc-train-episode-214456:P01:T005",
+              "R01:S01:T009"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "event sequence",
+          "distractor_strategy": "plausible_ordering",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 7
+        },
+        {
+          "candidate_id": "I003-F-Q08",
+          "intent_id": "I003",
+          "generation_source": "free_exploration",
+          "question_type": "ordering",
+          "question": "Order the following events in the sequence they occurred in Iris's timeline related to her leadership development.",
+          "options": {},
+          "items": {
+            "I1": "She attended a leadership talk.",
+            "I2": "She joined a support group.",
+            "I3": "She practiced active listening in work meetings.",
+            "I4": "She discussed leadership techniques with Elena."
+          },
+          "correct_option": null,
+          "gold": [
+            "I1",
+            "I4",
+            "I3",
+            "I2"
+          ],
+          "evidence_refs": [
+            "R01:S01:T001",
+            "R01:S02:T001",
+            "R01:S02:T007",
+            "R01:S03:T001"
+          ],
+          "evidence_groups": {
+            "evidence": [
+              "R01:S01:T001",
+              "R01:S02:T001",
+              "R01:S02:T007",
+              "R01:S03:T001"
+            ]
+          },
+          "reasoning_groups_used": [
+            "temporal_evolution"
+          ],
+          "hypothesized_reasoning_type": "temporal",
+          "intent_reference": "I003",
+          "discriminative_variable": "leadership development sequence",
+          "distractor_strategy": "plausible_ordering",
+          "required_reasoning": [
+            "temporal_evolution"
+          ],
+          "contract_group_alignment": {
+            "evidence": false
+          },
+          "schema_errors": [],
+          "schema_valid": true,
+          "source_row_index": 8
+        }
+      ],
+      "type_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "expected_counts": {
+        "single_choice": 4,
+        "multi_select": 2,
+        "ordering": 2
+      },
+      "minimum_acceptance": {
+        "source": "free_exploration",
+        "minimum_counts": {
+          "single_choice": 2,
+          "multi_select": 1,
+          "ordering": 1
+        },
+        "valid_counts": {
+          "multi_select": 2,
+          "ordering": 2,
+          "single_choice": 4
+        },
+        "valid_candidate_count": 8,
+        "invalid_candidate_count": 0,
+        "missing_minimums": {},
+        "accepted": true,
+        "policy": "minimum_per_question_type_after_structural_validation"
+      }
+    }
+  }
+]
